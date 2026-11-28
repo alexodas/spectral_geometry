@@ -592,5 +592,194 @@ theorem naturalPiecewiseTrajectory_solvesAt
     rw [one_smul] at hh
     exact hh.congr_of_eventuallyEq hI.symm
 
+/-- The difference of two full-space solutions satisfies the same
+linear homogeneous equation. -/
+theorem naturalFullSolvesAt_sub
+    (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (r i u j : ℝ → TileHilbert Vertex) (t : ℝ)
+    (h : naturalFullSolvesAt H r i t) (k : naturalFullSolvesAt H u j t) :
+    naturalFullSolvesAt H (fun s => r s - u s) (fun s => i s - j s) t := by
+  unfold naturalFullSolvesAt at h k ⊢
+  constructor
+  · have hh := h.1.sub k.1
+    rw [← map_sub] at hh
+    exact hh
+  · have hh := h.2.sub k.2
+    have he : -(H (r t)) - -(H (u t)) = -(H (r t - u t)) := by
+      rw [map_sub]
+      abel
+    rw [he] at hh
+    exact hh
+
+/-- Uniqueness on a closed time interval from its left endpoint,
+requiring only continuity on the interval and equations in its interior. -/
+theorem naturalFullSolution_unique_Icc
+    (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hH : ∀ a b, inner ℝ (H a) b = inner ℝ a (H b))
+    (f g : ℝ → TileHilbert Vertex × TileHilbert Vertex)
+    (a b : ℝ)
+    (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
+    (h : ∀ s ∈ Ioo a b, naturalFullSolvesAt H (fun t => (f t).1) (fun t => (f t).2) s)
+    (k : ∀ s ∈ Ioo a b, naturalFullSolvesAt H (fun t => (g t).1) (fun t => (g t).2) s)
+    (hinit : f a = g a) (t : ℝ) (ht : t ∈ Icc a b) :
+    f t = g t := by
+  let r := fun s => (f s).1 - (g s).1
+  let i := fun s => (f s).2 - (g s).2
+  let E := naturalTrajectoryWeight r i
+  have hc : ContinuousOn E (Icc a t) := by
+    have hsub : Icc a t ⊆ Icc a b := fun s hs => ⟨hs.1, hs.2.trans ht.2⟩
+    have hR : ContinuousOn r (Icc a t) := (hf.fst.sub hg.fst).mono hsub
+    have hI : ContinuousOn i (Icc a t) := (hf.snd.sub hg.snd).mono hsub
+    exact (hR.norm.pow 2).add (hI.norm.pow 2)
+  have hd (s : ℝ) (hs : s ∈ interior (Icc a t)) : HasDerivAt E 0 s := by
+    rw [interior_Icc] at hs
+    have hs' : s ∈ Ioo a b := ⟨hs.1, hs.2.trans_le ht.2⟩
+    exact naturalTrajectoryWeight_deriv_zero H hH r i s
+      (naturalFullSolvesAt_sub H _ _ _ _ s (h s hs') (k s hs'))
+  have hD : DifferentiableOn ℝ E (interior (Icc a t)) :=
+    fun s hs => (hd s hs).differentiableAt.differentiableWithinAt
+  have hcmp := (convex_Icc a t).image_sub_le_mul_sub_of_deriv_le
+    hc hD (C := 0) (fun s hs => (hd s hs).deriv.le)
+    a ⟨le_rfl, ht.1⟩ t ⟨ht.1, le_rfl⟩ ht.1
+  have hzero : E a = 0 := by
+    change ‖(f a).1 - (g a).1‖ ^ 2 + ‖(f a).2 - (g a).2‖ ^ 2 = 0
+    rw [hinit, sub_self, sub_self, norm_zero]
+    norm_num
+  have hle : E t ≤ 0 := by linarith
+  change ‖(f t).1 - (g t).1‖ ^ 2 + ‖(f t).2 - (g t).2‖ ^ 2 ≤ 0 at hle
+  have hR : ‖(f t).1 - (g t).1‖ = 0 := by
+    nlinarith [sq_nonneg ‖(f t).2 - (g t).2‖]
+  have hI : ‖(f t).2 - (g t).2‖ = 0 := by
+    nlinarith [sq_nonneg ‖(f t).1 - (g t).1‖]
+  exact Prod.ext (sub_eq_zero.mp (norm_eq_zero.mp hR))
+    (sub_eq_zero.mp (norm_eq_zero.mp hI))
+
+/-- Uniqueness propagates across the finite partition, including
+zero-duration intervals; nothing is required outside physical time. -/
+theorem naturalPiecewiseTrajectory_unique
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (m : ℕ) (f : ℝ → TileHilbert Vertex × TileHilbert Vertex)
+    (hf : ContinuousOn f (Icc 0 (naturalPiecewiseTime d m)))
+    (hinit : f 0 = x)
+    (h : ∀ n < m, ∀ s ∈ Ioo (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1)),
+      naturalFullSolvesAt (K n + P) (fun t => (f t).1) (fun t => (f t).2) s)
+    (t : ℝ) (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    f t = naturalPiecewiseTrajectory K P d x m t := by
+  let g := naturalPiecewiseTrajectory K P d x m
+  have hstart : f 0 = g 0 :=
+    hinit.trans (naturalPiecewiseTrajectory_initial K P d x hd m).symm
+  have hlocal (n : ℕ) (hn : n < m)
+      (he : f (naturalPiecewiseTime d n) = g (naturalPiecewiseTime d n))
+      (s : ℝ) (hs : s ∈ Icc (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1))) :
+      f s = g s := by
+    have hsub : Icc (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1)) ⊆
+        Icc 0 (naturalPiecewiseTime d m) := fun v hv =>
+      ⟨(naturalPiecewiseTime_nonneg d n (fun j _ => hd j)).trans hv.1,
+        hv.2.trans (naturalPiecewiseTime_le_of_le d hd (by omega : n+1 ≤ m))⟩
+    have hsym (a b : TileHilbert Vertex) :
+        inner ℝ ((K n + P) a) b = inner ℝ a ((K n + P) b) := by
+      rw [ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply,
+        inner_add_left, inner_add_right, hK n, hP]
+    exact naturalFullSolution_unique_Icc (K n + P) hsym f g
+      (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1))
+      (hf.mono hsub) (naturalPiecewiseTrajectory_continuous K P d x m).continuousOn
+      (h n hn) (fun v hv => naturalPiecewiseTrajectory_solvesAt K P d x hd m n hn v hv.1 hv.2)
+      he s hs
+  have hswitch (n : ℕ) (hn : n ≤ m) :
+      f (naturalPiecewiseTime d n) = g (naturalPiecewiseTime d n) := by
+    induction n with
+    | zero => exact hstart
+    | succ n ih =>
+      exact hlocal n (by omega) (ih (by omega)) _ ⟨
+        naturalPiecewiseTime_le_of_le d hd (Nat.le_succ n), le_rfl⟩
+  by_cases hm : m = 0
+  · subst m
+    have ht0 : t = 0 := le_antisymm ht.2 ht.1
+    rw [ht0]
+    exact hstart
+  · obtain ⟨n, hn, hlo, hhi⟩ :=
+      naturalPiecewiseTime_cover d m (by omega) t ht.1 ht.2
+    exact hlocal n hn (hswitch n (by omega)) t ⟨hlo, hhi⟩
+
+/-- Physical norm conservation on the entire finite protocol. -/
+theorem naturalPiecewiseTrajectory_weight
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (m : ℕ) (t : ℝ) (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let z := naturalPiecewiseTrajectory K P d x m t
+    ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 := by
+  by_cases hm : m = 0
+  · subst m
+    rfl
+  · obtain ⟨n, hn, hlo, hhi⟩ :=
+      naturalPiecewiseTime_cover d m (by omega) t ht.1 ht.2
+    change ‖(naturalPiecewiseTrajectory K P d x m t).1‖ ^ 2 +
+      ‖(naturalPiecewiseTrajectory K P d x m t).2‖ ^ 2 = _
+    rw [naturalPiecewiseTrajectory_on_segment K P d x hd m n hn t hlo hhi]
+    exact naturalPiecewiseSegment_weight K P d x hK hP n (fun j _ => hd j)
+      (t - naturalPiecewiseTime d n) (sub_nonneg.mpr hlo)
+
+/-- Global cumulative quadratic bound, including every switch and
+the final endpoint, with no reset and no gap hypothesis. -/
+theorem naturalPiecewiseTrajectory_leakage_and_retention
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let z := naturalPiecewiseTrajectory K P d x m t
+    naturalProjectionLeakageWeight proj z ≤ ‖P‖ ^ 2 * t ^ 2 ∧
+      1 - ‖P‖ ^ 2 * t ^ 2 ≤ ‖proj z.1‖ ^ 2 + ‖proj z.2‖ ^ 2 := by
+  by_cases hm : m = 0
+  · subst m
+    have ht0 : t = 0 := le_antisymm ht.2 ht.1
+    subst t
+    have h := naturalPiecewiseSegment_leakage_and_retention proj K P d x hs hproj
+      hK hP hc hr hi hn 0 (fun j _ => hd j) 0 le_rfl
+    change naturalProjectionLeakageWeight proj (naturalPiecewiseSegment K P d x 0 0)
+      ≤ ‖P‖ ^ 2 * (naturalPiecewiseTime d 0 + 0) ^ 2 ∧
+      1 - ‖P‖ ^ 2 * (naturalPiecewiseTime d 0 + 0) ^ 2 ≤
+        ‖proj (naturalPiecewiseSegment K P d x 0 0).1‖ ^ 2 +
+        ‖proj (naturalPiecewiseSegment K P d x 0 0).2‖ ^ 2 at h
+    rw [naturalPiecewiseSegment_initial, naturalPiecewiseEndpoint_zero] at h
+    change naturalProjectionLeakageWeight proj x ≤ ‖P‖ ^ 2 * (0 : ℝ) ^ 2 ∧
+      1 - ‖P‖ ^ 2 * (0 : ℝ) ^ 2 ≤ ‖proj x.1‖ ^ 2 + ‖proj x.2‖ ^ 2
+    simpa only [naturalPiecewiseTime, add_zero] using h
+  · obtain ⟨n, hn', hlo, hhi⟩ :=
+      naturalPiecewiseTime_cover d m (by omega) t ht.1 ht.2
+    let s := t - naturalPiecewiseTime d n
+    have he : naturalPiecewiseTime d n + s = t := by dsimp [s]; ring
+    have h := naturalPiecewiseSegment_leakage_and_retention proj K P d x hs hproj
+      hK hP hc hr hi hn n (fun j _ => hd j) s (sub_nonneg.mpr hlo)
+    change naturalProjectionLeakageWeight proj (naturalPiecewiseSegment K P d x n s)
+      ≤ ‖P‖ ^ 2 * (naturalPiecewiseTime d n + s) ^ 2 ∧
+      1 - ‖P‖ ^ 2 * (naturalPiecewiseTime d n + s) ^ 2 ≤
+        ‖proj (naturalPiecewiseSegment K P d x n s).1‖ ^ 2 +
+        ‖proj (naturalPiecewiseSegment K P d x n s).2‖ ^ 2 at h
+    rw [he] at h
+    change naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m t)
+      ≤ ‖P‖ ^ 2 * t ^ 2 ∧ 1 - ‖P‖ ^ 2 * t ^ 2 ≤
+      ‖proj (naturalPiecewiseTrajectory K P d x m t).1‖ ^ 2 +
+      ‖proj (naturalPiecewiseTrajectory K P d x m t).2‖ ^ 2
+    rw [naturalPiecewiseTrajectory_on_segment K P d x hd m n hn' t hlo hhi]
+    exact h
+
 end
 end SpectralGeometry.AmmannBeenker
