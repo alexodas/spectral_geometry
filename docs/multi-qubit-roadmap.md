@@ -12,20 +12,13 @@ The verified single-cell storage theorem in [§4.117](natural-plateau-architectu
 
 ### Remaining proof sequence, in dependency order (original step numbers)
 
-2. [ ] **Stability throughout preparation.** Reuse the verified recursive full-space switch states, continuous local segments, exact matching and conserved total weight. Reuse the verified cumulative leakage and retention estimates on every segment. Reuse the verified continuous global trajectory and its open-interval equations; certify uniqueness and transfer the cumulative bounds to the global time variable over the complete protocol (including the three simultaneous pulse intervals).
 3. [ ] **Identify the effective leakage strength.** Replace the full norm ‖P‖ by ε = ‖QPΠ‖, the norm of the part coupling selected planes to their complement. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
 4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
 5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. For ε>0 construct the bounded symmetric rank-two operator P = ε(|a′⟩⟨a| + |a⟩⟨a′|), prove ‖P‖ = ‖QPΠ‖ = ε and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
 
 ### Planned proof architecture
 
-This is the technical working plan for the four remaining steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
-
-#### Step 2 — Constructed piecewise dynamics
-
-- Reuse the verified global `naturalPiecewiseTrajectory`, closed-segment agreement, time coverage and open-interval equations. Differentiability at switches is not asserted.
-- Establish uniqueness on each interval by applying the zero derivative of the squared weight to the difference of two solutions with the same initial data, then propagate uniqueness across the partition. Prefer interval-local lemmas accepting continuity on the closed interval and differentiability only on its interior; do not use a global differentiability hypothesis at a switch.
-- Transfer the verified segment-wise cumulative leakage and retention bounds to the globally indexed trajectory, including the final endpoint. No reset of the error budget at switches is needed.
+This is the technical working plan for the three remaining steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
 
 #### Step 3 — Effective coupling and the leakage differential inequality
 
@@ -94,12 +87,12 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | --- | --- |
 | `FamilyProjection` | Verified bounded projection, complement, range and ideal-Hamiltonian commutation; reuse this module. |
 | `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
-| `PiecewiseEvolution` | Remaining interval and global uniqueness, global cumulative stability; reuse verified global trajectory and segment estimates. |
+| `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
 | `LeakageCoupling` | Abstract block cancellation and effective-norm differential inequality; apply to the finite-family projection and piecewise dynamics. |
 | `SharpLeakage` | General regularized scalar comparison and sharp controlled leakage/retention theorem. |
 | `LeakageSaturation` | Concrete equal-energy pair, rank-two perturbation, exact norm and saturating full-space trajectory. |
 
-The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The switch construction and norm estimates carry moderate implementation risk. The scalar comparison, particularly inverse-trigonometric chain rules and the limit at the endpoints, should receive focused attention. These are anticipated technical risks, not evidence of a mathematical failure.
+The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The remaining block norm estimates carry moderate implementation risk. The scalar comparison, particularly inverse-trigonometric chain rules and the limit at the endpoints, should receive focused attention. These are anticipated technical risks, not evidence of a mathematical failure.
 
 Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §5 module catalogue, and only after successful verification move the corresponding result into the scientific chapter and Verified milestones. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 7](maintenance-rules.md).
 
