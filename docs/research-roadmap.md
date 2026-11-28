@@ -2,7 +2,11 @@
 
 ## 6. Roadmap: proof status and next steps
 
-**Active priority:** Track B / L9 (§6.10). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters and [verified milestones](verified-milestones.md). Historical numbering is retained: §6.2 is complete and is no longer an active section.
+**Active priority:** Track B / L9 (§6.10), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters and [verified milestones](verified-milestones.md). Historical numbering is retained: §6.2 is complete and is no longer an active section.
+
+**First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
+
+The immediate proof sequence is finite-family stability, stability during the simultaneous control protocol, the effective leakage coupling ε = ‖QPΠ‖, the sharp sinusoidal bound, and exact saturation using equal-energy remote replicas. All five extensions are open. The single-cell quadratic storage estimate is already Lean-verified; see [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97). Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) before the secondary L9 objectives. A standalone submission of the existing estimate is deferred; a stronger future selection is conditional on the proofs and review.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -181,11 +185,12 @@
 
 **Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§4.114–4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
+- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): extend stability to finite families and piecewise controls, isolate the coupling to the complement, prove the sharp sine-squared estimate and construct an exact saturating pair of recurrent modes.
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature, and consider a separate selection for the verified stability results.
+- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a future stronger leakage selection after the priority proofs; the already verified quadratic result remains in §4.117.
 
 ## Historical references
 

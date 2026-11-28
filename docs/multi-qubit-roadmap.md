@@ -2,7 +2,25 @@
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Active priority.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§4.112](plateau-spectral-isolation.md), [§4.113](compact-patch-recurrence.md) and [§§4.114–4.118](natural-plateau-architecture.md) and [verified milestones](verified-milestones.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§4.112](plateau-spectral-isolation.md), [§4.113](compact-patch-recurrence.md) and [§§4.114–4.118](natural-plateau-architecture.md) and [verified milestones](verified-milestones.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+
+## Priority research question — optimal gap-free leakage
+
+**How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?**
+
+The verified single-cell storage theorem in [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are proposed proof obligations, not Lean-verified conclusions.
+
+### Proof sequence, in dependency order
+
+1. [ ] **Finite-family stability.** For any finite certified family F with pairwise disjoint complete candidate neighborhoods, construct the orthogonal projection Π onto the direct sum S of its normalized dark/bright planes; set Q = I − Π. Prove the projection identities, norm/weight accounting and invariance under the canonical plateau and ideal family controls. Extend the existing quadratic leakage and retention estimates to normalized initial states in S under bounded symmetric static perturbations P. Leakage from S is distinct from transfer between selected cells.
+2. [ ] **Stability throughout preparation.** Construct the actual perturbed full-space evolution for a piecewise-constant bounded self-adjoint ideal Hamiltonian K(s) that preserves S (in particular the three simultaneous pulse intervals). Prove matching and continuity at switches, conservation of total weight and the leakage estimate over the entire protocol, not just subsequent storage. The existing real/imaginary block-exponential construction is a possible starting point; a full complex-Hilbert-space interface is not assumed.
+3. [ ] **Identify the effective leakage strength.** Replace the full norm ‖P‖ by ε = ‖QPΠ‖, the norm of the part coupling selected planes to their complement. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
+4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
+5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. For ε>0 construct the bounded symmetric rank-two operator P = ε(|a′⟩⟨a| + |a⟩⟨a′|), prove ‖P‖ = ‖QPΠ‖ = ε and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
+
+**Physical interpretation and limits.** The leakage coupling can represent imperfections in site energies or bond strengths; a large perturbation preserving S may still change its internal state. The proposed saturation example couples spatially separated compact modes directly, so it need not be a realistic local perturbation. After the general result, investigate genuinely local diagonal disorder and edge changes, distance-dependent transfer, state fidelity and long-time behavior. Retain the collective-gap and weak-control questions below; neither is a prerequisite for this gap-free program.
+
+**Literature context.** Compare the planned result with Sergio Albeverio and Alexander K. Motovilov, [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778) and [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). The general subspace speed limit is not claimed as new. The concrete graph saturation, exact formalization and physically restricted perturbation classes are the scientific questions to assess. Any future registry selection is conditional on completed proofs, independent comparison and scope assessment.
 
 ## Motivation and target architecture
 
@@ -47,7 +65,7 @@ Exact simultaneous finite-family preparation is proved with the natural rest dri
 
 ## L9.7 — Storage and perturbation refinements
 
-Ideal free evolution and bounded finite-time perturbation estimates are proved. The remaining questions concern practical mathematical storage strategies and stronger robustness.
+Ideal free evolution and bounded finite-time perturbation estimates are proved. The priority proof sequence above addresses the sharp gap-free bounds. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
 
 - [ ] Study known-phase tracking, refocusing or other storage strategies if needed. Compare the uniform-zero-potential model with the canonical plateau, retaining the central defect distinction.
 - [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger or long-time bounds hold.

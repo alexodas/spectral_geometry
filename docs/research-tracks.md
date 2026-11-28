@@ -8,7 +8,7 @@ of its original goals:
 <a id="current-research-priority"></a>
 
 **Current research priority:** Track B, specifically the [L9 multi-qubit
-architecture roadmap](multi-qubit-roadmap.md). Track A is paused, not
+architecture roadmap](multi-qubit-roadmap.md). The immediate question is optimal gap-free leakage: how fast can perturbations destroy localization, and can the limit be attained? See the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). Track A is paused, not
 cancelled; all its verified results and open objectives are retained.
 L6 and imperfect-control refinements L8b–L8e are deferred while L9 is explored.
 
