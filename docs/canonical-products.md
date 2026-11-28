@@ -91,6 +91,10 @@ Using the same $c,d$ for every operator makes zero displacement comparable
 across the family. For $c=\tfrac12$ and $d=i$, the positive zero heights
 are the positive eigenvalues. The affine coordinate fixes the line; it does
 not create spectral correlations or encode a preferred distribution.
+The scientific significance of the construction must come from the geometric
+and spectral information established about the family, not from the choice
+of line. No identification with the Riemann zeta function or proof of the
+Riemann hypothesis is claimed.
 For the positive finite-sector intervention of §4.52, the bound
 $|d|\kappa\tau\le |z_n^\pm(\tau)-z_n^\pm(0)|\le |d|\tau$ holds for every
 index $n$ with $\lambda_n(H)\le E$, throughout $0\le\tau\le R-v_0$ and for
