@@ -2,15 +2,19 @@
 
 <a id="4-infinite-dimensional-geometric-operators-and-spectral-theory--41144119"></a>
 
-# 6. Infinite-dimensional geometric operators and spectral theory — §§6.114–6.119
+<a id="6-infinite-dimensional-geometric-operators-and-spectral-theory--61146119"></a>
 
-**Verification status.** All 155 library modules, including the 26 natural-plateau modules following the registered 129-module baseline, have passed full Lean checking. The existing seventh-result Comparator selection of 16 propositions also passed. The [eighth registered Palomar result](natural-plateau-palomar.md) selects the L9.3–L9.4 spectral results; all 22 selected propositions passed independent comparison and the result is registered as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The [ninth candidate](natural-finite-preparation-palomar.md) selects spatial control and simultaneous finite-family preparation (L9.5–L9.6 and L9.8); all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; registry review is pending. All eight registered results remain unchanged. Earlier development milestones are preserved in [§6.113](compact-patch-recurrence.md).
+# 2.4. Infinite-dimensional operators and spectral theory — §§2.4.114–2.4.119
 
-The model is the same fixed bounded canonical Hamiltonian H_C of §6.112 on the real square-summable state space of the infinite Ammann–Beenker graph. Write L=(D−A)/16 for its graph Laplacian, C=4+2√2 for the canonical plateau height, and U=C I+L for the uniform bulk. The central defect H_C−U is supported in the original seventeen-site sector; no extra static wells are introduced. The isolated central crossing and its gap ≥1/122 are distinct from the remote modes studied here.
+**Verification status.** All 155 library modules, including the 26 natural-plateau modules following the registered 129-module baseline, have passed full Lean checking. The existing seventh-result Comparator selection of 16 propositions also passed. The [eighth registered Palomar result](natural-plateau-palomar.md) selects the L9.3–L9.4 spectral results; all 22 selected propositions passed independent comparison and the result is registered as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The [ninth candidate](natural-finite-preparation-palomar.md) selects spatial control and simultaneous finite-family preparation (L9.5–L9.6 and L9.8); all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; registry review is pending. All eight registered results remain unchanged. Earlier development milestones are preserved in [§2.4.113](compact-patch-recurrence.md).
+
+The model is the same fixed bounded canonical Hamiltonian H_C of §2.4.112 on the real square-summable state space of the infinite Ammann–Beenker graph. Write L=(D−A)/16 for its graph Laplacian, C=4+2√2 for the canonical plateau height, and U=C I+L for the uniform bulk. The central defect H_C−U is supported in the original seventeen-site sector; no extra static wells are introduced. The isolated central crossing and its gap ≥1/122 are distinct from the remote modes studied here.
 
 <a id="4114-exact-energies-and-local-completeness-l93"></a>
 
-### 6.114. Exact energies and local completeness (L9.3)
+<a id="6114-exact-energies-and-local-completeness-l93"></a>
+
+### 2.4.114. Exact energies and local completeness (L9.3)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -24,7 +28,9 @@ There are exactly two supported eigenvector directions across all real energies 
 
 <a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a>
 
-### 6.115. Infinite multiplicity and limits of spectral isolation (L9.4)
+<a id="6115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a>
+
+### 2.4.115. Infinite multiplicity and limits of spectral isolation (L9.4)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -42,7 +48,9 @@ If a real energy belongs to the bulk resolvent, the map sending an H_C eigenvect
 
 <a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a>
 
-### 6.116. Spatially selective controls and exact preparation (L9.5–L9.6)
+<a id="6116-spatially-selective-controls-and-exact-preparation-l95l96"></a>
+
+### 2.4.116. Spatially selective controls and exact preparation (L9.5–L9.6)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -67,7 +75,9 @@ The same exact dynamics can be combined under one common Hamiltonian: undriven s
 
 <a id="4117-free-storage-and-finite-time-stability-l97"></a>
 
-### 6.117. Free storage and finite-time stability (L9.7)
+<a id="6117-free-storage-and-finite-time-stability-l97"></a>
+
+### 2.4.117. Free storage and finite-time stability (L9.7)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -94,11 +104,13 @@ The key declarations are `naturalBoundedEvolution_initial`, `naturalBoundedEvolu
     leakage weight ≤ ‖P‖²τ²
     retained plane weight ≥ 1−‖P‖²τ².
 
-The actual solution is constructed rather than assumed. The bounds measure probability outside and inside the local two-state plane, not just the seventeen-site support. No gap, preservation of that plane by P, or locality of P is required. Bounded static changes of onsite energies or couplings on the fixed graph can be modeled in this class, subject to symmetry and boundedness. Dynamic environmental noise, dissipative evolution, fidelity within the plane and uniform-in-time protection are not established. This is a completed Lean result (all 150 substantive modules passed); its stability-specific conclusions have not been selected for an independent Palomar comparison. A separate registration of this result is deferred, not required for its inclusion in the scientific record. The [next research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) aims at a stronger finite-family, controlled-evolution and sharp leakage result; the finite-family constant-Hamiltonian estimate is now established in §6.119, while the piecewise and sharp extensions remain open.
+The actual solution is constructed rather than assumed. The bounds measure probability outside and inside the local two-state plane, not just the seventeen-site support. No gap, preservation of that plane by P, or locality of P is required. Bounded static changes of onsite energies or couplings on the fixed graph can be modeled in this class, subject to symmetry and boundedness. Dynamic environmental noise, dissipative evolution, fidelity within the plane and uniform-in-time protection are not established. This is a completed Lean result (all 150 substantive modules passed); its stability-specific conclusions have not been selected for an independent Palomar comparison. A separate registration of this result is deferred, not required for its inclusion in the scientific record. The [next research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) aims at a stronger finite-family, controlled-evolution and sharp leakage result; the finite-family constant-Hamiltonian estimate is now established in §2.4.119, while the piecewise and sharp extensions remain open.
 
 <a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>
 
-### 6.118. Arbitrary finite architecture and remaining questions (L9.8)
+<a id="6118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>
+
+### 2.4.118. Arbitrary finite architecture and remaining questions (L9.8)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -108,7 +120,9 @@ The immediate mathematical question is [optimal gap-free leakage and saturation]
 
 <a id="4119-bounded-orthogonal-projection-for-finite-families"></a>
 
-### 6.119. Bounded orthogonal projection for finite families
+<a id="6119-bounded-orthogonal-projection-for-finite-families"></a>
+
+### 2.4.119. Bounded orthogonal projection for finite families
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 

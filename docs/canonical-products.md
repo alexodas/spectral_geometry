@@ -3,22 +3,26 @@
 <details>
 <summary>Contents of this document</summary>
 
-- [4.1. Verified analytic core](#21-verified-analytic-core)
-- [4.2. A common analytic coordinate for geometric operators](#22-a-common-analytic-coordinate-for-geometric-operators)
-- [4.3. Target: a relative product for a finite geometric defect](#23-target-a-relative-product-for-a-finite-geometric-defect)
-- [4.4. Entire products, exact zeros and their orders](#24-entire-products-exact-zeros-and-their-orders)
-- [4.5. Certified zero clusters from bounded operator error](#25-certified-zero-clusters-from-bounded-operator-error)
-- [4.6. Scalar approximation near a multiple spectral zero](#26-scalar-approximation-near-a-multiple-spectral-zero)
+- [2.2.1. Verified analytic core](#21-verified-analytic-core)
+- [2.2.2. A common analytic coordinate for geometric operators](#22-a-common-analytic-coordinate-for-geometric-operators)
+- [2.2.3. Scope of the relative-product problem](#23-target-a-relative-product-for-a-finite-geometric-defect)
+- [2.2.4. Entire products, exact zeros and their orders](#24-entire-products-exact-zeros-and-their-orders)
+- [2.2.5. Certified zero clusters from bounded operator error](#25-certified-zero-clusters-from-bounded-operator-error)
+- [2.2.6. Scalar approximation near a multiple spectral zero](#26-scalar-approximation-near-a-multiple-spectral-zero)
 
 </details>
 
 <a id="2-canonical-product-and-analytic-foundations"></a>
 
-## 4. Canonical products and analytic foundations
+<a id="4-canonical-products-and-analytic-foundations"></a>
+
+## 2.2. Canonical products and analytic foundations
 
 <a id="21-verified-analytic-core"></a>
 
-### 4.1. Verified analytic core
+<a id="41-verified-analytic-core"></a>
+
+### 2.2.1. Verified analytic core
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -38,31 +42,33 @@ criterion
 \sum_{n=0}^{\infty}q_n^{-2}<\infty,
 ```
 and the existence of a zero at each positive prescribed level. The paired
-factors encode symmetric locations. The extensions in §4.4 now prove entire
+factors encode symmetric locations. The extensions in §2.2.4 now prove entire
 holomorphy, the exact zero set, and the order at every point. Repeated levels
 are counted exactly; an infinite tail cannot create additional zeros.
 
-Section 6.48 now proves positive inverse-square summability for full interacting
+Section 2.4.48 now proves positive inverse-square summability for full interacting
 levels under explicit properness, onsite ordering, summability and gap
 hypotheses. Its power-growth corollary reuses the onsite criterion with exponent
 greater than one half. `fullSpectrum_admissible_of_positive_summable` applies the
 existing admissibility criterion to these levels, including the nonnegative
-finite-sector family. Section 6.57 constructs the sorted onsite bijection on
-infinite proper site types. Section 6.58 gives a separate positive-interaction
+finite-sector family. Section 2.4.57 constructs the sorted onsite bijection on
+infinite proper site types. Section 2.4.58 gives a separate positive-interaction
 transfer with $V\ge v_0>0$, retaining the gap $v_0$ regardless of the
-interaction norm. The analytic theorems apply to these inputs, and §6.49
+interaction norm. The analytic theorems apply to these inputs, and §2.4.49
 identifies repetition counts with the original full geometric multiplicities.
-The new indexed-point and exact-tag bridge of §§6.50–6.52 also makes this a
+The new indexed-point and exact-tag bridge of §§2.4.50–2.4.52 also makes this a
 quantitative analytic displacement statement for positive finite-sector
-perturbations; §6.59 proves its sharper positive-interaction version.
+perturbations; §2.4.59 proves its sharper positive-interaction version.
 No complex resolvent is needed for this scalar product construction; the
 complex-resolvent interface required for relative determinants remains open.
-For the explicit octagonal graph, §§6.71–6.72 now derive the summability
+For the explicit octagonal graph, §§2.4.71–2.4.72 now derive the summability
 inputs and instantiate the entire full products throughout 0≤τ≤4.
 
 <a id="22-a-common-analytic-coordinate-for-geometric-operators"></a>
 
-### 4.2. A common analytic coordinate for geometric operators
+<a id="42-a-common-analytic-coordinate-for-geometric-operators"></a>
+
+### 2.2.2. A common analytic coordinate for geometric operators
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -75,21 +81,21 @@ D_H(s)=F_H\!\left(\frac{s-c}{d}\right).
 ```
 
 The positive full spectrum with exact multiplicities and inverse-square
-summability is now available under §§6.44–6.48. The sufficient signed-correction
+summability is now available under §§2.4.44–2.4.48. The sufficient signed-correction
 criterion requires $v_0>\|B\|$ separately from onsite growth; compact resolvent
 alone does not give summability or positivity. For symmetric nonnegative $B$,
-§6.58 instead proves $\lambda_n(H)\ge v_0>0$ and summability from proper,
+§2.4.58 instead proves $\lambda_n(H)\ge v_0>0$ and summability from proper,
 inverse-square-summable onsite energies, without a bound on $\|B\|$.
-The onsite ordering is constructed by §6.57. Each of these baseline gaps and
+The onsite ordering is constructed by §2.4.57. Each of these baseline gaps and
 summability conclusions persists for nonnegative finite-sector perturbations.
-Section 6.49 proves the
+Section 2.4.49 proves the
 exact zero divisor
 ```math
 s=c\pm d\,\lambda_n(H),\qquad D_H(c)=1,
 ```
 with orders equal to the corresponding geometric multiplicities. Both
 $F_H$ and $D_H$ are entire, and $D_H(2c-s)=D_H(s)$. The affine-coordinate
-identity, normalization and symmetry are proved in §4.4. The exact sequence
+identity, normalization and symmetry are proved in §2.2.4. The exact sequence
 interface here addresses the infinite case; finite and empty spectra are not
 represented by an artificial infinite repetition of levels.
 
@@ -101,66 +107,34 @@ The scientific significance of the construction must come from the geometric
 and spectral information established about the family, not from the choice
 of line. No identification with the Riemann zeta function or proof of the
 Riemann hypothesis is claimed.
-For the positive finite-sector intervention of §6.52, the bound
+For the positive finite-sector intervention of §2.4.52, the bound
 $|d|\kappa\tau\le |z_n^\pm(\tau)-z_n^\pm(0)|\le |d|\tau$ holds for every
 index $n$ with $\lambda_n(H)\le E$, throughout $0\le\tau\le R-v_0$ and for
 fixed $c,d$. The coefficient is positive since $E<R-\|B\|$ and $v_0<R$.
 The energy window may be empty and different indices may share a zero.
-For nonnegative $B$, §6.59 proves the same type of conclusion with the sharper
+For nonnegative $B$, §2.4.59 proves the same type of conclusion with the sharper
 $\kappa=(R-E)/(R-v_0)>0$ under $E<R$, again with the explicit interval
 $0\le\tau\le R-v_0$ and without asserting a nonempty target window.
-Section 6.72 supplies a concrete application with at least nine indexed
+Section 2.4.72 supplies a concrete application with at least nine indexed
 levels on each branch, coefficient $1/2$, and summability derived from the
 geometric model. Different indices may coincide; nine slots do not assert
 nine distinct zero locations.
 
 <a id="23-target-a-relative-product-for-a-finite-geometric-defect"></a>
 
-### 4.3. Target: a relative product for a finite geometric defect
+<a id="43-target-a-relative-product-for-a-finite-geometric-defect"></a>
+
+### 2.2.3. Scope of the relative-product problem
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-Suppose the self-adjoint operators $H$ and
-```math
-H'=H+\iota_S K\iota_S^*
-```
-have a strictly positive spectral gap, compact resolvent and inverse-square-summable
-ordered spectra. Here $S$ is finite, $\iota_S$ is coordinate insertion and
-$K$ is a finite Hermitian matrix (real symmetric in the real model).
-
-After constructing the necessary complex resolvent interface, define the
-finite Green matrix and perturbation determinant
-```math
-G_S(z)=\iota_S^*(H-zI)^{-1}\iota_S,
-\qquad
-\Delta_S(z)=\det(I+K G_S(z)).
-```
-
-The proposed identity to establish is
-```math
-\frac{F_{H'}(z)}{F_H(z)}
-=\frac{\Delta_S(z)\Delta_S(-z)}{\Delta_S(0)^2}.
-```
-
-It must be stated away from the original spectrum, with nonvanishing
-normalization at zero and a meromorphic interpretation accounting for common
-zeros, poles and multiplicities. **This identity is a research target, not a
-theorem currently verified in this repository.**
-
-The determinant has finite size, but its Green-matrix entries still depend on
-the infinite operator. Certified finite-patch approximation is therefore part
-of the intended result, rather than a consequence of the determinant's size.
-The framework of finite-rank perturbation determinants is classical; see,
-for example, [Golinskii, Spectra of infinite graphs with tails](https://doi.org/10.1080/03081087.2016.1155529).
-The new §6.52 indexed zero-displacement inequality compares the products'
-zeros without a relative determinant; it does not establish the proposed
-identity or approximate a determinant. Any originality claim must concern a
-precisely identified geometric or quantitative contribution beyond that
-framework.
+The relative determinant identity is not a verified theorem. Its precise statement, hypotheses and remaining obligations are now in [§5.6 — Local geometric defects and relative spectral products](research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products).
 
 <a id="24-entire-products-exact-zeros-and-their-orders"></a>
 
-### 4.4. Entire products, exact zeros and their orders
+<a id="44-entire-products-exact-zeros-and-their-orders"></a>
+
+### 2.2.4. Entire products, exact zeros and their orders
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -194,26 +168,28 @@ finite set leaves an entire product nonzero at the point, so
 =\#\{n:q_n=r\}.
 ```
 For $d\ne0$, the fiber is finite under the admissibility hypotheses. No simple-spectrum
-assumption is made. For the full spectral enumeration, §6.49 identifies this
+assumption is made. For the full spectral enumeration, §2.4.49 identifies this
 cardinality with the previously defined geometric eigenspace dimension.
-The extensions in §§6.50–6.52 prove the oriented differences and
+The extensions in §§2.4.50–2.4.52 prove the oriented differences and
 quantitative norm estimates between corresponding indexed points for the
 same fixed $c,d$. Via an explicitly constructed zero-color matching tag
 enumeration and uniqueness of complete monotone domain eigenbases, the
 points are zeros of the full products and their orders agree with the
 respective operators' geometric multiplicities. The first statement keeps
 the absolute value of the real level difference until positivity is known.
-The additional bounded-error zero certificates are described in §4.5.
+The additional bounded-error zero certificates are described in §2.2.5.
 A relative determinant identity, a complex operator spectral theorem and
 finite-patch approximation estimates remain open.
 
 <a id="25-certified-zero-clusters-from-bounded-operator-error"></a>
 
-### 4.5. Certified zero clusters from bounded operator error
+<a id="45-certified-zero-clusters-from-bounded-operator-error"></a>
+
+### 2.2.5. Certified zero clusters from bounded operator error
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-Sections 6.53–6.56 give a quantitative certificate using **operator error**
+Sections 2.4.53–2.4.56 give a quantitative certificate using **operator error**
 and **spectral boundary margins**. Let $H=M_V+B$, $\widetilde H=H+K$ on the
 same natural domain, with symmetric bounded $B,K$. Under the explicit properness,
 onsite-ordering and summability assumptions, require
@@ -253,17 +229,19 @@ bounds. A finite-patch application must first supply a justified comparison
 of operators or resolvents and an appropriate quantitative error certificate.
 A finite matrix on a different Hilbert space does not automatically satisfy
 the common-domain bounded-error hypothesis. Scalar local zero-location
-and exact disk-count certificates are now proved in §4.6 under a strict
+and exact disk-count certificates are now proved in §2.2.6 under a strict
 circular-boundary error. Noncircular contour counts and a finite-patch
 error certificate require further work.
 
 <a id="26-scalar-approximation-near-a-multiple-spectral-zero"></a>
 
-### 4.6. Scalar approximation near a multiple spectral zero
+<a id="46-scalar-approximation-near-a-multiple-spectral-zero"></a>
+
+### 2.2.6. Scalar approximation near a multiple spectral zero
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-Sections 6.60–6.65 give a local certificate for an arbitrary analytic
+Sections 2.4.60–2.4.65 give a local certificate for an arbitrary analytic
 approximant $g$ of a full spectral product $f=D_H$. At a zero $a$ with
 finite positive order $m$, the formalization constructs $\rho,C>0$ such that
 ```math
@@ -289,12 +267,12 @@ simple-spectrum assumption is imposed in the general result. The location
 bound uses local analytic factorization and the maximum modulus principle;
 the exact count uses the disk argument principle and Rouché's theorem.
 The earlier existence/location theorem with $2\varepsilon<C\rho^m$
-remains available unchanged in §6.60. An arbitrary approximant's zeros may
+remains available unchanged in §2.4.60. An arbitrary approximant's zeros may
 split and may lie off the prescribed line; their total order is conserved.
 
 More generally, if $f,g$ are analytic near any closed disk of radius $R>0$
 and $|g-f|<|f|$ on its circular boundary, their total interior zero orders
-are equal (§§6.63–6.64). The strict inequality proves that neither function
+are equal (§§2.4.63–2.4.64). The strict inequality proves that neither function
 vanishes on the boundary. The reference disk need not isolate a single
 zero; zero-free disks and disks containing several distinct or repeated
 zeros are covered. This statement concerns circular contours, not arbitrary
@@ -310,7 +288,7 @@ On any set with $|(z-c)/d|^2\le A$, $A\ge0$, the proved bound is
 The right side tends to zero; certified upper bounds for $S,T_N$ can
 replace the infinite sums. An additional error $\eta$ in approximating
 $P_N$ adds to this bound. The estimate remains valid at zeros of $P_N$
-and includes $N=0$. With $\varepsilon=E_N(A)+\eta<C\rho^m$, §6.65
+and includes $N=0$. With $\varepsilon=E_N(A)+\eta<C\rho^m$, §2.4.65
 certifies the exact local count as well as the location bound. Since
 $E_N(A)\to0$, every sufficiently long exact partial product has the full
 local count; a numerical cutoff still requires a numerical tail bound.
@@ -318,7 +296,7 @@ These are truncations of one fixed spectral sequence. Neither a
 finite-patch operator error nor numerical values for the local
 constants $C,\rho$ are supplied by the abstract existence theorem.
 
-Sections 6.66–6.67 now supply a worked numerical instance. For
+Sections 2.4.66–2.4.67 now supply a worked numerical instance. For
 $q_n=n+1$, $c=0$, $d=1$, $a=1$, the full onsite spectral product has an
 explicit entire cofactor $G$ with $F(z)=(z-1)G(z)$ and
 ```math
@@ -335,5 +313,5 @@ order **one**, no boundary zeros, and $|z-1|\le3/20$ for every zero
 in the disk. The cutoff is sufficient, not asserted minimal. This is an
 infinite diagonal operator on its natural domain, not a finite-patch or
 a named tiling construction; the complete spectral identification is
-proved in §6.67.
+proved in §2.4.67.
 

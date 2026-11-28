@@ -1,6 +1,8 @@
 <a id="7-research-methodology-and-maintenance-rules"></a>
 
-## 9. Research methodology and maintenance rules
+<a id="9-research-methodology-and-maintenance-rules"></a>
+
+## 6. Research methodology and maintenance rules
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -8,21 +10,25 @@ The repository distinguishes established mathematics, open research, independent
 
 <a id="scientific-record-and-navigation"></a>
 
-### 9.1. Scientific record and navigation
+<a id="91-scientific-record-and-navigation"></a>
+
+### 6.1. Scientific record and navigation
 
 <a id="maintaining-sections"></a>
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Maintain the scientific record.** Append new verified results to the appropriate chapter of §6. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §7 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
+**Maintain the scientific record.** Append new verified results to the appropriate section of Chapter 2. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §4 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
-**GitHub navigation.** The main Table of Contents uses explicit GitHub blob URLs for links to other documents inside its collapsible HTML blocks, avoiding ambiguous relative-URL handling in GitHub's rendered README. Before merging or moving the documentation to another branch, update those URLs to the destination branch and check that each title opens the corresponding heading in the rendered GitHub view. Keep same-document links and the return links in ordinary Markdown branch-relative where possible.
+**GitHub navigation.** Use native Markdown links in the main Table of Contents, with repository-relative paths and exact heading fragments. Avoid linked HTML summaries and branch-specific blob URLs. Preserve previous anchors as compatibility aliases. Verify each destination against the actual heading; before merge, also check rendered navigation on GitHub.
 
 **Mandatory pre-merge documentation review.** Before proposing the merge of any pull request, reread the entire README and every documentation chapter linked from its Table of Contents, not only the files changed by the pull request. Check all statements against the latest verified results, current research priorities and remaining open questions. Correct obsolete or contradictory statements before proposing the merge, while preserving historical results and verbatim registered descriptions in their explicitly identified historical scope.
 
 <a id="roadmap-policy-remaining-work-only"></a>
 
-### 9.2. Roadmap policy: remaining work only
+<a id="92-roadmap-policy-remaining-work-only"></a>
+
+### 6.2. Roadmap policy: remaining work only
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -36,7 +42,9 @@ Apply this policy to every research roadmap, regardless of the research track, t
 
 <a id="verification-and-palomar-packaging"></a>
 
-### 9.3. Verification and Palomar packaging
+<a id="93-verification-and-palomar-packaging"></a>
+
+### 6.3. Verification and Palomar packaging
 
 <a id="palomar-packaging-rules"></a>
 
@@ -50,7 +58,9 @@ Preserve a separate Comparator inside each `palomar/<candidate>/` directory, pre
 
 <a id="plain-english-and-scientific-documentation"></a>
 
-### 9.4. Plain English and scientific documentation
+<a id="94-plain-english-and-scientific-documentation"></a>
+
+### 6.4. Plain English and scientific documentation
 
 <a id="scientific-documentation-rules"></a>
 

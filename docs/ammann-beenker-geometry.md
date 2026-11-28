@@ -2,30 +2,34 @@
 
 <a id="4-infinite-dimensional-geometric-operators-and-spectral-theory--468479"></a>
 
-# 6. Infinite-dimensional geometric operators and spectral theory — §§6.68–6.79
+<a id="6-infinite-dimensional-geometric-operators-and-spectral-theory--668679"></a>
 
-**Chapter 6 navigation:** [6.1–6.67. Infinite-dimensional spectral theory](infinite-spectral-theory.md) · **6.68–6.79. Ammann–Beenker geometry and the compact crossing** · [6.80–6.98. Single-edge control and spectral splitting](single-edge-control.md) · [6.99–6.111. Coordinated quantum control and spectral protection](coordinated-quantum-control.md)
+# 2.4. Infinite-dimensional operators and spectral theory — §§2.4.68–2.4.79
+
+**Chapter 2.4 navigation:** [2.4.1–2.4.67. Infinite-dimensional spectral theory](infinite-spectral-theory.md) · **2.4.68–2.4.79. Ammann–Beenker geometry and the compact crossing** · [2.4.80–2.4.98. Single-edge control and spectral splitting](single-edge-control.md) · [2.4.99–2.4.111. Coordinated quantum control and spectral protection](coordinated-quantum-control.md)
 
 <details>
 <summary>Contents of this document</summary>
 
-- [6.69. Exact neighbors, parity matchings and the concrete Laplacian](#469-exact-neighbors-parity-matchings-and-the-concrete-laplacian)
-- [6.70. A nonempty nine-level spectral response on the vertex graph](#470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph)
-- [6.71. Planar vertex counting and geometric inverse-square summability](#471-planar-vertex-counting-and-geometric-inverse-square-summability)
-- [6.72. Exact geometric full products and nine-level zero response](#472-exact-geometric-full-products-and-nine-level-zero-response)
-- [6.73. A radial gap and a stronger nine-level response](#473-a-radial-gap-and-a-stronger-nine-level-response)
-- [6.74. Compact eigenvectors on the infinite natural domain](#474-compact-eigenvectors-on-the-infinite-natural-domain)
-- [6.75. A ring crossing and a single-edge change](#475-a-ring-crossing-and-a-single-edge-change)
-- [6.76. The exact central sector and its boundary](#476-the-exact-central-sector-and-its-boundary)
-- [6.77. The central crossing kernel and centrally supported eigenvectors](#477-the-central-crossing-kernel-and-centrally-supported-eigenvectors)
-- [6.78. Central support and exact multiplicity of the infinite crossing](#478-central-support-and-exact-multiplicity-of-the-infinite-crossing)
-- [6.79. A conservative quantitative real spectral gap at the crossing](#479-a-conservative-quantitative-real-spectral-gap-at-the-crossing)
+- [2.4.69. Exact neighbors, parity matchings and the concrete Laplacian](#469-exact-neighbors-parity-matchings-and-the-concrete-laplacian)
+- [2.4.70. A nonempty nine-level spectral response on the vertex graph](#470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph)
+- [2.4.71. Planar vertex counting and geometric inverse-square summability](#471-planar-vertex-counting-and-geometric-inverse-square-summability)
+- [2.4.72. Exact geometric full products and nine-level zero response](#472-exact-geometric-full-products-and-nine-level-zero-response)
+- [2.4.73. A radial gap and a stronger nine-level response](#473-a-radial-gap-and-a-stronger-nine-level-response)
+- [2.4.74. Compact eigenvectors on the infinite natural domain](#474-compact-eigenvectors-on-the-infinite-natural-domain)
+- [2.4.75. A ring crossing and a single-edge change](#475-a-ring-crossing-and-a-single-edge-change)
+- [2.4.76. The exact central sector and its boundary](#476-the-exact-central-sector-and-its-boundary)
+- [2.4.77. The central crossing kernel and centrally supported eigenvectors](#477-the-central-crossing-kernel-and-centrally-supported-eigenvectors)
+- [2.4.78. Central support and exact multiplicity of the infinite crossing](#478-central-support-and-exact-multiplicity-of-the-infinite-crossing)
+- [2.4.79. A conservative quantitative real spectral gap at the crossing](#479-a-conservative-quantitative-real-spectral-gap-at-the-crossing)
 
 </details>
 
 <a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a>
 
-### 6.68. An explicit octagonal cut-and-project vertex set
+<a id="668-an-explicit-octagonal-cut-and-project-vertex-set"></a>
+
+### 2.4.68. An explicit octagonal cut-and-project vertex set
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -70,7 +74,9 @@ aperiodicity and global rotational-symmetry theorems are not asserted.
 
 <a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a>
 
-### 6.69. Exact neighbors, parity matchings and the concrete Laplacian
+<a id="669-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a>
+
+### 2.4.69. Exact neighbors, parity matchings and the concrete Laplacian
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -103,7 +109,9 @@ fixed points do not add a diagonal term or a fictitious edge.
 
 <a id="470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a>
 
-### 6.70. A nonempty nine-level spectral response on the vertex graph
+<a id="670-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a>
+
+### 2.4.70. A nonempty nine-level spectral response on the vertex graph
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -139,13 +147,15 @@ orthonormal eigenbases; simplicity is not assumed. The proof uses the
 positive sector form bound and the verified min–max comparison.
 
 This is the concrete spectral foundation for the stronger full-product
-result of §6.72. Section 6.71 derives geometric inverse-square summability;
+result of §2.4.72. Section 2.4.71 derives geometric inverse-square summability;
 local finiteness or compact resolvent alone would not supply it. No
 optimal sector, finite-patch error or new spectral technique is asserted.
 
 <a id="471-planar-vertex-counting-and-geometric-inverse-square-summability"></a>
 
-### 6.71. Planar vertex counting and geometric inverse-square summability
+<a id="671-planar-vertex-counting-and-geometric-inverse-square-summability"></a>
+
+### 2.4.71. Planar vertex counting and geometric inverse-square summability
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -176,7 +186,9 @@ uniform-separation estimate is not proved or needed for this argument.
 
 <a id="472-exact-geometric-full-products-and-nine-level-zero-response"></a>
 
-### 6.72. Exact geometric full products and nine-level zero response
+<a id="672-exact-geometric-full-products-and-nine-level-zero-response"></a>
+
+### 2.4.72. Exact geometric full products and nine-level zero response
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -215,14 +227,16 @@ positive gaps, spectral enumeration, geometric summability and the nonempty
 window come from verified source results. The common domain and affine data
 are unchanged along the interval; a resolvent shift may depend on $\tau$.
 Normalization and reflected symmetry follow from the existing canonical
-product theorems (§4.4). Uniform vertex separation, polygonal coverage,
+product theorems (§2.2.4). Uniform vertex separation, polygonal coverage,
 aperiodicity, optimal constants, numerical cofactor/radius data, relative
 determinants and finite-patch errors are not conclusions. Formal verification
 is distinct from originality or research-interest assessment.
 
 <a id="473-a-radial-gap-and-a-stronger-nine-level-response"></a>
 
-### 6.73. A radial gap and a stronger nine-level response
+<a id="673-a-radial-gap-and-a-stronger-nine-level-response"></a>
+
+### 2.4.73. A radial gap and a stronger nine-level response
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -231,7 +245,7 @@ proves that the internal window has squared radius less than two. The
 joint norm identity reduces the small-radius classification to 81 integer
 cases. Every admitted vertex with $|p|^2<3+2\sqrt2$ has $|p|\le2$.
 Thus `potential_outside_sector_sharp` gives $V\ge4+2\sqrt2$ outside the
-same radius-two sector $S$ used in §6.72.
+same radius-two sector $S$ used in §2.4.72.
 
 `exists_nine_level_response_sharp` reuses the baseline nine-level theorem,
 constructs the perturbed eigenbases, and proves
@@ -241,11 +255,13 @@ constructs the perturbed eigenbases, and proves
 ```
 The coefficient is approximately $0.65685$. This sharpens the spectral
 estimate for the same operator, domain and sector. The full-product
-statement of §6.72 retains its original constants and interval.
+statement of §2.4.72 retains its original constants and interval.
 
 <a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a>
 
-### 6.74. Compact eigenvectors on the infinite natural domain
+<a id="674-compact-eigenvectors-on-the-infinite-natural-domain"></a>
+
+### 2.4.74. Compact eigenvectors on the infinite natural domain
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -268,7 +284,9 @@ The construction alone is not presented as a novelty claim.
 
 <a id="475-a-ring-crossing-and-a-single-edge-change"></a>
 
-### 6.75. A ring crossing and a single-edge change
+<a id="675-a-ring-crossing-and-a-single-edge-change"></a>
+
+### 2.4.75. A ring crossing and a single-edge change
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -279,8 +297,8 @@ This intervention differs from the radius-two sector $S$. For every real $t$,
 K_ta=(35/16+t)a,\qquad K_tb=E_*b,\qquad E_*=13/4+\sqrt2.
 ```
 At $t_*=17/16+\sqrt2$, `compact_crossing` proves the two independent
-eigenvector equations at $E_*$. These equations give multiplicity **at least two**. Section 6.78 proves
-that it is exactly two; §6.79 certifies a real spectral isolation interval.
+eigenvector equations at $E_*$. These equations give multiplicity **at least two**. Section 2.4.78 proves
+that it is exactly two; §2.4.79 certifies a real spectral isolation interval.
 
 The endpoints in $u=\delta_{(1,0,0,0)}-\delta_{(1,1,0,0)}$ are proved
 adjacent. Hence $K_{t_*}+\varepsilon|u\rangle\langle u|$ changes an actual
@@ -291,25 +309,27 @@ For the unit vector $q=(a-b)/4$, `crossingBright_energy_response` proves
 \langle q,(K_{t_*}+\varepsilon|u\rangle\langle u|)q\rangle=E_*+\varepsilon/4.
 ```
 This is an exact Rayleigh quotient identity. By itself it does not establish
-another eigenvalue's value, derivative or quadratic remainder. Section 6.79
-provides isolation for the **unperturbed** $K_{t_*}$; the subsequent §§6.93–6.97
+another eigenvalue's value, derivative or quadratic remainder. Section 2.4.79
+provides isolation for the **unperturbed** $K_{t_*}$; the subsequent §§2.4.93–2.4.97
 establish the genuine moving level, signed shift and quadratic remainder.
 
 <a id="476-the-exact-central-sector-and-its-boundary"></a>
 
-### 6.76. The exact central sector and its boundary
+<a id="676-the-exact-central-sector-and-its-boundary"></a>
+
+### 2.4.76. The exact central sector and its boundary
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
 [AmmannBeenkerCentralPatch.lean](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
 proves that the radius-two sector $S$ is exactly the origin together with
-the two eight-site compact rings of §6.74. `sector_eq_centralPatch` gives
+the two eight-site compact rings of §2.4.74. `sector_eq_centralPatch` gives
 an explicit indexing by `Fin 17`, and `sector_card` proves $\#S=17$.
 The reverse inclusion uses the joint physical/internal norm identity to
 bound the integer lift, followed by exhaustive Lean arithmetic checks.
 
 Write the cyclic ring vertices as $A_i,B_i$, with $i\in\mathbb Z/8\mathbb Z$,
-in the rotation order of §6.74. The origin is adjacent to all $A_i$ and
+in the rotation order of §2.4.74. The origin is adjacent to all $A_i$ and
 to no $B_i$. Neither ring has edges within itself, and
 ```math
 A_i\sim B_j\quad\Longleftrightarrow\quad j=i\ \text{or}\ j+1=i.
@@ -324,18 +344,20 @@ complete set of boundary edges, oriented from $S$ to its complement;
 This counts edges, not distinct exterior vertices.
 
 These results describe the central block and its coupling locations using
-the previously proved compact states and radial barrier. Section 6.78 uses them to exclude additional eigenvectors at $E_*$.
-Section 6.79 subsequently bounds the exterior-to-central coupling in norm
+the previously proved compact states and radial barrier. Section 2.4.78 uses them to exclude additional eigenvectors at $E_*$.
+Section 2.4.79 subsequently bounds the exterior-to-central coupling in norm
 and proves an explicit real spectral exclusion window.
 
 <a id="477-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a>
 
-### 6.77. The central crossing kernel and centrally supported eigenvectors
+<a id="677-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a>
+
+### 2.4.77. The central crossing kernel and centrally supported eigenvectors
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
 [AmmannBeenkerCentralKernel.lean](../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
-defines the principal block of $K_{t_*}-E_*$ on the exact sector from §6.76.
+defines the principal block of $K_{t_*}-E_*$ on the exact sector from §2.4.76.
 Its diagonal uses the **full graph degree**, including the contribution
 of edges to the exterior. The shifted diagonal is $3/2-E_*$ at the origin
 and zero on both rings. The off-diagonal entries come from the actual
@@ -359,25 +381,27 @@ K_{t_*}x=E_*x,\qquad x|_{S^c}=0
 \quad\Longrightarrow\quad
 x=x(A_0)a+x(B_0)b,
 ```
-where $a,b$ on the right denote the compact states of §6.74. The finite
+where $a,b$ on the right denote the compact states of §2.4.74. The finite
 calculation uses the second-ring equations to force alternating first-ring
 amplitudes; the origin equation forces its amplitude to vanish; the
 first-ring equations then force alternation on the second ring.
 
-The support condition is a hypothesis of this lemma. Section 6.78 derives
+The support condition is a hypothesis of this lemma. Section 2.4.78 derives
 it for every crossing eigenvector on the infinite domain.
 Neither a gap nor a quantitative splitting estimate follows from this
 finite-block calculation alone. The gap is established separately in
-§6.79, while the one-edge splitting was subsequently established in §§6.93–6.97.
+§2.4.79, while the one-edge splitting was subsequently established in §§2.4.93–2.4.97.
 
 <a id="478-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a>
 
-### 6.78. Central support and exact multiplicity of the infinite crossing
+<a id="678-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a>
+
+### 2.4.78. Central support and exact multiplicity of the infinite crossing
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
 [AmmannBeenkerCrossingMultiplicity.lean](../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)
-removes the support hypothesis in §6.77. For an arbitrary
+removes the support hypothesis in §2.4.77. For an arbitrary
 natural-domain eigenvector $x$ at $E_*$, write
 $L=K_{t_*}-E_*$, $p=P_Sx$ and $q=x-p$. Finite coordinate projection preserves
 the natural domain, so every operator evaluation below has its domain witness.
@@ -397,7 +421,7 @@ interaction, including the first-ring intervention, supply
 The strictly positive coefficient forces $q=0$. The theorem
 `crossing_eigenvector_central_support` therefore derives central support
 from the full infinite eigenvector equation. `crossing_eigenvector_representation`
-then reuses §6.77 to express every eigenvector in the two compact directions.
+then reuses §2.4.77 to express every eigenvector in the two compact directions.
 
 `crossingEigenspaceCoordinates` constructs a linear equivalence between
 the actual eigenspace inside the natural domain and $\mathbb R^2$, using
@@ -409,22 +433,24 @@ Together the representation and dimension theorems give
 ```
 where domain vectors are identified with their images in real $\ell^2$.
 The span description uses `crossing_eigenvector_representation` together
-with the eigenvector equations of §6.75; `crossingEigenspace_finrank` gives the
+with the eigenvector equations of §2.4.75; `crossingEigenspace_finrank` gives the
 dimension. The exterior lower bound above is a form estimate on the
-exterior component. This §6.78 argument alone gives no numerical distance
-to every other spectral level; §6.79 establishes that distance conservatively.
-Quantitative motion of the second level after an edge change is established separately in §§6.93–6.97.
+exterior component. This §2.4.78 argument alone gives no numerical distance
+to every other spectral level; §2.4.79 establishes that distance conservatively.
+Quantitative motion of the second level after an edge change is established separately in §§2.4.93–2.4.97.
 
 **Palomar registration:** The exact-multiplicity result in this section, represented
 by the Comparator-selected `crossingEigenspace_finrank` and
 `crossing_eigenvector_representation` statements, was registered as
 **PALOMAR-2026-11-06-000012 (version 1)** on 2026-11-06. The separate
-spectral-gap theorems of §6.79 are not Comparator-selected statements.
+spectral-gap theorems of §2.4.79 are not Comparator-selected statements.
 
 
 <a id="479-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a>
 
-### 6.79. A conservative quantitative real spectral gap at the crossing
+<a id="679-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a>
+
+### 2.4.79. A conservative quantitative real spectral gap at the crossing
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -432,7 +458,7 @@ spectral-gap theorems of §6.79 are not Comparator-selected statements.
 [AmmannBeenkerCrossingGapFinite.lean](../SpectralGeometry/AmmannBeenkerCrossingGapFinite.lean)
 and
 [AmmannBeenkerCrossingGapOrthogonality.lean](../SpectralGeometry/AmmannBeenkerCrossingGapOrthogonality.lean)
-upgrade the exact crossing of §§6.75–6.78 to a **quantitatively isolated
+upgrade the exact crossing of §§2.4.75–2.4.78 to a **quantitatively isolated
 point of the full real spectrum**. The operator and its domain are unchanged:
 $K_t=H+tP_A$ on $D(V)$, with
 $t_*=17/16+\sqrt2$ and $E_*=13/4+\sqrt2$.
@@ -462,7 +488,7 @@ nonzero full-domain eigenvector at a different energy in that window.
 
 Crucially, the result does **not** stop at the point spectrum.
 `crossingRealSpectrum_iff_full_eigenvector` applies the established
-compact-resolvent real spectral-mapping theorem (§§6.21 and 6.32)
+compact-resolvent real spectral-mapping theorem (§§2.4.21 and 2.4.32)
 to the concrete potential, using its proved lower bound and finite
 onsite sublevels. Hence `crossingGapCandidate_no_other_realSpectrum`
 and `crossingGapCandidate_realSpectrum_isolated` certify
@@ -473,8 +499,8 @@ and `crossingGapCandidate_realSpectrum_isolated` certify
 Here $\sigma_{\mathbb R}$ is the **real bounded-inverse spectrum on
 the natural domain**, not a newly formalized complex-spectrum API.
 The inclusion of $E_*$ follows from the nonzero compact-state
-eigenvectors (§6.75); the exclusion of all other points follows from
-§6.79. The closed interval, including its endpoints, is covered.
+eigenvectors (§2.4.75); the exclusion of all other points follows from
+§2.4.79. The closed interval, including its endpoints, is covered.
 
 The value $g=1/128$ is a **certified conservative lower bound on
 the isolation radius**, not the exact spectral spacing or an optimal
@@ -482,7 +508,7 @@ constant. This theorem does not assert stability of the twofold
 crossing under arbitrary perturbations, identify the moving eigenvalue
 after the one-edge change, or provide a derivative, remainder or
 finite-patch zero certificate. The **historical first Palomar registration** selected the
-exact-multiplicity statements of §6.78. The gap theorems are not
-selected as separate statements in any of the seven registered Palomar selections (§§6.78, 6.98, 6.105, 6.110–6.113), but remain included
+exact-multiplicity statements of §2.4.78. The gap theorems are not
+selected as separate statements in any of the seven registered Palomar selections (§§2.4.78, 2.4.98, 2.4.105, 2.4.110–2.4.113), but remain included
 in the full Lean/Mathlib source build.
 

@@ -1,14 +1,14 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Research roadmap §8.11](research-roadmap.md#610-l9--independently-controllable-spectrally-protected-localized-qubits-open) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Historical L9 roadmap](multi-qubit-roadmap-history.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Research roadmap §5.11](research-roadmap.md#610-l9--independently-controllable-spectrally-protected-localized-qubits-open) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Historical L9 roadmap](multi-qubit-roadmap-history.md)
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§6.112](plateau-spectral-isolation.md), [§6.113](compact-patch-recurrence.md) and [§§6.114–6.119](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and [§§2.4.114–2.4.119](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
 
 ## Priority research question — optimal gap-free leakage
 
 **How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?**
 
-The verified single-cell storage theorem in [§6.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, complement algebra, norm budgets, contractions, nearest-subspace identity, exact range characterization and ideal-Hamiltonian commutation and the constant-Hamiltonian finite-family quadratic leakage and retention theorem are established in [§6.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
+The verified single-cell storage theorem in [§2.4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, complement algebra, norm budgets, contractions, nearest-subspace identity, exact range characterization and ideal-Hamiltonian commutation and the constant-Hamiltonian finite-family quadratic leakage and retention theorem are established in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
 
 ### Remaining proof sequence, in dependency order (original step numbers)
 
@@ -31,7 +31,7 @@ Reuse the style of `naturalQuadratic_comparison` (regularization and the convex-
 
 #### Step 5 — Exact saturation by equal-energy replicas
 
-Obtain two distinct certified remote cells c,c′ with complete candidate neighborhoods disjoint, using `exact_recurrent_natural_plateau_pairs`. Let a and a′ be their normalized A modes (divide the translated compact modes by √8), with common energy E=C+3/16. Select only c in F, so Πa=a, Qa′=a′ and Πa′=0. Use the verified projection results in §6.119 and the known orthogonality.
+Obtain two distinct certified remote cells c,c′ with complete candidate neighborhoods disjoint, using `exact_recurrent_natural_plateau_pairs`. Let a and a′ be their normalized A modes (divide the translated compact modes by √8), with common energy E=C+3/16. Select only c in F, so Πa=a, Qa′=a′ and Πa′=0. Use the verified projection results in §2.4.119 and the known orthogonality.
 
 For ε>0 define the real continuous linear map
 
@@ -62,7 +62,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 
 The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The remaining block norm estimates carry moderate implementation risk. The scalar comparison, particularly inverse-trigonometric chain rules and the limit at the endpoints, should receive focused attention. These are anticipated technical risks, not evidence of a mathematical failure.
 
-Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §7 module catalogue, and only after successful verification move the corresponding result into the scientific chapter. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 9](maintenance-rules.md).
+Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §4 module catalogue, and only after successful verification move the corresponding result into the scientific chapter. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 6](maintenance-rules.md).
 
 **Physical interpretation and limits.** The leakage coupling can represent imperfections in site energies or bond strengths; a large perturbation preserving S may still change its internal state. The proposed saturation example couples spatially separated compact modes directly, so it need not be a realistic local perturbation. After the general result, investigate genuinely local diagonal disorder and edge changes, distance-dependent transfer, state fidelity and long-time behavior. Retain the collective-gap and weak-control questions below; neither is a prerequisite for this gap-free program.
 
@@ -70,7 +70,7 @@ Work incrementally: verify each new substantive module with the pinned Lean/Math
 
 ## Motivation and target architecture
 
-Prioritize natural nondegenerate remote pairs on the existing plateau. Do not require engineered degeneracy unless a necessary objective cannot be met by the natural architecture. The central isolated double eigenvalue remains unchanged. L9.1 and L9.2 are completed and retained in [§6.112](plateau-spectral-isolation.md), [§6.113](compact-patch-recurrence.md) and the historical roadmap, not in the active checklist.
+Prioritize natural nondegenerate remote pairs on the existing plateau. Do not require engineered degeneracy unless a necessary objective cannot be met by the natural architecture. The central isolated double eigenvalue remains unchanged. L9.1 and L9.2 are completed and retained in [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and the historical roadmap, not in the active checklist.
 
 <a id="l93--natural-plateau-pairs-exact-energies-and-local-completeness"></a>
 
