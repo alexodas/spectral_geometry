@@ -10,6 +10,8 @@ The repository distinguishes established mathematics, open research, independent
 
 **Maintain the scientific record.** Append new verified results to the appropriate chapter of §4 and to [Verified milestones](verified-milestones.md). Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §5 module list whenever source imports change. Review both indexes, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
+**Mandatory pre-merge documentation review.** Before proposing the merge of any pull request, reread the entire README and every documentation chapter linked from its Table of Contents, not only the files changed by the pull request. Check all statements against the latest verified results, current research priorities and remaining open questions. Correct obsolete or contradictory statements before proposing the merge, while preserving historical results and verbatim registered descriptions in their explicitly identified historical scope.
+
 ### Roadmap policy: remaining work only
 
 - **Completed and documented:** remove the objective and its completed checklist from the active roadmap; retain the result in the scientific chapter and Verified milestones. Do not duplicate the proof narrative in the roadmap.
@@ -18,7 +20,7 @@ The repository distinguishes established mathematics, open research, independent
 - **Superseded or ruled out:** remove obsolete tasks from active work, record the reason and link to the theorem or decision. Preserve the historical proposal, not a misleading open checkbox.
 - **History:** archive former cumulative roadmap material separately, with links from the current roadmap and compatibility anchors for former sections. Never erase a proved result or a genuinely open question while shortening the roadmap.
 
-Apply this policy to [the general roadmap](research-roadmap.md), [the active L9 roadmap](multi-qubit-roadmap.md) and [the deferred control roadmap](bright-spectral-splitting-roadmap.md). The roadmap should show what remains to be proved, why it matters, its dependencies and current priority.
+Apply this policy to every research roadmap, regardless of the research track, topic or current priority. The roadmap should show what remains to be proved, why it matters, its dependencies and current priority.
 
 ### Verification and Palomar packaging
 
