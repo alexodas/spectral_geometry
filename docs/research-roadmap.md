@@ -307,15 +307,7 @@ framework.
 - [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a future stronger leakage selection after the priority proofs; the already verified quadratic result remains in §2.4.117.
 
 <a id="historical-references"></a>
-
 <a id="812-historical-references"></a>
-
-### 5.12. Historical references
-
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 <a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>
+<a id="512-historical-references"></a>
 
-[Former §6.2 — Quantitative observation and control of low-energy levels (completed)](research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels). The scientific results remain in [§§2.4.40–2.4.59](infinite-spectral-theory.md).
-
-The [complete earlier roadmap](research-roadmap-history.md) retains the original checklists and all completed material. See [Chapter 6 — Research methodology and maintenance rules](maintenance-rules.md#7-research-methodology-and-maintenance-rules).

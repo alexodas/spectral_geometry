@@ -9,6 +9,11 @@ states can be isolated and controlled on such graphs.**
 
 <a id="detailed-section-index"></a>
 
+<a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>
+<a id="498-palomar-candidate-signed-bright-splitting"></a>
+<a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
+<a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>
+
 ## Table of contents
 
 Select a chapter or section to open its heading.
@@ -201,15 +206,6 @@ Select a chapter or section to open its heading.
   - <a id="68-independent-statement-verification-and-research-interest-assessment"></a>[5.9. Independent statement verification and research-interest assessment](docs/research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment)
   - <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-open"></a><a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>[5.10. L8 — Deferred robustness and control refinements](docs/research-roadmap.md#510-l8--deferred-robustness-and-control-refinements)
   - <a id="610-l9--independently-controllable-spectrally-protected-localized-qubits-open"></a>[5.11. L9 — Independently controllable spectrally protected localized qubits (open)](docs/research-roadmap.md#511-l9--independently-controllable-spectrally-protected-localized-qubits-open)
-  - [5.12. Historical references](docs/research-roadmap.md#512-historical-references)
-    - <a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>[6.2 — Quantitative observation and control of low-energy levels (completed)](docs/research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels)
-    - [Historical research roadmap](docs/research-roadmap-history.md#6-roadmap-proof-status-and-next-steps)
-    - [Historical L9 roadmap](docs/multi-qubit-roadmap-history.md#l9--independently-controllable-spectrally-protected-localized-qubits)
-    - [Historical localized-mode control roadmap](docs/bright-spectral-splitting-roadmap-history.md#darkbright-spectral-splitting-and-control--lean-research-roadmap)
-    - <a id="498-palomar-candidate-signed-bright-splitting"></a>[4.98 — Signed bright splitting (former anchor)](docs/single-edge-control.md#498-palomar-candidate-signed-bright-splitting)
-    - <a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>[4.100 — Invariant-plane and Pauli algebra (former anchor)](docs/coordinated-quantum-control.md#4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending)
-    - <a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>[4.92 — Earlier, unsubmitted Palomar candidate (former anchor)](docs/single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
-    - [6.9 — Quantitative spectral protection (former anchor)](docs/research-roadmap.md#69-l8a--quantitative-spectral-protection-under-coordinated-controls-open)
 - <a id="7-research-methodology-and-maintenance-rules"></a>[6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
   - [6.1. Scientific record and navigation](docs/maintenance-rules.md#61-scientific-record-and-navigation)
   - [6.2. Roadmap policy: remaining work only](docs/maintenance-rules.md#62-roadmap-policy-remaining-work-only)

@@ -12,9 +12,9 @@ The repository distinguishes established mathematics, open research, independent
 
 <a id="91-scientific-record-and-navigation"></a>
 
-### 6.1. Scientific record and navigation
-
 <a id="maintaining-sections"></a>
+
+### 6.1. Scientific record and navigation
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -44,9 +44,9 @@ Apply this policy to every research roadmap, regardless of the research track, t
 
 <a id="93-verification-and-palomar-packaging"></a>
 
-### 6.3. Verification and Palomar packaging
-
 <a id="palomar-packaging-rules"></a>
+
+### 6.3. Verification and Palomar packaging
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -60,9 +60,9 @@ Preserve a separate Comparator inside each `palomar/<candidate>/` directory, pre
 
 <a id="94-plain-english-and-scientific-documentation"></a>
 
-### 6.4. Plain English and scientific documentation
-
 <a id="scientific-documentation-rules"></a>
+
+### 6.4. Plain English and scientific documentation
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
