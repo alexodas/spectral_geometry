@@ -290,7 +290,7 @@ theorem naturalPiecewiseEndpoint_distance_le
       (naturalBoundedEvolution (K n + P) (naturalPiecewiseEndpoint K P d x n) (d n))
       ≤ ‖P‖ * (naturalPiecewiseTime d n + d n)
     rw [mul_add]
-    exact h.trans (add_le_add_right (ih hprev) _)
+    exact h.trans (by linarith only [ih hprev])
 
 theorem naturalPiecewiseSegment_distance_le
     (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
@@ -307,8 +307,8 @@ theorem naturalPiecewiseSegment_distance_le
   have h := naturalBoundedEvolution_distance_increment (K n) P (hK n) hP
     (naturalIdealEndpoint K d x n) (naturalPiecewiseEndpoint K P d x n) hw s hs
   rw [mul_add]
-  exact h.trans (add_le_add_right
-    (naturalPiecewiseEndpoint_distance_le K P d x hK hP hn n hd) _)
+  exact h.trans (by
+    linarith only [naturalPiecewiseEndpoint_distance_le K P d x hK hP hn n hd])
 
 /-- The ideal switch states remain in the selected subspace. -/
 theorem naturalIdealEndpoint_projection_fixed
