@@ -116,66 +116,66 @@ theorem naturalFamilyProjection_idempotent (S : Finset Vertex)
 idempotence, so they are also available for the later leakage comparison. -/
 
 @[expose] def naturalProjectionComplement
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) :
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) :
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  ContinuousLinearMap.id ℝ (TileHilbert Vertex) - Π
+  ContinuousLinearMap.id ℝ (TileHilbert Vertex) - proj
 
 theorem naturalProjectionComplement_apply
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
-    naturalProjectionComplement Π x = x - Π x := by
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
+    naturalProjectionComplement proj x = x - proj x := by
   rfl
 
 theorem naturalProjectionComplement_left_zero
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
-    Π (naturalProjectionComplement Π x) = 0 := by
-  rw [naturalProjectionComplement_apply, map_sub, hΠ, sub_self]
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hproj : ∀ x, proj (proj x) = proj x) (x : TileHilbert Vertex) :
+    proj (naturalProjectionComplement proj x) = 0 := by
+  rw [naturalProjectionComplement_apply, map_sub, hproj, sub_self]
 
 theorem naturalProjectionComplement_right_zero
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
-    naturalProjectionComplement Π (Π x) = 0 := by
-  rw [naturalProjectionComplement_apply, hΠ, sub_self]
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hproj : ∀ x, proj (proj x) = proj x) (x : TileHilbert Vertex) :
+    naturalProjectionComplement proj (proj x) = 0 := by
+  rw [naturalProjectionComplement_apply, hproj, sub_self]
 
 theorem naturalProjectionComplement_idempotent
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
-    naturalProjectionComplement Π (naturalProjectionComplement Π x) =
-      naturalProjectionComplement Π x := by
-  rw [naturalProjectionComplement_apply Π (naturalProjectionComplement Π x),
-    naturalProjectionComplement_left_zero Π hΠ, sub_zero]
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hproj : ∀ x, proj (proj x) = proj x) (x : TileHilbert Vertex) :
+    naturalProjectionComplement proj (naturalProjectionComplement proj x) =
+      naturalProjectionComplement proj x := by
+  rw [naturalProjectionComplement_apply proj (naturalProjectionComplement proj x),
+    naturalProjectionComplement_left_zero proj hproj, sub_zero]
 
 theorem naturalProjectionComplement_symmetric
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
     (x y : TileHilbert Vertex) :
-    inner ℝ (naturalProjectionComplement Π x) y =
-      inner ℝ x (naturalProjectionComplement Π y) := by
+    inner ℝ (naturalProjectionComplement proj x) y =
+      inner ℝ x (naturalProjectionComplement proj y) := by
   simp only [naturalProjectionComplement_apply, inner_sub_left, inner_sub_right, hs]
 
 theorem naturalProjectionComplement_sum
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
-    Π x + naturalProjectionComplement Π x = x := by
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
+    proj x + naturalProjectionComplement proj x = x := by
   rw [naturalProjectionComplement_apply]
   abel
 
 theorem naturalProjectionComplement_orthogonal
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
-    (hΠ : ∀ x, Π (Π x) = Π x) (x y : TileHilbert Vertex) :
-    inner ℝ (Π x) (naturalProjectionComplement Π y) = 0 := by
-  rw [hs, naturalProjectionComplement_left_zero Π hΠ, inner_zero_right]
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x) (x y : TileHilbert Vertex) :
+    inner ℝ (proj x) (naturalProjectionComplement proj y) = 0 := by
+  rw [hs, naturalProjectionComplement_left_zero proj hproj, inner_zero_right]
 
 theorem naturalProjectionComplement_budget
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
-    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
-    ‖x‖ ^ 2 = ‖Π x‖ ^ 2 + ‖naturalProjectionComplement Π x‖ ^ 2 := by
-  have ho := naturalProjectionComplement_orthogonal Π hs hΠ x x
-  have ho' : inner ℝ (naturalProjectionComplement Π x) (Π x) = 0 := by
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x) (x : TileHilbert Vertex) :
+    ‖x‖ ^ 2 = ‖proj x‖ ^ 2 + ‖naturalProjectionComplement proj x‖ ^ 2 := by
+  have ho := naturalProjectionComplement_orthogonal proj hs hproj x x
+  have ho' : inner ℝ (naturalProjectionComplement proj x) (proj x) = 0 := by
     rw [real_inner_comm, ho]
   calc
-    ‖x‖ ^ 2 = ‖Π x + naturalProjectionComplement Π x‖ ^ 2 := by
+    ‖x‖ ^ 2 = ‖proj x + naturalProjectionComplement proj x‖ ^ 2 := by
       rw [naturalProjectionComplement_sum]
     _ = _ := by
       simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, ho, ho']
@@ -183,10 +183,10 @@ theorem naturalProjectionComplement_budget
 
 /-- Both projections are contractions, also when one is the zero map. -/
 theorem naturalProjectionComplement_norms_le
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
-    (hΠ : ∀ x, Π (Π x) = Π x) :
-    ‖Π‖ ≤ 1 ∧ ‖naturalProjectionComplement Π‖ ≤ 1 := by
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x) :
+    ‖proj‖ ≤ 1 ∧ ‖naturalProjectionComplement proj‖ ≤ 1 := by
   have hnorm (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
       (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
     by_contra! hbad
@@ -198,21 +198,21 @@ theorem naturalProjectionComplement_norms_le
     intro x
     rw [one_mul]
     apply hnorm _ _ (norm_nonneg _) (norm_nonneg _)
-    linarith [naturalProjectionComplement_budget Π hs hΠ x,
-      sq_nonneg ‖naturalProjectionComplement Π x‖]
+    linarith [naturalProjectionComplement_budget proj hs hproj x,
+      sq_nonneg ‖naturalProjectionComplement proj x‖]
   · apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
     intro x
     rw [one_mul]
     apply hnorm _ _ (norm_nonneg _) (norm_nonneg _)
-    linarith [naturalProjectionComplement_budget Π hs hΠ x, sq_nonneg ‖Π x‖]
+    linarith [naturalProjectionComplement_budget proj hs hproj x, sq_nonneg ‖proj x‖]
 
 theorem naturalProjectionComplement_nearest_sq
-    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
-    (hΠ : ∀ x, Π (Π x) = Π x) (x y : TileHilbert Vertex) (hy : Π y = y) :
-    ‖x - y‖ ^ 2 = ‖Π x - y‖ ^ 2 + ‖naturalProjectionComplement Π x‖ ^ 2 := by
-  have h := naturalProjectionComplement_budget Π hs hΠ (x - y)
-  have hq : naturalProjectionComplement Π y = 0 := by
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x) (x y : TileHilbert Vertex) (hy : proj y = y) :
+    ‖x - y‖ ^ 2 = ‖proj x - y‖ ^ 2 + ‖naturalProjectionComplement proj x‖ ^ 2 := by
+  have h := naturalProjectionComplement_budget proj hs hproj (x - y)
+  have hq : naturalProjectionComplement proj y = 0 := by
     rw [naturalProjectionComplement_apply, hy, sub_self]
   simpa only [map_sub, hy, hq, sub_zero] using h
 
