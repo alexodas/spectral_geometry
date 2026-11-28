@@ -310,5 +310,96 @@ theorem naturalPiecewiseSegment_distance_le
   exact h.trans (add_le_add_right
     (naturalPiecewiseEndpoint_distance_le K P d x hK hP hn n hd) _)
 
+/-- The ideal switch states remain in the selected subspace. -/
+theorem naturalIdealEndpoint_projection_fixed
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (n : ℕ) (hd : ∀ j < n, 0 ≤ d j) :
+    proj (naturalIdealEndpoint K d x n).1 = (naturalIdealEndpoint K d x n).1 ∧
+      proj (naturalIdealEndpoint K d x n).2 = (naturalIdealEndpoint K d x n).2 := by
+  induction n with
+  | zero => exact ⟨hr, hi⟩
+  | succ n ih =>
+    obtain ⟨hR, hI⟩ := ih (fun j hj => hd j (Nat.lt_trans hj (Nat.lt_succ_self n)))
+    exact naturalBoundedEvolution_projection_fixed proj (K n) (hK n) (hc n)
+      (naturalIdealEndpoint K d x n) hR hI (d n) (hd n (Nat.lt_succ_self n))
+
+theorem naturalIdealSegment_projection_fixed
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (n : ℕ) (hd : ∀ j < n, 0 ≤ d j) (s : ℝ) (hs : 0 ≤ s) :
+    proj (naturalIdealSegment K d x n s).1 = (naturalIdealSegment K d x n s).1 ∧
+      proj (naturalIdealSegment K d x n s).2 = (naturalIdealSegment K d x n s).2 := by
+  obtain ⟨hR, hI⟩ := naturalIdealEndpoint_projection_fixed proj K d x hK hc hr hi n hd
+  exact naturalBoundedEvolution_projection_fixed proj (K n) (hK n) (hc n)
+    (naturalIdealEndpoint K d x n) hR hI s hs
+
+/-- Physical leakage cannot exceed squared distance to any state in
+the selected subspace. -/
+theorem naturalProjectionLeakageWeight_le_distance_sq
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (x y : TileHilbert Vertex × TileHilbert Vertex)
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2) :
+    naturalProjectionLeakageWeight proj y ≤ naturalPairDistance x y ^ 2 := by
+  have hR := naturalProjectionComplement_nearest_sq proj hs hproj y.1 x.1 hr
+  have hI := naturalProjectionComplement_nearest_sq proj hs hproj y.2 x.2 hi
+  unfold naturalProjectionLeakageWeight naturalPairDistance
+  rw [Real.sq_sqrt (by positivity : 0 ≤ ‖y.1 - x.1‖ ^ 2 + ‖y.2 - x.2‖ ^ 2)]
+  linarith [sq_nonneg ‖proj y.1 - x.1‖, sq_nonneg ‖proj y.2 - x.2‖]
+
+/-- The cumulative leakage bound holds at every point of every
+segment (including the endpoints) in physical elapsed time. -/
+theorem naturalPiecewiseSegment_leakage_and_retention
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (n : ℕ) (hd : ∀ j < n, 0 ≤ d j) (s : ℝ) (hs0 : 0 ≤ s) :
+    let z := naturalPiecewiseSegment K P d x n s
+    let t := naturalPiecewiseTime d n + s
+    naturalProjectionLeakageWeight proj z ≤ ‖P‖ ^ 2 * t ^ 2 ∧
+      1 - ‖P‖ ^ 2 * t ^ 2 ≤ ‖proj z.1‖ ^ 2 + ‖proj z.2‖ ^ 2 := by
+  let y := naturalIdealSegment K d x n s
+  let z := naturalPiecewiseSegment K P d x n s
+  let t := naturalPiecewiseTime d n + s
+  have ht : 0 ≤ t := add_nonneg (naturalPiecewiseTime_nonneg d n hd) hs0
+  obtain ⟨hR, hI⟩ := naturalIdealSegment_projection_fixed proj K d x hK hc hr hi n hd s hs0
+  have hdist : naturalPairDistance y z ≤ ‖P‖ * t :=
+    naturalPiecewiseSegment_distance_le K P d x hK hP hn n hd s hs0
+  have hdn : 0 ≤ naturalPairDistance y z := Real.sqrt_nonneg _
+  have hsq : naturalPairDistance y z ^ 2 ≤ ‖P‖ ^ 2 * t ^ 2 := by
+    have hmul := mul_le_mul hdist hdist hdn (mul_nonneg (norm_nonneg P) ht)
+    calc
+      _ ≤ (‖P‖ * t) ^ 2 := by simpa only [pow_two] using hmul
+      _ = _ := by ring
+  have hl : naturalProjectionLeakageWeight proj z ≤ ‖P‖ ^ 2 * t ^ 2 :=
+    (naturalProjectionLeakageWeight_le_distance_sq proj hs hproj y z hR hI).trans hsq
+  have hw : ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = 1 :=
+    (naturalPiecewiseSegment_weight K P d x hK hP n hd s hs0).trans hn
+  have hbR := naturalProjectionComplement_budget proj hs hproj z.1
+  have hbI := naturalProjectionComplement_budget proj hs hproj z.2
+  change naturalProjectionLeakageWeight proj z ≤ ‖P‖ ^ 2 * t ^ 2 ∧
+    1 - ‖P‖ ^ 2 * t ^ 2 ≤ ‖proj z.1‖ ^ 2 + ‖proj z.2‖ ^ 2
+  refine ⟨hl, ?_⟩
+  unfold naturalProjectionLeakageWeight at hl
+  linarith
+
 end
 end SpectralGeometry.AmmannBeenker
