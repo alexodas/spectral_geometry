@@ -134,5 +134,138 @@ theorem naturalLeakageCoupling_deriv
   rw [he] at hd
   exact hd
 
+/-- Retained physical weight, in the same real/imaginary representation
+as the complementary leakage weight. -/
+@[expose] def naturalProjectionRetainedWeight
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (z : TileHilbert Vertex × TileHilbert Vertex) : ℝ :=
+  ‖proj z.1‖ ^ 2 + ‖proj z.2‖ ^ 2
+
+theorem naturalProjectionWeight_budget
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x)
+    (z : TileHilbert Vertex × TileHilbert Vertex) :
+    naturalProjectionLeakageWeight proj z + naturalProjectionRetainedWeight proj z =
+      ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 := by
+  unfold naturalProjectionLeakageWeight naturalProjectionRetainedWeight
+  linarith [naturalProjectionComplement_budget proj hs hproj z.1,
+    naturalProjectionComplement_budget proj hs hproj z.2]
+
+theorem naturalProjectionLeakageWeight_bounds
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x)
+    (z : TileHilbert Vertex × TileHilbert Vertex)
+    (hn : ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = 1) :
+    0 ≤ naturalProjectionLeakageWeight proj z ∧ naturalProjectionLeakageWeight proj z ≤ 1 := by
+  have hb := (naturalProjectionWeight_budget proj hs hproj z).trans hn
+  have hR : 0 ≤ naturalProjectionRetainedWeight proj z := by
+    unfold naturalProjectionRetainedWeight
+    positivity
+  constructor
+  · unfold naturalProjectionLeakageWeight
+    positivity
+  · linarith
+
+/-- The two-component Cauchy--Schwarz bound without a normalization
+hypothesis, including vanishing components. -/
+theorem naturalLeakageCross_le (a b c d : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) :
+    a * d + b * c ≤ Real.sqrt ((a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2)) := by
+  have hsq : (a * d + b * c) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) := by
+    nlinarith [sq_nonneg (a * c - b * d)]
+  have h := Real.sqrt_le_sqrt hsq
+  rwa [Real.sqrt_sq (add_nonneg (mul_nonneg ha hd) (mul_nonneg hb hc))] at h
+
+/-- Absolute leakage flux bound in terms of retained and complementary
+weight; normalization is not needed for this version. -/
+theorem naturalLeakageCoupling_flux_bound
+    (proj P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (r i : TileHilbert Vertex) :
+    |2 * (inner ℝ (naturalProjectionComplement proj r)
+        (naturalLeakageCoupling proj P (proj i)) -
+        inner ℝ (naturalProjectionComplement proj i)
+        (naturalLeakageCoupling proj P (proj r)))| ≤
+      2 * ‖naturalLeakageCoupling proj P‖ *
+        Real.sqrt (naturalProjectionLeakageWeight proj (r,i) *
+          naturalProjectionRetainedWeight proj (r,i)) := by
+  let q := naturalProjectionComplement proj
+  let B := naturalLeakageCoupling proj P
+  have hinner (x y : TileHilbert Vertex) :
+      |inner ℝ x (B y)| ≤ ‖B‖ * (‖x‖ * ‖y‖) := by
+    calc
+      _ ≤ ‖x‖ * ‖B y‖ := abs_real_inner_le_norm _ _
+      _ ≤ ‖x‖ * (‖B‖ * ‖y‖) :=
+        mul_le_mul_of_nonneg_left (B.le_opNorm y) (norm_nonneg _)
+      _ = _ := by ring
+  have hcross := naturalLeakageCross_le ‖q r‖ ‖q i‖ ‖proj r‖ ‖proj i‖
+    (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+  change |2 * (inner ℝ (q r) (B (proj i)) - inner ℝ (q i) (B (proj r)))| ≤
+    2 * ‖B‖ * Real.sqrt ((‖q r‖ ^ 2 + ‖q i‖ ^ 2) *
+      (‖proj r‖ ^ 2 + ‖proj i‖ ^ 2))
+  rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  calc
+    _ ≤ 2 * (|inner ℝ (q r) (B (proj i))| + |inner ℝ (q i) (B (proj r))|) :=
+      mul_le_mul_of_nonneg_left (abs_sub _ _) (by norm_num)
+    _ ≤ 2 * (‖B‖ * (‖q r‖ * ‖proj i‖) + ‖B‖ * (‖q i‖ * ‖proj r‖)) :=
+      mul_le_mul_of_nonneg_left (add_le_add (hinner _ _) (hinner _ _)) (by norm_num)
+    _ = 2 * ‖B‖ * (‖q r‖ * ‖proj i‖ + ‖q i‖ * ‖proj r‖) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left hcross (by positivity)
+
+/-- Effective differential inequality at any smooth time of a normalized
+full-space solution. No spectral gap or finite-rank assumption is used. -/
+theorem naturalLeakageCoupling_deriv_bound
+    (proj K P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x)
+    (hK : ∀ x y, inner ℝ (K x) y = inner ℝ x (K y))
+    (hP : ∀ x y, inner ℝ (P x) y = inner ℝ x (P y))
+    (hc : ∀ x, proj (K x) = K (proj x))
+    (r i : ℝ → TileHilbert Vertex) (t : ℝ)
+    (h : naturalFullSolvesAt (K + P) r i t)
+    (hn : ‖r t‖ ^ 2 + ‖i t‖ ^ 2 = 1) :
+    let L := fun s => naturalProjectionLeakageWeight proj (r s, i s)
+    |deriv L t| ≤ 2 * ‖naturalLeakageCoupling proj P‖ *
+      Real.sqrt (L t * (1 - L t)) := by
+  have hb := (naturalProjectionWeight_budget proj hs hproj (r t,i t)).trans hn
+  have he : naturalProjectionRetainedWeight proj (r t,i t) =
+      1 - naturalProjectionLeakageWeight proj (r t,i t) := by linarith
+  have hbound := naturalLeakageCoupling_flux_bound proj P (r t) (i t)
+  rw [he] at hbound
+  change |deriv (fun s => naturalProjectionLeakageWeight proj (r s,i s)) t| ≤ _
+  rw [(naturalLeakageCoupling_deriv proj K P hs hproj hK hP hc r i t h).deriv]
+  exact hbound
+
+/-- The effective derivative inequality on every open segment of the
+constructed finite protocol in its global time coordinate. -/
+theorem naturalPiecewiseTrajectory_leakage_deriv_bound
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hnm : n < m) (t : ℝ)
+    (hlo : naturalPiecewiseTime d n < t)
+    (hhi : t < naturalPiecewiseTime d (n+1)) :
+    let L := fun s => naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m s)
+    |deriv L t| ≤ 2 * ‖naturalLeakageCoupling proj P‖ *
+      Real.sqrt (L t * (1 - L t)) := by
+  let z := naturalPiecewiseTrajectory K P d x m
+  have ht : t ∈ Set.Icc 0 (naturalPiecewiseTime d m) :=
+    ⟨(naturalPiecewiseTime_nonneg d n (fun j _ => hd j)).trans hlo.le,
+      hhi.le.trans (naturalPiecewiseTime_le_of_le d hd (by omega : n+1 ≤ m))⟩
+  have hw : ‖(z t).1‖ ^ 2 + ‖(z t).2‖ ^ 2 = 1 :=
+    (naturalPiecewiseTrajectory_weight K P d x hd hK hP m t ht).trans hn
+  have h := naturalPiecewiseTrajectory_solvesAt K P d x hd m n hnm t hlo hhi
+  have hb := naturalLeakageCoupling_deriv_bound proj (K n) P hs hproj (hK n) hP (hc n)
+    (fun s => (z s).1) (fun s => (z s).2) t h hw
+  exact hb
+
 end
 end SpectralGeometry.AmmannBeenker
