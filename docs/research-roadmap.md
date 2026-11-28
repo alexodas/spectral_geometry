@@ -185,7 +185,7 @@
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Complete registry review of the independently compared eighth candidate and assess related literature; consider further candidate selections for the verified control and stability results separately.
+- [ ] Complete independent comparison and registry review of the [ninth candidate](natural-finite-preparation-palomar.md), assess related literature, and consider a separate selection for the verified stability results.
 
 ## Historical references
 

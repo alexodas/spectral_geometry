@@ -60,7 +60,7 @@ Ideal free evolution and bounded finite-time perturbation estimates are proved. 
 Arbitrary finite direct-sum preparation is proved. Registry review and scientific assessment are separate from proof verification.
 
 - [ ] Compare the natural nondegenerate architecture against the alternative engineered architecture below, based on proved results rather than assumed requirements. If an essential objective fails, investigate minimal modifications before pursuing distinct degenerate rest energies.
-- [ ] Complete registry review and examine related literature without claiming priority or hardware feasibility.
+- [ ] Complete independent comparison and registry review of the [ninth candidate](natural-finite-preparation-palomar.md) and examine related literature without claiming priority or hardware feasibility.
 
 ## Alternative architecture — engineered degenerate rest energies (deferred)
 
