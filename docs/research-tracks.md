@@ -1,5 +1,3 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ## Research tracks and current priority
 
 [↑ Back to table of contents](../README.md#table-of-contents)

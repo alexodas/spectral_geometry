@@ -1,8 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ## 5. Building and verification
-
-[↑ Back to table of contents](../README.md#table-of-contents)
 
 <a id="lean-module-catalogue"></a>
 

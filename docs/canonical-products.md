@@ -14,8 +14,6 @@
 
 ## 2. Canonical product and analytic foundations
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 2.1. Verified analytic core
 
 [↑ Back to table of contents](../README.md#table-of-contents)

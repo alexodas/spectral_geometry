@@ -12,8 +12,6 @@
 
 ## 3. Finite-dimensional geometric operators
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 3.1. Symmetry under controlled perturbations
 
 [↑ Back to table of contents](../README.md#table-of-contents)

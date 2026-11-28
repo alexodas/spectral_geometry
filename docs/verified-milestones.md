@@ -1,8 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ## Current status and verified milestones
-
-[↑ Back to table of contents](../README.md#table-of-contents)
 
 <a id="milestone-table"></a>
 

@@ -12,8 +12,6 @@
 
 ## 1. Research program and geometric model
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 1.1. The research question
 
 [↑ Back to table of contents](../README.md#table-of-contents)

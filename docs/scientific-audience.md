@@ -1,5 +1,3 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ## Scientific audience and possible relevance
 
 [↑ Back to table of contents](../README.md#table-of-contents)
