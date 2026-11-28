@@ -83,6 +83,7 @@ theorem naturalRegularizedAngle_speed
       Real.sqrt ((L t + δ) * (1 - L t + δ)) := by
     apply Real.sqrt_le_sqrt
     nlinarith [sq_nonneg δ]
+  change |deriv (naturalRegularizedAngle δ ∘ L) t| ≤ ε
   rw [h.deriv, abs_mul, abs_of_nonneg (by positivity :
     0 ≤ 1 / (2 * Real.sqrt ((L t + δ) * (1 - L t + δ))))]
   have hden : 0 < 2 * Real.sqrt ((L t + δ) * (1 - L t + δ)) := by positivity
