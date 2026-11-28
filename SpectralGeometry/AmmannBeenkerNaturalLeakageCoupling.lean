@@ -267,5 +267,126 @@ theorem naturalPiecewiseTrajectory_leakage_deriv_bound
     (fun s => (z s).1) (fun s => (z s).2) t h hw
   exact hb
 
+/-- Vanishing escape block implies invariance of the
+selected image. For symmetric perturbations this gives full commutation. -/
+theorem naturalLeakageCoupling_zero_commute
+    (proj P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x)
+    (hP : ∀ x y, inner ℝ (P x) y = inner ℝ x (P y))
+    (hzero : ‖naturalLeakageCoupling proj P‖ = 0)
+    (x : TileHilbert Vertex) : proj (P x) = P (proj x) := by
+  have hB : naturalLeakageCoupling proj P = 0 := norm_eq_zero.mp hzero
+  apply naturalProjection_commute_of_invariant proj P hs hproj hP _ x
+  intro y hy
+  have hz : naturalLeakageCoupling proj P y = 0 := by
+    rw [hB, ContinuousLinearMap.zero_apply]
+  rw [naturalLeakageCoupling_apply, hy, naturalProjectionComplement_apply] at hz
+  exact (sub_eq_zero.mp hz).symm
+
+/-- Exact confinement with zero escape block, irrespective of
+perturbations of the internal dynamics or of the initial weight.
+The clamped finite trajectory is fixed by the projection at all times. -/
+theorem naturalPiecewiseTrajectory_zero_coupling_fixed
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hzero : ‖naturalLeakageCoupling proj P‖ = 0)
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (m : ℕ) (t : ℝ) :
+    let z := naturalPiecewiseTrajectory K P d x m t
+    proj z.1 = z.1 ∧ proj z.2 = z.2 := by
+  induction m with
+  | zero => exact ⟨hr, hi⟩
+  | succ n ih =>
+    let y := naturalPiecewiseTrajectory K P d x n t
+    let s := max 0 (min (d n) (t - naturalPiecewiseTime d n))
+    have hsym (a b : TileHilbert Vertex) :
+        inner ℝ ((K n + P) a) b = inner ℝ a ((K n + P) b) := by
+      simp only [ContinuousLinearMap.add_apply, inner_add_left, inner_add_right, hK n a b, hP a b]
+    have hcomm (a : TileHilbert Vertex) :
+        proj ((K n + P) a) = (K n + P) (proj a) := by
+      simp only [ContinuousLinearMap.add_apply, map_add, hc n a,
+        naturalLeakageCoupling_zero_commute proj P hs hproj hP hzero a]
+    exact naturalBoundedEvolution_projection_fixed proj (K n + P) hsym hcomm
+      y ih.1 ih.2 s (le_max_left _ _)
+
+/-- Zero effective coupling means zero leakage, not necessarily
+unchanged phases, target fidelity or individual cell populations. -/
+theorem naturalPiecewiseTrajectory_zero_coupling
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hzero : ‖naturalLeakageCoupling proj P‖ = 0)
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (m : ℕ) (t : ℝ) :
+    naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m t) = 0 := by
+  obtain ⟨hR, hI⟩ := naturalPiecewiseTrajectory_zero_coupling_fixed
+    proj K P d x hs hproj hK hP hc hzero hr hi m t
+  unfold naturalProjectionLeakageWeight
+  rw [naturalProjectionComplement_apply, naturalProjectionComplement_apply, hR, hI,
+    sub_self, sub_self, norm_zero]
+  norm_num
+
+/-- Effective derivative bound for the certified finite family of
+disjoint recurrent natural compact planes. -/
+theorem naturalPiecewiseFamily_leakage_deriv_bound
+    (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hdis : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, naturalFamilyProjection S (K n a) = K n (naturalFamilyProjection S a))
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hnm : n < m) (t : ℝ)
+    (hlo : naturalPiecewiseTime d n < t)
+    (hhi : t < naturalPiecewiseTime d (n+1)) :
+    let L := fun s => naturalProjectionLeakageWeight (naturalFamilyProjection S)
+      (naturalPiecewiseTrajectory K P d x m s)
+    |deriv L t| ≤ 2 * ‖naturalLeakageCoupling (naturalFamilyProjection S) P‖ *
+      Real.sqrt (L t * (1 - L t)) :=
+  naturalPiecewiseTrajectory_leakage_deriv_bound (naturalFamilyProjection S) K P d x
+    (naturalFamilyProjection_symmetric S) (naturalFamilyProjection_idempotent S hrec hdis)
+    hK hP hc hn hd m n hnm t hlo hhi
+
+theorem naturalPiecewiseFamily_zero_coupling
+    (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hdis : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, naturalFamilyProjection S (K n a) = K n (naturalFamilyProjection S a))
+    (hzero : ‖naturalLeakageCoupling (naturalFamilyProjection S) P‖ = 0)
+    (hr : naturalFamilyProjection S x.1 = x.1)
+    (hi : naturalFamilyProjection S x.2 = x.2)
+    (m : ℕ) (t : ℝ) :
+    naturalProjectionLeakageWeight (naturalFamilyProjection S)
+      (naturalPiecewiseTrajectory K P d x m t) = 0 :=
+  naturalPiecewiseTrajectory_zero_coupling (naturalFamilyProjection S) K P d x
+    (naturalFamilyProjection_symmetric S) (naturalFamilyProjection_idempotent S hrec hdis)
+    hK hP hc hzero hr hi m t
+
 end
 end SpectralGeometry.AmmannBeenker
