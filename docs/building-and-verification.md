@@ -160,7 +160,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerNaturalQuadraticStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalQuadraticStability.lean) *(L9.7 quadratic squared state-distance bound via regularized scalar comparison; Lean-verified)*
   - [`AmmannBeenkerNaturalLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakage.lean) *(L9.7 orthogonal remote-plane decomposition and conditional quadratic leakage bound; Lean-verified)*
   - [`AmmannBeenkerNaturalBoundedEvolution.lean`](../SpectralGeometry/AmmannBeenkerNaturalBoundedEvolution.lean) *(L9.7 full bounded evolution by a Banach-algebra exponential and constructed-solution leakage bound; Lean-verified)*
-  - [`AmmannBeenkerNaturalFamilyProjection.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) *(L9 optimal gap-free leakage: bounded finite-family projection, symmetry, idempotence, cross-cell annihilation, complement algebra, norm budget, contraction and exact range; Lean-verified)*
+  - [`AmmannBeenkerNaturalFamilyProjection.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) *(L9 optimal gap-free leakage: bounded finite-family projection, symmetry, idempotence, cross-cell annihilation, complement algebra, norm budget, contraction, exact range and full-space ideal-Hamiltonian commutation; Lean-verified)*
   - [`AmmannBeenkerCentralPatch.lean`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
   - [`AmmannBeenkerCentralKernel.lean`](../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
   - [`AmmannBeenkerCrossingMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)
