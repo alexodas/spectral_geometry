@@ -283,5 +283,121 @@ theorem naturalFamilyProjection_range_iff (S : Finset Vertex)
   · intro hx
     exact ⟨x, hx⟩
 
+/-- A symmetric operator preserving the image of a symmetric projection
+also preserves its orthogonal complement and commutes on the full space. -/
+theorem naturalProjection_commute_of_invariant
+    (proj K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
+    (hproj : ∀ x, proj (proj x) = proj x)
+    (hK : ∀ x y, inner ℝ (K x) y = inner ℝ x (K y))
+    (hinv : ∀ y, proj y = y → proj (K y) = K y)
+    (x : TileHilbert Vertex) : proj (K x) = K (proj x) := by
+  let q := naturalProjectionComplement proj
+  let z := proj (K (q x))
+  have hz : proj z = z := hproj _
+  have hKz : proj (K z) = K z := hinv z hz
+  have ho : inner ℝ (K z) (q x) = 0 := by
+    rw [← hKz]
+    exact naturalProjectionComplement_orthogonal proj hs hproj (K z) x
+  have hi : inner ℝ z z = 0 := by
+    calc
+      inner ℝ z z = inner ℝ (K (q x)) (proj z) := hs _ _
+      _ = inner ℝ (K (q x)) z := by rw [hz]
+      _ = inner ℝ (q x) (K z) := hK _ _
+      _ = 0 := by rw [real_inner_comm, ho]
+  have hzero : z = 0 := by
+    have hn : ‖z‖ ^ 2 = 0 := by rw [← real_inner_self_eq_norm_sq, hi]
+    by_contra hne
+    have hp := norm_pos_iff.mpr hne
+    have hmul := mul_pos hp hp
+    nlinarith only [hn, hmul]
+  calc
+    proj (K x) = proj (K (proj x + q x)) := by
+      rw [show proj x + q x = x from naturalProjectionComplement_sum proj x]
+    _ = proj (K (proj x)) + z := by simp only [map_add, z]
+    _ = K (proj x) := by rw [hinv _ (hproj x), hzero, add_zero]
+
+/-- A/B and dark/bright coordinates describe the same selected cell. -/
+theorem naturalFamilyProjection_fixes_AB (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (v : Vertex) (hv : v ∈ S) (a b : ℝ) :
+    naturalFamilyProjection S (a • translatedCompactA v.val + b • translatedCompactB v.val) =
+      a • translatedCompactA v.val + b • translatedCompactB v.val := by
+  have he : a • translatedCompactA v.val + b • translatedCompactB v.val =
+      (2 * (a + b)) • naturalRemoteDark v.val +
+        (2 * (a - b)) • naturalRemoteBright v.val := by
+    unfold naturalRemoteDark naturalRemoteBright
+    module
+  rw [he]
+  exact naturalFamilyProjection_fixes_cell S hrec hd v hv _ _
+
+theorem naturalFamilyHamiltonian_preserves_projection (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (δ η : Vertex → ℝ) (x : TileHilbert Vertex)
+    (hx : naturalFamilyProjection S x = x) :
+    naturalFamilyProjection S (naturalFamilyHamiltonian S δ η x) =
+      naturalFamilyHamiltonian S δ η x := by
+  have hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts,
+      Admitted (n + v.val) ↔ Admitted n := fun v hv => (hp v hv).2
+  obtain ⟨a, b, he⟩ := (naturalFamilyProjection_fixed_iff S hrec hd x).mp hx
+  rw [he]
+  simp only [map_sum]
+  apply Finset.sum_congr rfl
+  intro v hv
+  have hcoords :
+      a v • naturalRemoteDark v.val + b v • naturalRemoteBright v.val =
+        ((a v + b v) / 4) • translatedCompactA v.val +
+          ((a v - b v) / 4) • translatedCompactB v.val := by
+    unfold naturalRemoteDark naturalRemoteBright
+    module
+  rw [hcoords, naturalFamilyHamiltonian_pair_action S hp hd δ η v hv]
+  exact naturalFamilyProjection_fixes_AB S hrec hd v hv _ _
+
+/-- Full-space commutation for every ideal family control setting. -/
+theorem naturalFamilyProjection_commute (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (δ η : Vertex → ℝ) (x : TileHilbert Vertex) :
+    naturalFamilyProjection S (naturalFamilyHamiltonian S δ η x) =
+      naturalFamilyHamiltonian S δ η (naturalFamilyProjection S x) :=
+  naturalProjection_commute_of_invariant _ _
+    (naturalFamilyProjection_symmetric S)
+    (naturalFamilyProjection_idempotent S (fun v hv => (hp v hv).2) hd)
+    (naturalFamilyHamiltonian_symmetric S δ η)
+    (naturalFamilyHamiltonian_preserves_projection S hp hd δ η) x
+
+theorem naturalFamilyProjection_commute_plateau (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (x : TileHilbert Vertex) :
+    naturalFamilyProjection S (canonicalPlateauHamiltonian x) =
+      canonicalPlateauHamiltonian (naturalFamilyProjection S x) := by
+  have hzero : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
+      canonicalPlateauHamiltonian := by
+    simp [naturalFamilyHamiltonian, naturalRemotePerturbation]
+  have h := naturalFamilyProjection_commute S hp hd (fun _ => 0) (fun _ => 0) x
+  rw [hzero] at h
+  exact h
+
+theorem naturalProjectionComplement_commute
+    (proj K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hc : ∀ x, proj (K x) = K (proj x)) (x : TileHilbert Vertex) :
+    naturalProjectionComplement proj (K x) =
+      K (naturalProjectionComplement proj x) := by
+  simp only [naturalProjectionComplement_apply, map_sub, hc]
+
 end
 end SpectralGeometry.AmmannBeenker
