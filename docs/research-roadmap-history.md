@@ -1,6 +1,6 @@
 > **Historical record — not an active roadmap.** This preserves the earlier cumulative document, including completed checklists and the historical wording of research goals. For current objectives, see [the active roadmap](research-roadmap.md) and [verified milestones](verified-milestones.md).
 
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -110,6 +110,8 @@ catalogue are retained.
   Finite and empty models continue to use the separate existing interfaces.
 
 ### 6.2. P2 — Quantitative observation and control of low-energy levels
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Formalized inputs**
 

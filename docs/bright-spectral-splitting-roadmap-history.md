@@ -1,3 +1,5 @@
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 > **Historical record — not an active roadmap.** This preserves the earlier cumulative document, including completed checklists and the historical wording of research goals. For current objectives, see [the active roadmap](bright-spectral-splitting-roadmap.md) and [verified milestones](verified-milestones.md).
 
 # Dark–bright spectral splitting and control — Lean research roadmap

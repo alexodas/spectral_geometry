@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md) · [Natural plateau architecture](natural-plateau-architecture.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Natural plateau architecture](natural-plateau-architecture.md)
 
 # Eighth Palomar candidate — local completeness and global multiplicity
 

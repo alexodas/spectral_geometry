@@ -1,6 +1,6 @@
 > **Historical record — not an active roadmap.** This preserves the earlier cumulative document, including completed checklists and the historical wording of research goals. For current objectives, see [the active roadmap](multi-qubit-roadmap.md) and [verified milestones](verified-milestones.md).
 
-[← Main README and table of contents](../README.md) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Research roadmap §6.10](research-roadmap.md#610-l9--independently-controllable-spectrally-protected-localized-qubits-open)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Research roadmap §6.10](research-roadmap.md#610-l9--independently-controllable-spectrally-protected-localized-qubits-open)
 
 # L9 — Independently controllable spectrally protected localized qubits
 

@@ -1,6 +1,8 @@
-[← Main README and table of contents](../README.md) · [Verified milestones](verified-milestones.md) · [Historical roadmap](research-roadmap-history.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Verified milestones](verified-milestones.md) · [Historical roadmap](research-roadmap-history.md)
 
 ## 6. Roadmap: proof status and next steps
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Active priority:** Track B / L9 (§6.10), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters and [verified milestones](verified-milestones.md). Historical numbering is retained: §6.2 is complete and is no longer an active section.
 
@@ -25,6 +27,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 ### 6.1. P2 — Spectral foundations and the complex-resolvent interface
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Paused — Track A.** The real spectral foundations are established in [§§4.1–4.39](infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
 
 - [ ] Construct the required complexification and complex shifted inverse
@@ -34,6 +38,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   itself this complex-resolvent interface.
 
 ### 6.3. P3 — Full spectral products and their exact zero divisors
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Paused — Track A.** The full products and zero-counting results are documented in [§§4.49–4.67](infinite-spectral-theory.md). Only the following refinements remain.
 
@@ -45,6 +51,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   the separate task of §6.6.
 
 ### 6.4. P4 — A confined Ammann–Beenker model and a finite intervention
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§4.68–4.79](ammann-beenker-geometry.md), [§§4.80–4.98](single-edge-control.md) and [§§4.99–4.111](coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §4.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
 
@@ -84,6 +92,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 ### 6.5. Local geometric defects and relative spectral products
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Paused — Track A.** The relative determinant and its geometric application remain open.
 
 - [ ] Specify the allowed changes of site energies or couplings and
@@ -106,6 +116,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   zero response with its actual parameter and energy range.
 
 ### 6.6. Certified finite-patch approximation and zero response
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Paused — Track A.** The objective is a certified approximation to the infinite operator, not merely a finite numerical spectrum.
 
@@ -140,6 +152,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 ### 6.7. Exploratory objectives: zero statistics and structural constraints
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Exploratory / paused — Track A.** These questions are independent of the established exact zero locations.
 
 - [ ] Define the energy windows, symmetry sectors, normalization and
@@ -163,6 +177,8 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 ### 6.8. Independent statement verification and research-interest assessment
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Open — scientific assessment.** Registry acceptance and mechanical verification do not establish mathematical novelty or experimental relevance.
 
 - [ ] Compare the precise new theorem against the specialist
@@ -175,13 +191,19 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-open"></a>
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 6.9. L8 — Deferred robustness and control refinements
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§4.106–4.111](coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
 - [ ] Investigate further sharp bounds and imperfect control dynamics.
 
 ### 6.10. L9 — Independently controllable spectrally protected localized qubits (open)
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§4.114–4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
