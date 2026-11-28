@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -12,7 +12,11 @@
 
 ## 3. Finite-dimensional geometric operators
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 3.1. Symmetry under controlled perturbations
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The first theorem about our geometric operator is formalized in **[`SpectralGeometry/FinitePerturbation.lean`](../SpectralGeometry/FinitePerturbation.lean)** and checked by Lean.
 
@@ -30,6 +34,8 @@ The file also proves that setting `ε=0` recovers exactly the unperturbed geomet
 **Scope of this module:** the verified theorem concerns a *finite* matrix; symmetry alone does not imply positive eigenvalues or any infinite-dimensional spectral conclusions. Later §§4.20–4.30 establish conditional self-adjointness, compact resolvent, and isolation and local finiteness of genuine real eigenvalues for the abstract infinite matching-family operator. Conditional real-spectrum enumeration with exact geometric multiplicities is established later in §§4.36–4.37, qualitative divergence in §4.38, and a positive real spectral gap under explicit assumptions in §4.39. Quantitative index-wise comparison and sufficient full-spectrum inverse-square summability are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 3.2. Positivity under controlled perturbations
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The next theorem is formalized in **[`SpectralGeometry/FinitePositiveEnergy.lean`](../SpectralGeometry/FinitePositiveEnergy.lean)**. It concerns the *quadratic energy* of the very same finite matrix defined in the preceding file. For a state `ψ`, define:
 
@@ -56,6 +62,8 @@ The Lean file also proves that **strictly positive** base energy on every nonzer
 
 ### 3.3. Nonnegative energy from geometry
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The third geometric result is developed in **[`SpectralGeometry/FiniteGeometricEnergy.lean`](../SpectralGeometry/FiniteGeometricEnergy.lean)**. It answers the natural question left open by the previous section: *when do the tile energies and interaction weights themselves guarantee nonnegative energy?*
 
 For a finite set of tiles, assume the individual energies are nonnegative, the pair weights are symmetric and nonnegative, and self-interaction weights vanish (`w(t,t)=0`, consistent with summing only over `u\ne t`). The quadratic energy of the unperturbed matrix can then be rewritten as a **sum of squares**:
@@ -73,6 +81,8 @@ Combining this with the preceding perturbation theorem also gives nonnegative en
 **Scope:** this is a statement about finite quadratic forms. Nonnegative energy allows *zero* eigenvalues; it does not itself establish strictly positive eigenvalues, an infinite self-adjoint operator, compact resolvent, or the inverse-square spectral summability needed for the canonical product.
 
 ### 3.4. Strictly positive energies and eigenvalues
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The next step is formalized in **[`SpectralGeometry/FiniteStrictPositivity.lean`](../SpectralGeometry/FiniteStrictPositivity.lean)**. The preceding theorem ruled out *negative* quadratic energy, but still allowed energy equal to zero. Here we prove a sufficient condition that excludes zero for every nonzero configuration.
 

@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -14,7 +14,11 @@
 
 ## 2. Canonical product and analytic foundations
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 2.1. Verified analytic core
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 For positive levels $q_n$, a center $c\in\mathbb C$ and a nonzero direction
 $d\in\mathbb C$, the analytic core defines
@@ -55,6 +59,8 @@ For the explicit octagonal graph, §§4.71–4.72 now derive the summability
 inputs and instantiate the entire full products throughout 0≤τ≤4.
 
 ### 2.2. A common analytic coordinate for geometric operators
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The spectral family, now verified under the hypotheses below, is
 ```math
@@ -102,6 +108,8 @@ nine distinct zero locations.
 
 ### 2.3. Target: a relative product for a finite geometric defect
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 Suppose the self-adjoint operators $H$ and
 ```math
 H'=H+\iota_S K\iota_S^*
@@ -141,6 +149,8 @@ precisely identified geometric or quantitative contribution beyond that
 framework.
 
 ### 2.4. Entire products, exact zeros and their orders
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [CanonicalProductAnalytic.lean](../SpectralGeometry/CanonicalProductAnalytic.lean)
 proves `canonicalProduct_differentiable` for every admissible positive sequence.
@@ -187,6 +197,8 @@ finite-patch approximation estimates remain open.
 
 ### 2.5. Certified zero clusters from bounded operator error
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 Sections 4.53–4.56 give a quantitative certificate using **operator error**
 and **spectral boundary margins**. Let $H=M_V+B$, $\widetilde H=H+K$ on the
 same natural domain, with symmetric bounded $B,K$. Under the explicit properness,
@@ -232,6 +244,8 @@ circular-boundary error. Noncircular contour counts and a finite-patch
 error certificate require further work.
 
 ### 2.6. Scalar approximation near a multiple spectral zero
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 Sections 4.60–4.65 give a local certificate for an arbitrary analytic
 approximant $g$ of a full spectral product $f=D_H$. At a zero $a$ with

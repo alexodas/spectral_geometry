@@ -1,11 +1,15 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 ## Research tracks and current priority
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The project has **two complementary research tracks**, not a replacement
 of its original goals:
 
 <a id="current-research-priority"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Current research priority:** Track B, specifically the [L9 multi-qubit
 architecture roadmap](multi-qubit-roadmap.md). The immediate question is optimal gap-free leakage: how fast can perturbations destroy localization, and can the limit be attained? See the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). Track A is paused, not
@@ -13,6 +17,8 @@ cancelled; all its verified results and open objectives are retained.
 L6 and imperfect-control refinements L8b–L8e are deferred while L9 is explored.
 
 <a id="research-track-comparison"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 | Track | Question | Status and next steps |
 | --- | --- | --- |

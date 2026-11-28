@@ -1,8 +1,12 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 ## Current status and verified milestones
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 <a id="milestone-table"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The table below separates proved results from remaining research tasks.
 

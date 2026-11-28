@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -12,7 +12,11 @@
 
 ## 1. Research program and geometric model
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 1.1. The research question
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 How can a local change in an infinite geometric system be detected in an
 analytic function whose zeros record its spectrum? Which finite sets of sites
@@ -37,6 +41,8 @@ of the program may also interest specialists in entire functions
 associated with operator spectra.
 
 ### 1.2. First substantive milestone: finite-coordinate observation
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 Let
 ```math
@@ -138,6 +144,8 @@ described in §§4.92 and 6.8 and in [formalization.yaml](../formalization.yaml)
 
 ### 1.3. The operator and its geometric inputs
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The proposed geometric family is
 ```math
 H_\varepsilon=M_V+L_w+\varepsilon P,
@@ -182,6 +190,8 @@ first be extended with a proved alternative. The existing modules do not
 already establish a representation theorem for every bounded-degree graph.
 
 ### 1.4. Confinement, observation and local changes
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 Finite onsite sublevel sets are a genuine growth assumption. On a
 finite-local-complexity tiling, a potential determined only by a finite set of

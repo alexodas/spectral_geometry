@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Chapter 4 navigation:** **4.1–4.67. Infinite-dimensional spectral theory** · [4.68–4.79. Ammann–Beenker geometry and the compact crossing](ammann-beenker-geometry.md) · [4.80–4.98. Single-edge control and spectral splitting](single-edge-control.md) · [4.99–4.111. Coordinated quantum control and spectral protection](coordinated-quantum-control.md)
 
@@ -77,7 +77,11 @@
 
 ## 4. Infinite-dimensional geometric operators and spectral theory
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 4.1. Square-summable states and the natural operator domain
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The next Lean module, **[`SpectralGeometry/InfiniteOnsite.lean`](../SpectralGeometry/InfiniteOnsite.lean)**, begins the transition from finite matrices to an arbitrary, possibly infinite, set of tiles `T`.
 
@@ -101,6 +105,8 @@ The new Lean file proves that `D(V)` is a real **linear subspace**, constructs `
 
 ### 4.2. Density of the natural operator domain
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The new Lean module **[`SpectralGeometry/InfiniteOnsiteDensity.lean`](../SpectralGeometry/InfiniteOnsiteDensity.lean)** establishes that the natural domain `D(V)` introduced in the previous section is **dense in `\ell^2(T)`**, even when the potential `V(t)` is unbounded and the set of tiles is infinite.
 
 **The idea is simple:** switch on amplitudes at only finitely many tiles and leave all other amplitudes equal to zero. Every such finite-support configuration belongs to `D(V)`, because multiplying its finitely many nonzero amplitudes by real numbers `V(t)` still leaves finitely many nonzero amplitudes.
@@ -116,6 +122,8 @@ This does **not** say `D(V)=\ell^2(T)`. It says every square-summable state can 
 **Why it matters:** density is a crucial prerequisite for the Hilbert-space theory of adjoint and self-adjoint unbounded operators. It does *not*, by itself, establish self-adjointness, compact resolvent, a discrete infinite spectrum, or spectral summability. The infinite interaction operator and perturbation are constructed in later modules (§§4.6–4.9), not as consequences of density alone.
 
 ### 4.3. Point eigenvalues and positivity
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteOnsiteEigenvalues.lean`](../SpectralGeometry/InfiniteOnsiteEigenvalues.lean)** studies which eigenvalues the densely defined multiplication operator `M_V` can have on an infinite tiling. No bound on `V` and no finiteness of the tile set are assumed.
 
@@ -135,6 +143,8 @@ The file formalizes this support restriction and two consequences:
 **Scope and important limitation:** these are results about the *point spectrum* of the infinite onsite multiplication operator. They do not prove that the operator is self-adjoint, that every `V(t)` occurs as an eigenvalue, that the entire spectrum is positive or discrete, or that the inverse-square eigenvalue series converges. The subsequent §§4.6–4.9 construct interactions and bounded perturbations, while §§4.20–4.30 prove further conditional results for the full geometric operator `H_\varepsilon`, culminating in isolation and local finiteness of genuine real eigenvalues.
 
 ### 4.4. A sufficient growth condition for summable spectral levels
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteOnsiteSummability.lean`](../SpectralGeometry/InfiniteOnsiteSummability.lean)** provides the next connection between an *infinite* diagonal geometric operator and the already formalized canonical product.
 
@@ -156,6 +166,8 @@ Then each energy is positive, and the new theorem proves the crucial **inverse-s
 
 ### 4.5. Power-law growth: the critical exponent one half
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteOnsitePowerGrowth.lean`](../SpectralGeometry/InfiniteOnsitePowerGrowth.lean)** improves the linear-growth hypothesis in §4.4.
 
 For tiles indexed by the natural numbers, assume the **onsite levels obey**
@@ -176,6 +188,8 @@ The file proves that these levels are positive and form an `Admissible` sequence
 
 ### 4.6. Geometric interactions acting on infinite square-summable states
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteFiniteEdgeInteraction.lean`](../SpectralGeometry/InfiniteFiniteEdgeInteraction.lean)** introduces genuine pairwise interaction operators on the infinite Hilbert space `ℓ²(T)`. For an edge joining tiles `a` and `b` with weight `w≥0`, its action is
 
 ```math
@@ -195,6 +209,8 @@ The module proves that the edge operator is linear and symmetric, and that **any
 
 ### 4.7. Combining infinite onsite energies, interactions, and perturbations
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteBoundedPerturbation.lean`](../SpectralGeometry/InfiniteBoundedPerturbation.lean)** combines the existing potentially unbounded onsite operator `M_V` with the finite-edge interaction operator and an **everywhere-defined bounded linear** perturbation `P`:
 
 ```math
@@ -207,6 +223,8 @@ All terms map the same state into `ℓ²(T)`; hence their sum is defined on the 
 **Crucial distinction:** positivity *does* survive an operator sum when the three quadratic forms are well-defined and nonnegative on a shared domain (and the perturbation has the correct sign). However, **self-adjointness, compact resolvent, discrete spectrum, strict positivity and inverse-square spectral summability do not follow automatically from these componentwise hypotheses**. The `V(n)` growth results in §§4.4–4.5 concern the diagonal operator. Sections 4.46–4.48 now transfer their sufficient summability conditions to full interacting levels with explicit ordering, properness and positive-gap hypotheses.
 
 ### 4.8. Countably infinite geometric interactions with summable weights
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteSummableEdgeInteraction.lean`](../SpectralGeometry/InfiniteSummableEdgeInteraction.lean)** removes the *finite number of edges* restriction in §§4.6–4.7 under a rigorous, explicit convergence hypothesis.
 
@@ -227,6 +245,8 @@ If in addition every `w_n≥0`, the module proves the infinite operator is **sym
 **What is not claimed:** this is a sufficient `ℓ¹` condition on the *entire* edge list, not yet a bounded-degree local graph condition. Infinite tilings with uniformly bounded non-decaying weights typically have infinitely many edges and do not satisfy `∑|w_n|<∞`. The matching-family construction in §4.9 addresses a different infinite-edge model; the subsequent §§4.20–4.22 prove compact resolvent and self-adjointness for that model under explicit hypotheses. This summable-edge module alone establishes neither those results nor full-spectrum inverse-square summability.
 
 ### 4.9. Bounded-degree local interactions from infinite matching families
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean modules **[`SpectralGeometry/InfiniteLocalMatching.lean`](../SpectralGeometry/InfiniteLocalMatching.lean)** and **[`SpectralGeometry/InfiniteLocalBoundedDegree.lean`](../SpectralGeometry/InfiniteLocalBoundedDegree.lean)** introduce a genuinely infinite set of interacting edges without imposing the global summability of their weights.
 
@@ -249,6 +269,8 @@ that all nonnegative matching weights give **nonnegative, finite quadratic energ
 **Scope:** this is an important subclass of uniformly bounded-degree graphs: those described by finitely many involutive matching permutations with a constant weight per color. We have **not** proved that arbitrary locally finite graphs (including a specific Penrose adjacency graph) have been represented this way; tile-dependent edge weights and general graph decompositions require additional work. Symmetry and positivity still do **not** establish self-adjointness, compact resolvent, or inverse-square summability of the full spectrum.
 
 ### 4.10. Lower bounds on point eigenvalues of infinite local operators
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalEigenvalueBounds.lean`](../SpectralGeometry/InfiniteLocalEigenvalueBounds.lean)** studies point eigenvalues of the **full infinite local matching model** introduced in §4.9, including the unbounded onsite term, infinitely many local interactions (represented by finitely many involutive matching colors), and a bounded perturbation.
 
@@ -274,6 +296,8 @@ Indeed, the onsite and interaction quadratic energies are nonnegative, so `(λ-�
 **Scope:** these theorems constrain eigenvalues *if nonzero eigenvectors exist*; they do not by themselves establish spectral completeness or exclude continuous spectrum. Subsequent §§4.20–4.30 prove conditional self-adjointness and compact resolvent, density of genuine eigenvectors, and isolation and bounded-interval finiteness of distinct real eigenvalues. Section 4.32 subsequently establishes the real bounded-inverse spectral-mapping theorem for the unbounded operator; complex-spectrum formalization remains open. Section 4.48 proves sufficient full-spectrum inverse-square summability and admissibility for the existing canonical product.
 
 ### 4.11. Stable spectral lower bounds under signed bounded perturbations
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalSignedPerturbationGap.lean`](../SpectralGeometry/InfiniteLocalSignedPerturbationGap.lean)** extends §4.10 to a **bounded perturbation of arbitrary sign**. We no longer assume that its quadratic energy is nonnegative, nor that the coupling parameter is positive.
 
@@ -312,6 +336,8 @@ In particular, when `m>|ε|‖P‖`, **every existing real point eigenvalue is s
 
 ### 4.12. Coercive energy and residual gap for infinite local operators
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalCoerciveGap.lean`](../SpectralGeometry/InfiniteLocalCoerciveGap.lean)** strengthens the point-eigenvalue results of §§4.10–4.11. Instead of making a statement only **if an eigenvector exists**, it proves a bound on **every state in the natural domain** `D(V)` of the complete infinite local matching operator.
 
 Continue to assume nonnegative onsite energies `V(t)≥0` and nonnegative constant matching weights `wᵢ≥0`. Let `P` be an arbitrary bounded real-linear perturbation, with no positivity or symmetry assumption, and let `ε,m∈ℝ`. For
@@ -343,6 +369,8 @@ If `a<g`, the right-hand coefficient is strictly positive. Therefore the equatio
 **Essential limitation:** injectivity and a lower norm bound for `H-aI` do **not** by themselves prove surjectivity or an everywhere-defined inverse. Without appropriate self-adjointness or further range arguments, we do not claim `a` is outside the full spectrum or that there is a compact resolvent. Neither a complete real spectrum, eigenvalue existence, spectral discreteness, inverse-square summability, nor any geometric model of a particular aperiodic tiling has yet been established by this module.
 
 ### 4.13. Graph-norm control for infinite local operators
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalGraphNorm.lean`](../SpectralGeometry/InfiniteLocalGraphNorm.lean)** prepares the next analytic question, **closedness** of the full operator on its natural domain, by quantifying how the unbounded onsite operator and its bounded local corrections compare.
 
@@ -386,6 +414,8 @@ For `D` matching colors with nonnegative weights `wᵢ≤W` and `W≥0`, the ear
 
 ### 4.14. Closed graphs of the onsite and full infinite local operators
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalClosedGraph.lean`](../SpectralGeometry/InfiniteLocalClosedGraph.lean)** establishes a first genuine **closed-operator** property, building on the graph-norm estimates of §4.13.
 
 The onsite operator `M_V` is multiplication by an arbitrary real onsite potential `V(t)`, possibly unbounded. Its natural domain is
@@ -417,6 +447,8 @@ No nonnegativity of `V`, matching weights or `P` is needed for closedness, and n
 **Scope:** closedness is **not the same as self-adjointness**. This module alone does not establish an adjoint equality, a bounded or compact resolvent, spectral discreteness, or inverse-square summability. Self-adjointness is subsequently proved in §4.22, compact resolvent under explicit hypotheses in §§4.20–4.21, and isolation and local finiteness of genuine real eigenvalues in §§4.29–4.30. Full real bounded-inverse spectral mapping is subsequently established in §4.32; a complex-spectrum extension remains open, while §4.48 proves sufficient full-spectrum inverse-square summability under its additional hypotheses.
 
 ### 4.15. Explicit adjoint characterization and self-adjointness criterion
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalAdjointCharacterization.lean`](../SpectralGeometry/InfiniteLocalAdjointCharacterization.lean)** begins the self-adjointness stage by characterizing **exactly which input-output pairs satisfy the adjoint pairing identity** for the densely defined operator on its natural domain `D(V)`.
 
@@ -450,6 +482,8 @@ Combined with the independently formalized **density of `D(V)`** (§4.2) and **c
 
 ### 4.16. Solving a real shifted onsite resolvent equation
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteOnsiteResolvent.lean`](../SpectralGeometry/InfiniteOnsiteResolvent.lean)** starts the constructive resolvent program. §4.15 established an explicit adjoint-pair characterization for the onsite and symmetric interacting operators; here we obtain **existence and uniqueness** of solutions to a shifted onsite operator equation, rather than only spectral inequalities or adjoint information.
 
 Take an arbitrary real onsite potential `V:T→ℝ`, which may be unbounded above, and a real parameter `a` such that **every onsite energy is at least one unit above** `a`:
@@ -473,6 +507,8 @@ The proof shows that the coordinatewise inverse gives a square-summable state be
 
 ### 4.17. Finite low-energy sectors under a proper onsite potential
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteOnsiteFiniteLowEnergy.lean`](../SpectralGeometry/InfiniteOnsiteFiniteLowEnergy.lean)** makes explicit an important growth hypothesis for the *diagonal onsite operator* `M_V`: for any fixed energy threshold `R`, there are only finitely many tiles with `V(t)≤R`.
 
 Lean proves two consequences on the natural onsite domain: any genuine point eigenvector with real eigenvalue `λ≤R` can be nonzero only on those finitely many low-energy tiles, and only finitely many **distinct onsite point eigenvalues** can lie at or below `R`. These follow from the previously proved coordinate identity `λ=V(t)` whenever an eigenvector is nonzero at tile `t`.
@@ -482,6 +518,8 @@ The hypothesis of finite low-energy sublevel sets is a precise form of *onsite p
 **Important scope:** these results concern `M_V`, **not the fully interacting operator** `H=M_V+L_w+εP+mI`. On their own they do not prove compact resolvent, spectral discreteness, inverse-square summability, or eigenvalue existence for an arbitrary potential. The finite-rank approximation and compact onsite resolvent are proved in §4.18 under the additional unit-gap assumption. A compact resolvent for the **interacting** operator is subsequently proved in §§4.20–4.21, and local finiteness of genuine real eigenvalues in §4.30. Quantitative onsite comparison and sufficient inverse-square summability for the interacting spectrum are proved in §§4.46–4.48 under explicit additional hypotheses.
 
 ### 4.18. Compact resolvent of a proper onsite potential
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteOnsiteCompactResolvent.lean`](../SpectralGeometry/InfiniteOnsiteCompactResolvent.lean)** packages the inverse of the shifted diagonal onsite operator as a continuous linear map on real `ℓ²(T)`. It then uses the finite-low-energy property of §4.17 to prove compactness.
 
@@ -503,6 +541,8 @@ The finite truncations thus converge to `R_a` in operator norm. Since compact op
 
 ### 4.19. The bounded onsite resolvent is the shifted inverse on its natural domain
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteOnsiteResolventIdentity.lean`](../SpectralGeometry/InfiniteOnsiteResolventIdentity.lean)** connects the bounded continuous resolvent constructed in §4.18 to the unbounded onsite multiplication operator of §4.1 and the bijectivity theorem of §4.16.
 
 Under the unit-gap hypothesis `1≤V(t)-a`, let `R_a` be the coordinatewise bounded operator from §4.18. Lean proves that **for every** `f∈ℓ²(T)` the state `R_a f` belongs to the natural domain `D(V)` and satisfies
@@ -523,6 +563,8 @@ Thus the bounded continuous map is explicitly shown to be the **two-sided invers
 
 ### 4.20. Compact resolvent under small bounded interactions and perturbations
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalCompactResolvent.lean`](../SpectralGeometry/InfiniteLocalCompactResolvent.lean)** transfers the compact onsite resolvent of §§4.18–4.19 to an operator with a bounded correction. Let `B:ℓ²(T)→ℓ²(T)` be a continuous linear map and let
 
 ```math
@@ -541,6 +583,8 @@ The module constructs this expression as a continuous linear map, shows that its
 The result applies to any bounded correction satisfying the stated condition, in particular to the finite-color matching-family interaction with a bounded controlled perturbation encoded by `B=L_w+εP+mI`. It does **not** claim that `‖B R_a‖<1` holds automatically for arbitrary coupling strengths or at an arbitrary spectral shift. Compactness alone does not imply the quantitative inverse-square eigenvalue estimate. The subsequent §§4.23–4.30 derive spectral completeness, finite-dimensional eigenspaces, and isolation and local finiteness of genuine real eigenvalues under additional hypotheses; the complete **real** spectral mapping is subsequently proved in §4.32, while a complex-spectrum extension remains open, while §4.48 proves sufficient full-spectrum inverse-square summability under its additional hypotheses.
 
 ### 4.21. Quantitative compact-resolvent bounds and sufficiently negative shifts
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalCompactResolventBounds.lean`](../SpectralGeometry/InfiniteLocalCompactResolventBounds.lean)** strengthens the conditional compact-inverse theorem of §4.20. If a positive gap `δ` satisfies `V(t)-a≥δ>0` and the earlier unit-gap condition holds, it establishes the **operator norm estimate**
 
@@ -562,6 +606,8 @@ For the finite-color matching-family model from §4.9, with `D` matching colors 
 Thus `V(t)-a≥δ≥1` and `δ>2DW+|ε|‖P‖+|m|` suffice for the compact shifted inverse of the actual local matching operator via its already-proved bounded-correction identity. Neither symmetry of `P` nor a fixed small coupling is required for this existence result. With the additional symmetry assumptions, §4.22 proves self-adjointness, §4.27 proves density of genuine eigenvectors, and §§4.29–4.30 establish isolation and local finiteness of distinct real eigenvalues. Full real bounded-inverse spectral mapping is subsequently proved in §4.32. Conditional ordering with exact geometric multiplicities and qualitative divergence are subsequently established in §§4.36–4.38. The complex-spectrum extension remains an open P2 objective. Quantitative ordered-level comparison and sufficient inverse-square summability are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 4.22. Self-adjoint onsite and infinite local operators in Mathlib's partial-operator API
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalSelfAdjointPMap.lean`](../SpectralGeometry/InfiniteLocalSelfAdjointPMap.lean)** bridges the explicit natural-domain operators and adjoint-pair characterizations of §§4.14–4.15 to Mathlib's **`LinearPMap`** type for partially defined (potentially unbounded) linear operators.
 
@@ -586,6 +632,8 @@ the same argument proves `IsSelfAdjoint` for its `LinearPMap` representation whe
 
 ### 4.23. Compact self-adjoint resolvents and their eigenspaces
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalResolventSpectrum.lean`](../SpectralGeometry/InfiniteLocalResolventSpectrum.lean)** begins the P2 spectral stage by applying Mathlib's compact self-adjoint spectral results to the **bounded resolvent** of the interacting operator. Let `H=M_V+B` on the natural domain `D(V)`; assume the shifted inverse `R_a=(H-aI)⁻¹` is constructed as in §§4.20–4.21, and that the bounded correction `B` is symmetric.
 
 The new module proves that `R_a` is self-adjoint as a continuous linear map, using the two inverse identities from §4.20 and symmetry on `D(V)`. Under the finite-sublevel hypothesis on `V`, `R_a` is also compact. Mathlib's compact-operator results then imply:
@@ -597,6 +645,8 @@ The new module proves that `R_a` is self-adjoint as a continuous linear map, usi
 **Important distinction:** these are formalized properties of the **compact bounded resolvent**. Section 4.24 separately transfers nonzero resolvent eigenpairs to eigenpairs of the unbounded operator `H` via `λ=a+μ⁻¹`; §4.29 subsequently proves isolation of nonzero real spectral points of the compact resolvent. Section 4.30 also isolates genuine full-operator real eigenvalues and proves that only finitely many distinct eigenvalues occur in each bounded interval. The complete **real bounded-inverse spectrum** is subsequently characterized in §4.32. Later §§4.36–4.38 establish conditional multiplicity-aware ordering and qualitative divergence for the full real spectrum. A full complex-spectrum extension remains open. Sections 4.46–4.48 prove quantitative onsite comparison and sufficient full-spectrum inverse-square summability under their additional hypotheses.
 
 ### 4.24. Eigenpair correspondence between the compact resolvent and the full operator
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalEigenpairCorrespondence.lean`](../SpectralGeometry/InfiniteLocalEigenpairCorrespondence.lean)** connects the spectral statements about the **bounded** resolvent in §4.23 to genuine eigenvectors of the **unbounded** geometric operator on its natural domain. Let `R_a=(M_V+B-aI)⁻¹` denote the two-sided inverse constructed in §4.20, with its original norm-smallness and unit-gap hypotheses. For each **nonzero** real `μ` and state `f∈ℓ²(T)`, Lean proves the equivalence
 
@@ -622,6 +672,8 @@ An additional formulation starts with an arbitrary real `λ≠a` and uses `μ=(�
 
 ### 4.25. Finite multiplicity and orthogonality of full local eigenvectors
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenspaces.lean`](../SpectralGeometry/InfiniteLocalFullEigenspaces.lean)** transfers the finite-dimensional eigenspace result of §4.23 from the compact bounded resolvent to the **unbounded full local operator**, using the eigenpair correspondence of §4.24. For a spectral parameter `a` where the inverse exists, each real eigenvalue `λ≠a` has a well-defined full eigenspace, realized by the resolvent eigenspace at `(λ-a)⁻¹`.
 
 The module identifies membership in this submodule with the actual domain-restricted eigenvalue equation for `H=M_V+L_w+εP+mI` on `D(V)`. Assuming finite sublevel sets for the onsite potential and the existing resolvent smallness condition, it proves that **each such full eigenspace is finite-dimensional**. It also shows that `a` itself cannot be an eigenvalue, because the full shifted operator has a two-sided inverse. Thus the finite-multiplicity statement covers all real eigenvalues of `H`.
@@ -631,6 +683,8 @@ Under involutive matching permutations and symmetry of the bounded perturbation 
 **Scope:** finite-dimensional eigenspaces and orthogonality alone do not imply isolation. Section 4.30 uses the additional compact-resolvent spectral isolation from §4.29 to establish isolation and bounded-interval finiteness of **genuine full-operator eigenvalues**. Section 4.32 later identifies the full **real bounded-inverse spectrum** with the point spectrum under explicit hypotheses, and §4.33 introduces unordered multiplicity tags. Conditional ordered enumeration with exact multiplicities is established in §§4.36–4.37 and divergence in §4.38. The complex-resolvent interface remains open (§6.1). Quantitative comparison and sufficient full-spectrum summability are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 4.26. Fredholm spectral exhaustion for the nonzero local resolvent spectrum
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFredholmSpectralExhaustion.lean`](../SpectralGeometry/InfiniteLocalFredholmSpectralExhaustion.lean)** makes a first rigorous spectral-exhaustion statement using Mathlib's **Fredholm alternative for compact operators**. Let `H=M_V+L_w+εP+mI` on its natural domain `D(V)`, and suppose the resolvent `R_a=(H-aI)⁻¹` exists and is compact under the already formalized onsite-gap, finite-sublevel and Neumann-smallness hypotheses.
 
@@ -649,6 +703,8 @@ Equivalently, for a real parameter `λ≠a`, the transformed value `(λ-a)⁻¹`
 
 ### 4.27. Completeness of genuine eigenvectors of the full infinite local operator
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenvectorsComplete.lean`](../SpectralGeometry/InfiniteLocalFullEigenvectorsComplete.lean)** proves the strong **eigenvector completeness** consequence of compact self-adjoint resolvent for the *unbounded full matching-family operator* `H=M_V+L_w+εP+mI` on its unchanged natural domain `D(V)`.
 
 First, the resolvent `R_a=(H-aI)⁻¹` has **trivial kernel**, because its constructed natural-domain solution satisfies the explicit right-inverse equation (§4.20). Thus its zero eigenspace is the zero subspace, and the complete compact self-adjoint spectral theorem from §4.23 implies that the eigenspaces of `R_a` with **nonzero** real eigenvalues alone span a dense subspace of `ℓ²(T)`.
@@ -660,6 +716,8 @@ This result requires the existing compactness conditions (onsite finite sublevel
 **Scope:** the complete eigenvector family need not yet be enumerated or ordered. Dense eigenvector span alone does **not** establish that finite full-operator eigenvalues are isolated, that there are no finite spectral accumulation points, or any spectral growth or inverse-square summability estimate. Section 4.30 subsequently establishes isolation and no finite accumulation for genuine real eigenvalues. Conditional ordering with exact multiplicities and qualitative divergence are established in §§4.36–4.38. Quantitative comparison and sufficient full-spectrum inverse-square summability are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 4.28. A resolvent-norm exclusion zone for full-operator eigenvalues
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalResolventNormGap.lean`](../SpectralGeometry/InfiniteLocalResolventNormGap.lean)** adds a quantitative consequence of the Fredholm spectral correspondence from §4.26. Fix a real shift `a` for which the full matching-family operator `H` has a bounded compact resolvent `R_a=(H-aI)⁻¹`, under the same onsite gap, finite-sublevel and Neumann-smallness assumptions as before.
 
@@ -674,6 +732,8 @@ The module also formalizes the contrapositive: whenever `λ≠a` and `|(λ-a)⁻
 **Precise scope:** the result isolates the selected resolvent shift from point eigenvalues with an explicit norm test. It does **not** prove that each full-operator eigenvalue is isolated from other eigenvalues, that the entire unbounded spectrum is exhausted by eigenvalues, that the spectrum can be ordered, or that inverse-square summability holds. Section 4.30 subsequently establishes isolation and bounded-interval finiteness for genuine full-operator real eigenvalues, and §4.32 identifies the complete **real bounded-inverse spectrum**. Conditional ordered enumeration with exact multiplicities and qualitative divergence are established in §§4.36–4.38. The complex-resolvent interface remains open (§6.1); sufficient full-spectrum summability is proved separately in §4.48.
 
 ### 4.29. Isolation of nonzero points in the compact resolvent spectrum
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalResolventSpectralIsolation.lean`](../SpectralGeometry/InfiniteLocalResolventSpectralIsolation.lean)** establishes the P2 isolation result for the **bounded compact resolvent**. Assume the onsite gap, finite onsite sublevel sets, and Neumann-smallness condition already used for `R_a=(H-aI)⁻¹`. Assume also that the bounded correction is symmetric, making `R_a` self-adjoint.
 
@@ -699,6 +759,8 @@ In particular, **zero is the only possible accumulation point** of the real spec
 
 ### 4.30. Isolation and local finiteness of genuine full-operator eigenvalues
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenvalueIsolation.lean`](../SpectralGeometry/InfiniteLocalFullEigenvalueIsolation.lean)** transfers the compact-resolvent spectral results of §4.29 to the actual **real point spectrum** of the unbounded matching-family operator `H=M_V+L_w+εP+mI` on its unchanged natural domain `D(V)`.
 
 Write `Eig(H)` for the set of real parameters `λ` for which there is a **nonzero** `ψ∈D(V)` with `Hψ=λψ`. Under the earlier unit onsite gap at `a`, finite onsite sublevel sets, Neumann smallness, involutive matchings, and symmetry of `P`, the module proves:
@@ -711,6 +773,8 @@ The transfer uses the existing equivalence `λ∈Eig(H) ↔ (λ−a)⁻¹∈σ_�
 **Precise scope:** these results by themselves identify properties of the **real point spectrum**; the subsequent §4.32 defines and characterizes the full **real bounded-inverse spectrum** on the same natural domain. Local finiteness counts **distinct eigenvalues**, not multiplicities. The next §4.31 proves countability and constructs a complete, possibly repeating listing of these real eigenvalues when nonempty. Ordered enumeration **with exact geometric multiplicities** and qualitative divergence are proved separately in §§4.36–4.38. Quantitative eigenvalue comparison and sufficient inverse-square summability are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 4.31. Countability and a complete (unordered) listing of full-operator eigenvalues
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenvalueEnumeration.lean`](../SpectralGeometry/InfiniteLocalFullEigenvalueEnumeration.lean)** builds on the bounded-interval finiteness theorem from §4.30. Under the same explicit compact self-adjoint resolvent hypotheses (onsite gap, finite onsite sublevel sets, Neumann-small correction, involutive matchings, and symmetric perturbation), the set `Eig(H)` of **genuine real eigenvalues of the full operator on `D(V)`** is **countable**:
 
@@ -726,6 +790,8 @@ If `Eig(H)` is **nonempty**, Lean also constructs a sequence `e : ℕ → ℝ` w
 **Scope:** this is a full *set-theoretic listing* of the real **point spectrum**, not a classification of the whole unbounded `LinearPMap` spectrum. The sequence is not asserted increasing or injective and **does not record eigenspace multiplicities**. The project has already proved finite-dimensional eigenspaces (§4.25). The following §4.32 formalizes the **full real bounded-inverse spectral mapping** on the natural domain; conditional ordering **with exact geometric multiplicities** and qualitative divergence are proved later in §§4.36–4.38, while the complex-spectrum extension remains open (§6.1). Quantitative eigenvalue growth and inverse-square summability do not follow from countability alone; §§4.44–4.48 supply the necessary variational bridge and sufficient growth/positivity hypotheses.
 
 ### 4.32. The full real bounded-inverse spectrum on the natural domain
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFullRealResolvent.lean`](../SpectralGeometry/InfiniteLocalFullRealResolvent.lean)** goes beyond eigenpair correspondence (§4.26) and constructs actual bounded inverse operators for **arbitrary real spectral shifts** of `H=M_V+B` with the original domain `D(V)`. Here `B` is any bounded real-linear correction; the existing matching-family model is recovered by taking `B=L_w+εP+mI`.
 
@@ -767,6 +833,8 @@ This includes `b=a`, excluded from both sides by the previously checked inverse.
 
 ### 4.33. Countable eigenvalue enumeration with eigenspace multiplicity tags
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenvalueMultiplicity.lean`](../SpectralGeometry/InfiniteLocalFullEigenvalueMultiplicity.lean)** extends the unordered real point-spectrum listing in §4.31. It defines the **geometric multiplicity** `m(λ)` as the finite rank of the full eigenspace from §4.25 when `λ ≠ a`; the known regular resolvent shift `a` is assigned multiplicity zero. Finite dimensionality depends on the stated properness and compact-resolvent hypotheses.
 
 The module then defines the **multiplicity-tagged real point spectrum** as pairs `(λ, k)` such that `λ` is a genuine eigenvalue and `k < m(λ)`. Under the existing symmetry and compactness assumptions it proves that this tagged set is **countable**, and, **if nonempty**, has a sequence with exactly that set as its range.
@@ -774,6 +842,8 @@ The module then defines the **multiplicity-tagged real point spectrum** as pairs
 **Precise limit:** a range-exact sequence may repeat the same tag arbitrarily; it is **not** an injective or ordered enumeration. The next §4.34 proves the missing positive-multiplicity and exact-coverage statements. Multiplicity-aware global ordering is established separately in §4.37 and qualitative divergence in §4.38; quantitative onsite comparison and sufficient inverse-square summability for the full interacting operator are proved under the additional hypotheses in §§4.44–4.48.
 
 ### 4.34. Positive geometric multiplicity and exact tagged-spectrum coverage
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFullEigenvalueMultiplicityCoverage.lean`](../SpectralGeometry/InfiniteLocalFullEigenvalueMultiplicityCoverage.lean)** resolves the next P2 milestone following §4.33, using the existing full-operator eigenspaces and compact-resolvent hypotheses (§§4.24–4.25).
 
@@ -801,6 +871,8 @@ These are **unconditional in spectrum nonemptiness**: they also hold when both s
 
 ### 4.35. Completeness indexed by the full real bounded-inverse spectrum
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullRealSpectralCompleteness.lean`](../SpectralGeometry/InfiniteLocalFullRealSpectralCompleteness.lean)** closes the **real self-adjoint completeness alternative** in the P2 spectral-notion/completeness milestone, combining the earlier eigenspace totality (§4.27), intrinsic real bounded-inverse spectrum (§4.32), and positive geometric multiplicity (§4.34).
 
 With the previously defined complete real bounded-inverse spectrum `σ_real(H)` and geometric multiplicity `m(λ)`, it proves
@@ -827,6 +899,8 @@ The Lean version explicitly excludes the designated resolvent shift `a` in its i
 
 ### 4.36. Ordered finite spectral windows with exact multiplicity tags
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullOrderedMultiplicityWindows.lean`](../SpectralGeometry/InfiniteLocalFullOrderedMultiplicityWindows.lean)** begins the P2 milestone of ordered enumeration by combining **local finiteness of distinct eigenvalues** (§4.30) with **finite geometric eigenspace dimensions and exact tag coverage** (§§4.33–4.34).
 
 For any radius `M ≥ 0`, it proves that the set
@@ -845,6 +919,8 @@ A separate theorem handles an **entire finite real point spectrum**, yielding a 
 **Precise limit:** the ordered lists are finite on each bounded window or on an already finite spectrum. The module does **not** yet construct a coherent, globally indexed `ℕ → ℝ` eigenvalue sequence for an **infinite** spectrum, prove that the global spectrum is bounded below, or establish `λₙ → +∞`. The global infinite-spectrum enumeration under explicit lower-bound and infinitude hypotheses is subsequently proved in §4.37, and qualitative divergence to `+∞` in §4.38. Quantitative onsite comparison and sufficient inverse-square summability are proved under the additional hypotheses in §§4.44–4.48; the complex-spectrum interface remains open (§6.1).
 
 ### 4.37. Globally ordered infinite spectrum with exact geometric multiplicities
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFullGlobalOrderedEnumeration.lean`](../SpectralGeometry/InfiniteLocalFullGlobalOrderedEnumeration.lean)** completes the **global-infinite enumeration** subgoal of P2, extending the finite ordered windows of §4.36.
 
@@ -874,6 +950,8 @@ Consequently each real eigenvalue occurs precisely as often as its **finite geom
 
 ### 4.38. Divergence to +∞ of the globally ordered full real spectrum
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullOrderedEigenvalueDivergence.lean`](../SpectralGeometry/InfiniteLocalFullOrderedEigenvalueDivergence.lean)** completes the divergence milestone in P2 after the exact multiplicity-aware global enumeration of §4.37.
 
 First, an abstract filter lemma proves that a real sequence `f : ℕ → ℝ` converges to `+∞` whenever, for every real `B`, only finitely many indices satisfy `f(n) < B`. The proof uses the equality of the cofinite filter and `atTop` on the natural numbers; monotonicity is not required by this standalone criterion.
@@ -893,6 +971,8 @@ equivalently, `λₙ → +∞`. It also proves an existence theorem combining a 
 
 ### 4.39. Variational comparison and uniform real spectral gap for the full operator
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The Lean module **[`SpectralGeometry/InfiniteLocalFullVariationalComparison.lean`](../SpectralGeometry/InfiniteLocalFullVariationalComparison.lean)** begins the quantitative P2 comparison program using the actual **full interacting operator** `H = M_V + B`, where `B=L_w+\varepsilon P+mI` is bounded and the possibly unbounded multiplication operator `M_V` retains its natural domain `D(V)`.
 
 **Quadratic-form comparison.** For every state `ψ ∈ D(V)`, the full quadratic energy differs from the onsite quadratic energy by at most
@@ -911,6 +991,8 @@ In particular, `\langle\psi,M_V\psi\rangle-\|B\|\|\psi\|^2
 **Scope and subsequent use:** this module proves the variational **form inequality**. The multiplicity-aware min–max principle and its bridge to the §4.37 enumeration are now proved in §§4.44–4.45, yielding the index-wise comparison `\lambda_n(H)\ge\lambda_n(M_V)-\|B\|` in §4.46. Sufficient full-spectrum summability is derived in §4.48 with additional growth and positivity hypotheses. Section 4.70 applies the comparison to the octagonal graph. The complex-spectrum interface remains a separate goal (§6.1).
 
 ### 4.40. Low-energy coordinate injection and eigenspace multiplicity counting
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The Lean module **[`SpectralGeometry/InfiniteLocalFullLowEnergyCounting.lean`](../SpectralGeometry/InfiniteLocalFullLowEnergyCounting.lean)** advances the P2 min–max/counting program using the **full natural-domain interacting operator** `H=M_V+B` and the sharp variational estimate from §4.39.
 
@@ -934,6 +1016,8 @@ This last theorem controls the **dimension of a complete eigenspace** rather tha
 
 ### 4.41. Simultaneous spectral subspaces on the natural domain
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [DomainSpectralSubspace.lean](../SpectralGeometry/DomainSpectralSubspace.lean)
 defines `domainEigenspace` as the actual kernel of $A-\lambda I$ inside a
 specified domain $d$, and `domainLowSpectralSubspace` as the span of **all**
@@ -945,6 +1029,8 @@ combinations of vectors from different eigenspaces. No compactness or
 finite-dimensionality is assumed in this abstract lemma.
 
 ### 4.42. Quantitative finite-sector observation and closedness
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteLowEnergyObservation.lean](../SpectralGeometry/InfiniteLowEnergyObservation.lean)
 constructs the symmetric positive coordinate contraction `finiteSectorProjection`
@@ -967,6 +1053,8 @@ sector hypothesis. It covers finite, empty and infinite site types.
 
 ### 4.43. Total low-energy counting with the original multiplicities
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [InfiniteLowEnergyCounting.lean](../SpectralGeometry/InfiniteLowEnergyCounting.lean)
 injects the direct sum of any finite family of distinct low eigenspaces into
 the common observed subspace. It bounds the **sum of their dimensions once**,
@@ -988,6 +1076,8 @@ be empty; no infinite enumeration is needed for this count.
 
 ### 4.44. Complete eigenbases with exact multiplicity tags
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [DomainEigenbasis.lean](../SpectralGeometry/DomainEigenbasis.lean) records a
 complete Hilbert basis of genuine eigenvectors in the specified domain.
 `hasSum_energy` derives the energy expansion from symmetry and Parseval
@@ -1007,6 +1097,8 @@ resolvent, properness and symmetry hypotheses.
 
 ### 4.45. A variational characterization of the ordered levels
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [OrderedVariationalPrinciple.lean](../SpectralGeometry/OrderedVariationalPrinciple.lean)
 proves `DomainEigenbasis.eigenvalue_le_iff_trial`: for a symmetric domain
 operator with a complete eigenbasis and monotone levels,
@@ -1024,6 +1116,8 @@ requires actual complete $\mathbb N$-indexed eigenbases; it makes no infinite
 listing claim for finite or empty spaces.
 
 ### 4.46. Ordered onsite comparison and finite-sector response
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteOrderedSpectralControl.lean](../SpectralGeometry/InfiniteOrderedSpectralControl.lean)
 constructs the onsite eigenbasis from an explicit bijection $e:\mathbb N\simeq T$.
@@ -1057,6 +1151,8 @@ bounded interaction is nonnegative, using its sharper sector form bound.
 
 ### 4.47. Existence and operator hypotheses along the perturbation
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [InfiniteOrderedSpectralExistence.lean](../SpectralGeometry/InfiniteOrderedSpectralExistence.lean)
 embeds a generic bounded correction into the existing matching construction
 with zero matching colors. `onsitePlusBoundedPMap_isSelfAdjoint` proves genuine
@@ -1073,6 +1169,8 @@ for nonnegative parameters in §4.48. Finite and empty cases are handled by
 the tag-basis and observation/counting results, not by this infinite listing.
 
 ### 4.48. Full-spectrum summability and a controlled positive family
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteFullSpectralSummability.lean](../SpectralGeometry/InfiniteFullSpectralSummability.lean)
 proves that a bounded lower error preserves inverse-square summability for
@@ -1110,6 +1208,8 @@ prove summability and construct the full products for the octagonal graph.
 Relative determinants and extensions beyond the stated error bound remain open.
 
 ### 4.49. Full spectral products with exact geometric zero multiplicities
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteFullSpectralProduct.lean](../SpectralGeometry/InfiniteFullSpectralProduct.lean)
 connects the analytic results of §2.4 to the existing full operator and its
@@ -1160,6 +1260,8 @@ the concrete geometric instantiation is proved in §4.72.
 
 ### 4.50. Algebraic identities for indexed spectral points
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [IndexedSpectralPoints.lean](../SpectralGeometry/IndexedSpectralPoints.lean)
 defines the points $z_n^+ = c+d\lambda_n$ and $z_n^- = c-d\lambda_n$
 for a real sequence, a fixed complex center $c$, and a fixed direction $d$.
@@ -1177,6 +1279,8 @@ strictly positive parameter and $d\ne0$ exclude stationary *indexed*
 points. It does not claim disjoint zero sets at different parameters.
 
 ### 4.51. Matching the variational levels to exact geometric zero orders
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [OrderedSpectralProductBridge.lean](../SpectralGeometry/OrderedSpectralProductBridge.lean)
 bridges the two distinct spectral APIs. The min-max and response results use
@@ -1202,6 +1306,8 @@ points as actual zeros. Each operator receives its own multiplicity function;
 no invariance of multiplicities under perturbation is asserted.
 
 ### 4.52. Effective finite-sector displacement of full-product zeros
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [FiniteSectorZeroResponse.lean](../SpectralGeometry/FiniteSectorZeroResponse.lean)
 proves `finiteSector_fullProducts_indexedZeroResponse` for infinitely many
@@ -1237,6 +1343,8 @@ interval already verified in this section.
 
 ### 4.53. Ordered windows certified by neighboring levels
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [OrderedSpectralWindow.lean](../SpectralGeometry/OrderedSpectralWindow.lean)
 defines `OrderedGapCertificate q δ t k` using only the two inequalities
 $q_{k-1}+\delta<t$ (when $k>0$) and $t+\delta<q_k$.
@@ -1253,6 +1361,8 @@ empty index block are included. No separation is required between the
 levels inside the block.
 
 ### 4.54. Counting exact analytic orders on the complex line
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [CanonicalProductClusterCount.lean](../SpectralGeometry/CanonicalProductClusterCount.lean)
 proves `canonicalProduct_cluster_order_sum`: the sum of analytic orders over
@@ -1273,6 +1383,8 @@ affine coordinate is proved explicitly before changing the order sum from
 real levels to complex points. Empty windows and repeated levels are covered.
 
 ### 4.55. Small symmetric bounded errors: ordered levels, gap and summability
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteBoundedSpectralStability.lean](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
 proves `onsitePlusBounded_ordered_perturbation_bound` for symmetric bounded
@@ -1296,6 +1408,8 @@ actual operator error. This abstract lemma accepts any proved baseline gap;
 §4.56 uses the sufficient gap $v_0-\|B\|$ from the existing onsite transfer.
 
 ### 4.56. Full spectral zero-cluster certificates under operator error
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfiniteFullSpectralCluster.lean](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 proves `onsitePlusBounded_exists_certified_zero_clusters`. It assumes infinitely
@@ -1322,6 +1436,8 @@ analytic approximants, or an instantiation for the proposed tiling.
 
 ### 4.57. Sorted onsite enumeration from properness
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [InfiniteOnsiteOrderedEnumeration.lean](../SpectralGeometry/InfiniteOnsiteOrderedEnumeration.lean)
 proves `infiniteOnsite_exists_monotone_equiv`. If the site type is infinite
 and every onsite sublevel $\{t:V(t)\le R\}$ is finite, then there exists a
@@ -1339,6 +1455,8 @@ numerical sorting procedure. The infinite-site hypothesis is explicit:
 finite and empty spaces are not represented by repeating sites indefinitely.
 
 ### 4.58. Positive-interaction gaps, summability and sharper spectral response
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [InfinitePositiveSpectralControl.lean](../SpectralGeometry/InfinitePositiveSpectralControl.lean)
 proves `onsitePlusNonneg_ordered_positive_summable`. Assume symmetric bounded
@@ -1386,6 +1504,8 @@ level lies in the selected low-energy window.
 
 ### 4.59. Sharpened full-product zero response for positive interactions
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [PositiveFiniteSectorZeroResponse.lean](../SpectralGeometry/PositiveFiniteSectorZeroResponse.lean)
 proves `finiteSector_nonneg_fullProducts_indexedZeroResponse`. Under §4.58's
 positive-interaction, properness and onsite summability hypotheses, it
@@ -1412,6 +1532,8 @@ different indices at different parameters. Relative products and certified
 finite-patch approximation remain separate obligations.
 
 ### 4.60. Local zero certificates from scalar boundary error
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [AnalyticZeroLocalization.lean](../SpectralGeometry/AnalyticZeroLocalization.lean)
 defines `LocalAnalyticZeroControl f a m ρ C`. It records $m>0$,
@@ -1446,6 +1568,8 @@ $\varepsilon<C\rho^m$, without changing these earlier statements.
 
 ### 4.61. Explicit inverse-square tail errors for canonical products
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [CanonicalProductApproximation.lean](../SpectralGeometry/CanonicalProductApproximation.lean)
 defines `canonicalPartialProduct` and `canonicalProductApproximationError`.
 For positive $q_n$, summable inverse squares, a finite cutoff $N$, and a
@@ -1474,6 +1598,8 @@ adds the numerical bounds $S\le2$, $T_N\le1/N$ and $E_N(A)\le324/N$
 under the stated linear growth and coordinate restrictions.
 
 ### 4.62. Scalar approximation at full spectral zeros
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [FullSpectralZeroLocalization.lean](../SpectralGeometry/FullSpectralZeroLocalization.lean)
 connects the preceding certificates to the existing exact divisor.
@@ -1520,6 +1646,8 @@ remains to be supplied (§6.4).
 
 ### 4.63. Finite disk zero counts and the argument principle
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [AnalyticDiskZeroCount.lean](../SpectralGeometry/AnalyticDiskZeroCount.lean)
 defines `analyticDiskZeroSet` as the finite support of the divisor on a
 closed disk and `analyticDiskZeroCount` as the sum of its natural-valued
@@ -1549,6 +1677,8 @@ meromorphic zeros-minus-poles formula are not claimed.
 
 ### 4.64. Rouché conservation and exact local multiplicity
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [AnalyticRouche.lean](../SpectralGeometry/AnalyticRouche.lean) proves
 `analytic_disk_rouche`: for $R>0$ and $f,g$ analytic near the closed disk,
 ```math
@@ -1573,6 +1703,8 @@ Approximating zeros may split, have different individual orders, and
 leave the prescribed affine line. Conservation concerns their total order.
 
 ### 4.65. Exact approximation counts at full spectral zeros
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [FullSpectralZeroCounts.lean](../SpectralGeometry/FullSpectralZeroCounts.lean)
 reuses the local controls of §4.62 and the explicit tail of §4.61.
@@ -1612,6 +1744,8 @@ contours is outside this interface. The concrete full-product response is docume
 
 ### 4.66. Numerical tail rates and finite-factor lower certificates
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 [CanonicalProductNumericalBounds.lean](../SpectralGeometry/CanonicalProductNumericalBounds.lean)
 proves, from the explicit lower growth bound $q_n\ge n+1$,
 ```math
@@ -1642,6 +1776,8 @@ $L(1-AT)\le|F(z)|$. These are reusable certificates; the bounds on the
 finite factors and on the tail must still be proved in each application.
 
 ### 4.67. A numerical certificate for the complete linear onsite spectrum
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [LinearOnsiteZeroCertificate.lean](../SpectralGeometry/LinearOnsiteZeroCertificate.lean)
 defines `linearOnsitePotential n = n + 1`. Positivity, inverse-square
