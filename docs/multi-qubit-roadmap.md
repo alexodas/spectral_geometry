@@ -8,11 +8,10 @@
 
 **How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?**
 
-The verified single-cell storage theorem in [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, complement algebra, norm budgets, contractions, nearest-subspace identity, exact range characterization and ideal-Hamiltonian commutation are established in [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
+The verified single-cell storage theorem in [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, complement algebra, norm budgets, contractions, nearest-subspace identity, exact range characterization and ideal-Hamiltonian commutation and the constant-Hamiltonian finite-family quadratic leakage and retention theorem are established in [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
 
-### Proof sequence, in dependency order
+### Remaining proof sequence, in dependency order (original step numbers)
 
-1. [ ] **Finite-family stability.** Starting from the verified bounded orthogonal pair Π_F and Q=I−Π_F commuting with the ideal Hamiltonians, extend the quadratic leakage and retention estimates to normalized initial states in the selected direct sum under bounded symmetric static perturbations P. Leakage from the selected direct sum is distinct from transfer between selected cells.
 2. [ ] **Stability throughout preparation.** Construct the actual perturbed full-space evolution for a piecewise-constant bounded self-adjoint ideal Hamiltonian K(s) that preserves S (in particular the three simultaneous pulse intervals). Prove matching and continuity at switches, conservation of total weight and the leakage estimate over the entire protocol, not just subsequent storage. The existing real/imaginary block-exponential construction is a possible starting point; a full complex-Hilbert-space interface is not assumed.
 3. [ ] **Identify the effective leakage strength.** Replace the full norm ‖P‖ by ε = ‖QPΠ‖, the norm of the part coupling selected planes to their complement. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
 4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
@@ -20,12 +19,7 @@ The verified single-cell storage theorem in [§4.117](natural-plateau-architectu
 
 ### Planned proof architecture
 
-This is the technical working plan for the five open steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
-
-#### Step 1 — Projection and constant-Hamiltonian stability
-
-- Reuse the verified projection and complement algebra, exact range, nearest-subspace identity and norm budgets in [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
-- For normalized initial data fixed by Π_F in both components, construct the ideal and perturbed trajectories using `naturalBoundedEvolution`. Prove that the ideal trajectory stays in the range (for example by commuting the projection with the generator exponential, or by uniqueness of the projected solution). Apply `naturalTrajectory_error_quadratic_le` and the nearest-plane inequality to obtain the finite-family constant-K leakage bound ‖P‖²t² and retained weight at least 1−‖P‖²t². This should hold for arbitrary normalized states in the selected direct sum, not only weighted dark preparations.
+This is the technical working plan for the four remaining steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
 
 #### Step 2 — Constructed piecewise dynamics
 
@@ -77,7 +71,7 @@ Reuse the style of `naturalQuadratic_comparison` (regularization and the convex-
 
 #### Step 5 — Exact saturation by equal-energy replicas
 
-Obtain two distinct certified remote cells c,c′ with complete candidate neighborhoods disjoint, using `exact_recurrent_natural_plateau_pairs`. Let a and a′ be their normalized A modes (divide the translated compact modes by √8), with common energy E=C+3/16. Select only c in F, so Πa=a, Qa′=a′ and Πa′=0. Prove these identities from Step 1 and the known orthogonality.
+Obtain two distinct certified remote cells c,c′ with complete candidate neighborhoods disjoint, using `exact_recurrent_natural_plateau_pairs`. Let a and a′ be their normalized A modes (divide the translated compact modes by √8), with common energy E=C+3/16. Select only c in F, so Πa=a, Qa′=a′ and Πa′=0. Use the verified projection results in §4.119 and the known orthogonality.
 
 For ε>0 define the real continuous linear map
 
@@ -100,7 +94,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | Planned module (prefix `AmmannBeenkerNatural`) | Responsibility and dependencies |
 | --- | --- |
 | `FamilyProjection` | Verified bounded projection, complement, range and ideal-Hamiltonian commutation; reuse this module. |
-| `FamilyStability` | Constant-Hamiltonian finite-family quadratic estimate; use FamilyProjection and the existing bounded evolution. |
+| `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
 | `PiecewiseEvolution` | Finite schedules, actual solutions, uniqueness, switch continuity, norm conservation and cumulative quadratic stability. |
 | `LeakageCoupling` | Abstract block cancellation and effective-norm differential inequality; apply to the finite-family projection and piecewise dynamics. |
 | `SharpLeakage` | General regularized scalar comparison and sharp controlled leakage/retention theorem. |
