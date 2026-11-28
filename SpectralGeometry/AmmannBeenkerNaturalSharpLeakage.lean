@@ -252,8 +252,8 @@ theorem naturalRegularizedAngle_tendsto_zero (x : ℝ) :
     hnum.div hden (by norm_num)
   have h : ContinuousAt (fun δ : ℝ => naturalRegularizedAngle δ x) 0 := by
     unfold naturalRegularizedAngle
-    exact (Real.continuous_arcsin.comp_continuousAt
-      (Real.continuous_sqrt.comp_continuousAt hdiv))
+    exact Real.continuous_arcsin.continuousAt.comp'
+      (Real.continuous_sqrt.continuousAt.comp' hdiv)
   have ht := h.tendsto.mono_left
     (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ))
   simpa [naturalRegularizedAngle] using ht
