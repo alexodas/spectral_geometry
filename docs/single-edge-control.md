@@ -1408,8 +1408,6 @@ independent Comparator passed.
 
 <a id="498-palomar-candidate-signed-bright-splitting"></a>
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 4.98. Palomar registration: signed bright splitting
 
 [↑ Back to table of contents](../README.md#table-of-contents)

@@ -84,8 +84,6 @@ The third registered package includes the local-edge certificates from this modu
 
 <a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 4.100. Exact invariant-plane control and Pauli generator algebra
 
 [↑ Back to table of contents](../README.md#table-of-contents)

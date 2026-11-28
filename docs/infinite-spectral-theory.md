@@ -77,8 +77,6 @@
 
 ## 4. Infinite-dimensional geometric operators and spectral theory
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 4.1. Square-summable states and the natural operator domain
 
 [↑ Back to table of contents](../README.md#table-of-contents)

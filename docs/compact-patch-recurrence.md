@@ -1,5 +1,3 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 4.113. Exact finite-pattern recurrence and separation
 
 [↑ Back to table of contents](../README.md#table-of-contents)
