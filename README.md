@@ -375,7 +375,7 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 ![Bounded plateau potential, two compact modes and full real spectral isolation](docs/figures/plateau-isolated-double-eigenvalue.svg)
 
-**Figure.** The actual central graph and its two alternating compact-mode patterns are shown on the left (exterior neighbors omitted). The radial onsite baseline becomes constant at C; the first-ring crossing correction is shown separately. The two modes share E*, with a certified radius 1/122 free of other real spectral energies. The uniform reference bulk spectrum lies in [C, C + 1]. The energy panel is schematic and does not assert that the rest of the spectrum is empty.
+**Figure.** Exact central ring geometry, capped quadratic onsite baseline and discrete first-ring correction. The central modes share E*, with a certified radius 1/122 free of other real spectral energies. The main energy axis shows the reference bulk enclosure; the protected window is magnified separately. The enclosure does not assert a filled spectrum.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -403,7 +403,7 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 
 ![Schematic of arbitrarily many separated copies of two compact localized waves, with exact Laplacian eigenvalues and orthogonal supports](docs/figures/recurrent-compact-mode-pairs.svg)
 
-*Figure — Schematic spatial replication on one infinite graph. The exact central ring geometry and alternating signs are shown; the separated locations and dashed neighborhood boundaries are illustrative, not computed coordinates. Every copy retains the same two Laplacian eigenvalues. No degeneracy or spectral isolation is claimed.*
+*Figure — Arbitrarily many certified disjoint recurring cells on one infinite graph. The exact ring geometry and signs are retained; positions are schematic. The two shared energies are those of the graph Laplacian alone, not of the plateau Hamiltonian. All 2N modes are mutually orthogonal; no degeneracy, isolation or control is claimed here.*
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -435,7 +435,7 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 
 ![Local completeness in one recurrent cell and infinite multiplicity of the same two energies across remote cells](docs/figures/natural-plateau-local-completeness.svg)
 
-*Figure — The ring geometry and alternating signs follow the verified compact patterns; the remote placements and energy diagram are schematic. A single cell has exactly two supported eigenvector directions, but other orthogonal copies share both energies. The 1/16 internal splitting is not a positive collective gap. See [the eighth result's selected statements](docs/natural-plateau-palomar.md).*
+*Figure — The unchanged canonical plateau has one central defect, with the isolated double energy E*, and no additional permanent remote wells. Every certified remote cell has exactly two supported eigenvector directions at E_A = C + 3/16 and E_B = C + 1/4. Both energies have infinite global multiplicity. The 1/16 internal splitting is not a collective gap. Positions are schematic; the bulk interval is an enclosure. See [the eighth result's selected statements](docs/natural-plateau-palomar.md).*
 
 **Palomar registration.** The eighth result, **Exact Local Completeness and Infinite Global Multiplicity of Compact Eigenstates on an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
@@ -467,7 +467,7 @@ All 150 substantive Lean modules and all 27 selected propositions have passed Le
 
 ![Simultaneous preparation in arbitrarily many disjoint cells with independent three-interval controls and explicit local endpoint phases](docs/figures/natural-finite-preparation.svg)
 
-*Figure — Each certified remote cell begins in its local normalized dark state. The same three unit-duration intervals are shared, with independently chosen signed strengths in every cell. The first-ring onsite offset compensates the natural 1/16 splitting. Blue and orange denote the two compact ring patterns, not the evolving amplitudes. The endpoint phase is retained separately for each cell. The full state is a weighted direct sum, with zero leakage from the selected planes throughout; the cell placements are schematic and the exterior graph is omitted. See [the ninth result's selected statements](docs/natural-finite-preparation-palomar.md).*
+*Figure — The rest potential and energy reference are unchanged from theorem 8; driven energies need not equal rest energies. Independently selected onsite and edge-control strengths act on disjoint remote cells during three common unit-time intervals. Each local target has its own retained phase. The central crossing is unchanged, and the normalized weighted direct-sum trajectory has exactly zero leakage throughout. This is not a tensor product. Placements are schematic. See [the ninth result's selected statements](docs/natural-finite-preparation-palomar.md).*
 
 **Palomar registration.** The ninth result, **Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
