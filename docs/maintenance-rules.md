@@ -1,20 +1,26 @@
-## 7. Research methodology and maintenance rules
+<a id="7-research-methodology-and-maintenance-rules"></a>
+
+## 9. Research methodology and maintenance rules
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
 The repository distinguishes established mathematics, open research, independent verification and registry review. The scientific chapters are cumulative; the roadmap is prospective. These rules apply to the README and all linked documentation.
 
-### Scientific record and navigation
+<a id="scientific-record-and-navigation"></a>
+
+### 9.1. Scientific record and navigation
 
 <a id="maintaining-sections"></a>
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Maintain the scientific record.** Append new verified results to the appropriate chapter of §4. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §5 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
+**Maintain the scientific record.** Append new verified results to the appropriate chapter of §6. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §7 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
 **Mandatory pre-merge documentation review.** Before proposing the merge of any pull request, reread the entire README and every documentation chapter linked from its Table of Contents, not only the files changed by the pull request. Check all statements against the latest verified results, current research priorities and remaining open questions. Correct obsolete or contradictory statements before proposing the merge, while preserving historical results and verbatim registered descriptions in their explicitly identified historical scope.
 
-### Roadmap policy: remaining work only
+<a id="roadmap-policy-remaining-work-only"></a>
+
+### 9.2. Roadmap policy: remaining work only
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -26,7 +32,9 @@ The repository distinguishes established mathematics, open research, independent
 
 Apply this policy to every research roadmap, regardless of the research track, topic or current priority. The roadmap should show what remains to be proved, why it matters, its dependencies and current priority.
 
-### Verification and Palomar packaging
+<a id="verification-and-palomar-packaging"></a>
+
+### 9.3. Verification and Palomar packaging
 
 <a id="palomar-packaging-rules"></a>
 
@@ -38,7 +46,9 @@ Never mark a result as verified before its required checks have succeeded. Disti
 
 Preserve a separate Comparator inside each `palomar/<candidate>/` directory, preserve predecessor packages, and never place a redundant Comparator at the repository root. Preserve registered executive-summary descriptions verbatim where the packaging audit compares them with historical metadata. Explicitly mark their historical scope and document later results separately. Do not edit archived metadata merely to make a changed historical summary pass. For a new candidate, keep its executive-summary description, active formalization description and candidate snapshot identical.
 
-### Plain English and scientific documentation
+<a id="plain-english-and-scientific-documentation"></a>
+
+### 9.4. Plain English and scientific documentation
 
 <a id="scientific-documentation-rules"></a>
 

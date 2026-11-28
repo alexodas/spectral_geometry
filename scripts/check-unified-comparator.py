@@ -195,14 +195,14 @@ protection_cfg = json.loads((protection / "comparator.json").read_text())
 if protection_cfg.get("theorem_names", []) != list(previous_sources)[:-4]:
     errors.append("Registered spectral-protection theorem selection must be preserved")
 readme = (root / "README.md").read_text(encoding="utf-8")
-previous_summary = readme.split("### Spectral protection during coordinated control\n\n", 1)[1].split("\n\nThe research direction was conceived", 1)[0]
+previous_summary = readme.split("### 1.4. Spectral protection during coordinated control\n\n", 1)[1].split("\n\nThe research direction was conceived", 1)[0]
 if previous_summary != json.loads((protection / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered spectral-protection description must be preserved")
 fifth = root / "palomar/protected-exact-preparation"
 fifth_cfg = json.loads((fifth / "comparator.json").read_text())
 if fifth_cfg.get("theorem_names", []) != list(previous_sources):
     errors.append("Registered fifth theorem selection must be preserved")
-fifth_summary = readme.split("### Exact protected state preparation with arbitrarily weak controls\n\n", 1)[1].split("\n\n#### Visual summary of the fifth theorem", 1)[0]
+fifth_summary = readme.split("### 1.5. Exact protected state preparation with arbitrarily weak controls\n\n", 1)[1].split("\n\n#### 1.5.1. Visual summary of the fifth theorem", 1)[0]
 if fifth_summary != json.loads((fifth / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered fifth description must be preserved")
 sixth = root / "palomar/plateau-isolated-double-eigenvalue"
@@ -212,7 +212,7 @@ for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "compa
 sixth_cfg = json.loads((sixth / "comparator.json").read_text())
 if sixth_cfg.get("theorem_names", []) != list(sixth_sources):
     errors.append("Registered sixth theorem selection must be preserved")
-sixth_summary = readme.split("### An isolated double eigenvalue without global confinement\n\n", 1)[1].split("\n\n#### Visual summary of the sixth theorem", 1)[0]
+sixth_summary = readme.split("### 1.6. An isolated double eigenvalue without global confinement\n\n", 1)[1].split("\n\n#### 1.6.1. Visual summary of the sixth theorem", 1)[0]
 if sixth_summary != json.loads((sixth / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered sixth description must be preserved")
 seventh = root / "palomar/recurrent-compact-mode-pairs"
@@ -222,7 +222,7 @@ for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "compa
 seventh_cfg = json.loads((seventh / "comparator.json").read_text())
 if seventh_cfg.get("theorem_names", []) != list(seventh_sources):
     errors.append("Registered seventh theorem selection must be preserved")
-seventh_summary = readme.split("### Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### Visual summary of the seventh theorem", 1)[0]
+seventh_summary = readme.split("### 1.7. Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### 1.7.1. Visual summary of the seventh theorem", 1)[0]
 if seventh_summary != json.loads((seventh / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered seventh description must be preserved")
 eighth = root / "palomar/natural-plateau-local-completeness"
@@ -237,8 +237,8 @@ eighth_page = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf
 summary = eighth_page.split("# Eighth Palomar candidate — local completeness and global multiplicity\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
 if summary != eighth_metadata["project"]["description"]:
     errors.append("Registered eighth document description must be preserved")
-summary_header = "### Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
-summary_end = "\n\n#### Visual summary of the eighth theorem"
+summary_header = "### 1.8. Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
+summary_end = "\n\n#### 1.8.1. Visual summary of the eighth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Eighth executive summary or figure heading missing")
 else:
@@ -249,8 +249,8 @@ candidate = (root / "docs/natural-finite-preparation-palomar.md").read_text(enco
 summary = candidate.split("# Ninth Palomar candidate — simultaneous finite-family preparation\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
 if summary != metadata.get("project", {}).get("description"):
     errors.append("Ninth candidate description and formalization description differ")
-summary_header = "### Exact simultaneous leakage-free preparation of localized states\n\n"
-summary_end = "\n\n#### Visual summary of the ninth theorem"
+summary_header = "### 1.9. Exact simultaneous leakage-free preparation of localized states\n\n"
+summary_end = "\n\n#### 1.9.1. Visual summary of the ninth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Ninth executive summary or figure heading missing")
 else:

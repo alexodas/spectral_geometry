@@ -3,16 +3,20 @@
 <details>
 <summary>Contents of this document</summary>
 
-- [3.1. Symmetry under controlled perturbations](#31-symmetry-under-controlled-perturbations)
-- [3.2. Positivity under controlled perturbations](#32-positivity-under-controlled-perturbations)
-- [3.3. Nonnegative energy from geometry](#33-nonnegative-energy-from-geometry)
-- [3.4. Strictly positive energies and eigenvalues](#34-strictly-positive-energies-and-eigenvalues)
+- [5.1. Symmetry under controlled perturbations](#31-symmetry-under-controlled-perturbations)
+- [5.2. Positivity under controlled perturbations](#32-positivity-under-controlled-perturbations)
+- [5.3. Nonnegative energy from geometry](#33-nonnegative-energy-from-geometry)
+- [5.4. Strictly positive energies and eigenvalues](#34-strictly-positive-energies-and-eigenvalues)
 
 </details>
 
-## 3. Finite-dimensional geometric operators
+<a id="3-finite-dimensional-geometric-operators"></a>
 
-### 3.1. Symmetry under controlled perturbations
+## 5. Finite-dimensional geometric operators
+
+<a id="31-symmetry-under-controlled-perturbations"></a>
+
+### 5.1. Symmetry under controlled perturbations
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -29,9 +33,11 @@ w(t,u)=w(u,t),\quad P_{tu}=P_{ut}
 
 The file also proves that setting `ε=0` recovers exactly the unperturbed geometric matrix. This is useful because real symmetric finite matrices have real eigenvalues, so changing a symmetric perturbation cannot destroy that structural feature.
 
-**Scope of this module:** the verified theorem concerns a *finite* matrix; symmetry alone does not imply positive eigenvalues or any infinite-dimensional spectral conclusions. Later §§4.20–4.30 establish conditional self-adjointness, compact resolvent, and isolation and local finiteness of genuine real eigenvalues for the abstract infinite matching-family operator. Conditional real-spectrum enumeration with exact geometric multiplicities is established later in §§4.36–4.37, qualitative divergence in §4.38, and a positive real spectral gap under explicit assumptions in §4.39. Quantitative index-wise comparison and sufficient full-spectrum inverse-square summability are proved under the additional hypotheses in §§4.44–4.48.
+**Scope of this module:** the verified theorem concerns a *finite* matrix; symmetry alone does not imply positive eigenvalues or any infinite-dimensional spectral conclusions. Later §§6.20–6.30 establish conditional self-adjointness, compact resolvent, and isolation and local finiteness of genuine real eigenvalues for the abstract infinite matching-family operator. Conditional real-spectrum enumeration with exact geometric multiplicities is established later in §§6.36–6.37, qualitative divergence in §6.38, and a positive real spectral gap under explicit assumptions in §6.39. Quantitative index-wise comparison and sufficient full-spectrum inverse-square summability are proved under the additional hypotheses in §§6.44–6.48.
 
-### 3.2. Positivity under controlled perturbations
+<a id="32-positivity-under-controlled-perturbations"></a>
+
+### 5.2. Positivity under controlled perturbations
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -56,9 +62,11 @@ Q_{H_\varepsilon}(\psi)=Q_{H_0}(\psi)+\varepsilon Q_P(\psi).
 
 The Lean file also proves that **strictly positive** base energy on every nonzero configuration stays strictly positive under the same assumptions. These results concern all tile-amplitude configurations, not a selection of eigenfunctions.
 
-**Scope of the second result:** this finite-dimensional theorem proves *stability* of positivity, assuming positivity of the original and perturbation energies. The following section derives a sufficient condition for the original energy from the geometric inputs themselves. The distinct infinite-operator results, including conditional self-adjointness, compact resolvent and locally finite real point spectrum, are proved later in §§4.20–4.30. Under additional hypotheses, the full interacting real spectrum is subsequently enumerated with exact geometric multiplicities (§4.37) and its ordered eigenvalues are proved to tend to `+∞` (§4.38). Quantitative growth comparison and sufficient inverse-square summability are proved under the additional hypotheses in §§4.46–4.48.
+**Scope of the second result:** this finite-dimensional theorem proves *stability* of positivity, assuming positivity of the original and perturbation energies. The following section derives a sufficient condition for the original energy from the geometric inputs themselves. The distinct infinite-operator results, including conditional self-adjointness, compact resolvent and locally finite real point spectrum, are proved later in §§6.20–6.30. Under additional hypotheses, the full interacting real spectrum is subsequently enumerated with exact geometric multiplicities (§6.37) and its ordered eigenvalues are proved to tend to `+∞` (§6.38). Quantitative growth comparison and sufficient inverse-square summability are proved under the additional hypotheses in §§6.46–6.48.
 
-### 3.3. Nonnegative energy from geometry
+<a id="33-nonnegative-energy-from-geometry"></a>
+
+### 5.3. Nonnegative energy from geometry
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -78,7 +86,9 @@ Combining this with the preceding perturbation theorem also gives nonnegative en
 
 **Scope:** this is a statement about finite quadratic forms. Nonnegative energy allows *zero* eigenvalues; it does not itself establish strictly positive eigenvalues, an infinite self-adjoint operator, compact resolvent, or the inverse-square spectral summability needed for the canonical product.
 
-### 3.4. Strictly positive energies and eigenvalues
+<a id="34-strictly-positive-energies-and-eigenvalues"></a>
+
+### 5.4. Strictly positive energies and eigenvalues
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -105,5 +115,5 @@ Q_{H_\varepsilon}(\psi)=
 
 Together with the **symmetry theorem** (when `P` is symmetric), this means every eigenvalue of the real symmetric *finite* perturbed matrix is strictly positive under these hypotheses.
 
-**Scope:** the result is finite-dimensional; the hypothesis `V(t)>0` for every tile is sufficient, not necessarily optimal. This finite-dimensional theorem does not itself construct the infinite operator or establish a uniform gap across growing patches. The later abstract infinite-operator construction appears in §4; sufficient inverse-square summability for the interacting spectrum is proved in §4.48 under explicit growth, ordering and positive-gap hypotheses.
+**Scope:** the result is finite-dimensional; the hypothesis `V(t)>0` for every tile is sufficient, not necessarily optimal. This finite-dimensional theorem does not itself construct the infinite operator or establish a uniform gap across growing patches. The later abstract infinite-operator construction appears in §6; sufficient inverse-square summability for the interacting spectrum is proved in §6.48 under explicit growth, ordering and positive-gap hypotheses.
 

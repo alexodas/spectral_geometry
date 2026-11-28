@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed control results, §§4.116 and 4.118](natural-plateau-architecture.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed control results, §§6.116 and 6.118](natural-plateau-architecture.md)
 
 # Ninth Palomar candidate — simultaneous finite-family preparation
 

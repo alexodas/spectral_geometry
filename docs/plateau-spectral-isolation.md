@@ -1,10 +1,12 @@
 [↑ Back to table of contents](../README.md#table-of-contents) · [L9 roadmap](multi-qubit-roadmap.md)
 
-### 4.112. Bounded plateau and full real spectral isolation
+<a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a>
+
+### 6.112. Bounded plateau and full real spectral isolation
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The sixth result concerns the same concrete infinite graph as §§4.68–4.111, but a distinct bounded rest Hamiltonian. All the earlier confined-model theorems and their hypotheses remain unchanged.
+The sixth result concerns the same concrete infinite graph as §§6.68–6.111, but a distinct bounded rest Hamiltonian. All the earlier confined-model theorems and their hypotheses remain unchanged.
 
 Set alpha = sqrt(2)/2, C₀ = 4 + 4 alpha, t* = 17/16 + 2 alpha and E* = 13/4 + 2 alpha. On the real Hilbert space of square-summable vertex states, write L for the positive interaction Laplacian (operator norm at most one). The plateau potential is min(1 + |p(v)|², C); the Hamiltonian adds the fixed t* onsite correction on the neighbors of the origin. For every C ≥ 1 it is bounded and self-adjoint, with natural domain equal to the entire Hilbert space. For C ≥ 5 it preserves both compact crossing eigenvectors.
 

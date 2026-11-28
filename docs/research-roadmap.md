@@ -1,35 +1,47 @@
 [↑ Back to table of contents](../README.md#table-of-contents) · [Historical roadmap](research-roadmap-history.md)
 
-## 6. Roadmap: proof status and next steps
+<a id="6-roadmap-proof-status-and-next-steps"></a>
+
+## 8. Research roadmap and current priorities
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active priority:** Track B / L9 (§6.10), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. Historical numbering is retained: §6.2 is complete and is no longer an active section.
+**Active priority:** Track B / L9 (§8.11), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former §6.2 is reserved as §8.3 in the new numbering and is not an active objective.
 
 **First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
 
-The remaining proof sequence is the sharp sinusoidal bound in the effective leakage coupling ε = ‖QPΠ‖, and exact saturation using equal-energy remote replicas. The projection and complement algebra, contraction, range characterization and ideal-Hamiltonian commutation and constant-Hamiltonian finite-family quadratic leakage and retention are Lean-verified ([§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)); recursive full-space piecewise segments, matching, local continuity, norm conservation, cumulative leakage and retention on all segments, and continuous global time gluing with open-interval equations are already Lean-verified; closed-interval and global uniqueness and cumulative global leakage and retention are also Lean-verified. The finite-protocol stability objective is complete; the escape block B=QPΠ, norm contraction and exact leakage flux are Lean-verified. The effective absolute differential inequality on every open protocol interval is also Lean-verified. Exact zero-coupling confinement and finite-family specialization are also Lean-verified. The regularized angular derivative and angular speed bound are Lean-verified; cumulative angular comparison, the sharp bound and saturation remain. The single-cell quadratic storage estimate is already Lean-verified; see [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97). Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) before the secondary L9 objectives. A standalone submission of the existing estimate is deferred; a stronger future selection is conditional on the proofs and review.
+The remaining proof sequence is the sharp sinusoidal bound in the effective leakage coupling ε = ‖QPΠ‖, and exact saturation using equal-energy remote replicas. The projection and complement algebra, contraction, range characterization and ideal-Hamiltonian commutation and constant-Hamiltonian finite-family quadratic leakage and retention are Lean-verified ([§6.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)); recursive full-space piecewise segments, matching, local continuity, norm conservation, cumulative leakage and retention on all segments, and continuous global time gluing with open-interval equations are already Lean-verified; closed-interval and global uniqueness and cumulative global leakage and retention are also Lean-verified. The finite-protocol stability objective is complete; the escape block B=QPΠ, norm contraction and exact leakage flux are Lean-verified. The effective absolute differential inequality on every open protocol interval is also Lean-verified. Exact zero-coupling confinement and finite-family specialization are also Lean-verified. The regularized angular derivative and angular speed bound are Lean-verified; cumulative angular comparison, the sharp bound and saturation remain. The single-cell quadratic storage estimate is already Lean-verified; see [§6.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97). Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) before the secondary L9 objectives. A standalone submission of the existing estimate is deferred; a stronger future selection is conditional on the proofs and review.
 
 <details>
 <summary>Open research objectives by section</summary>
 
-- [6.1. P2 — Spectral foundations and the complex-resolvent interface](#61-p2--spectral-foundations-and-the-complex-resolvent-interface)
-- [6.3. P3 — Full spectral products and their exact zero divisors](#63-p3--full-spectral-products-and-their-exact-zero-divisors)
-- [6.4. P4 — A confined Ammann–Beenker model and a finite intervention](#64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention)
-- [6.5. Local geometric defects and relative spectral products](#65-local-geometric-defects-and-relative-spectral-products)
-- [6.6. Certified finite-patch approximation and zero response](#66-certified-finite-patch-approximation-and-zero-response)
-- [6.7. Exploratory objectives: zero statistics and structural constraints](#67-exploratory-objectives-zero-statistics-and-structural-constraints)
-- [6.8. Independent statement verification and research-interest assessment](#68-independent-statement-verification-and-research-interest-assessment)
-- [6.9. L8 — Deferred robustness and control refinements](#69-l8--deferred-robustness-and-control-refinements)
-- [6.10. L9 — Independently controllable spectrally protected localized qubits (open)](#610-l9--independently-controllable-spectrally-protected-localized-qubits-open)
+- [8.2. P2 — Spectral foundations and the complex-resolvent interface](#61-p2--spectral-foundations-and-the-complex-resolvent-interface)
+- [8.4. P3 — Full spectral products and their exact zero divisors](#63-p3--full-spectral-products-and-their-exact-zero-divisors)
+- [8.5. P4 — A confined Ammann–Beenker model and a finite intervention](#64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention)
+- [8.6. Local geometric defects and relative spectral products](#65-local-geometric-defects-and-relative-spectral-products)
+- [8.7. Certified finite-patch approximation and zero response](#66-certified-finite-patch-approximation-and-zero-response)
+- [8.8. Exploratory objectives: zero statistics and structural constraints](#67-exploratory-objectives-zero-statistics-and-structural-constraints)
+- [8.9. Independent statement verification and research-interest assessment](#68-independent-statement-verification-and-research-interest-assessment)
+- [8.10. L8 — Deferred robustness and control refinements](#69-l8--deferred-robustness-and-control-refinements)
+- [8.11. L9 — Independently controllable spectrally protected localized qubits (open)](#610-l9--independently-controllable-spectrally-protected-localized-qubits-open)
 
 </details>
 
-### 6.1. P2 — Spectral foundations and the complex-resolvent interface
+<a id="81-research-tracks-and-current-priority"></a>
+
+### 8.1. Research tracks and current priority
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The real spectral foundations are established in [§§4.1–4.39](infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
+See [research tracks and current priority](research-tracks.md) for the comparison of Track A and Track B and the immediate research question.
+
+<a id="61-p2--spectral-foundations-and-the-complex-resolvent-interface"></a>
+
+### 8.2. P2 — Spectral foundations and the complex-resolvent interface
+
+[↑ Back to table of contents](../README.md#table-of-contents)
+
+**Paused — Track A.** The real spectral foundations are established in [§§6.1–6.39](infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
 
 - [ ] Construct the required complexification and complex shifted inverse
   on the natural domain, and relate it to the verified real spectral data.
@@ -37,24 +49,28 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   needed to define $G_S(z)$. The real completeness theorem is not by
   itself this complex-resolvent interface.
 
-### 6.3. P3 — Full spectral products and their exact zero divisors
+<a id="63-p3--full-spectral-products-and-their-exact-zero-divisors"></a>
+
+### 8.4. P3 — Full spectral products and their exact zero divisors
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The full products and zero-counting results are documented in [§§4.49–4.67](infinite-spectral-theory.md). Only the following refinements remain.
+**Paused — Track A.** The full products and zero-counting results are documented in [§§6.49–6.67](infinite-spectral-theory.md). Only the following refinements remain.
 
 - [ ] Derive numerical cofactor and isolation-radius certificates for
   this interacting geometric product. The linear onsite constants cannot
   be transferred unchanged to it.
 - [ ] Extend counting to noncircular contours if an application needs
-  them. This does not block §6.4. Finite-patch error certificates remain
-  the separate task of §6.6.
+  them. This does not block §8.5. Finite-patch error certificates remain
+  the separate task of §8.7.
 
-### 6.4. P4 — A confined Ammann–Beenker model and a finite intervention
+<a id="64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention"></a>
+
+### 8.5. P4 — A confined Ammann–Beenker model and a finite intervention
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§4.68–4.79](ammann-beenker-geometry.md), [§§4.80–4.98](single-edge-control.md) and [§§4.99–4.111](coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §4.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
+**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§6.68–6.79](ammann-beenker-geometry.md), [§§6.80–6.98](single-edge-control.md) and [§§6.99–6.111](coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §6.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
 
 - [ ] Construct a general full complex Hilbert-space unitary propagator.
 - [ ] **L6 (deferred): define the single-edge controlled dynamics.** Extend the relevant setting to
@@ -79,18 +95,20 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   certificate for a specified geometric spectral level or cluster.
   Account for multiplicity; do not assume simple spectrum.
 - [ ] Combine these data with a quantitative spectral-tail bound to
-  certify a finite-product cutoff and exact disk zero count (§6.3).
-  The onsite constants of §4.67 do not automatically apply here.
+  certify a finite-product cutoff and exact disk zero count (§8.4).
+  The onsite constants of §6.67 do not automatically apply here.
 - [ ] Prove a uniform vertex-separation estimate if needed for sharper
   geometric estimates; it is not a prerequisite for the established
   summability and full-product application.
 - [ ] Formalize global rotational symmetry, polygonal tiling coverage and
   aperiodicity when these properties are part of a claimed application.
   The present spectral theorem is about the explicitly defined graph.
-- [ ] Compare the proved multiplicity-two classification of §4.78 with
-  the compact-state literature and obtain an expert assessment (§6.8).
+- [ ] Compare the proved multiplicity-two classification of §6.78 with
+  the compact-state literature and obtain an expert assessment (§8.9).
 
-### 6.5. Local geometric defects and relative spectral products
+<a id="65-local-geometric-defects-and-relative-spectral-products"></a>
+
+### 8.6. Local geometric defects and relative spectral products
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -102,7 +120,7 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   used for the two Hilbert spaces.
 - [ ] Verify self-adjointness, a strictly positive gap, compact resolvent
   and the summability assumptions for both operators.
-- [ ] Construct the complex Green matrix using the interface of §6.1.
+- [ ] Construct the complex Green matrix using the interface of §8.2.
   Prove the determinant identity and its normalization, with an explicit
   common domain and meromorphic continuation statement.
 - [ ] Track the difference of zero multiplicities through the relative
@@ -115,7 +133,9 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   change in the concrete model. State the resulting information about
   zero response with its actual parameter and energy range.
 
-### 6.6. Certified finite-patch approximation and zero response
+<a id="66-certified-finite-patch-approximation-and-zero-response"></a>
+
+### 8.7. Certified finite-patch approximation and zero response
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -130,15 +150,15 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   do not assume a universal exponential rate.
 - [ ] Propagate the matrix error to the relative determinant and the
   analytic products, controlling their normalizations. The absolute
-  scalar tail budget of §4.61 and the linear-growth rate of §4.66 are
+  scalar tail budget of §6.61 and the linear-growth rate of §6.66 are
   available for a fixed spectral sequence; deriving the required data
   from a finite-patch matrix remains to be justified. The worked numerical
-  onsite certificate of §4.67 does not supply such a matrix error.
+  onsite certificate of §6.67 does not supply such a matrix error.
 - [ ] Certify zero counts in contours and intervals for the finite-patch
   approximation, with multiplicities. The bounded common-domain operator
-  certificate of §4.56 is available only after a compatible error bound
+  certificate of §6.56 is available only after a compatible error bound
   has been proved; it does not identify a finite matrix with the infinite
-  operator. Sections 4.60–4.65 supply local location estimates with
+  operator. Sections 6.60–6.65 supply local location estimates with
   exponent $1/m$ and exact counts with multiplicities on disks under a
   strict scalar boundary error. A finite-patch application must still
   construct that error certificate and its boundary margins. Counts on
@@ -150,7 +170,9 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 - [ ] Produce a worked finite certificate for the concrete geometric
   application, separating proved error bounds from numerical evidence.
 
-### 6.7. Exploratory objectives: zero statistics and structural constraints
+<a id="67-exploratory-objectives-zero-statistics-and-structural-constraints"></a>
+
+### 8.8. Exploratory objectives: zero statistics and structural constraints
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -175,7 +197,9 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   in its factors or an affine coordinate. Investigate whether a proved
   structural mechanism then forces its zeros onto a line.
 
-### 6.8. Independent statement verification and research-interest assessment
+<a id="68-independent-statement-verification-and-research-interest-assessment"></a>
+
+### 8.9. Independent statement verification and research-interest assessment
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -185,37 +209,45 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
   literature and obtain independent expert assessment of interest
   and novelty independently of registry verification.
 - [ ] Continue the separate scalar cofactor and finite-patch
-  certificates required in §§6.3, 6.5 and 6.6.
+  certificates required in §§8.4, 8.6 and 8.7.
 
 <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>
 
 <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-open"></a>
 
-### 6.9. L8 — Deferred robustness and control refinements
+<a id="69-l8--deferred-robustness-and-control-refinements"></a>
+
+### 8.10. L8 — Deferred robustness and control refinements
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§4.106–4.111](coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
+**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§6.106–6.111](coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
 - [ ] Investigate further sharp bounds and imperfect control dynamics.
 
-### 6.10. L9 — Independently controllable spectrally protected localized qubits (open)
+<a id="610-l9--independently-controllable-spectrally-protected-localized-qubits-open"></a>
+
+### 8.11. L9 — Independently controllable spectrally protected localized qubits (open)
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§4.114–4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
+**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§6.114–6.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
 - [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): extend stability to piecewise controls, isolate the coupling to the complement, prove the sharp sine-squared estimate and construct an exact saturating pair of recurrent modes.
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a future stronger leakage selection after the priority proofs; the already verified quadratic result remains in §4.117.
+- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a future stronger leakage selection after the priority proofs; the already verified quadratic result remains in §6.117.
 
-## Historical references
+<a id="historical-references"></a>
+
+### 8.12. Historical references
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>
 
-[Former §6.2 — Quantitative observation and control of low-energy levels (completed)](research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels). The scientific results remain in [§§4.40–4.59](infinite-spectral-theory.md).
+[Former §6.2 — Quantitative observation and control of low-energy levels (completed)](research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels). The scientific results remain in [§§6.40–6.59](infinite-spectral-theory.md).
 
-The [complete earlier roadmap](research-roadmap-history.md) retains the original checklists and all completed material. See [Chapter 7 — Research methodology and maintenance rules](maintenance-rules.md#7-research-methodology-and-maintenance-rules).
+The [complete earlier roadmap](research-roadmap-history.md) retains the original checklists and all completed material. See [Chapter 9 — Research methodology and maintenance rules](maintenance-rules.md#7-research-methodology-and-maintenance-rules).
