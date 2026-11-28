@@ -10,7 +10,7 @@ The repository distinguishes established mathematics, open research, independent
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Maintain the scientific record.** Append new verified results to the appropriate chapter of §4 and to [Verified milestones](verified-milestones.md). Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §5 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
+**Maintain the scientific record.** Append new verified results to the appropriate chapter of §4. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §5 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
 **Mandatory pre-merge documentation review.** Before proposing the merge of any pull request, reread the entire README and every documentation chapter linked from its Table of Contents, not only the files changed by the pull request. Check all statements against the latest verified results, current research priorities and remaining open questions. Correct obsolete or contradictory statements before proposing the merge, while preserving historical results and verbatim registered descriptions in their explicitly identified historical scope.
 
@@ -18,7 +18,7 @@ The repository distinguishes established mathematics, open research, independent
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-- **Completed and documented:** remove the objective and its completed checklist from the active roadmap; retain the result in the scientific chapter and Verified milestones. Do not duplicate the proof narrative in the roadmap.
+- **Completed and documented:** remove the objective and its completed checklist from the active roadmap; retain the result in the scientific chapter. Do not duplicate the proof narrative in the roadmap.
 - **Partly completed:** keep only unresolved obligations and a short link to the established result when its scope or dependency matters.
 - **Paused or deferred:** keep the unresolved goal and clearly label its priority; postponement is not cancellation.
 - **Superseded or ruled out:** remove obsolete tasks from active work, record the reason and link to the theorem or decision. Preserve the historical proposal, not a misleading open checkbox.

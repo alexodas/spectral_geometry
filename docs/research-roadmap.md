@@ -1,10 +1,10 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Verified milestones](verified-milestones.md) · [Historical roadmap](research-roadmap-history.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Historical roadmap](research-roadmap-history.md)
 
 ## 6. Roadmap: proof status and next steps
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active priority:** Track B / L9 (§6.10), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters and [verified milestones](verified-milestones.md). Historical numbering is retained: §6.2 is complete and is no longer an active section.
+**Active priority:** Track B / L9 (§6.10), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. Historical numbering is retained: §6.2 is complete and is no longer an active section.
 
 **First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
 
