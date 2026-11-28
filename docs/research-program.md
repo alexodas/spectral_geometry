@@ -24,7 +24,7 @@ The program studies these questions for an operator with a confining onsite
 potential, bounded local interactions and controlled perturbations. It then
 transports the spectral information to a normalized canonical product on a
 fixed complex line. The concrete application uses the centered octagonal
-cut-and-project vertex graph (§§4.68–4.79). The complementary localized-mode program establishes exact spectral splitting and coordinated control for the confined model (§§4.80–4.111), isolation for a bounded plateau model (§4.112), and arbitrary finite disjoint replication of compact Laplacian eigenstates on the same graph (§4.113). The broader multi-pair architecture remains open. The spectral proofs use its
+cut-and-project vertex graph (§§4.68–4.79). The complementary localized-mode program establishes exact spectral splitting and coordinated control for the confined model (§§4.80–4.111), isolation for a bounded plateau model (§4.112), and arbitrary finite disjoint replication of compact Laplacian eigenstates on the same graph (§4.113). The subsequent natural plateau results (§§4.114–4.118) establish exact local completeness, infinite multiplicity and the obstruction to individual spectral isolation, spatially selective ideal preparation for arbitrary finite disjoint families, and full bounded evolution with finite-time leakage bounds. Collective spectral gaps, arbitrarily weak remote controls and long-time robustness remain open; the verified architecture is a direct sum, not a tensor product. The spectral proofs use its
 verified vertex and edge geometry. Polygonal tiling coverage and aperiodicity
 remain open (§6.4).
 
