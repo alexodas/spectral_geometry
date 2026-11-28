@@ -26,6 +26,8 @@ states can be isolated and controlled on such graphs.**
     - [Visual summary of the seventh theorem](#visual-summary-of-the-seventh-theorem)
   - [Exact local completeness and infinite global multiplicity of compact eigenstates](#exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates)
     - [Visual summary of the eighth theorem](#visual-summary-of-the-eighth-theorem)
+  - [Exact simultaneous leakage-free preparation of localized states](#exact-simultaneous-leakage-free-preparation-of-localized-states)
+    - [Visual summary of the ninth theorem](#visual-summary-of-the-ninth-theorem)
 
   </details>
 
@@ -144,6 +146,7 @@ states can be isolated and controlled on such graphs.**
     - [4.117. Free storage and finite-time stability](docs/natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97)
     - [4.118. Arbitrary finite architecture and remaining questions](docs/natural-plateau-architecture.md#4118-arbitrary-finite-architecture-and-remaining-questions-l98)
     - [Eighth registered Palomar result — local completeness and global multiplicity](docs/natural-plateau-palomar.md)
+    - [Ninth Palomar candidate — simultaneous finite-family preparation](docs/natural-finite-preparation-palomar.md)
 
   </details>
 
@@ -189,7 +192,7 @@ states can be isolated and controlled on such graphs.**
 
 ## Executive summary
 
-We study how local changes affect waves in an infinite Ammann–Beenker network, a mathematical model with an octagonal structure. The first five registered results concern the original confined Hamiltonian. The sixth registered result concerns a distinct bounded plateau Hamiltonian on the same graph. The two models and their certified gaps (1/128 and 1/122, respectively) must not be conflated. The seventh registered result concerns the shared graph Laplacian itself: exact replication of the compact modes at arbitrarily many separated locations (L9.2). The eighth registered result establishes exact local completeness and infinite global multiplicity of the natural remote compact eigenstates on the unchanged canonical plateau (L9.3–L9.4), registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). Track B / L9 is the active research direction; Track A and its analytic goals are preserved but paused. The [verified results, §§4.114–4.118](docs/natural-plateau-architecture.md), establish exact local classification, infinite multiplicity, the obstruction to individual spectral isolation, spatially selective finite-family preparation, and full bounded evolution with quadratic finite-time leakage bounds on the unchanged plateau. The [L9 roadmap](docs/multi-qubit-roadmap.md) lists the remaining research objectives. Collective spectral gaps, arbitrarily weak remote controls and long-time robustness remain open. The engineered degenerate-pair architecture mentioned in the preserved seventh-result summary below remains a deferred alternative. Registered executive summaries are retained verbatim as historical descriptions of their original scope; subsequent results and current open questions are recorded separately in §§4.114–4.118.
+We study how local changes affect waves in an infinite Ammann–Beenker network, a mathematical model with an octagonal structure. The first five registered results concern the original confined Hamiltonian. The sixth registered result concerns a distinct bounded plateau Hamiltonian on the same graph. The two models and their certified gaps (1/128 and 1/122, respectively) must not be conflated. The seventh registered result concerns the shared graph Laplacian itself: exact replication of the compact modes at arbitrarily many separated locations (L9.2). The eighth registered result establishes exact local completeness and infinite global multiplicity of the natural remote compact eigenstates on the unchanged canonical plateau (L9.3–L9.4), registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). Track B / L9 is the active research direction; Track A and its analytic goals are preserved but paused. The [verified results, §§4.114–4.118](docs/natural-plateau-architecture.md), establish exact local classification, infinite multiplicity, the obstruction to individual spectral isolation, spatially selective finite-family preparation, and full bounded evolution with quadratic finite-time leakage bounds on the unchanged plateau. The [ninth candidate](docs/natural-finite-preparation-palomar.md) selects the verified spatial-control and simultaneous-preparation results of §§4.116 and 4.118 for independent comparison. The [L9 roadmap](docs/multi-qubit-roadmap.md) lists the remaining research objectives. Collective spectral gaps, arbitrarily weak remote controls and long-time robustness remain open. The engineered degenerate-pair architecture mentioned in the preserved seventh-result summary below remains a deferred alternative. Registered executive summaries are retained verbatim as historical descriptions of their original scope; subsequent results and current open questions are recorded separately in §§4.114–4.118.
 
 <a id="first-palomar-result--exactly-two-localized-crossing-states"></a>
 ### Exactly two localized crossing states
@@ -359,6 +362,28 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 
 **Palomar registration.** The eighth result, **Exact Local Completeness and Infinite Global Multiplicity of Compact Eigenstates on an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
+### Exact simultaneous leakage-free preparation of localized states
+
+Can we prepare different wave patterns at many separated locations of one infinite network at the same time, without any wave escaping its own local two-state space? For the particular Ammann–Beenker graph studied here, the answer is yes.
+
+We use the same bounded Hamiltonian as in the sixth and eighth registered results, with constant potential C = 4 + 2√2 outside its original central region. No new permanent remote wells are introduced. The eighth result proves that certified remote seventeen-site cells carry two compact waves, A and B, at energies C + 3/16 and C + 1/4, and that each energy occurs with infinite multiplicity. An individual cell cannot be isolated in energy from all its replicas.
+
+Nevertheless, ideal spatial controls can distinguish these cells exactly. In each selected cell, one signed control changes the onsite values on its eight first-ring vertices; another changes eight distinct matched edges between its two rings. Their operator norms are one and two before multiplication by their respective strengths. For any finite family whose complete candidate neighborhoods are disjoint, the sum of the local controls acts on each two-state space exactly as that cell's own controls plus the original Hamiltonian. Its orthogonal complement is preserved, and the original central crossing is unchanged. An undriven selected cell follows its known free evolution even while others are driven.
+
+To prepare a state, start in the normalized sum of A and B, called dark. The normalized difference is called bright. Choose any normalized complex pair of dark and bright amplitudes separately in each cell. The theorem constructs three simultaneous unit-duration pulse intervals. The first and third combine an onsite offset of 1/16 with a signed edge control; the middle uses onsite control alone. The offset compensates the natural energy difference. The strengths are chosen independently for each cell.
+
+Each local target is reached exactly up to its own explicitly determined phase of modulus one. Starting with a weighted sum of the normalized dark states, with real weights whose squares sum to one, the resulting full-network state is continuous, has unit squared norm and remains in the selected direct sum throughout, including switching times. Both real and imaginary components satisfy the full infinite-graph Schrödinger equations with one common Hamiltonian on each open pulse interval. No finite sample or approximate two-state dynamics is used.
+
+The number of selected cells can be arbitrarily large but finite. These are orthogonal subspaces of one single-particle Hilbert space, not a tensor product of independent qubits. The separate endpoint phases can affect relative phases between cells and are not discarded. The theorem does not establish arbitrarily weak controls, collective spectral gaps, noise robustness, optimal resources or experimental feasibility.
+
+The mathematical proofs are formalized in Lean 4 and Mathlib. Independent statement verification, registry review and assessment of scientific novelty are distinct from the substantive proof.
+
+#### Visual summary of the ninth theorem
+
+![Simultaneous preparation in arbitrarily many disjoint cells with independent three-interval controls and explicit local endpoint phases](docs/figures/natural-finite-preparation.svg)
+
+*Figure — Each certified remote cell begins in its local normalized dark state. The same three unit-duration intervals are shared, with independently chosen signed strengths in every cell. The first-ring onsite offset compensates the natural 1/16 splitting. Blue and orange denote the two compact ring patterns, not the evolving amplitudes. The endpoint phase is retained separately for each cell. The full state is a weighted direct sum, with zero leakage from the selected planes throughout; the cell placements are schematic and the exterior graph is omitted. See [the ninth candidate and selected statements](docs/natural-finite-preparation-palomar.md).*
+
 ## Detailed section index
 
 <details>
@@ -509,6 +534,8 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
     - <a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a>[4.116. Spatially selective controls and exact preparation (L9.5–L9.6)](docs/natural-plateau-architecture.md#4116-spatially-selective-controls-and-exact-preparation-l95l96)
     - <a id="4117-free-storage-and-finite-time-stability-l97"></a>[4.117. Free storage and finite-time stability (L9.7)](docs/natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97)
     - <a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>[4.118. Arbitrary finite architecture and remaining questions (L9.8)](docs/natural-plateau-architecture.md#4118-arbitrary-finite-architecture-and-remaining-questions-l98)
+    - [Eighth registered result — selected statements](docs/natural-plateau-palomar.md)
+    - [Ninth candidate — simultaneous finite-family preparation](docs/natural-finite-preparation-palomar.md)
 
 - [5. Building and verification](docs/building-and-verification.md#5-building-and-verification)
 
