@@ -12,7 +12,7 @@ The verified single-cell storage theorem in [§4.117](natural-plateau-architectu
 
 ### Remaining proof sequence, in dependency order (original step numbers)
 
-2. [ ] **Stability throughout preparation.** Reuse the verified recursive full-space switch states, continuous local segments, exact matching and conserved total weight. Reuse the verified cumulative leakage and retention estimates on every segment. Construct and certify global time gluing and uniqueness over the complete protocol (including the three simultaneous pulse intervals).
+2. [ ] **Stability throughout preparation.** Reuse the verified recursive full-space switch states, continuous local segments, exact matching and conserved total weight. Reuse the verified cumulative leakage and retention estimates on every segment. Reuse the verified continuous global trajectory and its open-interval equations; certify uniqueness and transfer the cumulative bounds to the global time variable over the complete protocol (including the three simultaneous pulse intervals).
 3. [ ] **Identify the effective leakage strength.** Replace the full norm ‖P‖ by ε = ‖QPΠ‖, the norm of the part coupling selected planes to their complement. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
 4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
 5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. For ε>0 construct the bounded symmetric rank-two operator P = ε(|a′⟩⟨a| + |a⟩⟨a′|), prove ‖P‖ = ‖QPΠ‖ = ε and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
@@ -23,7 +23,7 @@ This is the technical working plan for the four remaining steps above. It record
 
 #### Step 2 — Constructed piecewise dynamics
 
-- Reuse the verified `naturalPiecewiseEndpoint`, `naturalPiecewiseSegment`, matching, local continuity, full equations and weight conservation. Glue these local clocks using the cumulative switch times of a finite partition; prove continuity of the globally indexed trajectory and its equations on the open intervals. Differentiability at switches is not asserted.
+- Reuse the verified global `naturalPiecewiseTrajectory`, closed-segment agreement, time coverage and open-interval equations. Differentiability at switches is not asserted.
 - Establish uniqueness on each interval by applying the zero derivative of the squared weight to the difference of two solutions with the same initial data, then propagate uniqueness across the partition. Prefer interval-local lemmas accepting continuity on the closed interval and differentiability only on its interior; do not use a global differentiability hypothesis at a switch.
 - Transfer the verified segment-wise cumulative leakage and retention bounds to the globally indexed trajectory, including the final endpoint. No reset of the error budget at switches is needed.
 
@@ -94,7 +94,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | --- | --- |
 | `FamilyProjection` | Verified bounded projection, complement, range and ideal-Hamiltonian commutation; reuse this module. |
 | `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
-| `PiecewiseEvolution` | Remaining global time gluing and uniqueness; reuse verified recursive segments and cumulative quadratic stability. |
+| `PiecewiseEvolution` | Remaining interval and global uniqueness, global cumulative stability; reuse verified global trajectory and segment estimates. |
 | `LeakageCoupling` | Abstract block cancellation and effective-norm differential inequality; apply to the finite-family projection and piecewise dynamics. |
 | `SharpLeakage` | General regularized scalar comparison and sharp controlled leakage/retention theorem. |
 | `LeakageSaturation` | Concrete equal-energy pair, rank-two perturbation, exact norm and saturating full-space trajectory. |
