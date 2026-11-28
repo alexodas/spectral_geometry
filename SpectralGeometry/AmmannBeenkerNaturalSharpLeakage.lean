@@ -2,6 +2,7 @@ module
 
 public import SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 public section
 
@@ -326,6 +327,98 @@ theorem naturalPiecewiseTrajectory_angle_bound
       hr, hi, sub_self, sub_self, norm_zero]
     norm_num
   simpa [hzero] using h
+
+
+
+/-- Convert an angular bound to a squared sine bound on its monotone
+interval. No derivative of the angle is needed. -/
+theorem naturalLeakage_le_sin_sq (l a : ℝ)
+    (hl0 : 0 ≤ l) (hl1 : l ≤ 1)
+    (ha : Real.arcsin (Real.sqrt l) ≤ a) (hπ : a ≤ Real.pi / 2) :
+    l ≤ Real.sin a ^ 2 := by
+  have hs0 := Real.sqrt_nonneg l
+  have hs1 : Real.sqrt l ≤ 1 := by
+    simpa using (Real.sqrt_le_sqrt hl1)
+  have hsin := Real.sin_le_sin_of_le_of_le_pi_div_two
+    (Real.neg_pi_div_two_le_arcsin (Real.sqrt l)) hπ ha
+  rw [Real.sin_arcsin (by linarith : -1 ≤ Real.sqrt l) hs1] at hsin
+  have hsn : 0 ≤ Real.sin a := hs0.trans hsin
+  calc
+    l = Real.sqrt l ^ 2 := (Real.sq_sqrt hl0).symm
+    _ ≤ Real.sin a ^ 2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hsin) (add_nonneg hs0 hsn)]
+
+/-- For nonnegative elapsed angle, the same comparison gives the
+all-time minimum of the trivial and effective quadratic envelopes. -/
+theorem naturalLeakage_le_min_one_sq (l a : ℝ)
+    (hl0 : 0 ≤ l) (hl1 : l ≤ 1) (ha0 : 0 ≤ a)
+    (ha : Real.arcsin (Real.sqrt l) ≤ a) :
+    l ≤ min 1 (a ^ 2) := by
+  apply le_min hl1
+  by_cases hπ : a ≤ Real.pi / 2
+  · have hs := naturalLeakage_le_sin_sq l a hl0 hl1 ha hπ
+    have hsn : 0 ≤ Real.sin a :=
+      Real.sin_nonneg_of_nonneg_of_le_pi ha0 (by linarith [Real.pi_pos])
+    have hsa := Real.sin_le ha0
+    have hsq : Real.sin a ^ 2 ≤ a ^ 2 := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hsa) (add_nonneg ha0 hsn)]
+    exact hs.trans hsq
+  · have ha1 : 1 ≤ a := by linarith [Real.pi_gt_three]
+    nlinarith [mul_nonneg (sub_nonneg.mpr ha1) (add_nonneg ha0 zero_le_one)]
+
+/-- Sharp finite-protocol leakage and retention, expressed using only
+the escape-block norm. The sine-squared bound is restricted to the
+first monotone quarter-period; the quadratic/trivial envelope is global. -/
+theorem naturalPiecewiseTrajectory_sharp_leakage_and_retention
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let z := naturalPiecewiseTrajectory K P d x m t
+    let L := naturalProjectionLeakageWeight proj z
+    let R := naturalProjectionRetainedWeight proj z
+    let ε := ‖naturalLeakageCoupling proj P‖
+    (ε * t ≤ Real.pi / 2 →
+      L ≤ Real.sin (ε * t) ^ 2 ∧ Real.cos (ε * t) ^ 2 ≤ R) ∧
+      L ≤ min 1 (ε ^ 2 * t ^ 2) ∧
+      min 1 (ε ^ 2 * t ^ 2) ≤ ‖P‖ ^ 2 * t ^ 2 := by
+  let z := naturalPiecewiseTrajectory K P d x m t
+  let L := naturalProjectionLeakageWeight proj z
+  let R := naturalProjectionRetainedWeight proj z
+  let ε := ‖naturalLeakageCoupling proj P‖
+  have hz : ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = 1 :=
+    (naturalPiecewiseTrajectory_weight K P d x hd hK hP m t ht).trans hn
+  have hb : L + R = 1 := (naturalProjectionWeight_budget proj hs hproj z).trans hz
+  obtain ⟨hl0, hl1⟩ := naturalProjectionLeakageWeight_bounds proj hs hproj z hz
+  have ha : Real.arcsin (Real.sqrt L) ≤ ε * t :=
+    naturalPiecewiseTrajectory_angle_bound proj K P d x hs hproj hK hP hc
+      hr hi hn hd m t ht
+  have hε0 : 0 ≤ ε := norm_nonneg _
+  have hεP : ε ≤ ‖P‖ := naturalLeakageCoupling_norm_le proj P hs hproj
+  have ha0 : 0 ≤ ε * t := mul_nonneg hε0 ht.1
+  change (ε * t ≤ Real.pi / 2 →
+    L ≤ Real.sin (ε * t) ^ 2 ∧ Real.cos (ε * t) ^ 2 ≤ R) ∧
+    L ≤ min 1 (ε ^ 2 * t ^ 2) ∧
+    min 1 (ε ^ 2 * t ^ 2) ≤ ‖P‖ ^ 2 * t ^ 2
+  refine ⟨?_, ?_, ?_⟩
+  · intro hπ
+    have hsin : L ≤ Real.sin (ε * t) ^ 2 :=
+      naturalLeakage_le_sin_sq L (ε * t) hl0 hl1 ha hπ
+    exact ⟨hsin, by linarith [Real.sin_sq_add_cos_sq (ε * t)]⟩
+  · simpa only [mul_pow] using naturalLeakage_le_min_one_sq L (ε * t) hl0 hl1 ha0 ha
+  · apply (min_le_right _ _).trans
+    apply mul_le_mul_of_nonneg_right _ (sq_nonneg t)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hεP)
+      (add_nonneg hε0 (norm_nonneg P))]
 
 
 end
