@@ -2,17 +2,17 @@
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§4.112](plateau-spectral-isolation.md), [§4.113](compact-patch-recurrence.md) and [§§4.114–4.118](natural-plateau-architecture.md) and [verified milestones](verified-milestones.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§4.112](plateau-spectral-isolation.md), [§4.113](compact-patch-recurrence.md) and [§§4.114–4.119](natural-plateau-architecture.md) and [verified milestones](verified-milestones.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
 
 ## Priority research question — optimal gap-free leakage
 
 **How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?**
 
-The verified single-cell storage theorem in [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are proposed proof obligations, not Lean-verified conclusions.
+The verified single-cell storage theorem in [§4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, symmetry, idempotence and cross-cell annihilation are established in [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
 
 ### Proof sequence, in dependency order
 
-1. [ ] **Finite-family stability.** For any finite certified family F with pairwise disjoint complete candidate neighborhoods, construct the orthogonal projection Π onto the direct sum S of its normalized dark/bright planes; set Q = I − Π. Prove the projection identities, norm/weight accounting and invariance under the canonical plateau and ideal family controls. Extend the existing quadratic leakage and retention estimates to normalized initial states in S under bounded symmetric static perturbations P. Leakage from S is distinct from transfer between selected cells.
+1. [ ] **Finite-family stability.** Starting from the verified bounded symmetric idempotent projection Π_F, construct Q = I − Π_F and prove the remaining complement identities, explicit range characterization, norm/weight accounting and commutation with the canonical plateau and ideal family controls. Extend the quadratic leakage and retention estimates to normalized initial states in the selected direct sum under bounded symmetric static perturbations P. Leakage from the selected direct sum is distinct from transfer between selected cells.
 2. [ ] **Stability throughout preparation.** Construct the actual perturbed full-space evolution for a piecewise-constant bounded self-adjoint ideal Hamiltonian K(s) that preserves S (in particular the three simultaneous pulse intervals). Prove matching and continuity at switches, conservation of total weight and the leakage estimate over the entire protocol, not just subsequent storage. The existing real/imaginary block-exponential construction is a possible starting point; a full complex-Hilbert-space interface is not assumed.
 3. [ ] **Identify the effective leakage strength.** Replace the full norm ‖P‖ by ε = ‖QPΠ‖, the norm of the part coupling selected planes to their complement. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
 4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
@@ -24,12 +24,7 @@ This is the technical working plan for the five open steps above. It records the
 
 #### Step 1 — Projection and constant-Hamiltonian stability
 
-- Construct a continuous real linear map for the single-cell projection using the two normalized dark/bright vectors D_v and B_v:
-  
-      Π_v x = ⟨D_v,x⟩D_v + ⟨B_v,x⟩B_v.
-  
-  Reuse `naturalRemotePart`, `naturalRemoteDarkBright_orthonormal` and `naturalRemotePart_idempotent`. Make the linearity and boundedness explicit so that operator composition and operator norms are available.
-- For a certified finite set F, define Π_F = ∑_{v∈F} Π_v and Q_F = I−Π_F. Reuse `naturalTwoState_cross_inner` and the recurrence/disjointness hypotheses to prove Π_vΠ_w=0 for distinct cells. Establish Π_F²=Π_F, symmetry, Q_F²=Q_F, Π_F Q_F=Q_F Π_F=0, Π_F+Q_F=I, orthogonality and the squared-norm budget. Both operator norms are at most one, including the empty-family case. Characterize the range of Π_F exactly as the span of the selected dark/bright planes, not as the space of all states supported on their cells.
+- Reuse the bounded family projection and verified algebra in [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). Set Q_F = I−Π_F; prove Q_F²=Q_F, Π_F Q_F=Q_F Π_F=0, Π_F+Q_F=I, orthogonality and the squared-norm budget. Both operator norms are at most one, including the empty-family case. Characterize the range of Π_F exactly as the span of the selected dark/bright planes, not as the space of all states supported on their cells.
 - Prove commutation with the actual canonical plateau and every ideal family Hamiltonian using `naturalFamilyHamiltonian_pair_action`, `naturalFamilyHamiltonian_remote_complement` and symmetry. Verify commutation on the full space, not just on the selected basis. An abstract symmetric bounded K commuting with Π_F can then be used in the general dynamical lemmas.
 - For normalized initial data fixed by Π_F in both components, construct the ideal and perturbed trajectories using `naturalBoundedEvolution`. Prove that the ideal trajectory stays in the range (for example by commuting the projection with the generator exponential, or by uniqueness of the projected solution). Apply `naturalTrajectory_error_quadratic_le` and the nearest-plane inequality to obtain the finite-family constant-K leakage bound ‖P‖²t² and retained weight at least 1−‖P‖²t². This should hold for arbitrary normalized states in the selected direct sum, not only weighted dark preparations.
 
@@ -105,7 +100,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 
 | Planned module (prefix `AmmannBeenkerNatural`) | Responsibility and dependencies |
 | --- | --- |
-| `FamilyProjection` | Bounded projections, finite orthogonal sums, range, commutation; reuse the existing leakage and control-selectivity results. |
+| `FamilyProjection` | Remaining complement, norm/weight, range and commutation results; reuse the verified projection algebra and control-selectivity results. |
 | `FamilyStability` | Constant-Hamiltonian finite-family quadratic estimate; use FamilyProjection and the existing bounded evolution. |
 | `PiecewiseEvolution` | Finite schedules, actual solutions, uniqueness, switch continuity, norm conservation and cumulative quadratic stability. |
 | `LeakageCoupling` | Abstract block cancellation and effective-norm differential inequality; apply to the finite-family projection and piecewise dynamics. |
