@@ -111,6 +111,177 @@ theorem naturalFamilyProjection_idempotent (S : Finset Vertex)
       intro v hv
       exact naturalFamilyProjection_cell S hrec hd v hv x
     _ = naturalFamilyProjection S x := (naturalFamilyProjection_apply S x).symm
- 
+
+/-! The following complement identities require only symmetry and
+idempotence, so they are also available for the later leakage comparison. -/
+
+@[expose] def naturalProjectionComplement
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ContinuousLinearMap.id ℝ (TileHilbert Vertex) - Π
+
+theorem naturalProjectionComplement_apply
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
+    naturalProjectionComplement Π x = x - Π x := by
+  rfl
+
+theorem naturalProjectionComplement_left_zero
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
+    Π (naturalProjectionComplement Π x) = 0 := by
+  rw [naturalProjectionComplement_apply, map_sub, hΠ, sub_self]
+
+theorem naturalProjectionComplement_right_zero
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
+    naturalProjectionComplement Π (Π x) = 0 := by
+  rw [naturalProjectionComplement_apply, hΠ, sub_self]
+
+theorem naturalProjectionComplement_idempotent
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
+    naturalProjectionComplement Π (naturalProjectionComplement Π x) =
+      naturalProjectionComplement Π x := by
+  rw [naturalProjectionComplement_apply Π (naturalProjectionComplement Π x),
+    naturalProjectionComplement_left_zero Π hΠ, sub_zero]
+
+theorem naturalProjectionComplement_symmetric
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (x y : TileHilbert Vertex) :
+    inner ℝ (naturalProjectionComplement Π x) y =
+      inner ℝ x (naturalProjectionComplement Π y) := by
+  simp only [naturalProjectionComplement_apply, inner_sub_left, inner_sub_right, hs]
+
+theorem naturalProjectionComplement_sum
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (x : TileHilbert Vertex) :
+    Π x + naturalProjectionComplement Π x = x := by
+  rw [naturalProjectionComplement_apply]
+  abel
+
+theorem naturalProjectionComplement_orthogonal
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (hΠ : ∀ x, Π (Π x) = Π x) (x y : TileHilbert Vertex) :
+    inner ℝ (Π x) (naturalProjectionComplement Π y) = 0 := by
+  rw [hs, naturalProjectionComplement_left_zero Π hΠ, inner_zero_right]
+
+theorem naturalProjectionComplement_budget
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (hΠ : ∀ x, Π (Π x) = Π x) (x : TileHilbert Vertex) :
+    ‖x‖ ^ 2 = ‖Π x‖ ^ 2 + ‖naturalProjectionComplement Π x‖ ^ 2 := by
+  have ho := naturalProjectionComplement_orthogonal Π hs hΠ x x
+  have ho' : inner ℝ (naturalProjectionComplement Π x) (Π x) = 0 := by
+    rw [real_inner_comm, ho]
+  calc
+    ‖x‖ ^ 2 = ‖Π x + naturalProjectionComplement Π x‖ ^ 2 := by
+      rw [naturalProjectionComplement_sum]
+    _ = _ := by
+      simp only [← real_inner_self_eq_norm_sq, inner_add_left, inner_add_right, ho, ho']
+      ring
+
+/-- Both projections are contractions, also when one is the zero map. -/
+theorem naturalProjectionComplement_norms_le
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (hΠ : ∀ x, Π (Π x) = Π x) :
+    ‖Π‖ ≤ 1 ∧ ‖naturalProjectionComplement Π‖ ≤ 1 := by
+  have hnorm (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+      (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
+    by_contra! hbad
+    have hp := mul_pos (sub_pos.mpr hbad)
+      (add_pos_of_pos_of_nonneg (lt_of_le_of_lt hb hbad) hb)
+    nlinarith only [hp, h]
+  constructor
+  · apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro x
+    rw [one_mul]
+    apply hnorm _ _ (norm_nonneg _) (norm_nonneg _)
+    linarith [naturalProjectionComplement_budget Π hs hΠ x,
+      sq_nonneg ‖naturalProjectionComplement Π x‖]
+  · apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro x
+    rw [one_mul]
+    apply hnorm _ _ (norm_nonneg _) (norm_nonneg _)
+    linarith [naturalProjectionComplement_budget Π hs hΠ x, sq_nonneg ‖Π x‖]
+
+theorem naturalProjectionComplement_nearest_sq
+    (Π : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hs : ∀ x y, inner ℝ (Π x) y = inner ℝ x (Π y))
+    (hΠ : ∀ x, Π (Π x) = Π x) (x y : TileHilbert Vertex) (hy : Π y = y) :
+    ‖x - y‖ ^ 2 = ‖Π x - y‖ ^ 2 + ‖naturalProjectionComplement Π x‖ ^ 2 := by
+  have h := naturalProjectionComplement_budget Π hs hΠ (x - y)
+  have hq : naturalProjectionComplement Π y = 0 := by
+    rw [naturalProjectionComplement_apply, hy, sub_self]
+  simpa only [map_sub, hy, hq, sub_zero] using h
+
+@[expose] def naturalFamilyComplement (S : Finset Vertex) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  naturalProjectionComplement (naturalFamilyProjection S)
+
+theorem naturalFamilyProjection_fixes_cell (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (v : Vertex) (hv : v ∈ S) (a b : ℝ) :
+    naturalFamilyProjection S (a • naturalRemoteDark v.val + b • naturalRemoteBright v.val) =
+      a • naturalRemoteDark v.val + b • naturalRemoteBright v.val := by
+  let y := a • naturalRemoteDark v.val + b • naturalRemoteBright v.val
+  change naturalFamilyProjection S y = y
+  have hy : naturalRemoteProjection v.val y = y := by
+    rw [naturalRemoteProjection_apply]
+    exact naturalRemotePart_fixes v.val (hrec v hv) a b
+  rw [naturalFamilyProjection_apply, Finset.sum_eq_single_of_mem v hv]
+  · exact hy
+  · intro w hw hwv
+    calc
+      naturalRemoteProjection w.val y =
+          naturalRemoteProjection w.val (naturalRemoteProjection v.val y) := by rw [hy]
+      _ = 0 := naturalRemoteProjection_cross_zero w v (hrec w hw) (hd w hw v hv hwv) y
+
+/-- Exact description of the selected direct sum by its finite
+dark/bright coefficients. In particular this is not the entire
+space of vectors supported on the selected cells. -/
+theorem naturalFamilyProjection_fixed_iff (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (x : TileHilbert Vertex) :
+    naturalFamilyProjection S x = x ↔
+      ∃ a b : Vertex → ℝ, x = ∑ v ∈ S,
+        (a v • naturalRemoteDark v.val + b v • naturalRemoteBright v.val) := by
+  constructor
+  · intro hx
+    refine ⟨fun v => inner ℝ (naturalRemoteDark v.val) x,
+      fun v => inner ℝ (naturalRemoteBright v.val) x, ?_⟩
+    calc
+      x = naturalFamilyProjection S x := hx.symm
+      _ = _ := by
+        simp only [naturalFamilyProjection_apply, naturalRemoteProjection_apply, naturalRemotePart]
+  · rintro ⟨a, b, hx⟩
+    rw [hx, map_sum]
+    apply Finset.sum_congr rfl
+    intro v hv
+    exact naturalFamilyProjection_fixes_cell S hrec hd v hv (a v) (b v)
+
+theorem naturalFamilyProjection_range_iff (S : Finset Vertex)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (x : TileHilbert Vertex) :
+    (∃ y, naturalFamilyProjection S y = x) ↔
+      ∃ a b : Vertex → ℝ, x = ∑ v ∈ S,
+        (a v • naturalRemoteDark v.val + b v • naturalRemoteBright v.val) := by
+  rw [← naturalFamilyProjection_fixed_iff S hrec hd x]
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact naturalFamilyProjection_idempotent S hrec hd y
+  · intro hx
+    exact ⟨x, hx⟩
+
 end
 end SpectralGeometry.AmmannBeenker
