@@ -385,25 +385,41 @@ theorem naturalFamilyProjection_commute_plateau (S : Finset Vertex)
     (x : TileHilbert Vertex) :
     naturalFamilyProjection S (canonicalPlateauHamiltonian x) =
       canonicalPlateauHamiltonian (naturalFamilyProjection S x) := by
-  have hzero : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
-      canonicalPlateauHamiltonian := by
-    have hmaps (A B : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) :
-        (0 : ℝ) • A + (0 : ℝ) • B = 0 := by
-      simp only [zero_smul, add_zero]
-    have hlocal (t : Lattice) : naturalRemotePerturbation t 0 0 = 0 :=
-      hmaps (naturalRemoteOnsiteControl t) (naturalRemoteMatchingControl t)
-    have hz : (∑ v ∈ S, naturalRemotePerturbation v.val 0 0) = 0 := by
-      apply Finset.sum_eq_zero
-      intro v hv
-      exact hlocal v.val
-    calc
-      naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
-          canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val 0 0 := rfl
-      _ = canonicalPlateauHamiltonian + 0 := congrArg (fun T => canonicalPlateauHamiltonian + T) hz
-      _ = canonicalPlateauHamiltonian := add_zero _
-  have h := naturalFamilyProjection_commute S hp hd (fun _ => 0) (fun _ => 0) x
-  rw [hzero] at h
-  exact h
+  have hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts,
+      Admitted (n + v.val) ↔ Admitted n := fun v hv => (hp v hv).2
+  have hs (u w : TileHilbert Vertex) :
+      inner ℝ (canonicalPlateauHamiltonian u) w =
+        inner ℝ u (canonicalPlateauHamiltonian w) := by
+    exact (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
+      canonicalPlateau_isolated_double_eigenvalue.1) u w
+  refine naturalProjection_commute_of_invariant _ _
+    (naturalFamilyProjection_symmetric S)
+    (naturalFamilyProjection_idempotent S hrec hd) hs ?_ x
+  intro y hy
+  obtain ⟨a, b, he⟩ := (naturalFamilyProjection_fixed_iff S hrec hd y).mp hy
+  rw [he]
+  simp only [map_sum]
+  apply Finset.sum_congr rfl
+  intro v hv
+  have hcoords :
+      a v • naturalRemoteDark v.val + b v • naturalRemoteBright v.val =
+        ((a v + b v) / 4) • translatedCompactA v.val +
+          ((a v - b v) / 4) • translatedCompactB v.val := by
+    unfold naturalRemoteDark naturalRemoteBright
+    module
+  obtain ⟨hA, hB⟩ := naturalPlateauPair_eigenvectors v (hp v hv).1 (hrec v hv)
+  have haction :
+      canonicalPlateauHamiltonian
+        (((a v + b v) / 4) • translatedCompactA v.val +
+          ((a v - b v) / 4) • translatedCompactB v.val) =
+        (((a v + b v) / 4) * (canonicalPlateauHeight + 3 / 16)) •
+          translatedCompactA v.val +
+        (((a v - b v) / 4) * (canonicalPlateauHeight + 1 / 4)) •
+          translatedCompactB v.val := by
+    simp only [map_add, map_smul, hA, hB, smul_smul]
+  rw [hcoords, haction]
+  exact naturalFamilyProjection_fixes_AB S hrec hd v hv _ _
+
 
 theorem naturalProjectionComplement_commute
     (proj K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
