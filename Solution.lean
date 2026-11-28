@@ -1,7 +1,7 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerNaturalDefectComparison
+public import SpectralGeometry.AmmannBeenkerNaturalFinitePreparation
 
 /-!
-The substantive local classification, infinite multiplicity, isolation obstruction and finite-defect comparison proofs are imported independently of Challenge.
+Independent substantive proofs of spatial selectivity, exact local dynamics and simultaneous finite-family preparation.
 -/

@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card",
+    "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector",
+    "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCell_card",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRing_adjacent",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRing_matching",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_action",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_remote_complement",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_complement",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteMatching_opNorm",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteOnsite_opNorm",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePerturbation_norm_le",
+    "SpectralGeometry.AmmannBeenker.naturalProtocol_exact_preparation",
+    "SpectralGeometry.AmmannBeenker.naturalFamily_spectator_solvesAt",
+    "SpectralGeometry.AmmannBeenker.naturalFinite_weight",
+    "SpectralGeometry.AmmannBeenker.naturalFinite_exact_preparation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

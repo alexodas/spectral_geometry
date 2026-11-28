@@ -2,9 +2,9 @@ module
 public import Mathlib
 public section
 /-!
-# Exact local completeness and infinite global multiplicity of compact eigenstates
-The same concrete Ammann–Beenker graph and canonical bounded plateau as the earlier results.
-The statements classify eigenvectors supported in each seventeen-site remote recurrent cell, establish infinite-dimensional global eigenspaces, and rule out individual residual gaps. All model definitions are concrete; theorem holes are independently compared with Solution.
+# Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph
+Concrete bounded plateau, spatially selective controls and full-graph finite-family dynamics.
+Only theorem statements have proof placeholders. Model and trajectory definitions are concrete.
 -/
 namespace SpectralGeometry
 noncomputable section
@@ -118,6 +118,18 @@ variable {Tile : Type*} [DecidableEq Tile]
   infiniteOnsiteDiagonalContraction (fun t => if t ∈ F then 1 else 0)
     (fun t => by split_ifs <;> norm_num)
 end
+-- Source module: SpectralGeometry.InfiniteFiniteEdgeInteraction
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+
+section
+
+variable {Tile : Type*} [DecidableEq Tile]
+
+@[expose] noncomputable def infiniteEdgeVector (a b : Tile) : TileHilbert Tile :=
+  lp.single (2 : ENNReal) a (1 : ℝ) -
+    lp.single (2 : ENNReal) b (1 : ℝ)
+
+end
 namespace AmmannBeenker
 -- Source module: SpectralGeometry.AmmannBeenkerCutProject
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
@@ -162,6 +174,8 @@ theorem mate_involutive (c : Color) : Function.Involutive (mate c) := by
   matching (finProdFinEquiv.symm i)
 @[expose] def interaction : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   infiniteLocalMatchingLaplacian 8 matching8 (fun _ => 1 / 16)
+@[expose] def Adjacent (v w : Vertex) : Prop :=
+  ∃ i : Fin 4, w.val = v.val + basis i ∨ w.val = v.val - basis i
 end
 -- Source module: SpectralGeometry.AmmannBeenkerOperator
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
@@ -267,6 +281,18 @@ theorem centralLift_admitted (i : Fin 17) : Admitted (centralLift i) := by
 @[expose] def centralPatch : Finset Vertex := Finset.univ.image centralVertex
 theorem centralPatch_card : centralPatch.card = 17 := by
   sorry
+/-- Explicit index bounds for the two rings in the central enumeration. -/
+theorem firstRingIndex_lt (i : Fin 8) : i.val + 1 < 17 :=
+  Nat.lt_trans (Nat.add_lt_add_right i.isLt 1) (by decide)
+
+theorem secondRingIndex_lt (i : Fin 8) : i.val + 9 < 17 :=
+  Nat.add_lt_add_right i.isLt 9
+
+@[expose] def firstRingVertex (i : Fin 8) : Vertex :=
+  centralVertex ⟨i.val + 1, firstRingIndex_lt i⟩
+
+@[expose] def secondRingVertex (i : Fin 8) : Vertex :=
+  centralVertex ⟨i.val + 9, secondRingIndex_lt i⟩
 end
 -- Source module: SpectralGeometry.AmmannBeenkerPatchNeighborhood
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
@@ -340,18 +366,6 @@ theorem exact_recurrent_natural_plateau_pairs (R D : ℝ) (hD : 0 ≤ D) (N : �
   sorry
 end
 
--- Source module: SpectralGeometry.AmmannBeenkerNaturalCellCompleteness
-run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
-section
-open scoped Classical
-theorem naturalCell_supported_eigenvector_classification
-    (x : TileHilbert Vertex) (hx : ∀ v : Vertex, v ∉ sector → x v = 0)
-    (c : ℝ) (he : interaction x = c • x) (hn : x ≠ 0) :
-    (c = 3 / 16 ∧ ∃ a : ℝ, a ≠ 0 ∧ x = a • compactA) ∨
-      (c = 1 / 4 ∧ ∃ b : ℝ, b ≠ 0 ∧ x = b • compactB) := by
-  sorry
-end
-
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalRemoteCompleteness
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -362,100 +376,322 @@ theorem naturalRemoteCell_card (t : Lattice)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
     (naturalRemoteCell t).card = 17 := by
   sorry
-theorem naturalRemoteCell_plateau_classification (v : Vertex)
-    (hr : 4 < ‖position v‖)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+end
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedEuler
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedPhase (t : ℝ) : ℂ :=
+  Complex.exp ((t : ℂ) * Complex.I)
+end
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPairDynamics
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
+end
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPulseComposition
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedClock (s : ℝ) : ℝ := min (max s 0) 1
+end
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalRemoteControls
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+
+@[expose] def naturalRemoteFirstRing (t : Lattice) (i : Fin 8) : Vertex :=
+  patchTranslateVertex t (firstRingVertex i)
+
+@[expose] def naturalRemoteSecondRing (t : Lattice) (i : Fin 8) : Vertex :=
+  patchTranslateVertex t (secondRingVertex i)
+
+@[expose] def naturalRemoteOnsiteControl (t : Lattice) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  finiteSectorProjection (Finset.univ.image (naturalRemoteFirstRing t))
+
+@[expose] def naturalRemoteEdge (t : Lattice) (i : Fin 8) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  InnerProductSpace.rankOne ℝ
+    (infiniteEdgeVector (naturalRemoteFirstRing t i) (naturalRemoteSecondRing t i))
+    (infiniteEdgeVector (naturalRemoteFirstRing t i) (naturalRemoteSecondRing t i))
+
+@[expose] def naturalRemoteMatchingControl (t : Lattice) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ∑ i : Fin 8, naturalRemoteEdge t i
+
+theorem naturalRemoteRing_adjacent (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
+    (i : Fin 8) : Adjacent (naturalRemoteFirstRing t i) (naturalRemoteSecondRing t i) := by
+  sorry
+
+theorem naturalRemoteRing_matching (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
+    (i j : Fin 8) (hne : i ≠ j) :
+    naturalRemoteFirstRing t i ≠ naturalRemoteFirstRing t j ∧
+    naturalRemoteSecondRing t i ≠ naturalRemoteSecondRing t j ∧
+    naturalRemoteFirstRing t i ≠ naturalRemoteSecondRing t j ∧
+    naturalRemoteSecondRing t i ≠ naturalRemoteFirstRing t j := by
+  sorry
+end
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalControlSelectivity
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+
+@[expose] def naturalRemotePerturbation (t : Lattice) (δ η : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  δ • naturalRemoteOnsiteControl t + η • naturalRemoteMatchingControl t
+
+@[expose] def naturalFamilyHamiltonian (S : Finset Vertex) (δ η : Vertex → ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val (δ v) (η v)
+
+theorem naturalFamilyHamiltonian_isSelfAdjoint (S : Finset Vertex)
+    (δ η : Vertex → ℝ) : IsSelfAdjoint (naturalFamilyHamiltonian S δ η) := by
+  sorry
+
+theorem naturalFamilyHamiltonian_pair_action (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (δ η : Vertex → ℝ) (v : Vertex) (hv : v ∈ S) (a b : ℝ) :
+    naturalFamilyHamiltonian S δ η (a • translatedCompactA v.val + b • translatedCompactB v.val) =
+      ((canonicalPlateauHeight + 3 / 16 + δ v + η v) * a - η v * b) • translatedCompactA v.val +
+      ((canonicalPlateauHeight + 1 / 4 + η v) * b - η v * a) • translatedCompactB v.val := by
+  sorry
+
+theorem naturalFamilyHamiltonian_central_action (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (δ η : Vertex → ℝ) (a b : ℝ) :
+    naturalFamilyHamiltonian S δ η (a • compactA + b • compactB) =
+      crossingEnergy • (a • compactA + b • compactB) := by
+  sorry
+
+theorem naturalFamilyHamiltonian_remote_complement (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (δ η : Vertex → ℝ) (v : Vertex) (hv : v ∈ S)
     (x : TileHilbert Vertex)
-    (hx : ∀ w : Vertex, w ∉ naturalRemoteCell v.val → x w = 0)
-    (e : ℝ) (he : canonicalPlateauHamiltonian x = e • x) (hn : x ≠ 0) :
-    (e = canonicalPlateauHeight + 3 / 16 ∧
-      ∃ a : ℝ, a ≠ 0 ∧ x = a • translatedCompactA v.val) ∨
-    (e = canonicalPlateauHeight + 1 / 4 ∧
-      ∃ b : ℝ, b ≠ 0 ∧ x = b • translatedCompactB v.val) := by
+    (ha : inner ℝ (translatedCompactA v.val) x = 0)
+    (hb : inner ℝ (translatedCompactB v.val) x = 0) :
+    inner ℝ (translatedCompactA v.val) (naturalFamilyHamiltonian S δ η x) = 0 ∧
+      inner ℝ (translatedCompactB v.val) (naturalFamilyHamiltonian S δ η x) = 0 := by
+  sorry
+
+theorem naturalFamilyHamiltonian_central_complement (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (δ η : Vertex → ℝ) (x : TileHilbert Vertex)
+    (ha : inner ℝ compactA x = 0) (hb : inner ℝ compactB x = 0) :
+    inner ℝ compactA (naturalFamilyHamiltonian S δ η x) = 0 ∧
+      inner ℝ compactB (naturalFamilyHamiltonian S δ η x) = 0 := by
   sorry
 end
-
--- Source module: SpectralGeometry.AmmannBeenkerNaturalMultiplicity
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalControlNorms
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-theorem canonicalPlateau_natural_eigenspaces_infinite :
-    (¬ FiniteDimensional ℝ (Module.End.eigenspace canonicalPlateauHamiltonian.toLinearMap
-      (canonicalPlateauHeight + 3 / 16))) ∧
-    (¬ FiniteDimensional ℝ (Module.End.eigenspace canonicalPlateauHamiltonian.toLinearMap
-      (canonicalPlateauHeight + 1 / 4))) := by
+
+theorem naturalRemoteMatching_opNorm (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
+    ‖naturalRemoteMatchingControl t‖ = 2 := by
   sorry
-theorem plateauBulk_natural_eigenspaces_infinite (C : ℝ) :
-    (¬ FiniteDimensional ℝ (Module.End.eigenspace (plateauBulk C).toLinearMap
-      (C + 3 / 16))) ∧
-    (¬ FiniteDimensional ℝ (Module.End.eigenspace (plateauBulk C).toLinearMap
-      (C + 1 / 4))) := by
+
+theorem naturalRemoteOnsite_opNorm (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
+    ‖naturalRemoteOnsiteControl t‖ = 1 := by
+  sorry
+
+theorem naturalRemotePerturbation_norm_le (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) (δ η : ℝ) :
+    ‖naturalRemotePerturbation t δ η‖ ≤ |δ| + 2 * |η| := by
   sorry
 end
-
--- Source module: SpectralGeometry.AmmannBeenkerNaturalIsolationObstruction
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalPairDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-theorem naturalPlateauPair_orthogonal_partners (v : Vertex)
+
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
+
+@[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
+  (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
+
+@[expose] def naturalRemoteBright (t : Lattice) : TileHilbert Vertex :=
+  (1 / 4 : ℝ) • (translatedCompactA t - translatedCompactB t)
+
+@[expose] def naturalRemoteDriven (t : Lattice) (δ η : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  canonicalPlateauHamiltonian + δ • naturalRemoteOnsiteControl t +
+    η • naturalRemoteMatchingControl t
+end
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalPulseComposition
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+
+@[expose] def naturalPulseEnergy : ℝ := canonicalPlateauHeight + 1 / 4
+
+@[expose] def naturalPulseX (d τ : ℝ) (w : ℂ × ℂ) : ℂ × ℂ :=
+  let u := coordinatedEigenCoeff (naturalPulseEnergy + d) ((w.1 + w.2) / 4) τ
+  let v := coordinatedEigenCoeff naturalPulseEnergy ((w.1 - w.2) / 4) τ
+  (2 * (u + v), 2 * (u - v))
+
+@[expose] def naturalPulseZ (η τ : ℝ) (w : ℂ × ℂ) : ℂ × ℂ :=
+  (coordinatedEigenCoeff naturalPulseEnergy w.1 τ,
+    coordinatedEigenCoeff (naturalPulseEnergy + 2 * η) w.2 τ)
+
+@[expose] def naturalStateReal (t : Lattice) (w : ℂ × ℂ) : TileHilbert Vertex :=
+  w.1.re • naturalRemoteDark t + w.2.re • naturalRemoteBright t
+
+@[expose] def naturalStateImag (t : Lattice) (w : ℂ × ℂ) : TileHilbert Vertex :=
+  w.1.im • naturalRemoteDark t + w.2.im • naturalRemoteBright t
+
+@[expose] def naturalStateWeight (t : Lattice) (w : ℂ × ℂ) : ℝ :=
+  ‖naturalStateReal t w‖ ^ 2 + ‖naturalStateImag t w‖ ^ 2
+
+@[expose] def naturalProtocolPair (p t q : ℝ) (w : ℂ × ℂ)
+    (τ : ℝ) : ℂ × ℂ :=
+  naturalPulseZ q (coordinatedClock (τ-2))
+    (naturalPulseX (-2*t) (coordinatedClock (τ-1))
+      (naturalPulseZ p (coordinatedClock τ) w))
+
+@[expose] def naturalSolvesAt (u : Lattice) (δ η : ℝ) (f : ℝ → ℂ × ℂ) (s : ℝ) : Prop :=
+  HasDerivAt (fun τ => naturalStateReal u (f τ))
+    (naturalRemoteDriven u δ η (naturalStateImag u (f s))) s ∧
+  HasDerivAt (fun τ => naturalStateImag u (f τ))
+    (-(naturalRemoteDriven u δ η (naturalStateReal u (f s)))) s
+end
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalExactPreparation
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+
+@[expose] def naturalProtocolAngle (p t q : ℝ) : ℝ :=
+  -(naturalPulseEnergy + q) + -(naturalPulseEnergy - t) + -(naturalPulseEnergy + p)
+
+theorem naturalProtocol_exact_preparation (v : Vertex) (hr : 4 < ‖position v‖)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
-    (R D : ℝ) (hD : 0 ≤ D) :
-    ∃ w : Vertex, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
-      D < dist (position v) (position w) ∧
-      (∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) ∧
-      (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
-        n + v.val ≠ m + w.val) ∧
-      canonicalPlateauHamiltonian (translatedCompactA w.val) =
-        (canonicalPlateauHeight + 3 / 16) • translatedCompactA w.val ∧
-      canonicalPlateauHamiltonian (translatedCompactB w.val) =
-        (canonicalPlateauHeight + 1 / 4) • translatedCompactB w.val ∧
-      inner ℝ (translatedCompactA w.val) (translatedCompactA w.val) = 8 ∧
-      inner ℝ (translatedCompactB w.val) (translatedCompactB w.val) = 8 ∧
-      inner ℝ (translatedCompactA v.val) (translatedCompactA w.val) = 0 ∧
-      inner ℝ (translatedCompactA v.val) (translatedCompactB w.val) = 0 ∧
-      inner ℝ (translatedCompactB v.val) (translatedCompactA w.val) = 0 ∧
-      inner ℝ (translatedCompactB v.val) (translatedCompactB w.val) = 0 := by
-  sorry
-theorem naturalPlateauPair_no_individual_residual_gap (v : Vertex)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
-    (e g : ℝ) (he : e = canonicalPlateauHeight + 3 / 16 ∨
-      e = canonicalPlateauHeight + 1 / 4) (hg : 0 < g) :
-    ¬ (∀ x : TileHilbert Vertex,
-      inner ℝ (translatedCompactA v.val) x = 0 →
-      inner ℝ (translatedCompactB v.val) x = 0 →
-      g * ‖x‖ ≤ ‖canonicalPlateauHamiltonian x - e • x‖) := by
+    (a b : ℂ) (hn : ‖a‖ ^ 2 + ‖b‖ ^ 2 = 1) :
+    ∃ p t q : ℝ, 0 ≤ t ∧ t ≤ Real.pi / 2 ∧
+      let f := naturalProtocolPair p t q (1,0)
+      let z := coordinatedPhase (naturalProtocolAngle p t q)
+      ‖z‖ = 1 ∧
+      f 0 = (1,0) ∧
+      naturalStateReal v.val (f 0) = naturalRemoteDark v.val ∧
+      naturalStateImag v.val (f 0) = 0 ∧
+      f 3 = (z*a,z*b) ∧
+      naturalStateReal v.val (f 3) =
+        (z*a).re • naturalRemoteDark v.val + (z*b).re • naturalRemoteBright v.val ∧
+      naturalStateImag v.val (f 3) =
+        (z*a).im • naturalRemoteDark v.val + (z*b).im • naturalRemoteBright v.val ∧
+      Continuous f ∧
+      Continuous (fun τ => naturalStateReal v.val (f τ)) ∧
+      Continuous (fun τ => naturalStateImag v.val (f τ)) ∧
+      (∀ τ : ℝ, ‖naturalStateReal v.val (f τ)‖ ^ 2 +
+        ‖naturalStateImag v.val (f τ)‖ ^ 2 = 1 ∧
+        ∀ w : Vertex, w ∉ naturalRemoteCell v.val →
+          naturalStateReal v.val (f τ) w = 0 ∧ naturalStateImag v.val (f τ) w = 0) ∧
+      (∀ τ : ℝ, 0 < τ → τ < 1 → naturalSolvesAt v.val (1 / 16) p f τ) ∧
+      (∀ τ : ℝ, 1 < τ → τ < 2 → naturalSolvesAt v.val (1 / 16 + -2*t) 0 f τ) ∧
+      (∀ τ : ℝ, 2 < τ → τ < 3 → naturalSolvesAt v.val (1 / 16) q f τ) := by
   sorry
 end
-
--- Source module: SpectralGeometry.AmmannBeenkerNaturalCollectiveSpectrum
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalFamilyDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def naturalCollectiveResidualBound
-    (T : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) (e g : ℝ) : Prop :=
-  ∀ x : TileHilbert Vertex,
-    (∀ y : TileHilbert Vertex, T y = e • y → inner ℝ y x = 0) →
-    g * ‖x‖ ≤ ‖T x - e • x‖
-theorem plateauBulk_collectiveResidualBound_iff (C e g : ℝ) :
-    naturalCollectiveResidualBound (plateauBulk C) (C + e) g ↔
-      naturalCollectiveResidualBound interaction e g := by
-  sorry
-theorem canonicalPlateau_collectiveResidualBound_le (e g : ℝ)
-    (he : e = canonicalPlateauHeight + 3 / 16 ∨
-      e = canonicalPlateauHeight + 1 / 4)
-    (hg : naturalCollectiveResidualBound canonicalPlateauHamiltonian e g) :
-    g ≤ 1 / 16 := by
+
+@[expose] def naturalFullSolvesAt (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (r i : ℝ → TileHilbert Vertex) (τ : ℝ) : Prop :=
+  HasDerivAt r (H (i τ)) τ ∧ HasDerivAt i (-(H (r τ))) τ
+
+@[expose] def naturalSpectatorReal (v : Vertex) (a b : ℂ) : ℝ → TileHilbert Vertex :=
+  naturalPairReal (translatedCompactA v.val) (translatedCompactB v.val)
+    (canonicalPlateauHeight + 3 / 16) (canonicalPlateauHeight + 1 / 4) a b
+
+@[expose] def naturalSpectatorImag (v : Vertex) (a b : ℂ) : ℝ → TileHilbert Vertex :=
+  naturalPairImag (translatedCompactA v.val) (translatedCompactB v.val)
+    (canonicalPlateauHeight + 3 / 16) (canonicalPlateauHeight + 1 / 4) a b
+
+theorem naturalFamily_spectator_solvesAt (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (δ η : Vertex → ℝ) (v : Vertex) (hv : v ∈ S)
+    (hδ : δ v = 0) (hη : η v = 0) (a b : ℂ) (τ : ℝ) :
+    naturalFullSolvesAt (naturalFamilyHamiltonian S δ η)
+      (naturalSpectatorReal v a b) (naturalSpectatorImag v a b) τ := by
   sorry
 end
-
--- Source module: SpectralGeometry.AmmannBeenkerNaturalDefectComparison
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalFinitePreparation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-theorem canonicalPlateau_eigenspace_bound_outside_bulk (e : ℝ)
-    (he : e ∉ spectrum ℝ (plateauBulk canonicalPlateauHeight)) :
-    FiniteDimensional ℝ (Module.End.eigenspace canonicalPlateauHamiltonian.toLinearMap e) ∧
-      Module.finrank ℝ (Module.End.eigenspace canonicalPlateauHamiltonian.toLinearMap e) ≤ 17 := by
+
+@[expose] def naturalFiniteReal (S : Finset Vertex) (c : Vertex → ℝ)
+    (f : Vertex → ℝ → ℂ × ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  ∑ v ∈ S, c v • naturalStateReal v.val (f v τ)
+
+@[expose] def naturalFiniteImag (S : Finset Vertex) (c : Vertex → ℝ)
+    (f : Vertex → ℝ → ℂ × ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  ∑ v ∈ S, c v • naturalStateImag v.val (f v τ)
+
+theorem naturalFinite_weight (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (c : Vertex → ℝ) (f : Vertex → ℝ → ℂ × ℂ) (τ : ℝ) :
+    ‖naturalFiniteReal S c f τ‖ ^ 2 + ‖naturalFiniteImag S c f τ‖ ^ 2 =
+      ∑ v ∈ S, (c v) ^ 2 * naturalStateWeight v.val (f v τ) := by
+  sorry
+
+theorem naturalFinite_exact_preparation (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (c : Vertex → ℝ) (hc : (∑ v ∈ S, (c v) ^ 2) = 1)
+    (a b : Vertex → ℂ) (hn : ∀ v ∈ S, ‖a v‖ ^ 2 + ‖b v‖ ^ 2 = 1) :
+    ∃ p t q : Vertex → ℝ,
+      let f := fun v => naturalProtocolPair (p v) (t v) (q v) (1,0)
+      let z := fun v => coordinatedPhase (naturalProtocolAngle (p v) (t v) (q v))
+      (∀ v ∈ S, 0 ≤ t v ∧ t v ≤ Real.pi / 2 ∧ ‖z v‖ = 1 ∧
+        f v 0 = (1,0) ∧ f v 3 = (z v * a v,z v * b v)) ∧
+      naturalFiniteReal S c f 0 = ∑ v ∈ S, c v • naturalRemoteDark v.val ∧
+      naturalFiniteImag S c f 0 = 0 ∧
+      Continuous (naturalFiniteReal S c f) ∧ Continuous (naturalFiniteImag S c f) ∧
+      (∀ τ : ℝ, ‖naturalFiniteReal S c f τ‖ ^ 2 + ‖naturalFiniteImag S c f τ‖ ^ 2 = 1) ∧
+      (∀ τ : ℝ, ∀ u : Vertex, (∀ v ∈ S, u ∉ naturalRemoteCell v.val) →
+        naturalFiniteReal S c f τ u = 0 ∧ naturalFiniteImag S c f τ u = 0) ∧
+      (∀ τ : ℝ, 0 < τ → τ < 1 →
+        naturalFullSolvesAt (naturalFamilyHamiltonian S (fun _ => 1 / 16) p)
+          (naturalFiniteReal S c f) (naturalFiniteImag S c f) τ) ∧
+      (∀ τ : ℝ, 1 < τ → τ < 2 →
+        naturalFullSolvesAt (naturalFamilyHamiltonian S (fun v => 1 / 16 + -2 * t v) (fun _ => 0))
+          (naturalFiniteReal S c f) (naturalFiniteImag S c f) τ) ∧
+      (∀ τ : ℝ, 2 < τ → τ < 3 →
+        naturalFullSolvesAt (naturalFamilyHamiltonian S (fun _ => 1 / 16) q)
+          (naturalFiniteReal S c f) (naturalFiniteImag S c f) τ) := by
   sorry
 end
 end AmmannBeenker

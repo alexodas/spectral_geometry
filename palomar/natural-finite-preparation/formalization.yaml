@@ -1,0 +1,357 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph",
+    "description": "Can we prepare different wave patterns at many separated locations of one infinite network at the same time, without any wave escaping its own local two-state space? For the particular Ammann–Beenker graph studied here, the answer is yes.\n\nWe use the same bounded Hamiltonian as in the sixth and eighth registered results, with constant potential C = 4 + 2√2 outside its original central region. No new permanent remote wells are introduced. The eighth result proves that certified remote seventeen-site cells carry two compact waves, A and B, at energies C + 3/16 and C + 1/4, and that each energy occurs with infinite multiplicity. An individual cell cannot be isolated in energy from all its replicas.\n\nNevertheless, ideal spatial controls can distinguish these cells exactly. In each selected cell, one signed control changes the onsite values on its eight first-ring vertices; another changes eight distinct matched edges between its two rings. Their operator norms are one and two before multiplication by their respective strengths. For any finite family whose complete candidate neighborhoods are disjoint, the sum of the local controls acts on each two-state space exactly as that cell's own controls plus the original Hamiltonian. Its orthogonal complement is preserved, and the original central crossing is unchanged. An undriven selected cell follows its known free evolution even while others are driven.\n\nTo prepare a state, start in the normalized sum of A and B, called dark. The normalized difference is called bright. Choose any normalized complex pair of dark and bright amplitudes separately in each cell. The theorem constructs three simultaneous unit-duration pulse intervals. The first and third combine an onsite offset of 1/16 with a signed edge control; the middle uses onsite control alone. The offset compensates the natural energy difference. The strengths are chosen independently for each cell.\n\nEach local target is reached exactly up to its own explicitly determined phase of modulus one. Starting with a weighted sum of the normalized dark states, with real weights whose squares sum to one, the resulting full-network state is continuous, has unit squared norm and remains in the selected direct sum throughout, including switching times. Both real and imaginary components satisfy the full infinite-graph Schrödinger equations with one common Hamiltonian on each open pulse interval. No finite sample or approximate two-state dynamics is used.\n\nThe number of selected cells can be arbitrarily large but finite. These are orthogonal subspaces of one single-particle Hilbert space, not a tensor product of independent qubits. The separate endpoint phases can affect relative phases between cells and are not discarded. The theorem does not establish arbitrarily weak controls, collective spectral gaps, noise robustness, optimal resources or experimental feasibility.\n\nThe mathematical proofs are formalized in Lean 4 and Mathlib. Independent statement verification, registry review and assessment of scientific novelty are distinct from the substantive proof.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.SP",
+      "cond-mat.mes-hall"
+    ],
+    "msc2020": [
+      "52C23",
+      "05C50",
+      "05C63",
+      "47A75"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph",
+      "authors": [
+        "Alessandro Odasso"
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated exact spatial control, compensated pulse composition and finite direct-sum preparation proofs under the maintainer's direction; no independent novelty or priority assessment."
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "A characterisation of linear repetitivity for cut and project sets with general polytopal windows",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1016/j.indag.2024.03.003",
+      "note": "General repetitivity background. The present proof does not assert linear repetitivity.",
+      "authors": [
+        "James J. Walton"
+      ]
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    }
+  ],
+  "status": {
+    "scope": "Exact spatial selectivity and simultaneous three-interval preparation for finite certified disjoint recurrent remote cells on the unchanged canonical bounded plateau, including real weights, individual endpoint phases, continuous full-space equations and zero leakage.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "One specified infinite centered admitted-vertex graph, bounded real canonical plateau and finite direct-sum complex states represented by real and imaginary Hilbert components. No arbitrary weak remote controls, collective spectral gap, tensor-product register, phase-sensitive global target equality, long-time robustness or experimental claim."
+  },
+  "review": {
+    "status": "Substantive Lean proofs were previously verified as part of the 150-module library. Independent comparison of this new selection and registry review are pending.",
+    "reviewers": [],
+    "notes": "Potential audiences: mathematical physics, spectral graph theory, quasicrystals and coherent control. Independent human review and assessment of priority remain open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "admitted_zero"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "finite_norm_sublevel"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "mate_involutive"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "canonicalPlateauHeight_ge_five"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "plateauPotential_normalized_norm_le"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "centralLift_admitted"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralPatch_card",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "centralPatch_card"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector",
+        "module": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "translatedCompactA_eigenvector"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector",
+        "module": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "translatedCompactB_eigenvector"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "canonicalPlateau_eq_bulk_of_exterior_support"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalPlateauPair_eigenvectors"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "exact_recurrent_natural_plateau_pairs"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCell_card",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRemoteCompleteness",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemoteCell_card"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteRing_adjacent",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRemoteControls",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemoteRing_adjacent"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteRing_matching",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRemoteControls",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemoteRing_matching"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamilyHamiltonian_isSelfAdjoint"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamilyHamiltonian_pair_action"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_action",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamilyHamiltonian_central_action"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_remote_complement",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamilyHamiltonian_remote_complement"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_complement",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamilyHamiltonian_central_complement"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteMatching_opNorm",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemoteMatching_opNorm"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteOnsite_opNorm",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemoteOnsite_opNorm"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemotePerturbation_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalRemotePerturbation_norm_le"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalProtocol_exact_preparation",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalExactPreparation",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalProtocol_exact_preparation"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamily_spectator_solvesAt",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyDynamics",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFamily_spectator_solvesAt"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFinite_weight",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFinite_weight"
+      },
+      {
+        "source": "README Executive summary, Exact simultaneous leakage-free preparation of localized states; docs/natural-plateau-architecture.md, §§4.116, 4.118; docs/natural-finite-preparation-palomar.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFinite_exact_preparation",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
+        "status": "Proved in substantive Lean source; new independent comparison pending.",
+        "note": "naturalFinite_exact_preparation"
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.",
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "builds-on",
+      "note": "Version 1: exact crossing multiplicity on the specified infinite graph. The quantitative baseline gap is a separate Lean-verified theorem."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "builds-on",
+      "note": "Version 1: signed splitting under a single-edge change, with explicit energy and leakage bounds; the fifth theorem uses coordinated controls."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "builds-on",
+      "note": "Version 1: exact leakage-free preparation from dark up to global phase using three unit-duration coordinated pulses; the fifth theorem extends this to variable durations and prescribed spectral protection."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "builds-on",
+      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the fifth theorem combines it with variable-duration exact preparation."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "builds-on",
+      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair. The present remote protocol is different and does not assert weak-control protection."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: bounded canonical plateau and isolated central pair, preserved by remote controls."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact recurrent orthogonal compact-mode replication for the shared graph Laplacian. The new result adds canonical plateau transfer, local completeness and global multiplicity/obstruction."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: exact local completeness and infinite global multiplicity of natural remote plateau eigenstates; the present theorem adds spatially selective control and finite-family preparation."
+    }
+  ]
+}
