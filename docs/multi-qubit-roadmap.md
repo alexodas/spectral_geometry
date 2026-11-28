@@ -12,22 +12,16 @@ The verified single-cell storage theorem in [§2.4.117](natural-plateau-architec
 
 ### Remaining proof sequence, in dependency order (original step numbers)
 
-4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
+4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Reuse the verified endpoint-safe angular comparison, including switches and ε=0. No spectral gap is assumed.
 5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. For ε>0 construct the bounded symmetric rank-two operator P = ε(|a′⟩⟨a| + |a⟩⟨a′|), prove ‖P‖ = ‖QPΠ‖ = ε and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
 
 ### Planned proof architecture
 
 This is the technical working plan for the two remaining steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
 
-#### Step 4 — Regularized angular comparison
+#### Step 4 — Final trigonometric comparison
 
-Reuse the verified `naturalRegularizedAngle`, `naturalRegularizedAngle_deriv` and `naturalRegularizedAngle_speed`: for δ>0 the angle θδ(t)=arcsin√((L(t)+δ)/(1+2δ)) has |θδ′(t)|≤ε on each differentiable interval, including leakage values zero and one. Apply the mean-value inequality on each closed segment, including a possibly partial last segment, using continuity at its endpoints and differentiability on its interior. Sum the increments to get θ_δ(t)−θ_δ(0)≤εt. Pass to the limit δ→0 through positive values by continuity of sqrt and arcsin on their relevant domains, with L(0)=0. The intended result is
-
-    arcsin √L(t) ≤ εt.
-
-Use monotonicity of sin on [0,π/2] to derive L(t)≤sin²(εt) for εt≤π/2, and use the weight budget to derive R(t)≥cos²(εt). Combining sin x≤x on this interval with L≤1 and π/2>1 proves the all-time quadratic/trivial envelope min(1,ε²t²). Do not extend the sine-squared upper bound beyond εt=π/2. Exact confinement for zero coupling is already Lean-verified.
-
-Reuse the style of `naturalQuadratic_comparison` (regularization and the convex-interval mean-value estimate) rather than assuming its existing global differentiability hypotheses hold across switches. The remaining interval comparison and removal of the regularization have not yet been formalized.
+Reuse the verified unregularized angular bound `naturalPiecewiseTrajectory_angle_bound` (see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)). Use monotonicity of sin on [0,π/2] to derive L(t)≤sin²(εt) for εt≤π/2, and use the weight budget to derive R(t)≥cos²(εt). Combining sin x≤x on this interval with L≤1 and π/2>1 proves the all-time quadratic/trivial envelope min(1,ε²t²). Do not extend the sine-squared upper bound beyond εt=π/2.
 
 #### Step 5 — Exact saturation by equal-energy replicas
 
@@ -57,10 +51,10 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
 | `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
 | `LeakageCoupling` | Verified block cancellation, escape norm bound, effective differential inequality, zero-coupling confinement and finite-family specialization; reuse for angular comparison. |
-| `SharpLeakage` | Verified regularized derivative and angular speed; remaining cumulative scalar comparison and sharp controlled leakage/retention theorem. |
+| `SharpLeakage` | Verified regularized and unregularized cumulative angular comparison; remaining trigonometric leakage/retention theorem. |
 | `LeakageSaturation` | Concrete equal-energy pair, rank-two perturbation, exact norm and saturating full-space trajectory. |
 
-The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The remaining block norm estimates carry moderate implementation risk. The scalar comparison, particularly inverse-trigonometric chain rules and the limit at the endpoints, should receive focused attention. These are anticipated technical risks, not evidence of a mathematical failure.
+The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The remaining work concerns the trigonometric consequences and the concrete saturating perturbation and trajectory.
 
 Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §4 module catalogue, and only after successful verification move the corresponding result into the scientific chapter. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 6](maintenance-rules.md).
 
