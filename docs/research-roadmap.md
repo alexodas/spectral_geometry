@@ -191,8 +191,6 @@ The remaining proof sequence is the sharp sinusoidal bound in the effective leak
 
 <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-open"></a>
 
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ### 6.9. L8 — Deferred robustness and control refinements
 
 [↑ Back to table of contents](../README.md#table-of-contents)

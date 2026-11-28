@@ -1,5 +1,3 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
-
 ## 7. Research methodology and maintenance rules
 
 [↑ Back to table of contents](../README.md#table-of-contents)
