@@ -16,7 +16,8 @@ namespace SpectralGeometry.AmmannBeenker
 
 noncomputable section
 
-open Set
+open Set Filter
+open scoped Topology
 
 /-- Angular coordinate with both endpoint singularities regularized. -/
 @[expose] def naturalRegularizedAngle (δ x : ℝ) : ℝ :=
@@ -236,6 +237,96 @@ theorem naturalPiecewiseTrajectory_regularizedAngle_bound
   · intro n hn' s hs0
     exact naturalPiecewiseTrajectory_leakage_deriv_bound proj K P d x
       hs hproj hK hP hc hn hd m n hn' s hs0.1 hs0.2
+
+
+/-- The regularizing parameter may tend to zero from the right:
+the denominator is nonzero at zero, even at either leakage endpoint. -/
+theorem naturalRegularizedAngle_tendsto_zero (x : ℝ) :
+    Filter.Tendsto (fun δ : ℝ => naturalRegularizedAngle δ x)
+      (𝓝[>] (0 : ℝ)) (𝓝 (Real.arcsin (Real.sqrt x))) := by
+  have hnum : ContinuousAt (fun δ : ℝ => x + δ) 0 :=
+    continuous_const.continuousAt.add continuous_id.continuousAt
+  have hden : ContinuousAt (fun δ : ℝ => 1 + 2 * δ) 0 :=
+    (continuous_const.add (continuous_const.mul continuous_id)).continuousAt
+  have hdiv : ContinuousAt (fun δ : ℝ => (x + δ) / (1 + 2 * δ)) 0 :=
+    hnum.div hden (by norm_num)
+  have h : ContinuousAt (fun δ : ℝ => naturalRegularizedAngle δ x) 0 := by
+    unfold naturalRegularizedAngle
+    exact (Real.continuous_arcsin.comp_continuousAt
+      (Real.continuous_sqrt.comp_continuousAt hdiv))
+  have ht := h.tendsto.mono_left
+    (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ))
+  simpa [naturalRegularizedAngle] using ht
+
+/-- Closedness of the real order removes regularization without
+differentiating at zero or unit leakage. The initial leakage may be nonzero. -/
+theorem naturalRegularizedAngle_limit_bound (x y c : ℝ)
+    (h : ∀ δ : ℝ, 0 < δ →
+      naturalRegularizedAngle δ x - naturalRegularizedAngle δ y ≤ c) :
+    Real.arcsin (Real.sqrt x) - Real.arcsin (Real.sqrt y) ≤ c := by
+  have he : ∀ᶠ δ in 𝓝[>] (0 : ℝ), δ ∈ Ioi (0 : ℝ) :=
+    self_mem_nhdsWithin
+  apply le_of_tendsto
+    ((naturalRegularizedAngle_tendsto_zero x).sub
+      (naturalRegularizedAngle_tendsto_zero y))
+  filter_upwards [he] with δ hδ
+  exact h δ hδ
+
+/-- The actual piecewise evolution satisfies the unregularized
+angular comparison, including the switching times. -/
+theorem naturalPiecewiseTrajectory_angle_increment
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let L := fun s => naturalProjectionLeakageWeight proj
+      (naturalPiecewiseTrajectory K P d x m s)
+    Real.arcsin (Real.sqrt (L t)) - Real.arcsin (Real.sqrt (L 0)) ≤
+      ‖naturalLeakageCoupling proj P‖ * t := by
+  dsimp only
+  apply naturalRegularizedAngle_limit_bound
+  intro δ hδ
+  exact naturalPiecewiseTrajectory_regularizedAngle_bound
+    proj K P d x hs hproj hK hP hc hn hd m t ht δ hδ
+
+/-- For initial data in the selected image the initial leakage angle
+vanishes, yielding the gap-free integrated angular bound. -/
+theorem naturalPiecewiseTrajectory_angle_bound
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    Real.arcsin (Real.sqrt (naturalProjectionLeakageWeight proj
+      (naturalPiecewiseTrajectory K P d x m t))) ≤
+      ‖naturalLeakageCoupling proj P‖ * t := by
+  have h := naturalPiecewiseTrajectory_angle_increment proj K P d x
+    hs hproj hK hP hc hn hd m t ht
+  dsimp only at h
+  rw [naturalPiecewiseTrajectory_initial K P d x hd m] at h
+  have hzero : naturalProjectionLeakageWeight proj x = 0 := by
+    unfold naturalProjectionLeakageWeight
+    rw [naturalProjectionComplement_apply, naturalProjectionComplement_apply,
+      hr, hi, sub_self, sub_self, norm_zero]
+    norm_num
+  simpa [hzero] using h
+
 
 end
 end SpectralGeometry.AmmannBeenker
