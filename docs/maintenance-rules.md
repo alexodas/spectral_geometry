@@ -16,6 +16,8 @@ The repository distinguishes established mathematics, open research, independent
 
 **Maintain the scientific record.** Append new verified results to the appropriate chapter of §6. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §7 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
+**GitHub navigation.** The main Table of Contents uses explicit GitHub blob URLs for links to other documents inside its collapsible HTML blocks, avoiding ambiguous relative-URL handling in GitHub's rendered README. Before merging or moving the documentation to another branch, update those URLs to the destination branch and check that each title opens the corresponding heading in the rendered GitHub view. Keep same-document links and the return links in ordinary Markdown branch-relative where possible.
+
 **Mandatory pre-merge documentation review.** Before proposing the merge of any pull request, reread the entire README and every documentation chapter linked from its Table of Contents, not only the files changed by the pull request. Check all statements against the latest verified results, current research priorities and remaining open questions. Correct obsolete or contradictory statements before proposing the merge, while preserving historical results and verbatim registered descriptions in their explicitly identified historical scope.
 
 <a id="roadmap-policy-remaining-work-only"></a>
