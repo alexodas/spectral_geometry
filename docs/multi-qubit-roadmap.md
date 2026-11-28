@@ -12,7 +12,7 @@ The verified single-cell storage theorem in [§4.117](natural-plateau-architectu
 
 ### Remaining proof sequence, in dependency order (original step numbers)
 
-3. [ ] **Identify the effective leakage strength.** Reuse the verified escape block B=QPΠ, norm bound ε=‖B‖≤‖P‖ and exact flux identity. Derive the leakage differential inequality for L(s) = ‖Qψ(s)‖², namely |L'(s)| ≤ 2ε√(L(s)(1−L(s))) on the open constant-Hamiltonian intervals. Prove that ε = 0 implies exact confinement even if the perturbation changes phases and amplitudes inside S. A bound on leakage alone is not a bound on target-state fidelity.
+3. [ ] **Zero-coupling confinement.** Reuse the verified escape block B=QPΠ, norm bound ε=‖B‖≤‖P‖, exact flux and absolute differential inequality on each open segment. Prove ε=0 implies exact confinement throughout the finite protocol, even if P changes phases and amplitudes inside S. Apply the result to the selected finite family. A bound on leakage alone is not a bound on target-state fidelity.
 4. [ ] **Prove the sharp gap-free bound.** For 0 ≤ s ≤ T and εs ≤ π/2, aim for L(s) ≤ sin²(εs) and retained weight ≥ cos²(εs). For all s in [0,T], aim for L(s) ≤ min(1, ε²s²) ≤ ‖P‖²s². Justify comparison at L=0 and L=1, at switching times and when ε=0; do not divide by a vanishing square root. No spectral gap is assumed.
 5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. For ε>0 construct the bounded symmetric rank-two operator P = ε(|a′⟩⟨a| + |a⟩⟨a′|), prove ‖P‖ = ‖QPΠ‖ = ε and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
 
@@ -20,15 +20,9 @@ The verified single-cell storage theorem in [§4.117](natural-plateau-architectu
 
 This is the technical working plan for the three remaining steps above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
 
-#### Step 3 — Effective coupling and the leakage differential inequality
+#### Step 3 — Zero-coupling confinement
 
-Reuse the verified `naturalLeakageCoupling`, its norm contraction and exact flux derivative for Π=Π_F and Q=I−Π. For normalized trajectories let L and R be the complementary and selected physical weights, with R=1−L. On each open segment the verified identity is L′=2(⟨Qr,BΠi⟩−⟨Qi,BΠr⟩).
-
-Apply the operator norm inequality, Cauchy–Schwarz in the real Hilbert space, then Cauchy–Schwarz for the two nonnegative component norms. This yields
-
-    |L′(t)| ≤ 2ε √(L(t) R(t)) = 2ε √(L(t)(1−L(t))).
-
-Prove the remaining inequality for abstract orthogonal bounded projections and apply it to the concrete family. The existing derivative lemmas in `NaturalDynamicalStability` and `NaturalQuadraticStability` are useful templates. If ε=0, the derivative vanishes on every open interval; continuity at switches and L(0)=0 imply exact confinement throughout. This is not a guarantee of preparation fidelity or preservation of the population of each cell.
+Reuse the verified escape block `naturalLeakageCoupling` and `naturalPiecewiseTrajectory_leakage_deriv_bound`. Prove that ε=0 makes the selected subspace invariant under P; symmetry then gives commutation, so the verified constant-Hamiltonian confinement and global clock construction yield exact confinement over the finite protocol. Apply to the finite-family projection using its verified symmetry and idempotence. No preservation of individual cell populations or target fidelity is claimed.
 
 #### Step 4 — Regularized angular comparison
 
@@ -79,7 +73,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | `FamilyProjection` | Verified bounded projection, complement, range and ideal-Hamiltonian commutation; reuse this module. |
 | `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
 | `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
-| `LeakageCoupling` | Verified block cancellation and escape norm bound; remaining absolute differential inequality and zero-coupling confinement. |
+| `LeakageCoupling` | Verified block cancellation, escape norm bound and effective differential inequality; remaining zero-coupling confinement and finite-family specialization. |
 | `SharpLeakage` | General regularized scalar comparison and sharp controlled leakage/retention theorem. |
 | `LeakageSaturation` | Concrete equal-energy pair, rank-two perturbation, exact norm and saturating full-space trajectory. |
 
