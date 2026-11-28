@@ -9,8 +9,6 @@ states can be isolated and controlled on such graphs.**
 
 ## Table of contents
 
-[**Detailed section index →**](#detailed-section-index) — all current numbered subsections and historical links.
-
 <ul>
   <li>
     <details>
