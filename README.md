@@ -395,7 +395,7 @@ All 150 substantive Lean modules and all 27 selected propositions have passed Le
 
 ## References
 
-They provide scientific and formalization context; inclusion does not establish a novelty or priority claim for the results of this project.
+These references provide scientific and formalization context; inclusion does not establish a novelty or priority claim for the results of this project.
 
 - M. Ö. Oktel. [Strictly localized states in the octagonal Ammann–Beenker quasicrystal](https://doi.org/10.1103/PhysRevB.104.014204). DOI: `10.1103/PhysRevB.104.014204`.
 - M. Röntgen, C. V. Morfonios, P. Schmelcher. [Compact localized states and flat bands from local symmetry partitioning](https://doi.org/10.1103/PhysRevB.97.035161). DOI: `10.1103/PhysRevB.97.035161`.
