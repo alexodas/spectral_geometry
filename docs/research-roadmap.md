@@ -12,7 +12,7 @@
 
 **First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
 
-The remaining priority is to derive the sharp sinusoidal leakage and retention estimates from the verified angular bound, then certify exact saturation on the actual infinite graph using equal-energy remote replicas. See the established results in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families) and follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). A standalone submission of the quadratic estimate is deferred; a stronger future selection is conditional on the proofs and review.
+The remaining priority is to certify exact saturation of the verified sinusoidal leakage bound on the actual infinite graph using equal-energy remote replicas. See the established results in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families) and follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). A standalone submission of the quadratic estimate is deferred; a stronger future selection is conditional on the proofs and review.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -299,7 +299,7 @@ framework.
 
 **Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
-- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): derive the sharp sine-squared estimate from the verified angular bound and construct an exact saturating pair of recurrent modes.
+- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): construct an exact saturating pair of recurrent modes for the verified sinusoidal estimate.
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
