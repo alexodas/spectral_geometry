@@ -21,25 +21,13 @@ This is the technical working plan for the two remaining steps above. It records
 
 #### Step 4 — Regularized angular comparison
 
-Direct differentiation of arcsin√L fails at L=0 or L=1. For δ>0, use instead
-
-    θ_δ(t) = arcsin √((L(t)+δ)/(1+2δ)).
-
-Since 0≤L≤1, the square-root argument is strictly between zero and one. On each open interval, prove the chain-rule formula
-
-    |θ_δ′(t)| = |L′(t)| / (2√((L(t)+δ)(1−L(t)+δ))).
-
-The denominator is positive. The identity
-
-    (L+δ)(1−L+δ) = L(1−L)+δ+δ²
-
-and the verified effective differential inequality give |θ_δ′(t)|≤ε, without division by a possibly zero unregularized factor. Apply the mean-value inequality on each closed segment, including a possibly partial last segment, using continuity at its endpoints and differentiability on its interior. Sum the increments to get θ_δ(t)−θ_δ(0)≤εt. Pass to the limit δ→0 through positive values by continuity of sqrt and arcsin on their relevant domains, with L(0)=0. The intended result is
+Reuse the verified `naturalRegularizedAngle`, `naturalRegularizedAngle_deriv` and `naturalRegularizedAngle_speed`: for δ>0 the angle θδ(t)=arcsin√((L(t)+δ)/(1+2δ)) has |θδ′(t)|≤ε on each differentiable interval, including leakage values zero and one. Apply the mean-value inequality on each closed segment, including a possibly partial last segment, using continuity at its endpoints and differentiability on its interior. Sum the increments to get θ_δ(t)−θ_δ(0)≤εt. Pass to the limit δ→0 through positive values by continuity of sqrt and arcsin on their relevant domains, with L(0)=0. The intended result is
 
     arcsin √L(t) ≤ εt.
 
 Use monotonicity of sin on [0,π/2] to derive L(t)≤sin²(εt) for εt≤π/2, and use the weight budget to derive R(t)≥cos²(εt). Combining sin x≤x on this interval with L≤1 and π/2>1 proves the all-time quadratic/trivial envelope min(1,ε²t²). Do not extend the sine-squared upper bound beyond εt=π/2. Exact confinement for zero coupling is already Lean-verified.
 
-Reuse the style of `naturalQuadratic_comparison` (regularization and the convex-interval mean-value estimate) rather than assuming its existing global differentiability hypotheses hold across switches. Check the actual pinned Mathlib chain-rule, inverse-trigonometric and continuity lemmas before choosing the final Lean statement. This scalar comparison is the highest technical-risk part of the plan; it has not been formalized.
+Reuse the style of `naturalQuadratic_comparison` (regularization and the convex-interval mean-value estimate) rather than assuming its existing global differentiability hypotheses hold across switches. The remaining interval comparison and removal of the regularization have not yet been formalized.
 
 #### Step 5 — Exact saturation by equal-energy replicas
 
@@ -69,7 +57,7 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
 | `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
 | `LeakageCoupling` | Verified block cancellation, escape norm bound, effective differential inequality, zero-coupling confinement and finite-family specialization; reuse for angular comparison. |
-| `SharpLeakage` | General regularized scalar comparison and sharp controlled leakage/retention theorem. |
+| `SharpLeakage` | Verified regularized derivative and angular speed; remaining cumulative scalar comparison and sharp controlled leakage/retention theorem. |
 | `LeakageSaturation` | Concrete equal-energy pair, rank-two perturbation, exact norm and saturating full-space trajectory. |
 
 The projection and saturation algebra can reuse the previous finite-rank and orthogonality proofs. The remaining block norm estimates carry moderate implementation risk. The scalar comparison, particularly inverse-trigonometric chain rules and the limit at the endpoints, should receive focused attention. These are anticipated technical risks, not evidence of a mathematical failure.
