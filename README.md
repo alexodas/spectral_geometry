@@ -9,6 +9,8 @@ states can be isolated and controlled on such graphs.**
 
 ## Table of contents
 
+Click the arrows to expand or collapse sections.
+
 <ul>
   <li>
     <details>
