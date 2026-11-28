@@ -14,54 +14,48 @@ Click the arrows to expand or collapse sections.
 <ul>
   <li>
     <details>
-      <summary>Research overview and main results</summary>
+      <summary><a href="#research-overview-and-main-results">Research overview and main results</a></summary>
       <ul>
-        <li><a href="#research-overview-and-main-results">Open section</a></li>
         <li><a href="#exactly-two-localized-crossing-states">Exactly two localized crossing states</a></li>
         <li><a href="#a-one-edge-change-splits-two-energy-levels">A one-edge change splits two energy levels</a></li>
         <li><a href="#exact-leakage-free-quantum-state-preparation">Exact leakage-free quantum state preparation</a></li>
         <li><a href="#spectral-protection-during-coordinated-control">Spectral protection during coordinated control</a></li>
         <li>
           <details>
-            <summary>Exact protected state preparation with arbitrarily weak controls</summary>
+            <summary><a href="#exact-protected-state-preparation-with-arbitrarily-weak-controls">Exact protected state preparation with arbitrarily weak controls</a></summary>
             <ul>
-              <li><a href="#exact-protected-state-preparation-with-arbitrarily-weak-controls">Open section</a></li>
               <li><a href="#visual-summary-of-the-fifth-theorem">Visual summary of the fifth theorem</a></li>
             </ul>
           </details>
         </li>
         <li>
           <details>
-            <summary>An isolated double eigenvalue without global confinement</summary>
+            <summary><a href="#an-isolated-double-eigenvalue-without-global-confinement">An isolated double eigenvalue without global confinement</a></summary>
             <ul>
-              <li><a href="#an-isolated-double-eigenvalue-without-global-confinement">Open section</a></li>
               <li><a href="#visual-summary-of-the-sixth-theorem">Visual summary of the sixth theorem</a></li>
             </ul>
           </details>
         </li>
         <li>
           <details>
-            <summary>Exact spatial replication of compact localized eigenstates</summary>
+            <summary><a href="#exact-spatial-replication-of-compact-localized-eigenstates">Exact spatial replication of compact localized eigenstates</a></summary>
             <ul>
-              <li><a href="#exact-spatial-replication-of-compact-localized-eigenstates">Open section</a></li>
               <li><a href="#visual-summary-of-the-seventh-theorem">Visual summary of the seventh theorem</a></li>
             </ul>
           </details>
         </li>
         <li>
           <details>
-            <summary>Exact local completeness and infinite global multiplicity of compact eigenstates</summary>
+            <summary><a href="#exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates">Exact local completeness and infinite global multiplicity of compact eigenstates</a></summary>
             <ul>
-              <li><a href="#exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates">Open section</a></li>
               <li><a href="#visual-summary-of-the-eighth-theorem">Visual summary of the eighth theorem</a></li>
             </ul>
           </details>
         </li>
         <li>
           <details>
-            <summary>Exact simultaneous leakage-free preparation of localized states</summary>
+            <summary><a href="#exact-simultaneous-leakage-free-preparation-of-localized-states">Exact simultaneous leakage-free preparation of localized states</a></summary>
             <ul>
-              <li><a href="#exact-simultaneous-leakage-free-preparation-of-localized-states">Open section</a></li>
               <li><a href="#visual-summary-of-the-ninth-theorem">Visual summary of the ninth theorem</a></li>
             </ul>
           </details>
@@ -71,9 +65,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="research-tracks-and-current-priority"></a>
     <details>
-      <summary>Research tracks and current priority</summary>
+      <summary><a href="docs/research-tracks.md#research-tracks-and-current-priority">Research tracks and current priority</a></summary>
       <ul>
-        <li><a href="docs/research-tracks.md#research-tracks-and-current-priority">Open section</a></li>
         <li><a href="docs/research-tracks.md#current-research-priority">Current research priority</a></li>
         <li><a href="docs/research-tracks.md#research-track-comparison">Track A and Track B</a></li>
       </ul>
@@ -81,9 +74,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="scientific-audience-and-possible-relevance"></a>
     <details>
-      <summary>Scientific audience and possible relevance</summary>
+      <summary><a href="docs/scientific-audience.md#scientific-audience-and-possible-relevance">Scientific audience and possible relevance</a></summary>
       <ul>
-        <li><a href="docs/scientific-audience.md#scientific-audience-and-possible-relevance">Open section</a></li>
         <li><a href="docs/scientific-audience.md#spectral-theory-audience">Spectral theory and discrete Schrödinger operators</a></li>
         <li><a href="docs/scientific-audience.md#quasicrystal-audience">Quasicrystals and compact localized states</a></li>
         <li><a href="docs/scientific-audience.md#wave-control-audience">Wave control and photonic lattices</a></li>
@@ -95,18 +87,16 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="current-status-and-verified-milestones"></a>
     <details>
-      <summary>Current status and verified milestones</summary>
+      <summary><a href="docs/verified-milestones.md#current-status-and-verified-milestones">Current status and verified milestones</a></summary>
       <ul>
-        <li><a href="docs/verified-milestones.md#current-status-and-verified-milestones">Open section</a></li>
         <li><a href="docs/verified-milestones.md#milestone-table">Verified milestones and remaining research tasks</a></li>
       </ul>
     </details>
   </li>
   <li><a id="1-research-program-and-geometric-model"></a>
     <details>
-      <summary>1. Research program and geometric model</summary>
+      <summary><a href="docs/research-program.md#1-research-program-and-geometric-model">1. Research program and geometric model</a></summary>
       <ul>
-        <li><a href="docs/research-program.md#1-research-program-and-geometric-model">Open section</a></li>
         <li><a href="docs/research-program.md#11-the-research-question">1.1. The research question</a></li>
         <li><a href="docs/research-program.md#12-first-substantive-milestone-finite-coordinate-observation">1.2. First substantive milestone: finite-coordinate observation</a></li>
         <li><a href="docs/research-program.md#13-the-operator-and-its-geometric-inputs">1.3. The operator and its geometric inputs</a></li>
@@ -116,9 +106,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="2-canonical-product-and-analytic-foundations"></a>
     <details>
-      <summary>2. Canonical products and analytic foundations</summary>
+      <summary><a href="docs/canonical-products.md#2-canonical-product-and-analytic-foundations">2. Canonical products and analytic foundations</a></summary>
       <ul>
-        <li><a href="docs/canonical-products.md#2-canonical-product-and-analytic-foundations">Open section</a></li>
         <li><a href="docs/canonical-products.md#21-verified-analytic-core">2.1. Verified analytic core</a></li>
         <li><a href="docs/canonical-products.md#22-a-common-analytic-coordinate-for-geometric-operators">2.2. A common analytic coordinate for geometric operators</a></li>
         <li><a href="docs/canonical-products.md#23-target-a-relative-product-for-a-finite-geometric-defect">2.3. Target: a relative product for a finite geometric defect</a></li>
@@ -130,9 +119,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="3-finite-dimensional-geometric-operators"></a>
     <details>
-      <summary>3. Finite-dimensional geometric operators</summary>
+      <summary><a href="docs/finite-dimensional-operators.md#3-finite-dimensional-geometric-operators">3. Finite-dimensional geometric operators</a></summary>
       <ul>
-        <li><a href="docs/finite-dimensional-operators.md#3-finite-dimensional-geometric-operators">Open section</a></li>
         <li><a href="docs/finite-dimensional-operators.md#31-symmetry-under-controlled-perturbations">3.1. Symmetry under controlled perturbations</a></li>
         <li><a href="docs/finite-dimensional-operators.md#32-positivity-under-controlled-perturbations">3.2. Positivity under controlled perturbations</a></li>
         <li><a href="docs/finite-dimensional-operators.md#33-nonnegative-energy-from-geometry">3.3. Nonnegative energy from geometry</a></li>
@@ -142,14 +130,13 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="4-infinite-dimensional-geometric-operators-and-spectral-theory"></a>
     <details>
-      <summary>4. Infinite-dimensional operators and spectral theory</summary>
+      <summary><a href="docs/infinite-spectral-theory.md#4-infinite-dimensional-geometric-operators-and-spectral-theory">4. Infinite-dimensional operators and spectral theory</a></summary>
       <ul>
-        <li><a href="docs/infinite-spectral-theory.md#4-infinite-dimensional-geometric-operators-and-spectral-theory">Open section</a></li>
         <li><a href="docs/infinite-spectral-theory.md">4.1–4.67. Infinite-dimensional spectral theory</a></li>
         <li><a href="docs/ammann-beenker-geometry.md">4.68–4.79. Ammann–Beenker geometry and the compact crossing</a></li>
         <li>
           <details>
-            <summary>Ammann–Beenker model, crossing and controls</summary>
+            <summary><a href="docs/ammann-beenker-geometry.md#468-an-explicit-octagonal-cut-and-project-vertex-set">Ammann–Beenker model, crossing and controls</a></summary>
             <ul>
               <li><a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a><a href="docs/ammann-beenker-geometry.md#468-an-explicit-octagonal-cut-and-project-vertex-set">4.68–4.70. Graph construction and spectral response</a></li>
               <li><a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a><a href="docs/ammann-beenker-geometry.md#474-compact-eigenvectors-on-the-infinite-natural-domain">4.74–4.75. Localized modes and exact crossing</a></li>
@@ -165,7 +152,7 @@ Click the arrows to expand or collapse sections.
         <li><a href="docs/single-edge-control.md">4.80–4.98. Single-edge control and spectral splitting</a></li>
         <li>
           <details>
-            <summary>Quantitative spectral splitting, registration and coordinated control</summary>
+            <summary><a href="docs/single-edge-control.md#493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level">Quantitative spectral splitting, registration and coordinated control</a></summary>
             <ul>
               <li><a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a><a href="docs/single-edge-control.md#493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level">4.93–4.96. From existence to quantitative bounds</a></li>
               <li><a id="497-signed-shift-and-consolidated-infinite-operator-splitting"></a><a href="docs/single-edge-control.md#497-signed-shift-and-consolidated-infinite-operator-splitting">4.97. Final L5 theorem: signed bright splitting</a></li>
@@ -191,7 +178,7 @@ Click the arrows to expand or collapse sections.
         <li><a href="docs/compact-patch-recurrence.md#4113-exact-finite-pattern-recurrence-and-separation">4.113. Exact finite-pattern recurrence and separation</a></li>
         <li>
           <details>
-            <summary>Natural remote pairs on the unchanged plateau (L9.3–L9.8)</summary>
+            <summary><a href="docs/natural-plateau-architecture.md#4114-exact-energies-and-local-completeness-l93">Natural remote pairs on the unchanged plateau (L9.3–L9.8)</a></summary>
             <ul>
               <li><a href="docs/natural-plateau-architecture.md#4114-exact-energies-and-local-completeness-l93">4.114. Exact energies and local completeness</a></li>
               <li><a href="docs/natural-plateau-architecture.md#4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94">4.115. Infinite multiplicity and limits of spectral isolation</a></li>
@@ -209,9 +196,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="5-building-and-verification"></a>
     <details>
-      <summary>5. Building and verification</summary>
+      <summary><a href="docs/building-and-verification.md#5-building-and-verification">5. Building and verification</a></summary>
       <ul>
-        <li><a href="docs/building-and-verification.md#5-building-and-verification">Open section</a></li>
         <li><a href="docs/building-and-verification.md#lean-module-catalogue">Canonical Lean module catalogue</a></li>
         <li><a href="docs/building-and-verification.md#lean-build-commands">Lean toolchain and build commands</a></li>
         <li><a href="docs/building-and-verification.md#palomar-independent-verification">Palomar and independent statement verification</a></li>
@@ -222,9 +208,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li><a id="6-roadmap-proof-status-and-next-steps"></a>
     <details>
-      <summary>6. Roadmap: both research tracks and open questions</summary>
+      <summary><a href="docs/research-roadmap.md#6-roadmap-proof-status-and-next-steps">6. Roadmap: both research tracks and open questions</a></summary>
       <ul>
-        <li><a href="docs/research-roadmap.md#6-roadmap-proof-status-and-next-steps">Open section</a></li>
         <li><a id="61-p2--spectral-foundations-and-the-complex-resolvent-interface"></a><a href="docs/research-roadmap.md#61-p2--spectral-foundations-and-the-complex-resolvent-interface">6.1, 6.3–6.4. Remaining spectral and geometric objectives</a></li>
         <li><a id="64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention"></a><a href="docs/research-roadmap.md#64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention">6.4. Confined-model refinements and deferred L6</a></li>
         <li><a id="65-local-geometric-defects-and-relative-spectral-products"></a><a href="docs/research-roadmap.md#65-local-geometric-defects-and-relative-spectral-products">6.5–6.7. Relative products, finite patches and exploratory zeros</a></li>
@@ -236,9 +221,8 @@ Click the arrows to expand or collapse sections.
   </li>
   <li>
     <details>
-      <summary>7. Research methodology and maintenance rules</summary>
+      <summary><a href="docs/maintenance-rules.md#7-research-methodology-and-maintenance-rules">7. Research methodology and maintenance rules</a></summary>
       <ul>
-        <li><a href="docs/maintenance-rules.md#7-research-methodology-and-maintenance-rules">Open section</a></li>
         <li><a href="docs/maintenance-rules.md#maintaining-sections">Maintaining sections and historical results</a></li>
         <li><a href="docs/maintenance-rules.md#roadmap-policy-remaining-work-only">Roadmap policy: remaining work only</a></li>
         <li><a href="docs/maintenance-rules.md#palomar-packaging-rules">Palomar packaging and registered summaries</a></li>
@@ -462,9 +446,8 @@ These references provide scientific and formalization context.
 <ul>
   <li>
     <details>
-      <summary>1. Research program and geometric model</summary>
+      <summary><a href="docs/research-program.md#1-research-program-and-geometric-model">1. Research program and geometric model</a></summary>
       <ul>
-        <li><a href="docs/research-program.md#1-research-program-and-geometric-model">Open section</a></li>
         <li><a id="11-the-research-question"></a><a href="docs/research-program.md#11-the-research-question">1.1. The research question</a></li>
         <li><a id="12-first-substantive-milestone-finite-coordinate-observation"></a><a href="docs/research-program.md#12-first-substantive-milestone-finite-coordinate-observation">1.2. First substantive milestone: finite-coordinate observation</a></li>
         <li><a id="13-the-operator-and-its-geometric-inputs"></a><a href="docs/research-program.md#13-the-operator-and-its-geometric-inputs">1.3. The operator and its geometric inputs</a></li>
@@ -474,9 +457,8 @@ These references provide scientific and formalization context.
   </li>
   <li>
     <details>
-      <summary>2. Canonical product and analytic foundations</summary>
+      <summary><a href="docs/canonical-products.md#2-canonical-product-and-analytic-foundations">2. Canonical product and analytic foundations</a></summary>
       <ul>
-        <li><a href="docs/canonical-products.md#2-canonical-product-and-analytic-foundations">Open section</a></li>
         <li><a id="21-verified-analytic-core"></a><a href="docs/canonical-products.md#21-verified-analytic-core">2.1. Verified analytic core</a></li>
         <li><a id="22-a-common-analytic-coordinate-for-geometric-operators"></a><a href="docs/canonical-products.md#22-a-common-analytic-coordinate-for-geometric-operators">2.2. A common analytic coordinate for geometric operators</a></li>
         <li><a id="23-target-a-relative-product-for-a-finite-geometric-defect"></a><a href="docs/canonical-products.md#23-target-a-relative-product-for-a-finite-geometric-defect">2.3. Target: a relative product for a finite geometric defect</a></li>
@@ -488,9 +470,8 @@ These references provide scientific and formalization context.
   </li>
   <li>
     <details>
-      <summary>3. Finite-dimensional geometric operators</summary>
+      <summary><a href="docs/finite-dimensional-operators.md#3-finite-dimensional-geometric-operators">3. Finite-dimensional geometric operators</a></summary>
       <ul>
-        <li><a href="docs/finite-dimensional-operators.md#3-finite-dimensional-geometric-operators">Open section</a></li>
         <li><a id="31-symmetry-under-controlled-perturbations"></a><a href="docs/finite-dimensional-operators.md#31-symmetry-under-controlled-perturbations">3.1. Symmetry under controlled perturbations</a></li>
         <li><a id="32-positivity-under-controlled-perturbations"></a><a href="docs/finite-dimensional-operators.md#32-positivity-under-controlled-perturbations">3.2. Positivity under controlled perturbations</a></li>
         <li><a id="33-nonnegative-energy-from-geometry"></a><a href="docs/finite-dimensional-operators.md#33-nonnegative-energy-from-geometry">3.3. Nonnegative energy from geometry</a></li>
@@ -500,12 +481,11 @@ These references provide scientific and formalization context.
   </li>
   <li>
     <details>
-      <summary>4. Infinite-dimensional geometric operators and spectral theory</summary>
+      <summary><a href="docs/infinite-spectral-theory.md#4-infinite-dimensional-geometric-operators-and-spectral-theory">4. Infinite-dimensional geometric operators and spectral theory</a></summary>
       <ul>
-        <li><a href="docs/infinite-spectral-theory.md#4-infinite-dimensional-geometric-operators-and-spectral-theory">Open section</a></li>
         <li>
           <details>
-            <summary>4.1–4.67 — Infinite-dimensional spectral theory</summary>
+            <summary><a href="docs/infinite-spectral-theory.md#41-square-summable-states-and-the-natural-operator-domain">4.1–4.67 — Infinite-dimensional spectral theory</a></summary>
             <ul>
               <li><a id="41-square-summable-states-and-the-natural-operator-domain"></a><a href="docs/infinite-spectral-theory.md#41-square-summable-states-and-the-natural-operator-domain">4.1. Square-summable states and the natural operator domain</a></li>
               <li><a id="42-density-of-the-natural-operator-domain"></a><a href="docs/infinite-spectral-theory.md#42-density-of-the-natural-operator-domain">4.2. Density of the natural operator domain</a></li>
@@ -579,7 +559,7 @@ These references provide scientific and formalization context.
         </li>
         <li>
           <details>
-            <summary>4.68–4.79 — Ammann–Beenker geometry and the compact crossing</summary>
+            <summary><a href="docs/ammann-beenker-geometry.md#468-an-explicit-octagonal-cut-and-project-vertex-set">4.68–4.79 — Ammann–Beenker geometry and the compact crossing</a></summary>
             <ul>
               <li><a href="docs/ammann-beenker-geometry.md#468-an-explicit-octagonal-cut-and-project-vertex-set">4.68. An explicit octagonal cut-and-project vertex set</a></li>
               <li><a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a><a href="docs/ammann-beenker-geometry.md#469-exact-neighbors-parity-matchings-and-the-concrete-laplacian">4.69. Exact neighbors, parity matchings and the concrete Laplacian</a></li>
@@ -598,7 +578,7 @@ These references provide scientific and formalization context.
         </li>
         <li>
           <details>
-            <summary>4.80–4.98 — Single-edge control and spectral splitting</summary>
+            <summary><a href="docs/single-edge-control.md#480-first-exact-algebraic-results-for-controlling-the-two-compact-modes">4.80–4.98 — Single-edge control and spectral splitting</a></summary>
             <ul>
               <li><a href="docs/single-edge-control.md#480-first-exact-algebraic-results-for-controlling-the-two-compact-modes">4.80. First exact algebraic results for controlling the two compact modes</a></li>
               <li><a href="docs/single-edge-control.md#481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse">4.81. Exact qubit/leakage bookkeeping after a temporary pulse</a></li>
@@ -624,7 +604,7 @@ These references provide scientific and formalization context.
         </li>
         <li>
           <details>
-            <summary>4.99–4.111 — Coordinated quantum control and spectral protection</summary>
+            <summary><a href="docs/coordinated-quantum-control.md#499-coordinated-eight-edge-matching-and-exact-dark-cancellation">4.99–4.111 — Coordinated quantum control and spectral protection</a></summary>
             <ul>
               <li><a href="docs/coordinated-quantum-control.md#499-coordinated-eight-edge-matching-and-exact-dark-cancellation">4.99. Coordinated eight-edge matching and exact dark cancellation</a></li>
               <li><a href="docs/coordinated-quantum-control.md#4100-exact-invariant-plane-control-and-pauli-generator-algebra">4.100. Exact invariant-plane control and Pauli generator algebra</a></li>
@@ -644,7 +624,7 @@ These references provide scientific and formalization context.
         </li>
         <li>
           <details>
-            <summary>4.112–4.113 — Bounded plateau and compact-mode recurrence</summary>
+            <summary><a href="docs/plateau-spectral-isolation.md#4112-bounded-plateau-and-full-real-spectral-isolation">4.112–4.113 — Bounded plateau and compact-mode recurrence</a></summary>
             <ul>
               <li><a href="docs/plateau-spectral-isolation.md#4112-bounded-plateau-and-full-real-spectral-isolation">4.112. Bounded plateau and full real spectral isolation</a></li>
               <li><a id="4113-exact-finite-pattern-recurrence-and-separation"></a><a href="docs/compact-patch-recurrence.md#4113-exact-finite-pattern-recurrence-and-separation">4.113. Exact finite-pattern recurrence and separation</a></li>
@@ -653,7 +633,7 @@ These references provide scientific and formalization context.
         </li>
         <li>
           <details>
-            <summary>4.114–4.119 — Natural remote pairs on the unchanged plateau</summary>
+            <summary><a href="docs/natural-plateau-architecture.md#4114-exact-energies-and-local-completeness-l93">4.114–4.119 — Natural remote pairs on the unchanged plateau</a></summary>
             <ul>
               <li><a id="4114-exact-energies-and-local-completeness-l93"></a><a href="docs/natural-plateau-architecture.md#4114-exact-energies-and-local-completeness-l93">4.114. Exact energies and local completeness (L9.3)</a></li>
               <li><a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a><a href="docs/natural-plateau-architecture.md#4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94">4.115. Infinite multiplicity and limits of spectral isolation (L9.4)</a></li>
@@ -672,9 +652,8 @@ These references provide scientific and formalization context.
   <li><a href="docs/building-and-verification.md#5-building-and-verification">5. Building and verification</a></li>
   <li>
     <details>
-      <summary>6. Roadmap: proof status and next steps</summary>
+      <summary><a href="docs/research-roadmap.md#6-roadmap-proof-status-and-next-steps">6. Roadmap: proof status and next steps</a></summary>
       <ul>
-        <li><a href="docs/research-roadmap.md#6-roadmap-proof-status-and-next-steps">Open section</a></li>
         <li><a href="docs/research-roadmap.md#61-p2--spectral-foundations-and-the-complex-resolvent-interface">6.1. P2 — Spectral foundations and the complex-resolvent interface</a></li>
         <li><a id="63-p3--full-spectral-products-and-their-exact-zero-divisors"></a><a href="docs/research-roadmap.md#63-p3--full-spectral-products-and-their-exact-zero-divisors">6.3. P3 — Full spectral products and their exact zero divisors</a></li>
         <li><a href="docs/research-roadmap.md#64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention">6.4. P4 — A confined Ammann–Beenker model and a finite intervention</a></li>
@@ -691,7 +670,7 @@ These references provide scientific and formalization context.
   <li><a href="#references">References</a></li>
   <li>
     <details>
-      <summary>Historical links (compatibility aliases)</summary>
+      <summary><a href="docs/research-roadmap-history.md">Historical links (compatibility aliases)</a></summary>
       <ul>
         <li><a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a><a href="docs/research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels">6.2 — Quantitative observation and control of low-energy levels (completed)</a></li>
         <li><a href="docs/research-roadmap-history.md">Historical research roadmap</a></li>
