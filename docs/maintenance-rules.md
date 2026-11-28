@@ -26,6 +26,8 @@ Apply this policy to every research roadmap, regardless of the research track, t
 
 <a id="palomar-packaging-rules"></a>
 
+**Official Palomar submission guidelines.** Before preparing or revising any Palomar submission, consult the current official [How to Submit guidelines](https://palomar-registry.org/how-to-submit). Prepare Challenge.lean, Solution.lean, formalization.yaml and the corresponding Comparator configuration in accordance with the applicable requirements and recommendations. Check compliance again before submission; successful local Lean and Comparator checks do not replace the registry's submission requirements.
+
 Never mark a result as verified before its required checks have succeeded. Distinguish full Lean/Mathlib proof checking, independent Comparator verification of the selected statements, registry review and independent human scientific assessment. None alone establishes novelty or experimental relevance.
 
 Preserve a separate Comparator inside each `palomar/<candidate>/` directory, preserve predecessor packages, and never place a redundant Comparator at the repository root. Preserve registered executive-summary descriptions verbatim where the packaging audit compares them with historical metadata. Explicitly mark their historical scope and document later results separately. Do not edit archived metadata merely to make a changed historical summary pass. For a new candidate, keep its executive-summary description, active formalization description and candidate snapshot identical.

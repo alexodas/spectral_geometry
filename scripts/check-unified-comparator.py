@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 challenge = root / "Challenge.lean"
 solution = root / "Solution.lean"
-config_path = root / "palomar/natural-plateau-local-completeness/comparator.json"
+config_path = root / "palomar/natural-finite-preparation/comparator.json"
 archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
@@ -34,6 +34,7 @@ per_theorem_configs = sorted(path.relative_to(root).as_posix()
 if per_theorem_configs != [
     "palomar/dark-bright/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
+    "palomar/natural-finite-preparation/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
@@ -41,7 +42,7 @@ if per_theorem_configs != [
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected seven preserved predecessor Comparators and the active local-completeness Comparator")
+    errors.append("Expected eight preserved predecessor Comparators and the active finite-preparation Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -59,7 +60,7 @@ except (OSError, UnicodeError, ValueError) as error:
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
 namespace = "SpectralGeometry.AmmannBeenker"
-proof_module = "SpectralGeometry.AmmannBeenkerNaturalDefectComparison"
+proof_module = "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation"
 # Preserve the previous spectral certificates and select the new preparation statements.
 previous_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
@@ -116,7 +117,7 @@ seventh_sources = {
     "SpectralGeometry.AmmannBeenker.central_translate_support": "SpectralGeometry.AmmannBeenkerReplicatedPairs",
     "SpectralGeometry.AmmannBeenker.exact_recurrent_compact_mode_pairs": "SpectralGeometry.AmmannBeenkerReplicatedPairs",
 }
-expected_sources = {
+eighth_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
@@ -139,6 +140,35 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.plateauBulk_collectiveResidualBound_iff": "SpectralGeometry.AmmannBeenkerNaturalCollectiveSpectrum",
     "SpectralGeometry.AmmannBeenker.canonicalPlateau_collectiveResidualBound_le": "SpectralGeometry.AmmannBeenkerNaturalCollectiveSpectrum",
     "SpectralGeometry.AmmannBeenker.canonicalPlateau_eigenspace_bound_outside_bulk": "SpectralGeometry.AmmannBeenkerNaturalDefectComparison",
+}
+expected_sources = {
+    "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCell_card": "SpectralGeometry.AmmannBeenkerNaturalRemoteCompleteness",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRing_adjacent": "SpectralGeometry.AmmannBeenkerNaturalRemoteControls",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRing_matching": "SpectralGeometry.AmmannBeenkerNaturalRemoteControls",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_action": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_remote_complement": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_central_complement": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteMatching_opNorm": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteOnsite_opNorm": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePerturbation_norm_le": "SpectralGeometry.AmmannBeenkerNaturalControlNorms",
+    "SpectralGeometry.AmmannBeenker.naturalProtocol_exact_preparation": "SpectralGeometry.AmmannBeenkerNaturalExactPreparation",
+    "SpectralGeometry.AmmannBeenker.naturalFamily_spectator_solvesAt": "SpectralGeometry.AmmannBeenkerNaturalFamilyDynamics",
+    "SpectralGeometry.AmmannBeenker.naturalFinite_weight": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
+    "SpectralGeometry.AmmannBeenker.naturalFinite_exact_preparation": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
 }
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
@@ -195,21 +225,41 @@ if seventh_cfg.get("theorem_names", []) != list(seventh_sources):
 seventh_summary = readme.split("### Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### Visual summary of the seventh theorem", 1)[0]
 if seventh_summary != json.loads((seventh / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered seventh description must be preserved")
-candidate = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf-8")
-summary = candidate.split("# Eighth Palomar candidate — local completeness and global multiplicity\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-if summary != metadata.get("project", {}).get("description"):
-    errors.append("Candidate description and formalization description differ")
+eighth = root / "palomar/natural-plateau-local-completeness"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (eighth / filename).is_file():
+        errors.append(f"Registered eighth snapshot missing: {filename}")
+eighth_cfg = json.loads((eighth / "comparator.json").read_text())
+eighth_metadata = json.loads((eighth / "formalization.yaml").read_text())
+if eighth_cfg.get("theorem_names", []) != list(eighth_sources):
+    errors.append("Registered eighth theorem selection must be preserved")
+eighth_page = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf-8")
+summary = eighth_page.split("# Eighth Palomar candidate — local completeness and global multiplicity\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+if summary != eighth_metadata["project"]["description"]:
+    errors.append("Registered eighth document description must be preserved")
 summary_header = "### Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
 summary_end = "\n\n#### Visual summary of the eighth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Eighth executive summary or figure heading missing")
 else:
     executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
+    if executive_summary != eighth_metadata["project"]["description"]:
+        errors.append("Registered eighth executive summary must be preserved")
+candidate = (root / "docs/natural-finite-preparation-palomar.md").read_text(encoding="utf-8")
+summary = candidate.split("# Ninth Palomar candidate — simultaneous finite-family preparation\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+if summary != metadata.get("project", {}).get("description"):
+    errors.append("Ninth candidate description and formalization description differ")
+summary_header = "### Exact simultaneous leakage-free preparation of localized states\n\n"
+summary_end = "\n\n#### Visual summary of the ninth theorem"
+if summary_header not in readme or summary_end not in readme:
+    errors.append("Ninth executive summary or figure heading missing")
+else:
+    executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
     if executive_summary != metadata.get("project", {}).get("description"):
-        errors.append("Eighth executive summary and formalization description differ")
+        errors.append("Ninth executive summary and formalization description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
-    errors.append("Select the local-completeness, multiplicity and isolation conclusions and their concrete model certificates")
+    errors.append("Select the exact simultaneous finite-family preparation, spatial control and concrete model certificates")
 aligned = metadata.get("alignment", {}).get("statements", [])
 if (len(aligned) != len(expected_sources) or
         {s.get("lean"): s.get("module") for s in aligned} != expected_sources):
