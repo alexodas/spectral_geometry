@@ -154,6 +154,7 @@ public import SpectralGeometry.AmmannBeenkerNaturalFamilyProjection
 public import SpectralGeometry.AmmannBeenkerNaturalFamilyStability
 public import SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution
 public import SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
+public import SpectralGeometry.AmmannBeenkerNaturalSharpLeakage
 
 public section
 
