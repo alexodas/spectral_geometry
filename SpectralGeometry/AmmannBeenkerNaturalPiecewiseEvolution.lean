@@ -18,6 +18,9 @@ namespace SpectralGeometry.AmmannBeenker
 
 noncomputable section
 
+open Filter Set
+open scoped Topology
+
 /-- Recursive switch states, starting at index zero. Only the first n
 Hamiltonians and durations are used at endpoint n. -/
 @[expose] def naturalPiecewiseEndpoint
@@ -400,6 +403,194 @@ theorem naturalPiecewiseSegment_leakage_and_retention
   refine ⟨hl, ?_⟩
   unfold naturalProjectionLeakageWeight at hl
   linarith
+
+/-- Joint continuous evaluation of the bounded exponential along a
+continuous clock and continuous initial-state function. -/
+theorem naturalBoundedEvolution_continuous_along
+    (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (x : ℝ → TileHilbert Vertex × TileHilbert Vertex)
+    (c : ℝ → ℝ) (hx : Continuous x) (hc : Continuous c) :
+    Continuous (fun t => naturalBoundedEvolution H (x t) (c t)) := by
+  have he : Continuous (fun s : ℝ => NormedSpace.exp (s • naturalEvolutionGenerator H)) := by
+    apply continuous_iff_continuousAt.mpr
+    intro s
+    exact (hasDerivAt_exp_smul_const' (naturalEvolutionGenerator H) s).continuousAt
+  exact (he.comp hc).clm_apply hx
+
+/-- Globally indexed finite protocol with a clamped clock for each
+segment. Before zero and after the final switch it is constant.
+The recursion composes actual bounded full-space evolutions. -/
+@[expose] def naturalPiecewiseTrajectory
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex) :
+    ℕ → ℝ → TileHilbert Vertex × TileHilbert Vertex
+  | 0 => fun _ => x
+  | n + 1 => fun t => naturalBoundedEvolution (K n + P)
+      (naturalPiecewiseTrajectory K P d x n t)
+      (max 0 (min (d n) (t - naturalPiecewiseTime d n)))
+
+theorem naturalPiecewiseTrajectory_continuous
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex) (m : ℕ) :
+    Continuous (naturalPiecewiseTrajectory K P d x m) := by
+  induction m with
+  | zero => exact continuous_const
+  | succ n ih =>
+    exact naturalBoundedEvolution_continuous_along (K n + P) _
+      (fun t => max 0 (min (d n) (t - naturalPiecewiseTime d n))) ih
+      (continuous_const.max (continuous_const.min (continuous_id.sub continuous_const)))
+
+theorem naturalPiecewiseTime_le_of_le (d : ℕ → ℝ)
+    (hd : ∀ j, 0 ≤ d j) {n m : ℕ} (h : n ≤ m) :
+    naturalPiecewiseTime d n ≤ naturalPiecewiseTime d m := by
+  induction m generalizing n with
+  | zero =>
+    have hn : n = 0 := by omega
+    subst n
+    exact le_rfl
+  | succ m ih =>
+    by_cases he : n = m + 1
+    · rw [he]
+    · have hn : n ≤ m := by omega
+      have hprev := ih hn
+      change naturalPiecewiseTime d n ≤ naturalPiecewiseTime d m + d m
+      linarith [hd m]
+
+theorem naturalPiecewiseTrajectory_prefix
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (n : ℕ) (t : ℝ) (ht : t ≤ naturalPiecewiseTime d n) :
+    naturalPiecewiseTrajectory K P d x (n + 1) t =
+      naturalPiecewiseTrajectory K P d x n t := by
+  change naturalBoundedEvolution (K n + P)
+    (naturalPiecewiseTrajectory K P d x n t)
+    (max 0 (min (d n) (t - naturalPiecewiseTime d n))) = _
+  have hz : min (d n) (t - naturalPiecewiseTime d n) ≤ 0 :=
+    le_trans (min_le_right _ _) (sub_nonpos.mpr ht)
+  rw [max_eq_left hz, naturalBoundedEvolution_initial]
+
+theorem naturalPiecewiseTrajectory_after
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j) (n : ℕ) (t : ℝ)
+    (ht : naturalPiecewiseTime d n ≤ t) :
+    naturalPiecewiseTrajectory K P d x n t =
+      naturalPiecewiseEndpoint K P d x n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change naturalPiecewiseTime d n + d n ≤ t at ht
+    have hprev : naturalPiecewiseTime d n ≤ t := by linarith [hd n]
+    have hclock : d n ≤ t - naturalPiecewiseTime d n := by linarith
+    change naturalBoundedEvolution (K n + P)
+      (naturalPiecewiseTrajectory K P d x n t)
+      (max 0 (min (d n) (t - naturalPiecewiseTime d n))) =
+      naturalBoundedEvolution (K n + P) (naturalPiecewiseEndpoint K P d x n) (d n)
+    rw [ih hprev, min_eq_left hclock, max_eq_right (hd n)]
+
+/-- A finite global trajectory agrees with every constituent segment
+on its closed physical time interval. -/
+theorem naturalPiecewiseTrajectory_on_segment
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hn : n < m) (t : ℝ)
+    (hlo : naturalPiecewiseTime d n ≤ t)
+    (hhi : t ≤ naturalPiecewiseTime d (n + 1)) :
+    naturalPiecewiseTrajectory K P d x m t =
+      naturalPiecewiseSegment K P d x n (t - naturalPiecewiseTime d n) := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    by_cases he : n = m
+    · subst n
+      change t ≤ naturalPiecewiseTime d m + d m at hhi
+      have hclock : t - naturalPiecewiseTime d m ≤ d m := by linarith
+      change naturalBoundedEvolution (K m + P)
+        (naturalPiecewiseTrajectory K P d x m t)
+        (max 0 (min (d m) (t - naturalPiecewiseTime d m))) =
+        naturalPiecewiseSegment K P d x m (t - naturalPiecewiseTime d m)
+      rw [naturalPiecewiseTrajectory_after K P d x hd m t hlo,
+        min_eq_right hclock, max_eq_right (sub_nonneg.mpr hlo)]
+      rfl
+    · have hnm : n < m := by omega
+      have htm : t ≤ naturalPiecewiseTime d m :=
+        hhi.trans (naturalPiecewiseTime_le_of_le d hd (by omega : n + 1 ≤ m))
+      rw [naturalPiecewiseTrajectory_prefix K P d x m t htm]
+      exact ih hnm
+
+/-- Every physical time of a nonempty finite schedule belongs to
+at least one closed segment, also for zero-duration segments. -/
+theorem naturalPiecewiseTime_cover (d : ℕ → ℝ)
+    (m : ℕ) (hm : 0 < m) (t : ℝ)
+    (hlo : 0 ≤ t) (hhi : t ≤ naturalPiecewiseTime d m) :
+    ∃ n < m, naturalPiecewiseTime d n ≤ t ∧ t ≤ naturalPiecewiseTime d (n + 1) := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    by_cases h : naturalPiecewiseTime d m ≤ t
+    · exact ⟨m, Nat.lt_succ_self m, h, hhi⟩
+    · have hm' : 0 < m := by
+        by_contra! hn
+        have he : m = 0 := by omega
+        subst m
+        exact h hlo
+      obtain ⟨n, hn, h1, h2⟩ := ih hm' (le_of_lt (lt_of_not_ge h))
+      exact ⟨n, Nat.lt_trans hn (Nat.lt_succ_self m), h1, h2⟩
+
+theorem naturalPiecewiseTrajectory_initial
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) :
+    naturalPiecewiseTrajectory K P d x m 0 = x := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [naturalPiecewiseTrajectory_prefix K P d x m 0
+      (naturalPiecewiseTime_nonneg d m (fun j _ => hd j)), ih]
+
+/-- The global trajectory satisfies the Schrödinger equations on
+open segments. No derivative at switching times is required. -/
+theorem naturalPiecewiseTrajectory_solvesAt
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hn : n < m) (t : ℝ)
+    (hlo : naturalPiecewiseTime d n < t)
+    (hhi : t < naturalPiecewiseTime d (n + 1)) :
+    naturalFullSolvesAt (K n + P)
+      (fun s => (naturalPiecewiseTrajectory K P d x m s).1)
+      (fun s => (naturalPiecewiseTrajectory K P d x m s).2) t := by
+  let c := naturalPiecewiseTime d n
+  let f := naturalPiecewiseSegment K P d x n
+  let g := naturalPiecewiseTrajectory K P d x m
+  have he : (fun s => f (s - c)) =ᶠ[nhds t] g := by
+    filter_upwards [Ioo_mem_nhds hlo hhi] with s hs
+    exact (naturalPiecewiseTrajectory_on_segment K P d x hd m n hn s hs.1.le hs.2.le).symm
+  have hv : f (t - c) = g t := he.eq_of_nhds
+  have hR : (fun s => (f (s - c)).1) =ᶠ[nhds t] (fun s => (g s).1) :=
+    he.mono fun s hs => congrArg Prod.fst hs
+  have hI : (fun s => (f (s - c)).2) =ᶠ[nhds t] (fun s => (g s).2) :=
+    he.mono fun s hs => congrArg Prod.snd hs
+  have h := naturalPiecewiseSegment_solvesAt K P d x n (t - c)
+  change naturalFullSolvesAt (K n + P) (fun s => (f s).1) (fun s => (f s).2) (t - c) at h
+  have hclock : HasDerivAt (fun s : ℝ => s - c) 1 t := (hasDerivAt_id t).sub_const c
+  unfold naturalFullSolvesAt at h ⊢
+  change HasDerivAt (fun s => (g s).1) ((K n + P) (g t).2) t ∧
+    HasDerivAt (fun s => (g s).2) (-((K n + P) (g t).1)) t
+  rw [← hv]
+  constructor
+  · have hh := h.1.scomp t hclock
+    rw [one_smul] at hh
+    exact hh.congr_of_eventuallyEq hR.symm
+  · have hh := h.2.scomp t hclock
+    rw [one_smul] at hh
+    exact hh.congr_of_eventuallyEq hI.symm
 
 end
 end SpectralGeometry.AmmannBeenker
