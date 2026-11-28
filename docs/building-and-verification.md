@@ -1,8 +1,12 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 ## 5. Building and verification
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 <a id="lean-module-catalogue"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **155 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty infinite geometry/operator/spectral modules (including domain-generic interfaces). The original 118-module library and all seven L9 plateau modules are Lean-verified; all 13 selected propositions of the sixth registered result passed independent statement comparison. The L9.2 recurrence module is Lean-verified, including finite families of disjoint lift patterns (§4.113); the concrete candidate-neighborhood module is also Lean-verified (§4.113). The translated-mode module is Lean-verified, including full-graph eigenvector transfer. The replicated-pair module and the bundled L9.2 theorem are Lean-verified (§4.113). All 16 selected propositions of the seventh registered result passed independent statement comparison ([PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1)). The L9.3 natural plateau transfer module has passed full Lean verification; the 130-module library passed the build and all 16 previously selected Comparator propositions. The local completeness module is Lean-verified (131 modules); the reverse translation and remote plateau classification module passed full Lean verification (132 modules). The global multiplicity module passed full Lean verification (133 modules). The individual isolation obstruction module passed full Lean verification (134 modules). The uniform spectrum shift and collective residual bound module passed full Lean verification (135 modules). The finite-defect eigenspace comparison module passed full Lean verification (136 modules). The remote onsite and matched-edge controls module passed full Lean verification (137 modules). The spatial selectivity and family reduction module passed full Lean verification (138 modules). The sharp remote control norms and compensated drift module passed full Lean verification (139 modules). The bounded natural pair dynamics module passed full Lean verification (140 modules). The continuous compensated remote pulse composition module passed full Lean verification (141 modules). The arbitrary normalized remote target preparation module passed full Lean verification (142 modules). The common family Hamiltonian dynamics module passed full Lean verification (143 modules). The simultaneous weighted two-cell preparation module passed full Lean verification (144 modules). The finite-family simultaneous preparation module passed full Lean verification (145 modules). The preparation-to-free-storage continuation and exact relative-period return module passed full Lean verification (146 modules). The gap-independent finite-time dynamical stability module passed full Lean verification (147 modules). The quadratic finite-time error estimate module passed full Lean verification (148 modules). The remote orthogonal leakage and retained-weight bound module and the full bounded evolution module are Lean-verified. All 150 modules passed full Lean checking and the existing 16 selected Comparator propositions passed. All 22 propositions selected for the eighth registered result (L9.3–L9.4) passed independent comparison using the Lean default, NanoDa and con-ron kernels. The L9.5–L9.8 control and stability results are Lean-verified but are outside that selection; the ninth candidate separately selects the control and finite-family preparation results, and all 27 selected propositions passed independent comparison; see [§§4.114–4.118](natural-plateau-architecture.md). The finite-family projection module passed full Lean verification (151 modules); the unchanged ninth selection also passed all 27 independent comparisons. See [§4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). The finite-family constant-Hamiltonian stability module passed full Lean verification (152 modules), including the constructed quadratic leakage and retention theorem; these new statements are not independently selected. The recursive piecewise bounded evolution module passed full Lean checking (153 modules), including local continuity, matching, physical weight conservation, cumulative distance, leakage and retention bounds, and a continuous globally indexed finite trajectory with exact segment agreement and open-interval equations, closed-interval and global uniqueness, and global cumulative leakage and retention. The effective leakage coupling module passed full Lean checking (154 modules), including the escape-block norm bound, exact flux identity, retained/leakage weight budget and effective absolute differential inequality on each open interval of the global protocol, exact zero-coupling confinement and the finite-family specialization. The regularized angular derivative and effective angular speed module passed full Lean checking (155 modules). The registered 129-module baseline remains unchanged. The original fourteen bright generator lemmas and the fifteenth bundled theorem are distinct from the later spectral-level results in §4.93.
 
@@ -178,6 +182,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
 
 <a id="lean-build-commands"></a>
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every module listed above is imported by the root entry point.
 
 ```bash
@@ -193,6 +199,8 @@ against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
 
 <a id="palomar-independent-verification"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Palomar / independent statement verification.** The active root [Challenge](../Challenge.lean), [Solution](../Solution.lean) and [formalization metadata](../formalization.yaml) describe **Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph** (§§4.116 and 4.118). The [ninth candidate package](../palomar/natural-finite-preparation/) has matching snapshots and its own [Comparator](../palomar/natural-finite-preparation/comparator.json). Its 27 selected propositions include concrete model certificates, exact spatial controls and simultaneous finite-family preparation. The standalone Challenge imports only Mathlib and has 699 physical lines and 32,926 UTF-8 bytes; it is within the hard limits (1,000 lines and 100 KiB) but above the preferred review sizes (300 lines and 32 KiB). The 150-module library passed full Lean verification and all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. Registry review remains pending. The official [submission guidelines](https://palomar-registry.org/how-to-submit) distinguish mandatory limits from recommended review sizes. See [the ninth candidate description and selected statements](natural-finite-preparation-palomar.md).
 
@@ -263,6 +271,8 @@ blocks. Kernel declarations and the full definition comparison are unchanged.
 
 <a id="human-direction-and-ai-mathematics"></a>
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Human direction and AI-generated mathematics:** Alessandro Odasso
 conceived and directs the project. He is **not a mathematician**; his
 motivation is to investigate the scientific capabilities of large language
@@ -279,6 +289,8 @@ establish mathematical novelty or scientific importance. See §4.92 and
 provenance, and intended audiences.
 
 <a id="running-independent-verification"></a>
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 To run the independent statement comparison on a supported Linux runner
 with Bubblewrap configured, execute:

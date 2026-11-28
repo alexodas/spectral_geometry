@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 # 4. Infinite-dimensional geometric operators and spectral theory — §§4.80–4.98
 
@@ -29,6 +29,8 @@
 </details>
 
 ### 4.80. First exact algebraic results for controlling the two compact modes
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 This new step connects the crossing (§§4.75, 4.78), its certified spectral
 isolation (§4.79), and the proposed coherent-control problem (§6.4).
@@ -91,6 +93,8 @@ registered crossing theorem and from the later registered preparation
 theorem using coordinated edges.
 
 ### 4.81. Exact qubit/leakage bookkeeping after a temporary pulse
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The control goal has three phases: prepare an initial compact mode at the
 crossing, apply a temporary edge pulse (and optionally detune `t`), and
@@ -231,6 +235,8 @@ estimate, not proof of it. See §6.4 and
 
 ### 4.82. Uniform leakage estimate conditional on a nearby invariant spectral plane
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The most useful next analytical step is not merely to make an edge
 pulse *short*: to produce a significant mixing of A and B using a
 weak edge weight, its duration may have to grow as the weight shrinks.
@@ -290,6 +296,8 @@ coordinated-control protocol is proved in §§4.102–4.105, without using
 this perturbed-projector construction.
 
 ### 4.83. From the certified 1/128 gap to a quantitative bound on nearby eigenvectors
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The next theorem now has a **concrete numerical target**. In
 [`AmmannBeenkerQubitLeakage.lean`](../SpectralGeometry/AmmannBeenkerQubitLeakage.lean),
@@ -381,6 +389,8 @@ coordinated controls are proved in §§4.102–4.105.
 
 ### 4.84. Why spectral isolation yields a residual bound: infinite-dimensional Parseval
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The following link in the proof is represented by two
 Lean-verified theorem packages.
 
@@ -451,6 +461,8 @@ bound of §4.82.
 
 ### 4.85. Uniform post-pulse leakage without a perturbed spectral projector
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The verified §4.84 reduced-gap inequality gives a more direct route
 to controlling **all** external modes during a constant-strength
 connecting-edge pulse, without first constructing the perturbed
@@ -514,6 +526,8 @@ statements, are Lean-verified. The earlier unsubmitted Palomar candidate
 is documented in §4.92 and the later registered L5 selection in §4.98.
 ### 4.86. Residual conservation follows from Hamiltonian intertwining
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 Section 4.85 established a time-uniform edge-pulse leakage inequality
 under **two conservation hypotheses** for the full graph. The next
 formal step removes the *independent* shifted-residual-conservation
@@ -575,6 +589,8 @@ hypotheses; it does not certify state preparation.
 
 ### 4.87. The actual selected-edge pulse Hamiltonian is self-adjoint on its natural real domain
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The next step specializes the existing genuine Mathlib
 `LinearPMap` self-adjointness theorem to the **same physical
 selected edge** used throughout §§4.80–4.86.
@@ -631,6 +647,8 @@ later registered L5 selection is in §4.98. The first
 registration remains immutable.
 
 ### 4.88. A controlled pulse followed by free evolution after switching the edge off
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The new
 [`AmmannBeenkerPostpulseSwitchOff.lean`](../SpectralGeometry/AmmannBeenkerPostpulseSwitchOff.lean)
@@ -702,6 +720,8 @@ full Lean verification, along with §§4.85–4.87.
 
 ### 4.89. An exact complex-phase Schrödinger trajectory for the dark mode
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The selected edge has an exceptional *exact* eigenvector:
 the normalized equal-amplitude combination
 `crossingDark=(compactA+compactB)/4` is an eigenvector at
@@ -765,6 +785,8 @@ construction or generic dynamics theorem.
 §§4.80–4.88 control declarations are Lean-verified.
 
 ### 4.90. Consolidated verified control checkpoint and outstanding dynamics
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 This section consolidates **previously proved and CI-checked** facts.
 It does not introduce an additional Lean theorem and does not
@@ -885,6 +907,8 @@ is retained as a summary of those earlier results.
 
 ### 4.91. Verified bright-amplitude generator identity with explicit leakage forcing
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Verification.** The original fourteen theorems in
 [`AmmannBeenkerBrightAmplitude.lean`](../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
 are Lean-verified. The source also includes the combined candidate theorem
@@ -938,6 +962,8 @@ candidate for independent statement comparison (§4.92). The prior
 registered theorem remains unchanged.
 
 ### 4.92. Earlier, unsubmitted Palomar candidate: exact dark protection and bright feedback
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Earlier unsubmitted candidate, not the later L5 registration; preserved for historical reference.** The declaration
 `SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse`
@@ -1006,6 +1032,8 @@ and root-file snapshots are preserved unchanged. The stronger final spectral the
 The seventh registered selection, exact compact-mode replication (§4.113), is preserved. The active Comparator selects the independently verified ninth candidate, [simultaneous finite-family preparation](natural-finite-preparation-palomar.md); all eight registered results and the unsubmitted generator-response candidate remain preserved. The fifth registered result remains the exact protected preparation theorem (§4.111).
 
 ### 4.93. Verified dark simplicity and a distinct perturbed spectral level
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 This is a **subsequent, Lean-verified spectral result**, separate from the
 generator-level Palomar candidate of §4.92 and from the immutable first
@@ -1087,6 +1115,8 @@ created from this intermediate milestone.
 
 ### 4.94. Two simple eigenvalues in a certified perturbed window
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 This **L2d** milestone strengthens the genuine L2c eigenpair existence
 without replacing any older result. It applies to the full confined
 infinite Ammann–Beenker graph and the **actual natural-domain**
@@ -1146,6 +1176,8 @@ final consolidated statement are established separately in §4.97.
 support passed full Lean and independent Comparator checks.
 
 ### 4.95. Bright amplitude and quantitative exterior leakage
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The L3 results concern the **actual moving natural-domain eigenvector**
 of the unbounded infinite Ammann–Beenker operator, rather than a
@@ -1216,6 +1248,8 @@ Quantum state preparation is a separate downstream problem.
 corollary passed full Lean and independent Comparator checks.
 
 ### 4.96. A sharp quadratic law for the actual moving level
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **L4 — true spectral-level estimate, not a Rayleigh quotient.**
 The new source declarations in
@@ -1295,6 +1329,8 @@ two-mode states remain outside this static spectral result.
 
 ### 4.97. Signed shift and consolidated infinite-operator splitting
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **L5 — the consolidated real point-spectrum theorem for the
 selected-edge perturbation.** The full Lean source
 [AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
@@ -1372,7 +1408,11 @@ independent Comparator passed.
 
 <a id="498-palomar-candidate-signed-bright-splitting"></a>
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 4.98. Palomar registration: signed bright splitting
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Second Palomar registration, with preparation and editorial history.** The
 package selects the fully proved L5 statement

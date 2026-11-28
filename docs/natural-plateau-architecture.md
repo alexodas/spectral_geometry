@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md) · [L9 roadmap](multi-qubit-roadmap.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [L9 roadmap](multi-qubit-roadmap.md)
 
 # 4. Infinite-dimensional geometric operators and spectral theory — §§4.114–4.119
 
@@ -7,6 +7,8 @@
 The model is the same fixed bounded canonical Hamiltonian H_C of §4.112 on the real square-summable state space of the infinite Ammann–Beenker graph. Write L=(D−A)/16 for its graph Laplacian, C=4+2√2 for the canonical plateau height, and U=C I+L for the uniform bulk. The central defect H_C−U is supported in the original seventeen-site sector; no extra static wells are introduced. The isolated central crossing and its gap ≥1/122 are distinct from the remote modes studied here.
 
 ### 4.114. Exact energies and local completeness (L9.3)
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 On each exact recurring radius-two cell whose center is farther than four from the origin, the translated compact A and B patterns are genuine eigenvectors of H_C at E_A=C+3/16 and E_B=C+1/4. Their squared norms equal eight and their inner product is zero. These energies are shared by every such cell, and their difference is exactly 1/16. This is an internal splitting, not a gap to the rest of the spectrum. For every finite N, prescribed radius and nonnegative separation, there exist N such cells with mutually disjoint complete candidate neighborhoods and all 2N compact vectors mutually orthogonal. The transfer follows because the defect annihilates exterior-supported states, not from a compressed finite Hamiltonian.
 
@@ -17,6 +19,8 @@ On each exact recurring radius-two cell whose center is farther than four from t
 There are exactly two supported eigenvector directions across all real energies in a certified seventeen-site cell, one at each distinct energy. This does not classify states supported in larger regions and does not assert simplicity of either full-graph eigenspace.
 
 ### 4.115. Infinite multiplicity and limits of spectral isolation (L9.4)
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The arbitrary finite orthogonal families imply that the full eigenspaces at E_A and E_B are infinite-dimensional. The same is true at the corresponding shifted energies for every uniform bulk height, including zero. More strongly, for each prescribed recurrent cell one can place another cell arbitrarily far away whose two modes are orthogonal to both original directions. Consequently no positive residual lower bound g‖x‖≤‖(H_C−eI)x‖ holds for all x orthogonal to a single cell's two modes, at either natural energy e. Exact local completeness and global infinite multiplicity are compatible.
 
@@ -31,6 +35,8 @@ If a real energy belongs to the bulk resolvent, the map sending an H_C eigenvect
 - [NaturalDefectComparison](../SpectralGeometry/AmmannBeenkerNaturalDefectComparison.lean): `natural_finiteDefect_eigenspace_bound`, `canonicalPlateau_eigenspace_bound_outside_bulk`, `canonicalPlateau_infinite_eigenspace_mem_bulk`.
 
 ### 4.116. Spatially selective controls and exact preparation (L9.5–L9.6)
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 Each recurring cell admits a first-ring onsite control R_j and an eight-edge matching control M_j. Their exact norms are 1 and 2, respectively. For signed real coefficients δ_j,η_j, the perturbation norm is at most |δ_j|+2|η_j|. On the A/B plane the full driven Hamiltonian acts as the matrix
 
@@ -52,6 +58,8 @@ The same exact dynamics can be combined under one common Hamiltonian: undriven s
 - [NaturalTwoCellPreparation](../SpectralGeometry/AmmannBeenkerNaturalTwoCellPreparation.lean) and [NaturalFinitePreparation](../SpectralGeometry/AmmannBeenkerNaturalFinitePreparation.lean): `naturalTwo_exact_preparation` and `naturalFinite_exact_preparation`.
 
 ### 4.117. Free storage and finite-time stability (L9.7)
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 When controls are switched off, a remote A/B superposition evolves with phases exp(−iE_Aτ), exp(−iE_Bτ). Its support and norm remain exactly preserved. The relative phase rotates at frequency 1/16; the prepared ray returns after 32π, not at every time. The preparation and storage trajectory is continuous at the final switch and satisfies the free full-graph equations afterwards. See [NaturalStorage](../SpectralGeometry/AmmannBeenkerNaturalStorage.lean), `naturalStorage_AB_coefficients`, `naturalStorage_period_return`, `naturalProtocolStored_continuous`, `naturalProtocolStored_solves_after`, `naturalProtocolStored_return`.
 
@@ -80,11 +88,15 @@ The actual solution is constructed rather than assumed. The bounds measure proba
 
 ### 4.118. Arbitrary finite architecture and remaining questions (L9.8)
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 Together the placement, local classification, family reduction and finite preparation theorems establish an ideal arbitrarily large finite addressable direct-sum architecture on the unchanged plateau. The geometry permits any finite number of selected separated cells. The controls are local and signed, and the finite-family protocol is exact. The construction does not establish an infinite simultaneously driven family, a tensor-product architecture, a uniform-in-N bound on aggregate control strength, entanglement, hardware feasibility or spectral protection for individual remote cells.
 
 The immediate mathematical question is [optimal gap-free leakage and saturation](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). Complementary open questions are collective isolation versus accumulation at the two natural energies; larger-support compact modes; arbitrarily weak remote controls and pulse schedules; concrete static disorder and replica-mixing examples; refocusing or phase tracking; and a comparison with the uniform zero-potential model and the deferred engineered architecture. The generic finite-time perturbation estimate alone does not establish robustness to long-time disorder. Any proposed independent statement selection should preserve the explicit geometry, support, separation and perturbation hypotheses; a new registry submission requires a standalone Challenge and independent proof comparison. See [the roadmap](multi-qubit-roadmap.md) and [maintenance rules](maintenance-rules.md).
 
 ### 4.119. Bounded orthogonal projection for finite families
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The first step toward a gap-independent finite-family leakage bound is now Lean-verified. For each recurrent cell t, the bounded real linear operator Π_t is the sum of the two rank-one maps associated with its normalized dark and bright directions. Its action is exactly the previously established `naturalRemotePart`. For a finite set F of cells define Π_F as the sum of these maps. Each map is symmetric on the full Hilbert space; recurrence gives idempotence of the cell map, and disjoint complete candidate neighborhoods give Π_v Π_w = 0 for distinct cells. Consequently Π_F is symmetric and idempotent, including for an empty family. This establishes the bounded orthogonal projection algebra, not just a finite-dimensional compression.
 

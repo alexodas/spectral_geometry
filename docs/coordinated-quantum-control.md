@@ -1,4 +1,4 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 # 4. Infinite-dimensional geometric operators and spectral theory — §§4.99–4.111
 
@@ -23,6 +23,8 @@
 </details>
 
 ### 4.99. Coordinated eight-edge matching and exact dark cancellation
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 [`AmmannBeenkerCoordinatedRingControl.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRingControl.lean)
 starts L7a on the complete infinite real Ammann–Beenker Hilbert space.
@@ -82,7 +84,11 @@ The third registered package includes the local-edge certificates from this modu
 
 <a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 ### 4.100. Exact invariant-plane control and Pauli generator algebra
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Plain-English result.** A change to one connecting edge generally
 pushes part of the bright wave into the rest of the infinite network.
@@ -186,6 +192,8 @@ The original single-edge L1–L6 route and Track A remain distinct.
 
 
 ### 4.101. Full Lie generation and constructive two-state rotations
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Plain-English result.** The two available controls are enough to
 generate every infinitesimal rotation of a two-state quantum system,
@@ -309,6 +317,8 @@ analytic spectral-geometry program remain separate.
 
 ### 4.102. Exact natural-domain Schrödinger trajectories for both control axes
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result.** The coordinated controls preserve the two
 localized waves not only when the Hamiltonian acts on them, but also
 during explicit time-dependent solutions. For either control used
@@ -421,6 +431,8 @@ The final L7 preparation theorem is selected for the independently verified regi
 
 ### 4.103. Exact identification of physical pulses with Pauli rotations
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result.** The rotations used to select a desired mixture
 of the dark and bright waves are now proved to be the actual coefficient
 evolution of the corresponding single-axis full-graph Schrödinger
@@ -516,6 +528,8 @@ control problem and Track A remain separate.
 
 
 ### 4.104. Continuous three-pulse protocol with exact zero leakage
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Plain-English result.** The separate pulses of §4.103 can now be
 joined into a single continuous trajectory on the actual infinite
@@ -640,6 +654,8 @@ remain preserved.
 
 ### 4.105. Exact arbitrary target preparation from dark without leakage
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result.** Any normalized mixture of the two original
 localized waves can be prepared from the dark wave by three consecutive
 local control pulses on the actual infinite Ammann–Beenker graph.
@@ -749,6 +765,8 @@ statement comparison with NanoDa and con-ron have passed. Palomar's mechanical a
 
 ### 4.106. Sharp coordinated-control norms and exact bounded perturbation
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result (L8a.1).** Changing all eight matched inter-ring
 edges by the same amount changes the infinite Hamiltonian by a bounded
 operator of exact norm two per unit edge strength. The eight edges have
@@ -843,6 +861,8 @@ The fourth registration selects the centered protection theorem and its supporti
 
 ### 4.107. Exact controlled plane energies and natural-domain reduction
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result (L8a.2).** Both energies of the ideal controlled
 two-state plane are known exactly, even when the controls are not small.
 The full infinite operator respects both the original localized plane
@@ -932,6 +952,8 @@ retain their scope.
 
 ### 4.108. Quantitative exclusion of exterior real spectral levels
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result (L8a.3).** The original certified energy gap can
 be used to exclude all exterior eigenvectors from an explicit open
 window while the ideal controls are active. The window shrinks with
@@ -1011,6 +1033,8 @@ The baseline gap and all earlier results retain their original scope.
 
 ### 4.109. Consolidated quantitative isolation of the controlled cluster
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Plain-English result (L8a.4).** The two controlled localized energies
 are now guaranteed to stay away from every other real spectral energy
 of the infinite graph if the combined control strength is sufficiently
@@ -1089,6 +1113,8 @@ leakage under imperfect time-dependent controls. All previous results,
 including the distinct L6 and Track A objectives, retain their scope.
 
 ### 4.110. Spectral protection during coordinated control
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Plain-English result.** Centering the energy scale at the exact
 midpoint of the two controlled levels yields a stronger verified
@@ -1183,6 +1209,8 @@ imperfect controls remain a distinct research question. The later exact
 variable-duration result is established in §4.111.
 
 ### 4.111. Exact protected state preparation with arbitrarily weak controls
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The previous results establish exact preparation using three unit-duration
 pulses (§4.105) and centered spectral isolation for sufficiently weak ideal

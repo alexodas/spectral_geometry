@@ -1,6 +1,8 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 ### 4.113. Exact finite-pattern recurrence and separation
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Plain-English result.** A finite set of lattice coordinates, including sites
 that are excluded by the octagonal acceptance window, can be translated

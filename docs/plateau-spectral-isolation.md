@@ -1,6 +1,8 @@
-[← Main README and table of contents](../README.md) · [L9 roadmap](multi-qubit-roadmap.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [L9 roadmap](multi-qubit-roadmap.md)
 
 ### 4.112. Bounded plateau and full real spectral isolation
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The sixth result concerns the same concrete infinite graph as §§4.68–4.111, but a distinct bounded rest Hamiltonian. All the earlier confined-model theorems and their hypotheses remain unchanged.
 
