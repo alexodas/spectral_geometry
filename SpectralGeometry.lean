@@ -153,6 +153,7 @@ public import SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution
 public import SpectralGeometry.AmmannBeenkerNaturalFamilyProjection
 public import SpectralGeometry.AmmannBeenkerNaturalFamilyStability
 public import SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution
+public import SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
 
 public section
 
