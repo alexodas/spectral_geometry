@@ -151,6 +151,7 @@ public import SpectralGeometry.AmmannBeenkerNaturalQuadraticStability
 public import SpectralGeometry.AmmannBeenkerNaturalLeakage
 public import SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution
 public import SpectralGeometry.AmmannBeenkerNaturalFamilyProjection
+public import SpectralGeometry.AmmannBeenkerNaturalFamilyStability
 
 public section
 
