@@ -87,14 +87,6 @@ Click the arrows to expand or collapse sections.
       </ul>
     </details>
   </li>
-  <li><a id="current-status-and-verified-milestones"></a>
-    <details>
-      <summary><a href="docs/verified-milestones.md#current-status-and-verified-milestones">Current status and verified milestones</a></summary>
-      <ul>
-        <li><a href="docs/verified-milestones.md#milestone-table">Verified milestones and remaining research tasks</a></li>
-      </ul>
-    </details>
-  </li>
   <li><a id="1-research-program-and-geometric-model"></a>
     <details>
       <summary><a href="docs/research-program.md#1-research-program-and-geometric-model">1. Research program and geometric model</a></summary>
