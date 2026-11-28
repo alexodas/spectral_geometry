@@ -387,7 +387,13 @@ theorem naturalFamilyProjection_commute_plateau (S : Finset Vertex)
       canonicalPlateauHamiltonian (naturalFamilyProjection S x) := by
   have hzero : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
       canonicalPlateauHamiltonian := by
-    simp [naturalFamilyHamiltonian, naturalRemotePerturbation]
+    unfold naturalFamilyHamiltonian
+    have hz : (∑ v ∈ S, naturalRemotePerturbation v.val 0 0) = 0 := by
+      apply Finset.sum_eq_zero
+      intro v hv
+      unfold naturalRemotePerturbation
+      rw [zero_smul, zero_smul, add_zero]
+    rw [hz, add_zero]
   have h := naturalFamilyProjection_commute S hp hd (fun _ => 0) (fun _ => 0) x
   rw [hzero] at h
   exact h
