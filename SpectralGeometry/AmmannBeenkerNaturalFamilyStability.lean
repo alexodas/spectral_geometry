@@ -29,9 +29,11 @@ theorem naturalFullSolvesAt_map_commuting
   unfold naturalFullSolvesAt at h ⊢
   constructor
   · have hd := T.hasFDerivAt.comp_hasDerivAt t h.1
-    simpa only [hc] using hd
+    rw [hc (i t)] at hd
+    exact hd
   · have hd := T.hasFDerivAt.comp_hasDerivAt t h.2
-    simpa only [map_neg, hc] using hd
+    rw [map_neg, hc (r t)] at hd
+    exact hd
 
 /-- An ideal solution starting in the selected subspace stays there.
 This uses conservation of the complementary weight, not an assumed
