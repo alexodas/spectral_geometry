@@ -5,7 +5,7 @@ operators on infinite geometric graphs affect their energy levels and the
 zeros of analytic functions built from those levels, and how localized
 states can be isolated and controlled on such graphs.**
 
-Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.
+[Alessandro Odasso](https://orcid.org/0009-0008-1900-0330), who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.
 
 ## Table of contents
 
