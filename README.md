@@ -11,7 +11,7 @@ states can be isolated and controlled on such graphs.**
 
 ## Table of contents
 
-Click the arrows to expand or collapse sections.
+Click a title to open its section, or click the arrow to expand or collapse its subsections.
 
 <ul>
   <li>
@@ -119,7 +119,7 @@ Click the arrows to expand or collapse sections.
       <ul>
         <li>
           <details>
-            <summary><a href="docs/infinite-spectral-theory.md">6.1–6.67 — Infinite-dimensional spectral theory</a></summary>
+            <summary><a href="docs/infinite-spectral-theory.md#61-square-summable-states-and-the-natural-operator-domain">6.1–6.67 — Infinite-dimensional spectral theory</a></summary>
             <ul>
               <li><a id="41-square-summable-states-and-the-natural-operator-domain"></a><a href="docs/infinite-spectral-theory.md#61-square-summable-states-and-the-natural-operator-domain">6.1. Square-summable states and the natural operator domain</a></li>
               <li><a id="42-density-of-the-natural-operator-domain"></a><a href="docs/infinite-spectral-theory.md#62-density-of-the-natural-operator-domain">6.2. Density of the natural operator domain</a></li>
@@ -193,7 +193,7 @@ Click the arrows to expand or collapse sections.
         </li>
         <li>
           <details>
-            <summary><a href="docs/ammann-beenker-geometry.md">6.68–6.79 — Ammann–Beenker geometry and the compact crossing</a></summary>
+            <summary><a href="docs/ammann-beenker-geometry.md#668-an-explicit-octagonal-cut-and-project-vertex-set">6.68–6.79 — Ammann–Beenker geometry and the compact crossing</a></summary>
             <ul>
               <li><a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a><a href="docs/ammann-beenker-geometry.md#668-an-explicit-octagonal-cut-and-project-vertex-set">6.68. An explicit octagonal cut-and-project vertex set</a></li>
               <li><a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a><a href="docs/ammann-beenker-geometry.md#669-exact-neighbors-parity-matchings-and-the-concrete-laplacian">6.69. Exact neighbors, parity matchings and the concrete Laplacian</a></li>
@@ -212,7 +212,7 @@ Click the arrows to expand or collapse sections.
         </li>
         <li>
           <details>
-            <summary><a href="docs/single-edge-control.md">6.80–6.98 — Single-edge control and spectral splitting</a></summary>
+            <summary><a href="docs/single-edge-control.md#680-first-exact-algebraic-results-for-controlling-the-two-compact-modes">6.80–6.98 — Single-edge control and spectral splitting</a></summary>
             <ul>
               <li><a id="480-first-exact-algebraic-results-for-controlling-the-two-compact-modes"></a><a href="docs/single-edge-control.md#680-first-exact-algebraic-results-for-controlling-the-two-compact-modes">6.80. First exact algebraic results for controlling the two compact modes</a></li>
               <li><a id="481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse"></a><a href="docs/single-edge-control.md#681-exact-qubitleakage-bookkeeping-after-a-temporary-pulse">6.81. Exact qubit/leakage bookkeeping after a temporary pulse</a></li>
@@ -238,7 +238,7 @@ Click the arrows to expand or collapse sections.
         </li>
         <li>
           <details>
-            <summary><a href="docs/coordinated-quantum-control.md">6.99–6.111 — Coordinated quantum control and spectral protection</a></summary>
+            <summary><a href="docs/coordinated-quantum-control.md#699-coordinated-eight-edge-matching-and-exact-dark-cancellation">6.99–6.111 — Coordinated quantum control and spectral protection</a></summary>
             <ul>
               <li><a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a><a href="docs/coordinated-quantum-control.md#699-coordinated-eight-edge-matching-and-exact-dark-cancellation">6.99. Coordinated eight-edge matching and exact dark cancellation</a></li>
               <li><a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a><a href="docs/coordinated-quantum-control.md#6100-exact-invariant-plane-control-and-pauli-generator-algebra">6.100. Exact invariant-plane control and Pauli generator algebra</a></li>
@@ -258,7 +258,7 @@ Click the arrows to expand or collapse sections.
         </li>
         <li>
           <details>
-            <summary><a href="docs/plateau-spectral-isolation.md#4112-bounded-plateau-and-full-real-spectral-isolation">6.112–6.113 — Bounded plateau and compact-mode recurrence</a></summary>
+            <summary><a href="docs/plateau-spectral-isolation.md#6112-bounded-plateau-and-full-real-spectral-isolation">6.112–6.113 — Bounded plateau and compact-mode recurrence</a></summary>
             <ul>
               <li><a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a><a href="docs/plateau-spectral-isolation.md#6112-bounded-plateau-and-full-real-spectral-isolation">6.112. Bounded plateau and full real spectral isolation</a></li>
               <li><a id="4113-exact-finite-pattern-recurrence-and-separation"></a><a href="docs/compact-patch-recurrence.md#6113-exact-finite-pattern-recurrence-and-separation">6.113. Exact finite-pattern recurrence and separation</a></li>
@@ -267,7 +267,7 @@ Click the arrows to expand or collapse sections.
         </li>
         <li>
           <details>
-            <summary><a href="docs/natural-plateau-architecture.md#4114-exact-energies-and-local-completeness-l93">6.114–6.119 — Natural remote pairs on the unchanged plateau</a></summary>
+            <summary><a href="docs/natural-plateau-architecture.md#6114-exact-energies-and-local-completeness-l93">6.114–6.119 — Natural remote pairs on the unchanged plateau</a></summary>
             <ul>
               <li><a id="4114-exact-energies-and-local-completeness-l93"></a><a href="docs/natural-plateau-architecture.md#6114-exact-energies-and-local-completeness-l93">6.114. Exact energies and local completeness (L9.3)</a></li>
               <li><a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a><a href="docs/natural-plateau-architecture.md#6115-infinite-multiplicity-and-limits-of-spectral-isolation-l94">6.115. Infinite multiplicity and limits of spectral isolation (L9.4)</a></li>
@@ -275,8 +275,8 @@ Click the arrows to expand or collapse sections.
               <li><a id="4117-free-storage-and-finite-time-stability-l97"></a><a href="docs/natural-plateau-architecture.md#6117-free-storage-and-finite-time-stability-l97">6.117. Free storage and finite-time stability (L9.7)</a></li>
               <li><a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a><a href="docs/natural-plateau-architecture.md#6118-arbitrary-finite-architecture-and-remaining-questions-l98">6.118. Arbitrary finite architecture and remaining questions (L9.8)</a></li>
               <li><a href="docs/natural-plateau-architecture.md#6119-bounded-orthogonal-projection-for-finite-families">6.119. Bounded orthogonal projection for finite families</a></li>
-              <li><a href="docs/natural-plateau-palomar.md">Eighth registered result — selected statements</a></li>
-              <li><a href="docs/natural-finite-preparation-palomar.md">Ninth registered result — simultaneous finite-family preparation</a></li>
+              <li><a href="docs/natural-plateau-palomar.md#eighth-palomar-candidate--local-completeness-and-global-multiplicity">Eighth registered result — selected statements</a></li>
+              <li><a href="docs/natural-finite-preparation-palomar.md#ninth-palomar-candidate--simultaneous-finite-family-preparation">Ninth registered result — simultaneous finite-family preparation</a></li>
             </ul>
           </details>
         </li>
@@ -322,9 +322,9 @@ Click the arrows to expand or collapse sections.
             <summary><a href="docs/research-roadmap.md#812-historical-references">8.12. Historical references</a></summary>
             <ul>
               <li><a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a><a href="docs/research-roadmap-history.md#62-p2--quantitative-observation-and-control-of-low-energy-levels">6.2 — Quantitative observation and control of low-energy levels (completed)</a></li>
-              <li><a href="docs/research-roadmap-history.md">Historical research roadmap</a></li>
-              <li><a href="docs/multi-qubit-roadmap-history.md">Historical L9 roadmap</a></li>
-              <li><a href="docs/bright-spectral-splitting-roadmap-history.md">Historical localized-mode control roadmap</a></li>
+              <li><a href="docs/research-roadmap-history.md#6-roadmap-proof-status-and-next-steps">Historical research roadmap</a></li>
+              <li><a href="docs/multi-qubit-roadmap-history.md#l9--independently-controllable-spectrally-protected-localized-qubits">Historical L9 roadmap</a></li>
+              <li><a href="docs/bright-spectral-splitting-roadmap-history.md#darkbright-spectral-splitting-and-control--lean-research-roadmap">Historical localized-mode control roadmap</a></li>
               <li><a id="498-palomar-candidate-signed-bright-splitting"></a><a href="docs/single-edge-control.md#498-palomar-candidate-signed-bright-splitting">4.98 — Signed bright splitting (former anchor)</a></li>
               <li><a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a><a href="docs/coordinated-quantum-control.md#4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending">4.100 — Invariant-plane and Pauli algebra (former anchor)</a></li>
               <li><a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a><a href="docs/single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback">4.92 — Earlier, unsubmitted Palomar candidate (former anchor)</a></li>
