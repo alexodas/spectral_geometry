@@ -16,6 +16,8 @@ namespace SpectralGeometry.AmmannBeenker
 
 noncomputable section
 
+open Set
+
 /-- Angular coordinate with both endpoint singularities regularized. -/
 @[expose] def naturalRegularizedAngle (δ x : ℝ) : ℝ :=
   Real.arcsin (Real.sqrt ((x + δ) / (1 + 2 * δ)))
@@ -97,6 +99,143 @@ theorem naturalRegularizedAngle_speed
         (by positivity)
     _ = ε := by
       field_simp [ne_of_gt hd] <;> ring
+
+/-- A scalar speed bound integrates on a closed interval even when
+the function is differentiable only in the open interval. -/
+theorem naturalScalarSpeed_interval (F : ℝ → ℝ) (C a b t : ℝ)
+    (hf : ContinuousOn F (Icc a b))
+    (hD : ∀ s ∈ Ioo a b, DifferentiableAt ℝ F s)
+    (hb : ∀ s ∈ Ioo a b, deriv F s ≤ C)
+    (ht : t ∈ Icc a b) :
+    F t - F a ≤ C * (t - a) := by
+  have hsub : Icc a t ⊆ Icc a b := fun s hs => ⟨hs.1, hs.2.trans ht.2⟩
+  have hinside (s : ℝ) (hs : s ∈ interior (Icc a t)) : s ∈ Ioo a b := by
+    rw [interior_Icc] at hs
+    exact ⟨hs.1, hs.2.trans_le ht.2⟩
+  have hd : DifferentiableOn ℝ F (interior (Icc a t)) :=
+    fun s hs => (hD s (hinside s hs)).differentiableWithinAt
+  exact (convex_Icc a t).image_sub_le_mul_sub_of_deriv_le
+    (hf.mono hsub) hd (C := C) (fun s hs => hb s (hinside s hs))
+    a ⟨le_rfl, ht.1⟩ t ⟨ht.1, le_rfl⟩ ht.1
+
+/-- Accumulate a scalar speed bound through a finite time partition.
+Continuity suffices at switches, including zero-duration intervals. -/
+theorem naturalScalarSpeed_piecewise (F : ℝ → ℝ) (C : ℝ)
+    (d : ℕ → ℝ) (hd : ∀ j, 0 ≤ d j) (m : ℕ)
+    (hf : ContinuousOn F (Icc 0 (naturalPiecewiseTime d m)))
+    (hD : ∀ n < m, ∀ s ∈ Ioo (naturalPiecewiseTime d n)
+      (naturalPiecewiseTime d (n+1)), DifferentiableAt ℝ F s)
+    (hb : ∀ n < m, ∀ s ∈ Ioo (naturalPiecewiseTime d n)
+      (naturalPiecewiseTime d (n+1)), deriv F s ≤ C)
+    (t : ℝ) (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    F t - F 0 ≤ C * t := by
+  have hlocal (n : ℕ) (hn : n < m) (s : ℝ)
+      (hs : s ∈ Icc (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1))) :
+      F s - F (naturalPiecewiseTime d n) ≤ C * (s - naturalPiecewiseTime d n) := by
+    have hsub : Icc (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1)) ⊆
+        Icc 0 (naturalPiecewiseTime d m) := fun v hv =>
+      ⟨(naturalPiecewiseTime_nonneg d n (fun j _ => hd j)).trans hv.1,
+        hv.2.trans (naturalPiecewiseTime_le_of_le d hd (by omega : n+1 ≤ m))⟩
+    exact naturalScalarSpeed_interval F C _ _ s (hf.mono hsub) (hD n hn) (hb n hn) hs
+  have hswitch (n : ℕ) (hn : n ≤ m) :
+      F (naturalPiecewiseTime d n) - F 0 ≤ C * naturalPiecewiseTime d n := by
+    induction n with
+    | zero => change F 0 - F 0 ≤ C * 0; rw [sub_self, mul_zero]
+    | succ n ih =>
+      have hprev := ih (by omega : n ≤ m)
+      have hnext := hlocal n (by omega) (naturalPiecewiseTime d (n+1))
+        ⟨naturalPiecewiseTime_le_of_le d hd (Nat.le_succ n), le_rfl⟩
+      linarith only [hprev, hnext]
+  by_cases hm : m = 0
+  · subst m
+    have ht0 : t = 0 := le_antisymm ht.2 ht.1
+    rw [ht0, sub_self, mul_zero]
+  · obtain ⟨n, hn, hlo, hhi⟩ :=
+      naturalPiecewiseTime_cover d m (by omega) t ht.1 ht.2
+    have hprev := hswitch n (by omega)
+    have hnext := hlocal n hn t ⟨hlo,hhi⟩
+    linarith only [hprev, hnext]
+
+/-- Regularized angular growth over a finite partition, with arbitrary
+initial leakage in [0,1]. No differentiability at the switches. -/
+theorem naturalRegularizedAngle_piecewise
+    (L : ℝ → ℝ) (ε δ : ℝ) (hε : 0 ≤ ε) (hδ : 0 < δ)
+    (d : ℕ → ℝ) (hd : ∀ j, 0 ≤ d j) (m : ℕ)
+    (hL : ContinuousOn L (Icc 0 (naturalPiecewiseTime d m)))
+    (hw : ∀ s ∈ Icc 0 (naturalPiecewiseTime d m), 0 ≤ L s ∧ L s ≤ 1)
+    (hD : ∀ n < m, ∀ s ∈ Ioo (naturalPiecewiseTime d n)
+      (naturalPiecewiseTime d (n+1)), DifferentiableAt ℝ L s)
+    (hb : ∀ n < m, ∀ s ∈ Ioo (naturalPiecewiseTime d n)
+      (naturalPiecewiseTime d (n+1)),
+      |deriv L s| ≤ 2 * ε * Real.sqrt (L s * (1 - L s)))
+    (t : ℝ) (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    naturalRegularizedAngle δ (L t) - naturalRegularizedAngle δ (L 0) ≤ ε * t := by
+  let F := fun s => naturalRegularizedAngle δ (L s)
+  have hF : ContinuousOn F (Icc 0 (naturalPiecewiseTime d m)) :=
+    (naturalRegularizedAngle_continuous δ).comp_continuousOn hL
+  have hmem (n : ℕ) (hn : n < m) (s : ℝ)
+      (hs : s ∈ Ioo (naturalPiecewiseTime d n) (naturalPiecewiseTime d (n+1))) :
+      s ∈ Icc 0 (naturalPiecewiseTime d m) :=
+    ⟨(naturalPiecewiseTime_nonneg d n (fun j _ => hd j)).trans hs.1.le,
+      hs.2.le.trans (naturalPiecewiseTime_le_of_le d hd (by omega : n+1 ≤ m))⟩
+  apply naturalScalarSpeed_piecewise F ε d hd m hF _ _ t ht
+  · intro n hn s hs
+    obtain ⟨h0,h1⟩ := hw s (hmem n hn s hs)
+    exact ((naturalRegularizedAngle_deriv δ (L s) hδ h0 h1).comp s
+      (hD n hn s hs).hasDerivAt).differentiableAt
+  · intro n hn s hs
+    obtain ⟨h0,h1⟩ := hw s (hmem n hn s hs)
+    exact (le_abs_self _).trans (naturalRegularizedAngle_speed L ε δ s
+      hε hδ h0 h1 (hD n hn s hs) (hb n hn s hs))
+
+/-- The leakage functional is continuous along a continuous physical
+real/imaginary trajectory, including its switching times. -/
+theorem naturalProjectionLeakageWeight_continuous
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (z : ℝ → TileHilbert Vertex × TileHilbert Vertex)
+    (hz : Continuous z) :
+    Continuous (fun s => naturalProjectionLeakageWeight proj (z s)) := by
+  let q := naturalProjectionComplement proj
+  have hR : Continuous (fun s => q (z s).1) := q.continuous.comp hz.fst
+  have hI : Continuous (fun s => q (z s).2) := q.continuous.comp hz.snd
+  exact (hR.norm.pow 2).add (hI.norm.pow 2)
+
+/-- Integrated regularized bound on the actual globally indexed
+finite protocol. The initial leakage is allowed to be nonzero. -/
+theorem naturalPiecewiseTrajectory_regularizedAngle_bound
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m))
+    (δ : ℝ) (hδ : 0 < δ) :
+    let L := fun s => naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m s)
+    naturalRegularizedAngle δ (L t) - naturalRegularizedAngle δ (L 0) ≤
+      ‖naturalLeakageCoupling proj P‖ * t := by
+  let z := naturalPiecewiseTrajectory K P d x m
+  let L := fun s => naturalProjectionLeakageWeight proj (z s)
+  have hL : Continuous L :=
+    naturalProjectionLeakageWeight_continuous proj z
+      (naturalPiecewiseTrajectory_continuous K P d x m)
+  apply naturalRegularizedAngle_piecewise L ‖naturalLeakageCoupling proj P‖ δ
+    (norm_nonneg _) hδ d hd m hL.continuousOn _ _ _ t ht
+  · intro s hs0
+    exact naturalProjectionLeakageWeight_bounds proj hs hproj (z s)
+      ((naturalPiecewiseTrajectory_weight K P d x hd hK hP m s hs0).trans hn)
+  · intro n hn' s hs0
+    have h := naturalPiecewiseTrajectory_solvesAt K P d x hd m n hn' s hs0.1 hs0.2
+    exact (naturalLeakageCoupling_deriv proj (K n) P hs hproj (hK n) hP (hc n)
+      (fun v => (z v).1) (fun v => (z v).2) s h).differentiableAt
+  · intro n hn' s hs0
+    exact naturalPiecewiseTrajectory_leakage_deriv_bound proj K P d x
+      hs hproj hK hP hc hn hd m n hn' s hs0.1 hs0.2
 
 end
 end SpectralGeometry.AmmannBeenker
