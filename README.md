@@ -415,11 +415,11 @@ Write Π for the projection onto the selected two-state spaces together. The per
 
 This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
 
-The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed. See the [proof details and Lean declarations](docs/natural-local-defect-protection.md).
+The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed.
 
 #### 1.11.1. Visual summary of the eleventh theorem
 
-[↑ Back to table of contents](#table-of-contents)
+[↑ Back to table of contents](#table-of-contents) · [Proof details and Lean declarations](docs/natural-local-defect-protection.md)
 
 ![Exact protection against localized defects](docs/figures/theorem-11-local-defect-protection.svg)
 

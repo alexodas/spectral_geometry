@@ -93,7 +93,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`FullSpectralZeroCounts.lean`](../SpectralGeometry/FullSpectralZeroCounts.lean)
   - [`LinearOnsiteZeroCertificate.lean`](../SpectralGeometry/LinearOnsiteZeroCertificate.lean)
 
-- **Explicit octagonal geometry, operators, spectral products and control (78):**
+- **Explicit octagonal geometry, operators, spectral products and control (79):**
   - [`AmmannBeenkerCutProject.lean`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
   - [`AmmannBeenkerGraph.lean`](../SpectralGeometry/AmmannBeenkerGraph.lean)
   - [`AmmannBeenkerOperator.lean`](../SpectralGeometry/AmmannBeenkerOperator.lean)
@@ -200,7 +200,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The ten results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth is formally proved and independently compared but is not registered in the Palomar Registry.
+The eleven results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry. The tenth is formally proved and independently compared; the eleventh is formally proved and its independent comparison is pending. Neither is registered in the Palomar Registry.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
