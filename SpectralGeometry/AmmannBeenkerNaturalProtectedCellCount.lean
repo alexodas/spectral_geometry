@@ -62,6 +62,7 @@ theorem disjoint_family_defect_free_card_lower
 
 /-- Complete candidate-neighborhood separation implies that the actual
 seventeen-vertex cells cannot share a vertex. -/
+set_option maxRecDepth 4096 in
 theorem naturalRemoteCell_disjoint_of_lift_separation
     (v w : Vertex)
     (hv : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
