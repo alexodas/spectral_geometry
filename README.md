@@ -193,7 +193,9 @@ The research direction was conceived and directed by Alessandro Odasso, who is n
 
 ![Spectral protection during coordinated control](docs/figures/theorem-04-spectral-protection.svg)
 
-*Figure — The compact plane is preserved. Under the sufficient control-size condition, the two exact energies are separated from every other real spectral energy by the displayed positive lower bound. The diagram does not specify the exterior spectral distribution.*
+*Figure — The compact plane is preserved. Under the sufficient control-size condition, the two exact energies are separated from the real spectrum outside the pair by the displayed positive lower bound. The diagram does not specify the exterior spectral distribution.*
+
+**Scope clarification:** The certified spectral separation concerns the two controlled energy levels relative to the rest of the spectrum, not their mutual separation. Their mutual spacing is 2s and may vanish at zero control.
 
 [↑ Back to table of contents](#table-of-contents)
 
