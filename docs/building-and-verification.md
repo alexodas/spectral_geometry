@@ -303,15 +303,15 @@ The substantive library is Lean-verified. All 16 selected propositions passed in
 
 **Detailed statement selections (continued in separate documents)**
 
-[4.3.8. Local completeness and infinite spectral multiplicity](docs/natural-plateau-palomar.md#438-local-completeness-and-infinite-spectral-multiplicity)
+[4.3.8. Local completeness and infinite spectral multiplicity](natural-plateau-palomar.md#438-local-completeness-and-infinite-spectral-multiplicity)
 
 The [eighth registered package](../palomar/natural-plateau-local-completeness/) preserves its unchanged Challenge, Solution, metadata and [Comparator](../palomar/natural-plateau-local-completeness/comparator.json). Its 22 propositions passed independent comparison using the Lean default, NanoDa and con-ron kernels. Registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered description and artifacts remain unchanged. See [the eighth selected statements](natural-plateau-palomar.md).
 
-[4.3.9. Exact simultaneous leakage-free preparation](docs/natural-finite-preparation-palomar.md#439-exact-simultaneous-leakage-free-preparation)
+[4.3.9. Exact simultaneous leakage-free preparation](natural-finite-preparation-palomar.md#439-exact-simultaneous-leakage-free-preparation)
 
 The [ninth registered package](../palomar/natural-finite-preparation/) preserves its registered snapshots and its own [Comparator](../palomar/natural-finite-preparation/comparator.json). Its 27 selected propositions include concrete model certificates, exact spatial controls and simultaneous finite-family preparation. The standalone Challenge imports only Mathlib and has 699 physical lines and 32,926 UTF-8 bytes; it is within the hard limits (1,000 lines and 100 KiB) but above the preferred review sizes (300 lines and 32 KiB). The 150-module library passed full Lean verification and all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. The ninth result is registered as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The official [submission guidelines](https://palomar-registry.org/how-to-submit) distinguish mandatory limits from recommended review sizes. See [the ninth registered description and selected statements](natural-finite-preparation-palomar.md).
 
-[4.3.10. Sharp gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#4310-sharp-gap-free-leakage-and-exact-saturation)
+[4.3.10. Sharp gap-free leakage and exact saturation](natural-optimal-leakage-palomar.md#4310-sharp-gap-free-leakage-and-exact-saturation)
 
 **Palomar / independent statement verification.** The active root [Challenge](../Challenge.lean), [Solution](../Solution.lean) and [formalization metadata](../formalization.yaml) describe **Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph** (§§2.4.119–2.4.123). The [tenth candidate package](../palomar/natural-optimal-leakage/) preserves matching snapshots and its [Comparator](../palomar/natural-optimal-leakage/comparator.json). It selects 31 propositions; the Mathlib-only Challenge has 815 lines and 37,470 UTF-8 bytes. Full substantive Lean verification and all 31 independent comparisons passed using the Lean default, NanoDa and con-ron kernels. Registry review and registration remain outstanding. See [the tenth selected statements](natural-optimal-leakage-palomar.md).
 
