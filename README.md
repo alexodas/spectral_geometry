@@ -7,9 +7,6 @@ states can be isolated and controlled on such graphs.**
 
 [Alessandro Odasso](https://orcid.org/0009-0008-1900-0330), who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.
 
-<a id="detailed-section-index"></a>
-
-
 ## Table of contents
 
 Select a chapter or section to open its heading.
@@ -34,14 +31,14 @@ Select a chapter or section to open its heading.
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
-- <a id="scientific-audience-and-possible-relevance"></a>[3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
+- [3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
   - [3.1. Spectral theory and discrete Schrödinger operators](docs/scientific-audience.md#31-spectral-theory-and-discrete-schrödinger-operators)
   - [3.2. Quasicrystals and compact localized states](docs/scientific-audience.md#32-quasicrystals-and-compact-localized-states)
   - [3.3. Wave control and photonic lattices](docs/scientific-audience.md#33-wave-control-and-photonic-lattices)
   - [3.4. Localized spectral defects](docs/scientific-audience.md#34-localized-spectral-defects)
   - [3.5. Spectral graph theory and aperiodic order](docs/scientific-audience.md#35-spectral-graph-theory-and-aperiodic-order)
   - [3.6. Formalized mathematics](docs/scientific-audience.md#36-formalized-mathematics)
-- <a id="5-building-and-verification"></a>[4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
+- [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
   - [4.1. Canonical Lean module catalogue](docs/building-and-verification.md#41-canonical-lean-module-catalogue)
   - [4.2. Lean toolchain and build commands](docs/building-and-verification.md#42-lean-toolchain-and-build-commands)
   - [4.3. Palomar and independent statement verification](docs/building-and-verification.md#43-palomar-and-independent-statement-verification)
@@ -57,174 +54,29 @@ Select a chapter or section to open its heading.
     - [4.3.10. Sharp gap-free leakage and exact saturation](docs/building-and-verification.md#4310-sharp-gap-free-leakage-and-exact-saturation)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
-- <a id="6-roadmap-proof-status-and-next-steps"></a>[5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
-  - <a id="research-tracks-and-current-priority"></a>[5.1. Research tracks and current priority](docs/research-tracks.md#51-research-tracks-and-current-priority)
+- [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
+  - [5.1. Research tracks and current priority](docs/research-tracks.md#51-research-tracks-and-current-priority)
     - [5.1.1. Current research priority](docs/research-tracks.md#511-current-research-priority)
     - [5.1.2. Track A and Track B](docs/research-tracks.md#512-track-a-and-track-b)
-  - <a id="61-p2--spectral-foundations-and-the-complex-resolvent-interface"></a>[5.2. P2 — Spectral foundations and the complex-resolvent interface](docs/research-roadmap.md#52-p2--spectral-foundations-and-the-complex-resolvent-interface)
-  - <a id="63-p3--full-spectral-products-and-their-exact-zero-divisors"></a>[5.4. P3 — Full spectral products and their exact zero divisors](docs/research-roadmap.md#54-p3--full-spectral-products-and-their-exact-zero-divisors)
-  - <a id="64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention"></a>[5.5. P4 — A confined Ammann–Beenker model and a finite intervention](docs/research-roadmap.md#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention)
-  - <a id="65-local-geometric-defects-and-relative-spectral-products"></a>[5.6. Local geometric defects and relative spectral products](docs/research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products)
+  - [5.2. P2 — Spectral foundations and the complex-resolvent interface](docs/research-roadmap.md#52-p2--spectral-foundations-and-the-complex-resolvent-interface)
+  - [5.4. P3 — Full spectral products and their exact zero divisors](docs/research-roadmap.md#54-p3--full-spectral-products-and-their-exact-zero-divisors)
+  - [5.5. P4 — A confined Ammann–Beenker model and a finite intervention](docs/research-roadmap.md#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention)
+  - [5.6. Local geometric defects and relative spectral products](docs/research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products)
     - [5.6.1. Relative determinant identity — open research target](docs/research-roadmap.md#561-relative-determinant-identity--open-research-target)
-  - <a id="66-certified-finite-patch-approximation-and-zero-response"></a>[5.7. Certified finite-patch approximation and zero response](docs/research-roadmap.md#57-certified-finite-patch-approximation-and-zero-response)
-  - <a id="67-exploratory-objectives-zero-statistics-and-structural-constraints"></a>[5.8. Exploratory objectives: zero statistics and structural constraints](docs/research-roadmap.md#58-exploratory-objectives-zero-statistics-and-structural-constraints)
-  - <a id="68-independent-statement-verification-and-research-interest-assessment"></a>[5.9. Independent statement verification and research-interest assessment](docs/research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment)
-  - <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-open"></a><a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>[5.10. L8 — Deferred robustness and control refinements](docs/research-roadmap.md#510-l8--deferred-robustness-and-control-refinements)
+  - [5.7. Certified finite-patch approximation and zero response](docs/research-roadmap.md#57-certified-finite-patch-approximation-and-zero-response)
+  - [5.8. Exploratory objectives: zero statistics and structural constraints](docs/research-roadmap.md#58-exploratory-objectives-zero-statistics-and-structural-constraints)
+  - [5.9. Independent statement verification and research-interest assessment](docs/research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment)
+  - [5.10. L8 — Deferred robustness and control refinements](docs/research-roadmap.md#510-l8--deferred-robustness-and-control-refinements)
     - [Dark–bright spectral splitting and control — Lean research roadmap](docs/bright-spectral-splitting-roadmap.md#darkbright-spectral-splitting-and-control--lean-research-roadmap)
-  - <a id="610-l9--independently-controllable-spectrally-protected-localized-qubits-open"></a>[5.11. L9 — Independently controllable spectrally protected localized qubits (open)](docs/research-roadmap.md#511-l9--independently-controllable-spectrally-protected-localized-qubits-open)
+  - [5.11. L9 — Independently controllable spectrally protected localized qubits (open)](docs/research-roadmap.md#511-l9--independently-controllable-spectrally-protected-localized-qubits-open)
     - [L9 — Independently controllable spectrally protected localized qubits](docs/multi-qubit-roadmap.md#l9--independently-controllable-spectrally-protected-localized-qubits)
       - [Remaining leakage and robustness questions](docs/multi-qubit-roadmap.md#remaining-leakage-and-robustness-questions)
-- <a id="7-research-methodology-and-maintenance-rules"></a>[6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
+- [6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
   - [6.1. Scientific record and navigation](docs/maintenance-rules.md#61-scientific-record-and-navigation)
   - [6.2. Roadmap policy: remaining work only](docs/maintenance-rules.md#62-roadmap-policy-remaining-work-only)
   - [6.3. Verification and Palomar packaging](docs/maintenance-rules.md#63-verification-and-palomar-packaging)
   - [6.4. Plain English and scientific documentation](docs/maintenance-rules.md#64-plain-english-and-scientific-documentation)
 - [7. References](#7-references)
-
-<a id="1-research-program-and-geometric-model"></a>
-<a id="11-the-research-question"></a>
-<a id="12-first-substantive-milestone-finite-coordinate-observation"></a>
-<a id="13-the-operator-and-its-geometric-inputs"></a>
-<a id="14-confinement-observation-and-local-changes"></a>
-<a id="2-canonical-product-and-analytic-foundations"></a>
-<a id="21-verified-analytic-core"></a>
-<a id="22-a-common-analytic-coordinate-for-geometric-operators"></a>
-<a id="23-target-a-relative-product-for-a-finite-geometric-defect"></a>
-<a id="24-entire-products-exact-zeros-and-their-orders"></a>
-<a id="25-certified-zero-clusters-from-bounded-operator-error"></a>
-<a id="26-scalar-approximation-near-a-multiple-spectral-zero"></a>
-<a id="3-finite-dimensional-geometric-operators"></a>
-<a id="31-symmetry-under-controlled-perturbations"></a>
-<a id="32-positivity-under-controlled-perturbations"></a>
-<a id="33-nonnegative-energy-from-geometry"></a>
-<a id="34-strictly-positive-energies-and-eigenvalues"></a>
-<a id="4-infinite-dimensional-geometric-operators-and-spectral-theory"></a>
-<a id="41-square-summable-states-and-the-natural-operator-domain"></a>
-<a id="42-density-of-the-natural-operator-domain"></a>
-<a id="43-point-eigenvalues-and-positivity"></a>
-<a id="44-a-sufficient-growth-condition-for-summable-spectral-levels"></a>
-<a id="45-power-law-growth-the-critical-exponent-one-half"></a>
-<a id="46-geometric-interactions-acting-on-infinite-square-summable-states"></a>
-<a id="47-combining-infinite-onsite-energies-interactions-and-perturbations"></a>
-<a id="48-countably-infinite-geometric-interactions-with-summable-weights"></a>
-<a id="49-bounded-degree-local-interactions-from-infinite-matching-families"></a>
-<a id="410-lower-bounds-on-point-eigenvalues-of-infinite-local-operators"></a>
-<a id="411-stable-spectral-lower-bounds-under-signed-bounded-perturbations"></a>
-<a id="412-coercive-energy-and-residual-gap-for-infinite-local-operators"></a>
-<a id="413-graph-norm-control-for-infinite-local-operators"></a>
-<a id="414-closed-graphs-of-the-onsite-and-full-infinite-local-operators"></a>
-<a id="415-explicit-adjoint-characterization-and-self-adjointness-criterion"></a>
-<a id="416-solving-a-real-shifted-onsite-resolvent-equation"></a>
-<a id="417-finite-low-energy-sectors-under-a-proper-onsite-potential"></a>
-<a id="418-compact-resolvent-of-a-proper-onsite-potential"></a>
-<a id="419-the-bounded-onsite-resolvent-is-the-shifted-inverse-on-its-natural-domain"></a>
-<a id="420-compact-resolvent-under-small-bounded-interactions-and-perturbations"></a>
-<a id="421-quantitative-compact-resolvent-bounds-and-sufficiently-negative-shifts"></a>
-<a id="422-self-adjoint-onsite-and-infinite-local-operators-in-mathlibs-partial-operator-api"></a>
-<a id="423-compact-self-adjoint-resolvents-and-their-eigenspaces"></a>
-<a id="424-eigenpair-correspondence-between-the-compact-resolvent-and-the-full-operator"></a>
-<a id="425-finite-multiplicity-and-orthogonality-of-full-local-eigenvectors"></a>
-<a id="426-fredholm-spectral-exhaustion-for-the-nonzero-local-resolvent-spectrum"></a>
-<a id="427-completeness-of-genuine-eigenvectors-of-the-full-infinite-local-operator"></a>
-<a id="428-a-resolvent-norm-exclusion-zone-for-full-operator-eigenvalues"></a>
-<a id="429-isolation-of-nonzero-points-in-the-compact-resolvent-spectrum"></a>
-<a id="430-isolation-and-local-finiteness-of-genuine-full-operator-eigenvalues"></a>
-<a id="431-countability-and-a-complete-unordered-listing-of-full-operator-eigenvalues"></a>
-<a id="432-the-full-real-bounded-inverse-spectrum-on-the-natural-domain"></a>
-<a id="433-countable-eigenvalue-enumeration-with-eigenspace-multiplicity-tags"></a>
-<a id="434-positive-geometric-multiplicity-and-exact-tagged-spectrum-coverage"></a>
-<a id="435-completeness-indexed-by-the-full-real-bounded-inverse-spectrum"></a>
-<a id="436-ordered-finite-spectral-windows-with-exact-multiplicity-tags"></a>
-<a id="437-globally-ordered-infinite-spectrum-with-exact-geometric-multiplicities"></a>
-<a id="438-divergence-to--of-the-globally-ordered-full-real-spectrum"></a>
-<a id="439-variational-comparison-and-uniform-real-spectral-gap-for-the-full-operator"></a>
-<a id="440-low-energy-coordinate-injection-and-eigenspace-multiplicity-counting"></a>
-<a id="441-simultaneous-spectral-subspaces-on-the-natural-domain"></a>
-<a id="442-quantitative-finite-sector-observation-and-closedness"></a>
-<a id="443-total-low-energy-counting-with-the-original-multiplicities"></a>
-<a id="444-complete-eigenbases-with-exact-multiplicity-tags"></a>
-<a id="445-a-variational-characterization-of-the-ordered-levels"></a>
-<a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>
-<a id="446-ordered-onsite-comparison-and-finite-sector-response"></a>
-<a id="447-existence-and-operator-hypotheses-along-the-perturbation"></a>
-<a id="448-full-spectrum-summability-and-a-controlled-positive-family"></a>
-<a id="449-full-spectral-products-with-exact-geometric-zero-multiplicities"></a>
-<a id="450-algebraic-identities-for-indexed-spectral-points"></a>
-<a id="451-matching-the-variational-levels-to-exact-geometric-zero-orders"></a>
-<a id="452-effective-finite-sector-displacement-of-full-product-zeros"></a>
-<a id="453-ordered-windows-certified-by-neighboring-levels"></a>
-<a id="454-counting-exact-analytic-orders-on-the-complex-line"></a>
-<a id="455-small-symmetric-bounded-errors-ordered-levels-gap-and-summability"></a>
-<a id="456-full-spectral-zero-cluster-certificates-under-operator-error"></a>
-<a id="457-sorted-onsite-enumeration-from-properness"></a>
-<a id="458-positive-interaction-gaps-summability-and-sharper-spectral-response"></a>
-<a id="459-sharpened-full-product-zero-response-for-positive-interactions"></a>
-<a id="460-local-zero-certificates-from-scalar-boundary-error"></a>
-<a id="461-explicit-inverse-square-tail-errors-for-canonical-products"></a>
-<a id="462-scalar-approximation-at-full-spectral-zeros"></a>
-<a id="463-finite-disk-zero-counts-and-the-argument-principle"></a>
-<a id="464-rouché-conservation-and-exact-local-multiplicity"></a>
-<a id="465-exact-approximation-counts-at-full-spectral-zeros"></a>
-<a id="466-numerical-tail-rates-and-finite-factor-lower-certificates"></a>
-<a id="467-a-numerical-certificate-for-the-complete-linear-onsite-spectrum"></a>
-<a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a>
-<a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a>
-<a id="470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a>
-<a id="471-planar-vertex-counting-and-geometric-inverse-square-summability"></a>
-<a id="472-exact-geometric-full-products-and-nine-level-zero-response"></a>
-<a id="473-a-radial-gap-and-a-stronger-nine-level-response"></a>
-<a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a>
-<a id="475-a-ring-crossing-and-a-single-edge-change"></a>
-<a id="476-the-exact-central-sector-and-its-boundary"></a>
-<a id="477-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a>
-<a id="478-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a>
-<a id="479-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a>
-<a id="480-first-exact-algebraic-results-for-controlling-the-two-compact-modes"></a>
-<a id="481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse"></a>
-<a id="482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane"></a>
-<a id="483-from-the-certified-1128-gap-to-a-quantitative-bound-on-nearby-eigenvectors"></a>
-<a id="484-why-spectral-isolation-yields-a-residual-bound-infinite-dimensional-parseval"></a>
-<a id="485-uniform-post-pulse-leakage-without-a-perturbed-spectral-projector"></a>
-<a id="486-residual-conservation-follows-from-hamiltonian-intertwining"></a>
-<a id="487-the-actual-selected-edge-pulse-hamiltonian-is-self-adjoint-on-its-natural-real-domain"></a>
-<a id="488-a-controlled-pulse-followed-by-free-evolution-after-switching-the-edge-off"></a>
-<a id="489-an-exact-complex-phase-schrödinger-trajectory-for-the-dark-mode"></a>
-<a id="490-consolidated-verified-control-checkpoint-and-outstanding-dynamics"></a>
-<a id="491-verified-bright-amplitude-generator-identity-with-explicit-leakage-forcing"></a>
-<a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>
-<a id="492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>
-<a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a>
-<a id="494-two-simple-eigenvalues-in-a-certified-perturbed-window"></a>
-<a id="495-bright-amplitude-and-quantitative-exterior-leakage"></a>
-<a id="496-a-sharp-quadratic-law-for-the-actual-moving-level"></a>
-<a id="497-signed-shift-and-consolidated-infinite-operator-splitting"></a>
-<a id="498-palomar-candidate-signed-bright-splitting"></a>
-<a id="498-palomar-registration-signed-bright-splitting"></a>
-<a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a>
-<a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
-<a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a>
-<a id="4101-full-lie-generation-and-constructive-two-state-rotations"></a>
-<a id="4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes"></a>
-<a id="4103-exact-identification-of-physical-pulses-with-pauli-rotations"></a>
-<a id="4104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a>
-<a id="4105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a>
-<a id="4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a>
-<a id="4107-exact-controlled-plane-energies-and-natural-domain-reduction"></a>
-<a id="4108-quantitative-exclusion-of-exterior-real-spectral-levels"></a>
-<a id="4109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a>
-<a id="4110-spectral-protection-during-coordinated-control"></a>
-<a id="4111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>
-<a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a>
-<a id="4113-exact-finite-pattern-recurrence-and-separation"></a>
-<a id="4114-exact-energies-and-local-completeness-l93"></a>
-<a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a>
-<a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a>
-<a id="4117-free-storage-and-finite-time-stability-l97"></a>
-<a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>
-
-<a id="executive-summary"></a>
-
-<a id="research-overview-and-main-results"></a>
 
 ## 1. Research overview and main results
 
@@ -233,9 +85,6 @@ Select a chapter or section to open its heading.
 The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not yet registered. The original scientific descriptions of the registered results are preserved to document their scope.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="first-palomar-result--exactly-two-localized-crossing-states"></a>
-<a id="exactly-two-localized-crossing-states"></a>
 
 ### 1.1. Exactly two localized crossing states
 
@@ -246,9 +95,6 @@ Further results proved in Lean establish that, at this special setting, no other
 The exact multiplicity is the registered result; the quantitative baseline gap is a separate Lean-verified theorem.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="second-palomar-result--a-one-edge-change-splits-two-energy-levels-in-an-infinite-ammannbeenker-graph"></a>
-<a id="a-one-edge-change-splits-two-energy-levels"></a>
 
 ### 1.2. A one-edge change splits two energy levels
 
@@ -272,9 +118,6 @@ The exact signed spectral-splitting theorem is the second registered result; the
 
 [↑ Back to table of contents](#table-of-contents)
 
-<a id="third-result--exact-leakage-free-quantum-state-preparation-on-an-infinite-ammannbeenker-graph"></a>
-<a id="exact-leakage-free-quantum-state-preparation"></a>
-
 ### 1.3. Exact leakage-free quantum state preparation
 
 We study a particular infinite Ammann–Beenker network, an octagonal mathematical graph with a confining potential. At a special energy it supports two localized wave patterns, A and B. Their normalized sum is called the dark state, and their normalized difference the bright state. The result registered as [PALOMAR-2026-11-06-000012 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-06-000012&version=1) proves that the two patterns account for all independent states at the crossing energy, and the result registered as [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1) proves that changing a single edge splits this energy while allowing a small part of the bright-derived wave to spread into the rest of the network.
@@ -290,8 +133,6 @@ This is an existence theorem for preparation from the dark state in this specifi
 **Palomar registration.** The third result was registered on 25 November 2026 as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1). Full Lean verification, independent statement comparison and Challenge renderability passed. The automated editorial review reported no identified problems with the selected statements, their presentation or their research relevance. The first two Palomar registrations remain unchanged. Registration establishes mechanical verification of selected statements, not human peer review, novelty or experimental feasibility.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="spectral-protection-during-coordinated-control"></a>
 
 ### 1.4. Spectral protection during coordinated control
 
@@ -311,8 +152,6 @@ The research direction was conceived and directed by Alessandro Odasso, who is n
 
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>
 
 ### 1.5. Exact protected state preparation with arbitrarily weak controls
 
@@ -334,8 +173,6 @@ The substantive proof and all 19 selected candidate propositions passed full Lea
 
 #### 1.5.1. Visual summary of the fifth theorem
 
-<a id="visual-summary-of-the-fifth-theorem"></a>
-
 [↑ Back to table of contents](#table-of-contents)
 
 ![Verified protected exact preparation: two compact rings, coordinated controls, quadratic confinement and protected energy levels](docs/figures/protected-exact-preparation.svg)
@@ -355,8 +192,6 @@ exactly from dark up to a common phase, with zero leakage throughout.
 No noise robustness or differentiability at switches is asserted.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="an-isolated-double-eigenvalue-without-global-confinement"></a>
 
 ### 1.6. An isolated double eigenvalue without global confinement
 
@@ -378,8 +213,6 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 #### 1.6.1. Visual summary of the sixth theorem
 
-<a id="visual-summary-of-the-sixth-theorem"></a>
-
 [↑ Back to table of contents](#table-of-contents)
 
 ![Bounded plateau potential, two compact modes and full real spectral isolation](docs/figures/plateau-isolated-double-eigenvalue.svg)
@@ -387,8 +220,6 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 **Figure.** Exact central ring geometry, capped quadratic onsite baseline and discrete first-ring correction. The central modes share E*, with a certified radius 1/122 free of other real spectral energies. The main energy axis shows the reference bulk enclosure; the protected window is magnified separately. The enclosure does not assert a filled spectrum.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="exact-spatial-replication-of-compact-localized-eigenstates"></a>
 
 ### 1.7. Exact spatial replication of compact localized eigenstates
 
@@ -406,8 +237,6 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 
 #### 1.7.1. Visual summary of the seventh theorem
 
-<a id="visual-summary-of-the-seventh-theorem"></a>
-
 [↑ Back to table of contents](#table-of-contents)
 
 ![Schematic of arbitrarily many separated copies of two compact localized waves, with exact Laplacian eigenvalues and orthogonal supports](docs/figures/recurrent-compact-mode-pairs.svg)
@@ -417,8 +246,6 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 **Subsequent developments:** The seventh theorem description above is preserved verbatim from its registered package, including its historical research goals. The eighth result (§1.8) establishes local completeness, infinite multiplicity and the obstruction to individual spectral isolation on the natural plateau. The ninth (§1.9) establishes ideal spatially selective finite-family preparation without engineered degeneracy; the tenth candidate (§1.10) establishes sharp gap-free leakage bounds and exact nonlocal saturation. Distinct engineered degenerate rest energies remain a deferred alternative, not a prerequisite for the natural architecture.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates"></a>
 
 ### 1.8. Exact local completeness and infinite global multiplicity of compact eigenstates
 
@@ -440,8 +267,6 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 
 #### 1.8.1. Visual summary of the eighth theorem
 
-<a id="visual-summary-of-the-eighth-theorem"></a>
-
 [↑ Back to table of contents](#table-of-contents)
 
 ![Local completeness in one recurrent cell and infinite multiplicity of the same two energies across remote cells](docs/figures/natural-plateau-local-completeness.svg)
@@ -451,8 +276,6 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 **Palomar registration.** The eighth result, **Exact Local Completeness and Infinite Global Multiplicity of Compact Eigenstates on an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="exact-simultaneous-leakage-free-preparation-of-localized-states"></a>
 
 ### 1.9. Exact simultaneous leakage-free preparation of localized states
 
@@ -471,8 +294,6 @@ The number of selected cells can be arbitrarily large but finite. These are orth
 All 150 substantive Lean modules and all 27 selected propositions have passed Lean/Mathlib and independent Comparator checks using the Lean default, NanoDa and con-ron kernels. Registry review, independent human peer review and assessment of scientific novelty are not claimed.
 
 #### 1.9.1. Visual summary of the ninth theorem
-
-<a id="visual-summary-of-the-ninth-theorem"></a>
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -515,10 +336,6 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selec
 *Figure — Above: a selected two-state cell and a disjoint equal-energy replica, coupled by the nonlocal rank-two exchange P. The circles show only the alternating first-ring mode amplitudes; they are not a drawing of the complete graph. Below: the universal upper bound on leakage and lower bound on retention for 0 ≤ εt ≤ π/2. The explicit exchange attains both curves, reaching complete transfer at εt = π/2. Beyond this time the sine-squared law describes the example, not a universal upper bound. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
 
 [↑ Back to table of contents](#table-of-contents)
-
-<a id="references"></a>
-
-<a id="10-references"></a>
 
 ## 7. References
 

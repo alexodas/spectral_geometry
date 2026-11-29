@@ -107,6 +107,6 @@ The 129-module library is Lean-verified. All 16 selected propositions passed ind
 
 **Scientific context.** General cut-and-project repetitivity is established (see [A characterisation of linear repetitivity for cut and project sets with general polytopal windows](https://doi.org/10.1016/j.indag.2024.03.003)). [M. Ö. Oktel, Phys. Rev. B 104, 014204 (2021)](https://doi.org/10.1103/PhysRevB.104.014204) studies compact localized patterns in the octagonal lattice in a tight-binding zero-energy model, not the present weighted Laplacian. The contribution here is the exact concrete certificate of recurrence, complete-neighbor transfer, full-graph spectral cancellation and disjoint orthogonal replication. No priority claim is made.
 
-See the [executive summary and schematic](../../README.md#exact-spatial-replication-of-compact-localized-eigenstates) for a plain-English explanation of the theorem.
+See the [executive summary and schematic](../../README.md#17-exact-spatial-replication-of-compact-localized-eigenstates) for a plain-English explanation of the theorem.
 
 The subsequent natural-plateau results are documented in [§§2.4.114–2.4.123](natural-plateau-architecture.md). The [historical development chronology](../multi-qubit-roadmap-history.md#historical-natural-plateau-development-milestones) preserves the earlier verification milestones without duplicating the current scientific treatment.
