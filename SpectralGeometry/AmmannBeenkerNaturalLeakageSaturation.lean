@@ -16,6 +16,8 @@ namespace SpectralGeometry.AmmannBeenker
 
 noncomputable section
 
+open scoped Classical
+
 /-- Static exchange of two real Hilbert directions. -/
 @[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
@@ -157,6 +159,143 @@ theorem naturalLeakageExchange_coupling_norm
       map_smul, naturalProjectionComplement_apply, hpb, sub_zero,
       norm_smul, Real.norm_eq_abs, abs_of_nonneg hε, hb, ha, mul_one, mul_one] at h
     exact h
+
+
+/-- Unit first-ring mode of a recurrent cell. -/
+@[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
+  (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
+
+theorem naturalExchangeUnitA_norm (v : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
+    ‖naturalExchangeUnitA v‖ = 1 := by
+  obtain ⟨ha, _, _⟩ := translatedCompact_inner_products v.val hrec
+  rw [real_inner_self_eq_norm_sq] at ha
+  have hs : ‖translatedCompactA v.val‖ = Real.sqrt 8 := by
+    rw [← ha, Real.sqrt_sq (norm_nonneg _)]
+  have hp : 0 < Real.sqrt (8 : ℝ) := Real.sqrt_pos.mpr (by norm_num)
+  unfold naturalExchangeUnitA
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity), hs]
+  exact div_mul_cancel₀ 1 (ne_of_gt hp)
+
+theorem naturalExchangeUnitA_eigenvector (v : Vertex)
+    (hr : 4 < ‖position v‖)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
+    canonicalPlateauHamiltonian (naturalExchangeUnitA v) =
+      (canonicalPlateauHeight + 3 / 16) • naturalExchangeUnitA v := by
+  unfold naturalExchangeUnitA
+  rw [map_smul, (naturalPlateauPair_eigenvectors v hr hrec).1,
+    smul_smul, smul_smul, mul_comm]
+
+theorem naturalExchangeUnitA_inner (v w : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hdis : ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      n + v.val ≠ m + w.val) :
+    inner ℝ (naturalExchangeUnitA v) (naturalExchangeUnitA w) = 0 := by
+  have h : inner ℝ (translatedCompactA v.val) (translatedCompactA w.val) = 0 :=
+    central_translate_inner_of_disjoint v.val w.val hrec hdis compactA compactA
+  simp only [naturalExchangeUnitA, real_inner_smul_left, real_inner_smul_right,
+    h, mul_zero]
+
+/-- The singleton family projection fixes the selected normalized mode. -/
+theorem naturalExchangeUnitA_selected (v : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
+    naturalFamilyProjection {v} (naturalExchangeUnitA v) = naturalExchangeUnitA v := by
+  classical
+  have hr : ∀ w ∈ ({v} : Finset Vertex), ∀ n ∈ centralRecurrenceLifts,
+      Admitted (n + w.val) ↔ Admitted n := by
+    intro w hw
+    rw [Finset.mem_singleton.mp hw]
+    exact hrec
+  have hd : ∀ w ∈ ({v} : Finset Vertex), ∀ u ∈ ({v} : Finset Vertex), w ≠ u →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + w.val ≠ m + u.val := by
+    intro w hw u hu hne
+    exact (hne ((Finset.mem_singleton.mp hw).trans (Finset.mem_singleton.mp hu).symm)).elim
+  simpa only [naturalExchangeUnitA, zero_smul, add_zero] using
+    naturalFamilyProjection_fixes_AB {v} hr hd v (Finset.mem_singleton_self v)
+      (1 / Real.sqrt 8) 0
+
+/-- An exterior recurrent partner is annihilated by the projection
+onto the entire selected two-state plane, not just its first mode. -/
+theorem naturalExchangeUnitA_exterior (v w : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hdis : ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      n + v.val ≠ m + w.val) :
+    naturalFamilyProjection {v} (naturalExchangeUnitA w) = 0 := by
+  classical
+  have haa : inner ℝ (translatedCompactA v.val) (translatedCompactA w.val) = 0 :=
+    central_translate_inner_of_disjoint v.val w.val hrec hdis compactA compactA
+  have hba : inner ℝ (translatedCompactB v.val) (translatedCompactA w.val) = 0 :=
+    central_translate_inner_of_disjoint v.val w.val hrec hdis compactB compactA
+  have hd : inner ℝ (naturalRemoteDark v.val) (naturalExchangeUnitA w) = 0 := by
+    simp only [naturalRemoteDark, naturalExchangeUnitA, real_inner_smul_left,
+      real_inner_smul_right, inner_add_left, haa, hba, add_zero, mul_zero]
+  have hf : inner ℝ (naturalRemoteBright v.val) (naturalExchangeUnitA w) = 0 := by
+    simp only [naturalRemoteBright, naturalExchangeUnitA, real_inner_smul_left,
+      real_inner_smul_right, inner_sub_left, haa, hba, sub_zero, mul_zero]
+  simp only [naturalFamilyProjection_apply, Finset.sum_singleton,
+    naturalRemoteProjection_apply, naturalRemotePart, hd, hf, zero_smul, add_zero]
+
+/-- On every prescribed remote recurrent cell the selected-plane
+projection is a symmetric idempotent commuting with the actual rest
+Hamiltonian. -/
+theorem naturalExchange_singleton_projection (v : Vertex)
+    (hr : 4 < ‖position v‖)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
+    let p := naturalFamilyProjection {v}
+    (∀ x y, inner ℝ (p x) y = inner ℝ x (p y)) ∧
+    (∀ x, p (p x) = p x) ∧
+    (∀ x, p (canonicalPlateauHamiltonian x) = canonicalPlateauHamiltonian (p x)) := by
+  classical
+  have hp : ∀ w ∈ ({v} : Finset Vertex), 4 < ‖position w‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n := by
+    intro w hw
+    rw [Finset.mem_singleton.mp hw]
+    exact ⟨hr, hrec⟩
+  have hd : ∀ w ∈ ({v} : Finset Vertex), ∀ u ∈ ({v} : Finset Vertex), w ≠ u →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + w.val ≠ m + u.val := by
+    intro w hw u hu hne
+    exact (hne ((Finset.mem_singleton.mp hw).trans (Finset.mem_singleton.mp hu).symm)).elim
+  exact ⟨naturalFamilyProjection_symmetric {v},
+    naturalFamilyProjection_idempotent {v} (fun w hw => (hp w hw).2) hd,
+    naturalFamilyProjection_commute_plateau {v} hp hd⟩
+
+/-- Every remote recurrent cell admits an equal-energy exchange
+partner arbitrarily far away, with both exact strength certificates.
+This uses the concrete infinite-graph recurrence and eigenvector
+equations, not an assumed effective finite-dimensional model. -/
+theorem naturalExchange_recurrent_partner (v : Vertex)
+    (hr : 4 < ‖position v‖)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (R D : ℝ) (hD : 0 ≤ D) (ε : ℝ) (hε : 0 ≤ ε) :
+    ∃ w : Vertex, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
+      D < dist (position v) (position w) ∧
+      (∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) ∧
+      (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val) ∧
+      let a := naturalExchangeUnitA v
+      let b := naturalExchangeUnitA w
+      let p := naturalFamilyProjection {v}
+      let P := naturalLeakageExchange a b ε
+      ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ inner ℝ a b = 0 ∧
+      canonicalPlateauHamiltonian a = (canonicalPlateauHeight + 3 / 16) • a ∧
+      canonicalPlateauHamiltonian b = (canonicalPlateauHeight + 3 / 16) • b ∧
+      p a = a ∧ p b = 0 ∧ ‖P‖ = ε ∧ ‖naturalLeakageCoupling p P‖ = ε := by
+  obtain ⟨w, hwR, hw4, hdist, hwrec, hdis⟩ :=
+    naturalRemoteCell_disjoint_partner v R D hD
+  have ha := naturalExchangeUnitA_norm v hrec
+  have hb := naturalExchangeUnitA_norm w hwrec
+  have hab := naturalExchangeUnitA_inner v w hrec hdis
+  have hpa := naturalExchangeUnitA_selected v hrec
+  have hpb := naturalExchangeUnitA_exterior v w hrec hdis
+  obtain ⟨hs, hi, _⟩ := naturalExchange_singleton_projection v hr hrec
+  refine ⟨w, hwR, hw4, hdist, hwrec, hdis, ha, hb, hab,
+    naturalExchangeUnitA_eigenvector v hr hrec,
+    naturalExchangeUnitA_eigenvector w hw4 hwrec, hpa, hpb,
+    naturalLeakageExchange_norm _ _ ha hb hab ε hε, ?_⟩
+  exact naturalLeakageExchange_coupling_norm _ hs hi _ _ ha hb hab hpa hpb ε hε
+
 
 end
 end SpectralGeometry.AmmannBeenker
