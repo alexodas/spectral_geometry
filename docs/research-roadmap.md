@@ -8,9 +8,9 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Current priority:** documentation review and assessment of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
+**Current priority:** documentation review of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
-The optimal gap-free leakage proof program is complete; see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). Assess a prospective independent selection of the stronger result after the mandatory documentation review; no new registry status is claimed.
+The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). Further registry work is deferred pending an explicit decision; no new registry status is claimed.
 
 <details>
 <summary>Open research objectives by section</summary>

@@ -2,13 +2,13 @@
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Current status:** the optimal gap-free leakage proof program is complete. The next immediate task is documentation review and assessment of a prospective independent statement selection. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and [§§2.4.114–2.4.119](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Current status:** the optimal gap-free leakage proof program is complete. The immediate task is documentation review; further registry work is deferred pending an explicit decision. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and [§§2.4.114–2.4.123](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
 
 <a id="priority-research-question--optimal-gap-free-leakage"></a>
 
 ## Remaining leakage and robustness questions
 
-The priority leakage proof program is complete; see the verified results in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). The remaining mathematical questions concern physically restricted onsite and edge perturbations, distance-dependent transfer, target-state fidelity and long-time robustness (see L9.7 below). The exact saturating exchange is nonlocal. Extending the formalization to arbitrary complex self-adjoint perturbations rather than real symmetric maps acting on both components is also open. Assess the completed result for independent statement selection only after the mandatory documentation review and consultation of the official Palomar guidelines; no tenth registration is yet claimed.
+The priority leakage proof program is complete; see the verified results in [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). The remaining mathematical questions concern physically restricted onsite and edge perturbations, distance-dependent transfer, target-state fidelity and long-time robustness (see L9.7 below). The exact saturating exchange is nonlocal. Extending the formalization to arbitrary complex self-adjoint perturbations rather than real symmetric maps acting on both components is also open. Further registry work is deferred; no tenth registration is claimed.
 
 ## Motivation and target architecture
 
@@ -63,10 +63,10 @@ Ideal free evolution and bounded finite-time perturbation estimates are proved. 
 
 ## L9.8 — Architecture decision and research assessment
 
-Arbitrary finite direct-sum preparation is proved. Registry review and scientific assessment are separate from proof verification.
+Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
 
 - [ ] Compare the natural nondegenerate architecture against the alternative engineered architecture below, based on proved results rather than assumed requirements. If an essential objective fails, investigate minimal modifications before pursuing distinct degenerate rest energies.
-- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md) and examine related literature without claiming priority or hardware feasibility.
+- [ ] Examine related literature and assess the [ninth registered result](natural-finite-preparation-palomar.md) without claiming priority or hardware feasibility.
 
 ## Alternative architecture — engineered degenerate rest energies (deferred)
 
@@ -157,7 +157,7 @@ The previous L9.3–L9.8 proposal is retained here in full. Its individual spect
 
 ## Working order and boundaries
 
-After the documentation review and prospective submission assessment, prioritize L9.4, then weak controls and robustness in L9.5–L9.7; pursue larger-support geometry as a secondary question. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
+After the documentation review, and subject to a separate research-priority decision, consider L9.4, then weak controls and robustness in L9.5–L9.7; pursue larger-support geometry as a secondary question. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
 
 ## Historical references
 
