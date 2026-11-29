@@ -18,7 +18,7 @@ The repository distinguishes established mathematics, open research, independent
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Maintain the scientific record.** Chapter 2 (Work in progress) temporarily collects acquired results and intermediate steps toward the current target theorem before the verified results are summarized in Chapter 1. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §4 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
+**Maintain the scientific record.** Chapter 2 (Work in progress) temporarily collects acquired results and intermediate steps toward the current target theorem before the verified results are summarized in Chapter 1. Results may be summarized in Chapter 1 only at the author's explicit request. Explain the assumptions, precise conclusions, proof scope and limitations. Preserve previous results, historical registrations and original research objectives. Update the canonical §4 module list whenever source imports change. Review the Table of Contents, preserve old anchors and check links when sections are added, renamed, archived or reorganized. Retain stable numbering; a gap in the active roadmap may indicate a completed section, not missing mathematics.
 
 **GitHub navigation.** Use native Markdown links in the main Table of Contents, with repository-relative paths and exact heading fragments. Avoid linked HTML summaries and branch-specific blob URLs. Preserve previous anchors as compatibility aliases. Verify each destination against the actual heading; before merge, also check rendered navigation on GitHub.
 
@@ -32,7 +32,7 @@ The repository distinguishes established mathematics, open research, independent
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-- **Completed and documented:** remove the objective and its completed checklist from the active roadmap; retain the result in the scientific chapter. Do not duplicate the proof narrative in the roadmap.
+- **Completed and documented:** remove the objective and its completed checklist from the active roadmap; retain the verified result in Chapter 2 until it is summarized in Chapter 1. Summarizing results in Chapter 1 requires an explicit request from the author. Do not duplicate the proof narrative in the roadmap.
 - **Partly completed:** keep only unresolved obligations and a short link to the established result when its scope or dependency matters.
 - **Paused or deferred:** keep the unresolved goal and clearly label its priority; postponement is not cancellation.
 - **Superseded or ruled out:** remove obsolete tasks from active work, record the reason and link to the theorem or decision. Preserve the historical proposal, not a misleading open checkbox.
