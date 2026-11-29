@@ -38,7 +38,7 @@ A1–A6 and B1–B9 are the new identifiers for remaining research objectives; C
 
 The shared foundations are not a third track and do not impose new prerequisites on either program. In particular, the bounded plateau dynamics in Track B do not resolve the confined complex-resolvent problem in Track A; Track A need not wait for quantum-control results.
 
-**Immediate decision point (Track B).** The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered with Palomar. Choose the next mathematical target separately. The [bounded-plateau roadmap](multi-qubit-roadmap.md) suggests B1 (collective spectral questions), followed by B2 and B3 (control and robustness refinements), subject to that decision. No positive collective gap, local optimal bound or long-time robustness is assumed.
+**Immediate decision point (Track B).** The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Choose the next mathematical target separately. The [bounded-plateau roadmap](multi-qubit-roadmap.md) suggests B1 (collective spectral questions), followed by B2 and B3 (control and robustness refinements), subject to that decision. No positive collective gap, local optimal bound or long-time robustness is assumed.
 
 **Research tracks and current priority**
 
@@ -265,4 +265,4 @@ The outstanding scalar cofactor and finite-patch certificates are mathematical w
 - [ ] **B4.** Investigate larger compact-supported modes beyond the classified seventeen-site cells.
 - [ ] **B5.** Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
 
-The scientific assessment of the ninth and tenth results is part of C3 in §5.9. The tenth theorem is formally proved and independently compared but not registered with Palomar.
+The scientific assessment of the ninth and tenth results is part of C3 in §5.9. The tenth theorem is formally proved and independently compared but not registered in the Palomar Registry.

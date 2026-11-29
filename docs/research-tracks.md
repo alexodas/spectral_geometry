@@ -8,7 +8,7 @@ The project has **two complementary research tracks**. Track A is the original a
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Current research direction:** Track B, specifically [B1–B5](multi-qubit-roadmap.md). The optimal gap-free leakage proof is complete in Lean and all 31 selected propositions passed independent comparison. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved but not registered with Palomar.
+**Current research direction:** Track B, specifically [B1–B5](multi-qubit-roadmap.md). The optimal gap-free leakage proof is complete in Lean and all 31 selected propositions passed independent comparison. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved but not registered in the Palomar Registry.
 
 **Next mathematical target:** not yet designated by the author. The current work-in-progress chapter therefore remains empty. The [numbered possible next steps](research-roadmap.md#5-research-roadmap-and-open-questions) use A1–A6 for Track A, B1–B9 for Track B and C1–C3 for common work. B1 (collective spectral questions), then B2–B3 (weak controls and robustness), are suggested candidates, subject to a separate priority decision. The numbers are reference identifiers, not a mandated sequence. Track A remains paused, not cancelled; B6–B9 remain deferred.
 

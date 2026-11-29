@@ -20,7 +20,7 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered with Palomar. Independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered in the Palomar Registry. Independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
 
 ## Selected statements
 
@@ -67,6 +67,6 @@ The independent selection contains 31 propositions. All model and trajectory def
 - [Comparator](../palomar/natural-optimal-leakage/comparator.json)
 - [Formalization metadata](../palomar/natural-optimal-leakage/formalization.yaml)
 
-The preceding nine registered packages remain unchanged. The tenth theorem is formally proved and is not registered with Palomar. See the [official submission guidelines](https://palomar-registry.org/how-to-submit) and [maintenance policy](maintenance-rules.md).
+The preceding nine registered packages remain unchanged. The tenth theorem is formally proved and is not registered in the Palomar Registry. See the [official submission guidelines](https://palomar-registry.org/how-to-submit) and [maintenance policy](maintenance-rules.md).
 
 [↑ Back to table of contents](../README.md#table-of-contents)

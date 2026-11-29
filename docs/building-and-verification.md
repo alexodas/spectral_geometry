@@ -199,7 +199,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The ten results are listed in the same order as in Chapter 1. The first nine are registered with Palomar; the tenth is formally proved and independently compared but is not registered with Palomar.
+The ten results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth is formally proved and independently compared but is not registered in the Palomar Registry.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -239,7 +239,7 @@ The ten results are listed in the same order as in Chapter 1. The first nine are
 
 #### 4.3.10. Sharp gap-free leakage and exact saturation
 
-[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered with Palomar.
+[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry.
 
 ### 4.4. Human direction and AI-generated mathematics
 
