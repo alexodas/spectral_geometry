@@ -10,7 +10,7 @@
 
 **Current priority:** documentation review of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
-The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). Further registry work is deferred pending an explicit decision; no new registry status is claimed.
+The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -304,7 +304,7 @@ framework.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Assess related literature and the research significance of the completed leakage result. The ninth result is already registered; any further independent selection is deferred pending documentation review and an explicit decision.
+- [ ] Assess related literature and the research significance of the completed leakage result. The ninth result is registered and the tenth candidate passed independent comparison; registry review and registration are still outstanding.
 
 <a id="historical-references"></a>
 <a id="812-historical-references"></a>

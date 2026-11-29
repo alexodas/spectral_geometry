@@ -20,11 +20,11 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. The new leakage results have not yet undergone a separate independent Comparator selection or Palomar registration. See [§§2.4.119–2.4.123](docs/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability) for the precise hypotheses, proofs and literature context.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. Sections 2.4.119–2.4.123 of the mathematical foundations chapter give the precise hypotheses, proofs and literature context.
 
 ## Selected statements
 
-The independent selection contains 31 propositions. All model and trajectory definitions in Challenge are concrete; only theorem proofs are omitted. The Challenge has 815 lines and 37,470 UTF-8 bytes, within the hard limits but above the preferred review surface. New independent comparison is pending.
+The independent selection contains 31 propositions. All model and trajectory definitions in Challenge are concrete; only theorem proofs are omitted. The Challenge has 815 lines and 37,470 UTF-8 bytes, within the hard limits but above the preferred review surface. All 31 selected propositions passed independent comparison using the Lean default, NanoDa and con-ron kernels.
 
 | Lean declaration | Substantive module | Mathematical meaning |
 | --- | --- | --- |

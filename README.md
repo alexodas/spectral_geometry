@@ -227,7 +227,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nine results registered with Palomar, followed by the tenth, Lean-verified result on optimal gap-free leakage, not yet separately registered. The original scientific descriptions of the registered results are preserved to document their scope.
+The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not yet registered. The original scientific descriptions of the registered results are preserved to document their scope.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -499,7 +499,7 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. The new leakage results have not yet undergone a separate independent Comparator selection or Palomar registration. See [§§2.4.119–2.4.123](docs/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability) for the precise hypotheses, proofs and literature context.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. Sections 2.4.119–2.4.123 of the mathematical foundations chapter give the precise hypotheses, proofs and literature context.
 
 #### 1.10.1. Visual summary of the tenth theorem
 

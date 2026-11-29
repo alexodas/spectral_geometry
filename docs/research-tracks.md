@@ -18,7 +18,7 @@ of its original goals:
 [↑ Back to table of contents](../README.md#table-of-contents)
 
 **Current research priority:** Track B, specifically the [L9 multi-qubit
-architecture roadmap](multi-qubit-roadmap.md). The priority optimal gap-free leakage question has been resolved in Lean; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). The immediate task is the documentation review. Further registry work is deferred pending an explicit decision. Track A is paused, not
+architecture roadmap](multi-qubit-roadmap.md). The priority optimal gap-free leakage question has been resolved in Lean; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; final documentation review precedes submission. Track A is paused, not
 cancelled; all its verified results and open objectives are retained.
 L6 and imperfect-control refinements L8b–L8e are deferred while L9 is explored.
 
@@ -37,7 +37,7 @@ L6 and imperfect-control refinements L8b–L8e are deferred while L9 is explored
 
 Track B emerged from the verified graph geometry and spectral splitting,
 but quantum control is **not a prerequisite** for completing Track A.
-The nine registered results are summarized in [Chapter 1](../README.md#1-research-overview-and-main-results); the scientific record and module catalogue provide the detailed verification scope. The newer optimal leakage result is Lean-verified, not separately registered.
+The nine registered results are summarized in [Chapter 1](../README.md#1-research-overview-and-main-results); the scientific record and module catalogue provide the detailed verification scope. The newer optimal leakage result passed Lean and independent Comparator checking for all 31 selected propositions, but is not yet registered.
 See the [localized-mode control roadmap](bright-spectral-splitting-roadmap.md)
 and the preserved [single-edge research note](edge-control-reachability.md).
 The detailed Lean-module catalogue and all existing theorem descriptions
