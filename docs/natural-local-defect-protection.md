@@ -16,11 +16,11 @@ Write Π for the projection onto the selected two-state spaces together. The per
 
 This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
 
-The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed.
+The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. All 30 selected propositions passed independent Comparator checking using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered in the Palomar Registry. Scientific novelty and independent human peer review are not claimed.
 
 ## Selected statements
 
-The standalone Mathlib-only Challenge selects 30 propositions, including all eight new theorems and supporting previously proved concrete geometry, plateau and dynamics certificates. It has 754 physical lines and 34,192 UTF-8 bytes, within the hard limits but above the preferred review size. The substantive Lean module already passed full checking; independent comparison of this selection is pending. Definitions have no proof holes.
+The standalone Mathlib-only Challenge selects 30 propositions, including all eight new theorems and supporting previously proved concrete geometry, plateau and dynamics certificates. It has 754 physical lines and 34,192 UTF-8 bytes, within the hard limits but above the preferred review size. The substantive Lean module passed full checking, and all 30 selected propositions passed independent Comparator checking using the Lean default, NanoDa and con-ron kernels. Definitions have no proof holes.
 
 | Lean declaration | Substantive module | Mathematical meaning |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ The standalone Mathlib-only Challenge selects 30 propositions, including all eig
 
 ## Proof development and verified statements
 
-All eight theorem declarations below are proved in [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean). The full 157-module Lean/Mathlib library passed verification, and the existing tenth-result Comparator selection and packaging checks passed. The new declarations have not been independently compared by Comparator or registered in the Palomar Registry.
+All eight theorem declarations below are proved in [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean). The full 157-module Lean/Mathlib library and all 30 selected propositions, including the eight new theorems, passed full checking and independent Comparator verification. The result is not registered in the Palomar Registry.
 
 **Step 1 — Finite spatial support and annihilation.** For a finite set F of vertices, let D_F be the existing bounded coordinate projection (`finiteSectorProjection F`). The definition `naturalLocalizedDefect F P` requires P x = D_F(P(D_F x)) for every real Hilbert vector x, equivalently P = D_F P D_F. This is a condition on spatial support rather than on operator rank. The theorem `naturalLocalizedDefect_zero_of_vanish` proves that P x = 0 whenever x vanishes on F. The abstract locality condition covers onsite defects and edge modifications confined to F, including both endpoints; the new module does not separately construct each possible microscopic defect operator. Symmetry is required for the Hamiltonian dynamics, not for this annihilation lemma.
 
@@ -86,4 +86,4 @@ The exact finite-support objective is established. Finite-rank operators without
 - [Comparator](../palomar/natural-local-defect-protection/comparator.json)
 - [Formalization metadata](../palomar/natural-local-defect-protection/formalization.yaml)
 
-The eleven predecessor snapshots are preserved. The present candidate has not been submitted or registered. Its independent comparison must pass before submission.
+The eleven predecessor snapshots are preserved. The present candidate has not been submitted or registered. Its independent comparison passed; registry submission and review are separate.

@@ -2,7 +2,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The results concern one explicitly defined **infinite Ammann–Beenker graph**, with two distinct onsite models: the original confined Hamiltonian and the bounded plateau Hamiltonian. They may be relevant to several research communities because exact spectral and dynamical statements have been proved for the complete infinite operator rather than inferred from a finite sample. Dark states, localized waves and single-edge perturbations are not new ideas in themselves. Nine results are registered in the Palomar Registry. The tenth result has passed independent comparison but is not registered; the eleventh result on exact protection against finite spatial defects is Lean-verified but neither independently compared nor registered.
+The results concern one explicitly defined **infinite Ammann–Beenker graph**, with two distinct onsite models: the original confined Hamiltonian and the bounded plateau Hamiltonian. They may be relevant to several research communities because exact spectral and dynamical statements have been proved for the complete infinite operator rather than inferred from a finite sample. Dark states, localized waves and single-edge perturbations are not new ideas in themselves. Nine results are registered in the Palomar Registry. The tenth result has passed independent comparison but is not registered; the eleventh result on exact protection against finite spatial defects has also passed independent comparison but is not registered.
 
 ### 3.1. Spectral theory and discrete Schrödinger operators
 
