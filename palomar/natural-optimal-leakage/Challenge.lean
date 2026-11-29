@@ -410,15 +410,44 @@ theorem naturalFamilyHamiltonian_isSelfAdjoint (S : Finset Vertex)
   sorry
 end
 
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedEuler
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedPhase (t : ℝ) : ℂ :=
+  Complex.exp ((t : ℂ) * Complex.I)
+end
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPairDynamics
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
+end
+
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalPairDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
+
 @[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
 
 @[expose] def naturalRemoteBright (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t - translatedCompactB t)
+
+@[expose] def naturalRemoteDriven (t : Lattice) (δ η : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  canonicalPlateauHamiltonian + δ • naturalRemoteOnsiteControl t +
+    η • naturalRemoteMatchingControl t
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalFamilyDynamics
