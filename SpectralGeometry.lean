@@ -156,6 +156,7 @@ public import SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution
 public import SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
 public import SpectralGeometry.AmmannBeenkerNaturalSharpLeakage
 public import SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
+public import SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
 
 public section
 

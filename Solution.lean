@@ -1,8 +1,8 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
+public import SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
 
 /-!
-Independent substantive proofs of the sharp gap-free leakage estimate and its exact
-saturation on the infinite Ammann–Beenker graph.
+Independent substantive proofs of exact finite spatial defect protection
+and unchanged controlled evolution on the infinite Ammann–Beenker graph.
 -/

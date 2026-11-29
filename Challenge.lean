@@ -2,9 +2,9 @@ module
 public import Mathlib
 public section
 /-!
-# Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph
-The concrete infinite graph, bounded Hamiltonian, projections and full-space evolution are defined explicitly.
-The selected statements include the general leakage estimate and a saturating nonlocal exchange on the actual graph. Only theorem statements have proof placeholders.
+# Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph
+The concrete graph, plateau, compact modes, local controls and trajectories are defined explicitly.
+The selected statements establish finite spatial defect avoidance, annihilation of a selected family and exact equality of perturbed and ideal controlled trajectories. Only theorem statements have proof placeholders.
 -/
 namespace SpectralGeometry
 noncomputable section
@@ -366,6 +366,14 @@ theorem exact_recurrent_natural_plateau_pairs (R D : ℝ) (hD : 0 ≤ D) (N : �
   sorry
 end
 
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalRemoteCompleteness
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+@[expose] def naturalRemoteCell (t : Lattice) : Finset Vertex :=
+  centralPatch.image (patchTranslateVertex t)
+end
+
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalRemoteControls
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -620,37 +628,6 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   (naturalProjectionComplement proj).comp (P.comp proj)
 
-@[expose] def naturalProjectionRetainedWeight
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (z : TileHilbert Vertex × TileHilbert Vertex) : ℝ :=
-  ‖proj z.1‖ ^ 2 + ‖proj z.2‖ ^ 2
-
-theorem naturalLeakageCoupling_norm_le
-    (proj P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (proj x) y = inner ℝ x (proj y))
-    (hproj : ∀ x, proj (proj x) = proj x) :
-    ‖naturalLeakageCoupling proj P‖ ≤ ‖P‖ := by
-  sorry
-
-theorem naturalPiecewiseTrajectory_leakage_deriv_bound
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
-    (hproj : ∀ a, proj (proj a) = proj a)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (hc : ∀ n a, proj (K n a) = K n (proj a))
-    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
-    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hnm : n < m) (t : ℝ)
-    (hlo : naturalPiecewiseTime d n < t)
-    (hhi : t < naturalPiecewiseTime d (n+1)) :
-    let L := fun s => naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m s)
-    |deriv L t| ≤ 2 * ‖naturalLeakageCoupling proj P‖ *
-      Real.sqrt (L t * (1 - L t)) := by
-  sorry
-
 theorem naturalPiecewiseTrajectory_zero_coupling
     (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
     (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
@@ -668,146 +645,108 @@ theorem naturalPiecewiseTrajectory_zero_coupling
   sorry
 end
 
--- Source module: SpectralGeometry.AmmannBeenkerNaturalSharpLeakage
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
-open Set Filter
-open scoped Topology
-theorem naturalPiecewiseTrajectory_angle_increment
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
-    (hproj : ∀ a, proj (proj a) = proj a)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (hc : ∀ n a, proj (K n a) = K n (proj a))
-    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
-    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
-    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
-    let L := fun s => naturalProjectionLeakageWeight proj
-      (naturalPiecewiseTrajectory K P d x m s)
-    Real.arcsin (Real.sqrt (L t)) - Real.arcsin (Real.sqrt (L 0)) ≤
-      ‖naturalLeakageCoupling proj P‖ * t := by
-  sorry
-
-theorem naturalPiecewiseTrajectory_sharp_leakage_and_retention
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
-    (hproj : ∀ a, proj (proj a) = proj a)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (hc : ∀ n a, proj (K n a) = K n (proj a))
-    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
-    (hn : ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 = 1)
-    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
-    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
-    let z := naturalPiecewiseTrajectory K P d x m t
-    let L := naturalProjectionLeakageWeight proj z
-    let R := naturalProjectionRetainedWeight proj z
-    let ε := ‖naturalLeakageCoupling proj P‖
-    (ε * t ≤ Real.pi / 2 →
-      L ≤ Real.sin (ε * t) ^ 2 ∧ Real.cos (ε * t) ^ 2 ≤ R) ∧
-      L ≤ min 1 (ε ^ 2 * t ^ 2) ∧
-      min 1 (ε ^ 2 * t ^ 2) ≤ ‖P‖ ^ 2 * t ^ 2 := by
-  sorry
-end
-
--- Source module: SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
-run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
-section
+open Set
 open scoped Classical
-@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
-    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+@[expose] def naturalLocalizedDefect (F : Finset Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) : Prop :=
+  ∀ x, P x = finiteSectorProjection F (P (finiteSectorProjection F x))
 
-@[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
-  (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
-
-@[expose] def naturalExchangeReal (a b : TileHilbert Vertex)
-    (E ε t : ℝ) : TileHilbert Vertex :=
-  (Real.cos (E * t) * Real.cos (ε * t)) • a +
-    (-(Real.sin (E * t) * Real.sin (ε * t))) • b
-
-@[expose] def naturalExchangeImag (a b : TileHilbert Vertex)
-    (E ε t : ℝ) : TileHilbert Vertex :=
-  (-(Real.sin (E * t) * Real.cos (ε * t))) • a +
-    (-(Real.cos (E * t) * Real.sin (ε * t))) • b
-
-theorem naturalLeakageExchange_range_iff (a b : TileHilbert Vertex)
-    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : inner ℝ a b = 0)
-    (ε : ℝ) (hε : 0 < ε) (y : TileHilbert Vertex) :
-    (∃ x, naturalLeakageExchange a b ε x = y) ↔
-      ∃ u v : ℝ, y = u • a + v • b := by
+theorem naturalLocalizedDefect_zero_of_vanish
+    (F : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hP : naturalLocalizedDefect F P)
+    (x : TileHilbert Vertex) (hx : ∀ w ∈ F, x w = 0) :
+    P x = 0 := by
   sorry
 
-theorem naturalExchange_singleton_projection (v : Vertex)
-    (hr : 4 < ‖position v‖)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
-    let p := naturalFamilyProjection {v}
-    (∀ x y, inner ℝ (p x) y = inner ℝ x (p y)) ∧
-    (∀ x, p (p x) = p x) ∧
-    (∀ x, p (canonicalPlateauHamiltonian x) = canonicalPlateauHamiltonian (p x)) := by
-  sorry
-
-theorem naturalExchange_recurrent_partner (v : Vertex)
-    (hr : 4 < ‖position v‖)
+theorem naturalRemoteCell_avoids_defect_of_far
+    (F : Finset Vertex) (v : Vertex) (R : ℝ)
+    (hF : ∀ w ∈ F, ‖position w‖ ≤ R)
+    (hr : R + 2 < ‖position v‖)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
-    (R D : ℝ) (hD : 0 ≤ D) (ε : ℝ) (hε : 0 ≤ ε) :
-    ∃ w : Vertex, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
-      D < dist (position v) (position w) ∧
-      (∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) ∧
-      (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
-        n + v.val ≠ m + w.val) ∧
-      let a := naturalExchangeUnitA v
-      let b := naturalExchangeUnitA w
-      let p := naturalFamilyProjection {v}
-      let P := naturalLeakageExchange a b ε
-      ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ inner ℝ a b = 0 ∧
-      canonicalPlateauHamiltonian a = (canonicalPlateauHeight + 3 / 16) • a ∧
-      canonicalPlateauHamiltonian b = (canonicalPlateauHeight + 3 / 16) • b ∧
-      p a = a ∧ p b = 0 ∧ ‖P‖ = ε ∧ ‖naturalLeakageCoupling p P‖ = ε := by
+    (w : Vertex) (hw : w ∈ F) : w ∉ naturalRemoteCell v.val := by
   sorry
 
-theorem naturalExchangeTrajectory_eq_evolution
-    (K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hK : ∀ x y, inner ℝ (K x) y = inner ℝ x (K y))
-    (a b : TileHilbert Vertex) (E ε : ℝ)
-    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : inner ℝ a b = 0)
-    (hKa : K a = E • a) (hKb : K b = E • b)
-    (t : ℝ) (ht : 0 ≤ t) :
-    naturalBoundedEvolution (K + naturalLeakageExchange a b ε) (a, 0) t =
-      (naturalExchangeReal a b E ε t, naturalExchangeImag a b E ε t) := by
+theorem naturalLocalizedDefect_zero_of_cell_avoids
+    (F : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hP : naturalLocalizedDefect F P) (t : Lattice)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
+    (havoid : ∀ w ∈ F, w ∉ naturalRemoteCell t)
+    (x : TileHilbert Vertex) :
+    P (translateFiniteState centralPatch t x) = 0 := by
   sorry
 
-theorem naturalExchange_exact_saturation (v : Vertex)
-    (hr : 4 < ‖position v‖)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
-    (R D : ℝ) (hD : 0 ≤ D) (ε : ℝ) (hε : 0 < ε) :
-    ∃ w : Vertex, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
-      D < dist (position v) (position w) ∧
-      (∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) ∧
-      (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
-        n + v.val ≠ m + w.val) ∧
-      let a := naturalExchangeUnitA v
-      let b := naturalExchangeUnitA w
-      let p := naturalFamilyProjection {v}
-      let P := naturalLeakageExchange a b ε
-      ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ inner ℝ a b = 0 ∧
-      p a = a ∧ p b = 0 ∧
-      (∀ x y, inner ℝ (P x) y = inner ℝ x (P y)) ∧
-      ‖P‖ = ε ∧ ‖naturalLeakageCoupling p P‖ = ε ∧
-      (∀ t : ℝ, 0 ≤ t →
-        let z := naturalBoundedEvolution (canonicalPlateauHamiltonian + P) (a, 0) t
-        naturalProjectionLeakageWeight p z = Real.sin (ε * t) ^ 2 ∧
-          naturalProjectionRetainedWeight p z = Real.cos (ε * t) ^ 2) ∧
-      (let z := naturalBoundedEvolution (canonicalPlateauHamiltonian + P) (a, 0)
-          (Real.pi / (2 * ε))
-       naturalProjectionLeakageWeight p z = 1 ∧ naturalProjectionRetainedWeight p z = 0) := by
+theorem naturalLocalizedDefect_family_annihilation
+    (F S : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hP : naturalLocalizedDefect F P)
+    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts,
+      Admitted (n + v.val) ↔ Admitted n)
+    (havoid : ∀ v ∈ S, ∀ w ∈ F, w ∉ naturalRemoteCell v.val)
+    (x : TileHilbert Vertex) :
+    P (naturalFamilyProjection S x) = 0 := by
+  sorry
+
+theorem exact_recurrent_natural_defect_free_families
+    (F : Finset Vertex) (R D : ℝ) (hD : 0 ≤ D) (N : ℕ) :
+    ∃ S : Finset Vertex, S.card = N ∧
+      (∀ v ∈ S, R < ‖position v‖ ∧ 4 < ‖position v‖ ∧
+        (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
+        (∀ w ∈ F, w ∉ naturalRemoteCell v.val)) ∧
+      (∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+        D < dist (position v) (position w) ∧
+        ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+          n + v.val ≠ m + w.val) ∧
+      (∀ P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex,
+        naturalLocalizedDefect F P → ∀ x, P (naturalFamilyProjection S x) = 0) := by
+  sorry
+
+theorem naturalLeakageCoupling_eq_zero_of_annihilation
+    (proj P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hP : ∀ x, P (proj x) = 0) :
+    naturalLeakageCoupling proj P = 0 := by
+  sorry
+
+theorem naturalPiecewiseTrajectory_eq_ideal_of_annihilation
+    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
+    (hproj : ∀ a, proj (proj a) = proj a)
+    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (hc : ∀ n a, proj (K n a) = K n (proj a))
+    (hann : ∀ a, P (proj a) = 0)
+    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    naturalPiecewiseTrajectory K P d x m t =
+      naturalPiecewiseTrajectory K 0 d x m t := by
+  sorry
+
+theorem naturalPiecewiseFamily_local_defect_protection
+    (F S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hdis : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val)
+    (havoid : ∀ v ∈ S, ∀ w ∈ F, w ∉ naturalRemoteCell v.val)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hlocal : naturalLocalizedDefect F P)
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (δ η : ℕ → Vertex → ℝ)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hr : naturalFamilyProjection S x.1 = x.1)
+    (hi : naturalFamilyProjection S x.2 = x.2)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let K := fun n => naturalFamilyHamiltonian S (δ n) (η n)
+    naturalPiecewiseTrajectory K P d x m t = naturalPiecewiseTrajectory K 0 d x m t ∧
+      naturalProjectionLeakageWeight (naturalFamilyProjection S)
+        (naturalPiecewiseTrajectory K P d x m t) = 0 := by
   sorry
 end
 end AmmannBeenker

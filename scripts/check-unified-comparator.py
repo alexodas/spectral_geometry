@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 challenge = root / "Challenge.lean"
 solution = root / "Solution.lean"
-config_path = root / "palomar/natural-optimal-leakage/comparator.json"
+config_path = root / "palomar/natural-local-defect-protection/comparator.json"
 archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
@@ -36,6 +36,7 @@ if per_theorem_configs != [
     "palomar/dark-bright/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
     "palomar/natural-finite-preparation/comparator.json",
+    "palomar/natural-local-defect-protection/comparator.json",
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
@@ -44,7 +45,7 @@ if per_theorem_configs != [
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected ten preserved predecessor Comparators and the active optimal-leakage Comparator")
+    errors.append("Expected eleven preserved predecessor Comparators and the active local-defect-protection Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -82,7 +83,7 @@ except (OSError, UnicodeError, ValueError) as error:
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
 namespace = "SpectralGeometry.AmmannBeenker"
-proof_module = "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation"
+proof_module = "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection"
 # Preserve the previous spectral certificates and select the new preparation statements.
 previous_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
@@ -192,7 +193,7 @@ ninth_sources = {
     "SpectralGeometry.AmmannBeenker.naturalFinite_weight": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
     "SpectralGeometry.AmmannBeenker.naturalFinite_exact_preparation": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
 }
-expected_sources = {
+tenth_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
@@ -224,6 +225,38 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.naturalExchange_recurrent_partner": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
     "SpectralGeometry.AmmannBeenker.naturalExchangeTrajectory_eq_evolution": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
     "SpectralGeometry.AmmannBeenker.naturalExchange_exact_saturation": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation"
+}
+expected_sources = {
+    "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_symmetric": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_solvesAt": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_weight": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_continuous": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_solvesAt": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_weight": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_zero_coupling": "SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_zero_of_vanish": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCell_avoids_defect_of_far": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_zero_of_cell_avoids": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_family_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_defect_free_families": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalLeakageCoupling_eq_zero_of_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_eq_ideal_of_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
 }
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
@@ -351,19 +384,37 @@ else:
     executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
     if executive_summary != ninth_metadata.get("project", {}).get("description"):
         errors.append("Ninth executive summary and formalization description differ")
+tenth = root / "palomar/natural-optimal-leakage"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (tenth / filename).is_file():
+        errors.append(f"Tenth snapshot missing: {filename}")
+tenth_cfg = json.loads((tenth / "comparator.json").read_text())
+tenth_metadata = json.loads((tenth / "formalization.yaml").read_text())
+if tenth_cfg.get("theorem_names", []) != list(tenth_sources):
+    errors.append("Tenth theorem selection must be preserved")
 tenth_page = (root / "docs/natural-optimal-leakage-palomar.md").read_text(encoding="utf-8")
 summary = extract_registered_description(tenth_page, ("4.3.10. Sharp gap-free leakage and exact saturation",), "Tenth document")
-if summary != metadata["project"]["description"]:
+if summary != tenth_metadata["project"]["description"]:
     errors.append("Tenth document and metadata description differ")
 summary_header = "### 1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph\n\n"
 summary_end = "\n\n#### 1.10.1. Visual summary of the tenth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Tenth executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != tenth_metadata["project"]["description"]:
     errors.append("Tenth executive summary and metadata description differ")
+eleventh_page = (root / "docs/natural-local-defect-protection.md").read_text(encoding="utf-8")
+summary = extract_registered_description(eleventh_page, ("4.3.11. Exact protection against localized defects",), "Eleventh document")
+if summary != metadata["project"]["description"]:
+    errors.append("Eleventh document and metadata description differ")
+summary_header = "### 1.11. Exact protection against localized defects on an infinite Ammann–Beenker graph\n\n"
+summary_end = "\n\n#### 1.11.1. Visual summary of the eleventh theorem"
+if summary_header not in readme or summary_end not in readme:
+    errors.append("Eleventh executive summary or figure heading missing")
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+    errors.append("Eleventh executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
-    errors.append("Select the sharp gap-free leakage bound, exact saturation and supporting concrete model certificates")
+    errors.append("Select exact local defect protection and supporting concrete model certificates")
 aligned = metadata.get("alignment", {}).get("statements", [])
 if (len(aligned) != len(expected_sources) or
         {s.get("lean"): s.get("module") for s in aligned} != expected_sources):

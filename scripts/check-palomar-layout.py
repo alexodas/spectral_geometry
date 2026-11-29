@@ -36,6 +36,8 @@ for name in (
     "palomar/natural-finite-preparation/formalization.yaml",
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-optimal-leakage/formalization.yaml",
+    "palomar/natural-local-defect-protection/comparator.json",
+    "palomar/natural-local-defect-protection/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))
