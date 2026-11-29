@@ -9,7 +9,7 @@ coordinated eight-edge route has since established exact preparation from
 dark (§2.4.105), centered spectral protection (§2.4.110), and exact preparation
 with arbitrarily weak controls and a prescribed spectral gap (§2.4.111).
 See the [localized-mode roadmap](bright-spectral-splitting-roadmap.md) and
-[research tracks](research-tracks.md#51-research-tracks-and-current-priority).
+[research tracks](research-roadmap.md#5-research-roadmap-and-open-questions).
 
 **Verification scope:** the exact full-graph algebra and conditional
 one-edge pulse-leakage bounds described below are Lean-verified. The later
