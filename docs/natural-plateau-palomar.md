@@ -4,7 +4,9 @@
 
 <a id="eighth-registered-result--selected-statements"></a>
 
-# 2.4.124. Local completeness and infinite spectral multiplicity (eighth registered result)
+<a id="24124-local-completeness-and-infinite-spectral-multiplicity-eighth-registered-result"></a>
+
+# 2.4.124. Local completeness and infinite spectral multiplicity
 
 **Registration status:** [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The following scientific description is preserved verbatim from the submitted package, including its historical pre-registration wording.
 
