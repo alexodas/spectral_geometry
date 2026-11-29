@@ -403,7 +403,9 @@ open scoped Classical
 
 @[expose] def naturalFamilyHamiltonian (S : Finset Vertex) (δ η : Vertex → ℝ) :
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val (δ v) (η v)theorem naturalFamilyHamiltonian_isSelfAdjoint (S : Finset Vertex)
+  canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val (δ v) (η v)
+
+theorem naturalFamilyHamiltonian_isSelfAdjoint (S : Finset Vertex)
     (δ η : Vertex → ℝ) : IsSelfAdjoint (naturalFamilyHamiltonian S δ η) := by
   sorry
 end

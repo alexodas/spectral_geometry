@@ -24,7 +24,7 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. The new leak
 
 ## Selected statements
 
-The independent selection contains 31 propositions. All model and trajectory definitions in Challenge are concrete; only theorem proofs are omitted. The Challenge has 784 lines and 36,282 UTF-8 bytes, within the hard limits but above the preferred review surface. New independent comparison is pending.
+The independent selection contains 31 propositions. All model and trajectory definitions in Challenge are concrete; only theorem proofs are omitted. The Challenge has 786 lines and 36,284 UTF-8 bytes, within the hard limits but above the preferred review surface. New independent comparison is pending.
 
 | Lean declaration | Substantive module | Mathematical meaning |
 | --- | --- | --- |
