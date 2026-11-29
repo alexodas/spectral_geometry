@@ -331,10 +331,10 @@ theorem naturalExchangeTrajectory_solvesAt
   have hB : H b = E • b + ε • a := by
     simp only [H, ContinuousLinearMap.add_apply, hKb,
       naturalLeakageExchange_right a b hb hab ε]
-  have he : HasDerivAt (fun s : ℝ => E * s) E t := by
-    simpa only [mul_one] using (hasDerivAt_id t).const_mul E
-  have hε : HasDerivAt (fun s : ℝ => ε * s) ε t := by
-    simpa only [mul_one] using (hasDerivAt_id t).const_mul ε
+  have he : HasDerivAt (fun s : ℝ => E * s) E t :=
+    hasDerivAt_const_mul E
+  have hε : HasDerivAt (fun s : ℝ => ε * s) ε t :=
+    hasDerivAt_const_mul ε
   have hR := ((he.cos.mul hε.cos).smul_const a).add
     (((he.sin.mul hε.sin).neg).smul_const b)
   have hI := (((he.sin.mul hε.cos).neg).smul_const a).add
