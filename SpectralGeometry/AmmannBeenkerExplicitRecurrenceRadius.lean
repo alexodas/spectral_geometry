@@ -72,13 +72,13 @@ private theorem axis_margin (a b : ℤ) (h : |a| + |b| ≤ 4) :
     (3 / 50 : ℝ) < abs (abs ((a : ℝ) + alpha * b) - (1 / 2 + alpha)) := by
   have ha : |a| ≤ 4 := by linarith [abs_nonneg b]
   have hb : |b| ≤ 4 := by linarith [abs_nonneg a]
-  have ha' := abs_le.mp ha
-  have hb' := abs_le.mp hb
+  obtain ⟨ha₀, ha₁⟩ := abs_le.mp ha
+  obtain ⟨hb₀, hb₁⟩ := abs_le.mp hb
   have hl := alpha_rational_bounds.1
   have hu := alpha_rational_bounds.2
   interval_cases a <;> interval_cases b
   all_goals norm_num at h
-  all_goals norm_num only [Int.cast_ofNat, Int.cast_neg] 
+  all_goals norm_num
   all_goals
     first
     | apply lt_of_lt_of_le _ (le_abs_self _)
@@ -99,13 +99,13 @@ private theorem diagonal_margin (a b : ℤ) (h : |a| + |b| ≤ 4) :
     (3 / 25 : ℝ) < abs (abs ((a : ℝ) + alpha * (2 * (b : ℝ))) - (1 + alpha)) := by
   have ha : |a| ≤ 4 := by linarith [abs_nonneg b]
   have hb : |b| ≤ 4 := by linarith [abs_nonneg a]
-  have ha' := abs_le.mp ha
-  have hb' := abs_le.mp hb
+  obtain ⟨ha₀, ha₁⟩ := abs_le.mp ha
+  obtain ⟨hb₀, hb₁⟩ := abs_le.mp hb
   have hl := alpha_rational_bounds.1
   have hu := alpha_rational_bounds.2
   interval_cases a <;> interval_cases b
   all_goals norm_num at h
-  all_goals norm_num only [Int.cast_ofNat, Int.cast_neg] 
+  all_goals norm_num
   all_goals
     first
     | apply lt_of_lt_of_le _ (le_abs_self _)
@@ -132,6 +132,7 @@ private theorem stable_abs_lt {x y c : ℝ}
   · rw [abs_of_nonneg (sub_nonneg.mpr (le_of_not_gt hx))] at hy
     exact iff_of_false (by linarith) hx
 
+set_option maxRecDepth 4096 in
 /-- Explicit stability margin for every lift of the complete two-step
 central candidate neighborhood, preserving both admitted and excluded sites. -/
 theorem centralRecurrenceLifts_internal_margin
