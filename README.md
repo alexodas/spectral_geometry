@@ -74,7 +74,6 @@ Select a chapter or section to open its heading.
     - [B2 — Control strength and protection refinements](docs/multi-qubit-roadmap.md#b2--control-strength-and-protection-refinements)
     - [B3 — Storage and perturbation refinements](docs/multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements)
       - [B3.1 — Cell selection under distributed perturbations](docs/multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations)
-        - [B3.1.1 — Exact protection against localized defects](docs/multi-qubit-roadmap.md#b311--exact-protection-against-localized-defects)
         - [B3.1.2 — Quantitative availability of protected cells](docs/multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells)
         - [B3.1.3 — Exact characterization of leakage coupling](docs/multi-qubit-roadmap.md#b313--exact-characterization-of-leakage-coupling)
         - [B3.1.4 — Obstructions and limits of cell selection](docs/multi-qubit-roadmap.md#b314--obstructions-and-limits-of-cell-selection)

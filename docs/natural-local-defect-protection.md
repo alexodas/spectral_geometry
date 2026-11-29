@@ -75,7 +75,7 @@ For normalized initial data this also means unit retention and exact preservatio
 
 ## Scope and remaining questions
 
-The exact finite-support objective is established. Finite-rank operators without finite spatial support, compact or decaying perturbations, and distributed defects are not covered by this exact immunity statement. Quantitative spatial availability is open under [B3.1.2](multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells); approximate extensions remain under [B3.1.1](multi-qubit-roadmap.md#b311--exact-protection-against-localized-defects). Scientific novelty and independent human assessment remain open under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+The exact finite-support objective is established. Finite-rank operators without finite spatial support, compact or decaying perturbations, and distributed defects are not covered by this exact immunity statement. Quantitative spatial availability is open under [B3.1.2](multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells); approximate extensions remain open under [B3 — Storage and perturbation refinements](multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements). Scientific novelty and independent human assessment remain open under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
