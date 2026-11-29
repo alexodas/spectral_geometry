@@ -40,7 +40,7 @@ The program studies these questions for an operator with a confining onsite
 potential, bounded local interactions and controlled perturbations. It then
 transports the spectral information to a normalized canonical product on a
 fixed complex line. The concrete application uses the centered octagonal
-cut-and-project vertex graph (§§2.4.68–2.4.79). The complementary localized-mode program establishes exact spectral splitting and coordinated control for the confined model (§§2.4.80–2.4.111), isolation for a bounded plateau model (§2.4.112), and arbitrary finite disjoint replication of compact Laplacian eigenstates on the same graph (§2.4.113). The subsequent natural plateau results (§§2.4.114–2.4.118) establish exact local completeness, infinite multiplicity and the obstruction to individual spectral isolation, spatially selective ideal preparation for arbitrary finite disjoint families, and full bounded evolution with finite-time leakage bounds. Collective spectral gaps, arbitrarily weak remote controls and long-time robustness remain open; the verified architecture is a direct sum, not a tensor product. The spectral proofs use its
+cut-and-project vertex graph (§§2.4.68–2.4.79). The complementary localized-mode program establishes exact spectral splitting and coordinated control for the confined model (§§2.4.80–2.4.111), isolation for a bounded plateau model (§2.4.112), and arbitrary finite disjoint replication of compact Laplacian eigenstates on the same graph (§2.4.113). The subsequent natural plateau results (§§2.4.114–2.4.118) establish exact local completeness, infinite multiplicity and the obstruction to individual spectral isolation, spatially selective ideal preparation for arbitrary finite disjoint families, and full bounded evolution with finite-time leakage bounds. The subsequent sharp gap-free leakage theorem (§§2.4.119–2.4.123) bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2, with ε = ‖QPΠ‖, and proves exact saturation by a bounded real symmetric static nonlocal exchange between arbitrarily separated equal-energy replicas. Its tenth candidate passed independent comparison of all 31 selected propositions; registry review and registration remain outstanding. Collective spectral gaps, arbitrarily weak remote controls, stronger bounds for restricted local perturbations and long-time robustness remain open; the verified architecture is a direct sum, not a tensor product. The spectral proofs use its
 verified vertex and edge geometry. Polygonal tiling coverage and aperiodicity
 remain open (§5.5).
 
@@ -155,8 +155,7 @@ the operator-theoretic results catalogued in §§2.3–2.4. Its position in the 
 does not assert mathematical priority, a new proof technique or an independent
 research-interest assessment. The proof mechanism is a standard
 quadratic-form and restriction argument. The first registered Palomar
-result is documented in §2.4.78; the new proposal and its provenance are
-described in §§2.4.92 and 5.9 and in [formalization.yaml](../formalization.yaml).
+result is documented in §2.4.78; the historical unsubmitted generator-response proposal is described in §2.4.92. The active tenth candidate and its provenance are documented in [the selected statements](natural-optimal-leakage-palomar.md) and [formalization.yaml](../formalization.yaml); independent scientific assessment remains open (§5.9).
 
 <a id="13-the-operator-and-its-geometric-inputs"></a>
 
