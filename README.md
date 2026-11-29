@@ -128,7 +128,7 @@ These temporal conclusions are conditional: they assume that the supplied evolut
 
 The results fit together in a natural way. Changing the first-ring parameter offers an exact way to adjust the relative energies of the two original patterns without changing their shapes. Changing the connecting edge produces a genuine energy separation involving a bright-derived state, while the associated spreading into the infinite network can be kept small. The temporal results complement these spectral findings by showing that, under suitable evolution assumptions, the wave remains close to the original two-state space during and after a temporary edge change.
 
-The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements in the seven registered selections.
+The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -139,8 +139,6 @@ The exact signed spectral-splitting theorem is the second registered result; the
 ![Signed splitting under a single-edge change](docs/figures/theorem-02-single-edge-splitting.svg)
 
 *Figure — The changed edge is highlighted. The dark energy remains fixed and the bright-derived level moves with the sign of the change. The dashed line is the linear approximation, not an exact eigenvalue curve. The displayed bounds hold under the small-change hypotheses.*
-
-**Subsequent developments:** The description above retains the historical scope of the second registration. Its reference to seven registered selections reflects an earlier stage of the research program, not the current count: nine results are registered and the tenth candidate has passed independent comparison but is not yet registered. A general complex quantum propagator for the original unbounded confined Hamiltonian is still open. The later bounded plateau model has its own constructed full-space evolution (§1.10), which does not resolve the confined-model question. The baseline gap and conditional pulse bounds remain separate from the nine registered selections and the tenth candidate.
 
 [↑ Back to table of contents](#table-of-contents)
 
