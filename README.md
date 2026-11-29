@@ -74,7 +74,6 @@ Select a chapter or section to open its heading.
     - [B6–B9 — Detailed confined-control roadmap (deferred)](docs/bright-spectral-splitting-roadmap.md#b6b9--detailed-confined-control-roadmap-deferred)
   - [5.11. B1–B5 — Natural localized-state architecture (current direction)](docs/research-roadmap.md#511-b1b5--natural-localized-state-architecture-current-direction)
     - [B1–B5 — Detailed bounded-plateau roadmap](docs/multi-qubit-roadmap.md#b1b5--detailed-bounded-plateau-roadmap)
-      - [B3 — Remaining leakage and robustness questions](docs/multi-qubit-roadmap.md#b3--remaining-leakage-and-robustness-questions)
       - [B3 — Storage and perturbation refinements](docs/multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements)
         - [B3.1 — Cell selection under distributed perturbations](docs/multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations)
 - [6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
