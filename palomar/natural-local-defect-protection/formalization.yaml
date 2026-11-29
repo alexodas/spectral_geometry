@@ -1,0 +1,408 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph",
+    "description": "Can a local defect disturb an infinite network without affecting the preparation and storage of selected localized states? For the Ammann–Beenker graph studied here, the answer is yes.\n\nWe use the unchanged bounded plateau Hamiltonian. Each certified remote seventeen-vertex cell carries two compact waves, A and B, which vanish outside their two eight-vertex rings. The seventh and eighth theorems guarantee arbitrarily many separated copies of these cells. The ninth establishes ideal spatially selective control of finite families.\n\nNow add a fixed bounded real symmetric perturbation P, acting on both real and imaginary components, confined to a finite set F of vertices. This includes changes to onsite energies and edges with both endpoints in F. No upper bound on the strength of P is prescribed.\n\nThe new theorem proves that, for any finite number N, we can select N certified cells with disjoint complete neighborhoods, beyond any prescribed radius and with any prescribed separation, all avoiding F. If the defect vertices lie within radius R, a cell centered beyond R + 2 cannot meet them. The same selected family works for every perturbation supported on F, regardless of its coefficients.\n\nWrite Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:\n\n    ψ_P(t) = ψ_0(t),    L(t) = 0.\n\nThis holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.\n\nThe result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed. See the [proof details and Lean declarations](docs/natural-local-defect-protection.md).",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.SP",
+      "cond-mat.mes-hall"
+    ],
+    "msc2020": [
+      "52C23",
+      "05C50",
+      "05C63",
+      "47A75"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated proofs under the maintainer's direction: finite spatial support, avoidance by recurrent cells, annihilation of their direct sum and equality of controlled trajectories. The locality mechanism follows from compact support; no independent scientific novelty assessment is claimed.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Quantum speed limits for time evolution of a system subspace",
+      "authors": [
+        "S. Albeverio",
+        "A. K. Motovilov"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2011.02778",
+      "note": "Background for the preceding general leakage and subspace speed-limit results; the present finite-support result proves exact avoidance and unchanged dynamics, not a new general speed limit."
+    },
+    {
+      "title": "Optimal bounds on the speed of subspace evolution",
+      "authors": [
+        "S. Albeverio",
+        "A. K. Motovilov"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2111.05677",
+      "note": "Background for the preceding general leakage and subspace speed-limit results; the present finite-support result proves exact avoidance and unchanged dynamics, not a new general speed limit."
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "A characterisation of linear repetitivity for cut and project sets with general polytopal windows",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1016/j.indag.2024.03.003",
+      "note": "General repetitivity background. The present proof does not assert linear repetitivity.",
+      "authors": [
+        "James J. Walton"
+      ]
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    }
+  ],
+  "status": {
+    "scope": "Exact immunity to fixed bounded real symmetric perturbations of finite spatial support on one specified infinite Ammann–Beenker graph; arbitrary finite separated recurrent families and equality of ideal and perturbed finite piecewise-constant control trajectories including switches.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "One specified graph and unchanged canonical bounded plateau. The fixed bounded real symmetric perturbation acts on both real and imaginary components and satisfies P = D_F P D_F for a finite vertex set F. No smallness or positive gap assumption. No finite-region availability estimate, general distributed or decaying defect immunity, arbitrary complex self-adjoint extension, physical tensor-product qubits or experimental feasibility."
+  },
+  "review": {
+    "status": "Full substantive Lean/Mathlib verification passed for all 157 modules, including eight new theorems. Independent Comparator checking of this candidate is pending. Not registered in the Palomar Registry. Independent human peer review is not claimed.",
+    "reviewers": [],
+    "notes": "The locality implication follows directly from disjoint compact supports; the concrete result combines the previous recurrence, plateau, finite-family controls and full-space uniqueness. Independent novelty and scientific significance assessment remains open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The origin is admitted by the explicit octagonal acceptance window."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "Every bounded physical-radius region contains only finitely many admitted vertices, so the central sector is finite."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "Each signed parity matching is an involution, defining the concrete weighted graph Laplacian."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The canonical plateau height is at least five, in particular positive."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "For any height at least one, the normalized clipped onsite potential has absolute value at most one, giving a bounded onsite operator."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "All seventeen specified central lattice lifts are admitted vertices."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralPatch_card",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The original central patch contains exactly seventeen distinct vertices."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector",
+        "module": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "In every exactly recurrent translate, the first-ring compact wave satisfies the full graph Laplacian eigenvector equation at 3/16."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector",
+        "module": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "In every exactly recurrent translate, the second-ring compact wave satisfies the full graph Laplacian eigenvector equation at 1/4."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "For any state vanishing on the central sector, the canonical plateau operator agrees with the uniform bulk operator."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "On each recurrent remote cell with center norm greater than four, both translated compact waves are actual plateau eigenvectors at C+3/16 and C+1/4."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "For every finite cardinality and prescribed radius and nonnegative separation, there exists a family of recurrent remote pairs with disjoint complete candidate neighborhoods, the stated energies, squared norms eight and all pairwise orthogonality."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "Every ideal spatially controlled family Hamiltonian is self-adjoint."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_symmetric",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The finite-family projection is symmetric."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "Disjoint recurrent cell planes give an idempotent projection."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The actual spatially controlled ideal Hamiltonians commute with the family projection."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_solvesAt",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The actual operator exponential satisfies the full real/imaginary Schrödinger equations."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_weight",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The bounded symmetric evolution preserves physical squared norm."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The finite switched trajectory is globally continuous."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_solvesAt",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The trajectory solves the actual full-space equations on every open interval."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_weight",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "The physical weight is conserved over the entire protocol."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_zero_coupling",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling",
+        "status": "Proved in substantive Lean source; selected for independent comparison in this candidate.",
+        "note": "Zero effective coupling implies exact confinement."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_zero_of_vanish",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "A perturbation confined to F annihilates every vector vanishing on F."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCell_avoids_defect_of_far",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "A recurrent cell centered beyond the defect radius plus two avoids F."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_zero_of_cell_avoids",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "Such a perturbation annihilates every translated finite state on a certified cell avoiding F."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalLocalizedDefect_family_annihilation",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "The perturbation annihilates the full finite-family projection."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_defect_free_families",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "For any finite F, finite cardinality, prescribed center radius and nonnegative mutual separation, a disjoint recurrent family avoiding F exists, uniformly for all bounded perturbations supported on F."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalLeakageCoupling_eq_zero_of_annihilation",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "Annihilation of the selected projection gives zero effective leakage coupling."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_eq_ideal_of_annihilation",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "For finite switched ideal symmetric Hamiltonians preserving the selected plane, the perturbed and ideal trajectories coincide throughout the closed protocol interval if the perturbation annihilates the plane."
+      },
+      {
+        "source": "README §1.11; docs/natural-local-defect-protection.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent comparison pending.",
+        "note": "For the actual canonical plateau and finite-family local controls, perturbed and ideal trajectories coincide and leakage vanishes throughout the finite protocol."
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.",
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "builds-on",
+      "note": "Version 1: exact crossing multiplicity on the specified infinite graph; historical foundation for the central model."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "builds-on",
+      "note": "Version 1: signed single-edge splitting, explicit energy and leakage bounds; historical local-control foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "builds-on",
+      "note": "Version 1: exact three-pulse coordinated preparation from dark up to global phase; historical control foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "builds-on",
+      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the present protection does not require a positive gap."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "builds-on",
+      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair; no arbitrarily weak remote-control claim is made here."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: canonical bounded plateau and isolated central pair; the present theorem uses the same plateau."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact recurrent orthogonal compact-mode replication for the graph Laplacian, supplying the spatial selection mechanism."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: local completeness and infinite global multiplicity of remote plateau eigenstates and obstruction to individual isolation; supplies the compact plateau planes."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau; the present theorem proves unchanged controlled trajectories in the presence of finite spatial defects."
+    }
+  ]
+}
