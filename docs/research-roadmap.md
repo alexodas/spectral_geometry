@@ -10,7 +10,7 @@
 
 **Current priority:** documentation review of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
-The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
+The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](chapter2_old/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -45,7 +45,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The real spectral foundations are established in [§§2.4.1–2.4.39](infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
+**Paused — Track A.** The real spectral foundations are established in [§§2.4.1–2.4.39](chapter2_old/infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
 
 - [ ] Construct the required complexification and complex shifted inverse
   on the natural domain, and relate it to the verified real spectral data.
@@ -61,7 +61,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The full products and zero-counting results are documented in [§§2.4.49–2.4.67](infinite-spectral-theory.md). Only the following refinements remain.
+**Paused — Track A.** The full products and zero-counting results are documented in [§§2.4.49–2.4.67](chapter2_old/infinite-spectral-theory.md). Only the following refinements remain.
 
 - [ ] Derive numerical cofactor and isolation-radius certificates for
   this interacting geometric product. The linear onsite constants cannot
@@ -78,7 +78,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§2.4.68–2.4.79](ammann-beenker-geometry.md), [§§2.4.80–2.4.98](single-edge-control.md) and [§§2.4.99–2.4.111](coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §2.4.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
+**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§2.4.68–2.4.79](chapter2_old/ammann-beenker-geometry.md), [§§2.4.80–2.4.98](chapter2_old/single-edge-control.md) and [§§2.4.99–2.4.111](chapter2_old/coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §2.4.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
 
 - [ ] Construct a general full complex Hilbert-space unitary propagator.
 - [ ] **L6 (deferred): define the single-edge controlled dynamics.** Extend the relevant setting to
@@ -285,7 +285,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§2.4.106–2.4.111](coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
+**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§2.4.106–2.4.111](chapter2_old/coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
 - [ ] Investigate further sharp bounds and imperfect control dynamics.
 
@@ -297,7 +297,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.123](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
+**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.123](chapter2_old/natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
 - [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, and long-time robustness; see the [L9 roadmap](multi-qubit-roadmap.md).
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.

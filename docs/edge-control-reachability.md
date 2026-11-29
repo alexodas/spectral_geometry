@@ -643,7 +643,7 @@ using conservation of the dark occupation.
 This remains an **open, deferred L6 candidate** for approximate
 two-control preparation and edge-only impossibility, and is distinct from the verified coordinated-control route. It has not been proved as an arbitrary
 target-state quantum theorem. The narrower generator-response
-candidate of [§2.4.92](single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
+candidate of [§2.4.92](chapter2_old/single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
 concerned only static dark protection and bright forcing and was
 archived when the stronger **L5 spectral splitting** result
 was selected for separate registration (§2.4.98). The original

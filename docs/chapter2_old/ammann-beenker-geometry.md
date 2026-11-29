@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 <a id="4-infinite-dimensional-geometric-operators-and-spectral-theory--468479"></a>
 
@@ -31,9 +31,9 @@
 
 ### 2.4.68. An explicit octagonal cut-and-project vertex set
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCutProject.lean](../SpectralGeometry/AmmannBeenkerCutProject.lean)
+[AmmannBeenkerCutProject.lean](../../SpectralGeometry/AmmannBeenkerCutProject.lean)
 defines lifts $n=(n_0,n_1,n_2,n_3)\in\mathbb Z^4$, with $\alpha=\sqrt2/2$,
 and the two conjugate projections
 ```math
@@ -78,9 +78,9 @@ aperiodicity and global rotational-symmetry theorems are not asserted.
 
 ### 2.4.69. Exact neighbors, parity matchings and the concrete Laplacian
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerGraph.lean](../SpectralGeometry/AmmannBeenkerGraph.lean)
+[AmmannBeenkerGraph.lean](../../SpectralGeometry/AmmannBeenkerGraph.lean)
 defines adjacency independently of the matching operators: two admitted
 lifts differ by $\pm e_i$. `adjacent_irrefl`, `adjacent_symm` and
 `adjacent_unit_length` prove that these are undirected unit-length edges
@@ -113,9 +113,9 @@ fixed points do not add a diagonal term or a fictitious edge.
 
 ### 2.4.70. A nonempty nine-level spectral response on the vertex graph
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerOperator.lean](../SpectralGeometry/AmmannBeenkerOperator.lean)
+[AmmannBeenkerOperator.lean](../../SpectralGeometry/AmmannBeenkerOperator.lean)
 sets $V(x)=1+|p(x)|^2$, $H=M_V+B$ on its natural domain $D(V)$, and
 $S=\{x:|p(x)|\le2\}$. `potential_proper` and `potential_lower` prove
 finite onsite sublevels and $V\ge1$; `sector` is proved finite and
@@ -157,9 +157,9 @@ optimal sector, finite-patch error or new spectral technique is asserted.
 
 ### 2.4.71. Planar vertex counting and geometric inverse-square summability
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerSummability.lean](../SpectralGeometry/AmmannBeenkerSummability.lean)
+[AmmannBeenkerSummability.lean](../../SpectralGeometry/AmmannBeenkerSummability.lean)
 constructs an injective `planarCode` into
 $(\mathbb Z^2)\times\{-2,-1,0,1,2\}^2$. The free coordinates are
 $(n_1,n_3)$; the residues subtract the integer floors of
@@ -190,9 +190,9 @@ uniform-separation estimate is not proved or needed for this argument.
 
 ### 2.4.72. Exact geometric full products and nine-level zero response
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerSpectralProducts.lean](../SpectralGeometry/AmmannBeenkerSpectralProducts.lean)
+[AmmannBeenkerSpectralProducts.lean](../../SpectralGeometry/AmmannBeenkerSpectralProducts.lean)
 proves `AmmannBeenker.exists_nine_level_fullProducts`.
 For arbitrary fixed $c,d\in\mathbb C$ with $d\ne0$, it constructs
 complete monotone natural-domain eigenbases for $H$ and $H_\tau=H+\tau P_S$,
@@ -238,9 +238,9 @@ is distinct from originality or research-interest assessment.
 
 ### 2.4.73. A radial gap and a stronger nine-level response
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerRadialGap.lean](../SpectralGeometry/AmmannBeenkerRadialGap.lean)
+[AmmannBeenkerRadialGap.lean](../../SpectralGeometry/AmmannBeenkerRadialGap.lean)
 proves that the internal window has squared radius less than two. The
 joint norm identity reduces the small-radius classification to 81 integer
 cases. Every admitted vertex with $|p|^2<3+2\sqrt2$ has $|p|\le2$.
@@ -263,10 +263,10 @@ statement of §2.4.72 retains its original constants and interval.
 
 ### 2.4.74. Compact eigenvectors on the infinite natural domain
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCompactModes.lean](../SpectralGeometry/AmmannBeenkerCompactModes.lean)
-and [AmmannBeenkerCompactStates.lean](../SpectralGeometry/AmmannBeenkerCompactStates.lean)
+[AmmannBeenkerCompactModes.lean](../../SpectralGeometry/AmmannBeenkerCompactModes.lean)
+and [AmmannBeenkerCompactStates.lean](../../SpectralGeometry/AmmannBeenkerCompactStates.lean)
 construct alternating states $a,b$ on the eight-point orbits of
 $(1,0,0,0)$ and $(1,1,0,0)$ under
 $(n_0,n_1,n_2,n_3)\mapsto(-n_3,n_0,n_1,n_2)$.
@@ -279,7 +279,7 @@ Ha=\frac{35}{16}a,\qquad Hb=\left(\frac{13}{4}+\sqrt2\right)b,
 ```
 The vectors are explicitly proved nonzero and linearly independent.
 These local patterns are known type-A and type-B states; their source is
-recorded in the [development notes](compact-mode-crossing.md).
+recorded in the [development notes](../compact-mode-crossing.md).
 The construction alone is not presented as a novelty claim.
 
 <a id="475-a-ring-crossing-and-a-single-edge-change"></a>
@@ -288,9 +288,9 @@ The construction alone is not presented as a novelty claim.
 
 ### 2.4.75. A ring crossing and a single-edge change
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCompactCrossing.lean](../SpectralGeometry/AmmannBeenkerCompactCrossing.lean)
+[AmmannBeenkerCompactCrossing.lean](../../SpectralGeometry/AmmannBeenkerCompactCrossing.lean)
 uses $A=\operatorname{neighbors}(0)$, the first compact ring, and $K_t=H+tP_A$.
 This intervention differs from the radius-two sector $S$. For every real $t$,
 ```math
@@ -319,9 +319,9 @@ establish the genuine moving level, signed shift and quadratic remainder.
 
 ### 2.4.76. The exact central sector and its boundary
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCentralPatch.lean](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
+[AmmannBeenkerCentralPatch.lean](../../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
 proves that the radius-two sector $S$ is exactly the origin together with
 the two eight-site compact rings of §2.4.74. `sector_eq_centralPatch` gives
 an explicit indexing by `Fin 17`, and `sector_card` proves $\#S=17$.
@@ -354,9 +354,9 @@ and proves an explicit real spectral exclusion window.
 
 ### 2.4.77. The central crossing kernel and centrally supported eigenvectors
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCentralKernel.lean](../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
+[AmmannBeenkerCentralKernel.lean](../../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
 defines the principal block of $K_{t_*}-E_*$ on the exact sector from §2.4.76.
 Its diagonal uses the **full graph degree**, including the contribution
 of edges to the exterior. The shifted diagonal is $3/2-E_*$ at the origin
@@ -398,9 +398,9 @@ finite-block calculation alone. The gap is established separately in
 
 ### 2.4.78. Central support and exact multiplicity of the infinite crossing
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCrossingMultiplicity.lean](../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)
+[AmmannBeenkerCrossingMultiplicity.lean](../../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)
 removes the support hypothesis in §2.4.77. For an arbitrary
 natural-domain eigenvector $x$ at $E_*$, write
 $L=K_{t_*}-E_*$, $p=P_Sx$ and $q=x-p$. Finite coordinate projection preserves
@@ -452,12 +452,12 @@ spectral-gap theorems of §2.4.79 are not Comparator-selected statements.
 
 ### 2.4.79. A conservative quantitative real spectral gap at the crossing
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[AmmannBeenkerCrossingGapCycle.lean](../SpectralGeometry/AmmannBeenkerCrossingGapCycle.lean),
-[AmmannBeenkerCrossingGapFinite.lean](../SpectralGeometry/AmmannBeenkerCrossingGapFinite.lean)
+[AmmannBeenkerCrossingGapCycle.lean](../../SpectralGeometry/AmmannBeenkerCrossingGapCycle.lean),
+[AmmannBeenkerCrossingGapFinite.lean](../../SpectralGeometry/AmmannBeenkerCrossingGapFinite.lean)
 and
-[AmmannBeenkerCrossingGapOrthogonality.lean](../SpectralGeometry/AmmannBeenkerCrossingGapOrthogonality.lean)
+[AmmannBeenkerCrossingGapOrthogonality.lean](../../SpectralGeometry/AmmannBeenkerCrossingGapOrthogonality.lean)
 upgrade the exact crossing of §§2.4.75–2.4.78 to a **quantitatively isolated
 point of the full real spectrum**. The operator and its domain are unchanged:
 $K_t=H+tP_A$ on $D(V)$, with

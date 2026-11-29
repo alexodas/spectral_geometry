@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -24,7 +24,7 @@
 
 ### 2.2.1. Verified analytic core
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 For positive levels $q_n$, a center $c\in\mathbb C$ and a nonzero direction
 $d\in\mathbb C$, the analytic core defines
@@ -33,7 +33,7 @@ D_q(s)=\prod_{n=0}^{\infty}
 \left(1-\frac{(s-c)^2}{d^2q_n^2}\right).
 ```
 
-[CanonicalProduct.lean](../SpectralGeometry/CanonicalProduct.lean) defines
+[CanonicalProduct.lean](../../SpectralGeometry/CanonicalProduct.lean) defines
 admissibility by positivity and a summable compact-set majorant for the
 deviations of these factors from one. It proves compact-uniform convergence,
 zero localization on the prescribed affine line, a sufficient admissibility
@@ -70,7 +70,7 @@ inputs and instantiate the entire full products throughout 0≤τ≤4.
 
 ### 2.2.2. A common analytic coordinate for geometric operators
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The spectral family, now verified under the hypotheses below, is
 ```math
@@ -126,9 +126,9 @@ nine distinct zero locations.
 
 ### 2.2.3. Scope of the relative-product problem
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-The relative determinant identity is not a verified theorem. Its precise statement, hypotheses and remaining obligations are now in [§5.6 — Local geometric defects and relative spectral products](research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products).
+The relative determinant identity is not a verified theorem. Its precise statement, hypotheses and remaining obligations are now in [§5.6 — Local geometric defects and relative spectral products](../research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products).
 
 <a id="24-entire-products-exact-zeros-and-their-orders"></a>
 
@@ -136,9 +136,9 @@ The relative determinant identity is not a verified theorem. Its precise stateme
 
 ### 2.2.4. Entire products, exact zeros and their orders
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-[CanonicalProductAnalytic.lean](../SpectralGeometry/CanonicalProductAnalytic.lean)
+[CanonicalProductAnalytic.lean](../../SpectralGeometry/CanonicalProductAnalytic.lean)
 proves `canonicalProduct_differentiable` for every admissible positive sequence.
 The proof applies the locally uniform limit theorem to finite polynomial
 products. `canonicalProductAlong_differentiable` also covers every injectively
@@ -156,7 +156,7 @@ $D_q(s)$ with the standard-coordinate product at $(s-c)/d$.
 $D_q(c)=1$ and $D_q(2c-s)=D_q(s)$; they do not require a choice of normalization
 that varies with the operator.
 
-[CanonicalProductZeroOrder.lean](../SpectralGeometry/CanonicalProductZeroOrder.lean)
+[CanonicalProductZeroOrder.lean](../../SpectralGeometry/CanonicalProductZeroOrder.lean)
 proves that only finitely many factors vanish at any point. Each such factor
 has a simple zero when the level is positive and $d\ne0$. Splitting off this
 finite set leaves an entire product nonzero at the point, so
@@ -187,7 +187,7 @@ finite-patch approximation estimates remain open.
 
 ### 2.2.5. Certified zero clusters from bounded operator error
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 Sections 2.4.53–2.4.56 give a quantitative certificate using **operator error**
 and **spectral boundary margins**. Let $H=M_V+B$, $\widetilde H=H+K$ on the
@@ -239,7 +239,7 @@ error certificate require further work.
 
 ### 2.2.6. Scalar approximation near a multiple spectral zero
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 Sections 2.4.60–2.4.65 give a local certificate for an arbitrary analytic
 approximant $g$ of a full spectral product $f=D_H$. At a zero $a$ with

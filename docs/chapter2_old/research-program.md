@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -12,9 +12,9 @@
 
 ## 2. Mathematical foundations and verified results
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-This chapter contains the mathematical definitions, established results and their precise scopes. Remaining research objectives are collected in [Chapter 5](research-roadmap.md#5-research-roadmap-and-open-questions).
+This chapter contains the mathematical definitions, established results and their precise scopes. Remaining research objectives are collected in [Chapter 5](../research-roadmap.md#5-research-roadmap-and-open-questions).
 
 **Reading guide.** Sections 2.1–2.3 introduce the geometric model, canonical products and finite-dimensional operators. Section 2.4 develops the infinite-dimensional theory in three thematic stages, with the established theorem numbers retained for stable references:
 
@@ -24,7 +24,7 @@ This chapter contains the mathematical definitions, established results and thei
 | Concrete confined Ammann–Beenker model | [2.4.68–2.4.79](ammann-beenker-geometry.md), [2.4.80–2.4.98](single-edge-control.md), [2.4.99–2.4.111](coordinated-quantum-control.md) | Graph geometry, compact crossing, single-edge splitting, exact coordinated preparation and spectral protection. |
 | Bounded plateau and recurrent remote states | [2.4.112](plateau-spectral-isolation.md), [2.4.113](compact-patch-recurrence.md), [2.4.114–2.4.123](natural-plateau-architecture.md) | Bounded spectral isolation, recurrence, local completeness, global multiplicity, exact spatial control, finite-time stability and optimal gap-free leakage. |
 
-The [main table of contents](../README.md#table-of-contents) subdivides these stages by topic. The ten independent statement selections and their Palomar status are organized separately in [§4.3](building-and-verification.md#43-palomar-and-independent-statement-verification). Historical verification notes in Chapter 2 retain their original context; they are not additional registered results.
+The [historical chapter index](README.md#historical-chapter-index) subdivides these stages by topic. For the current research target, see [Work in progress](../work-in-progress.md#2-work-in-progress). The ten independent statement selections and their Palomar status are organized separately in [§4.3](../building-and-verification.md#43-palomar-and-independent-statement-verification). Historical verification notes in Chapter 2 retain their original context; they are not additional registered results.
 
 <a id="1-research-program-and-geometric-model"></a>
 
@@ -38,7 +38,7 @@ The [main table of contents](../README.md#table-of-contents) subdivides these st
 
 ### 2.1.1. The research question
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 How can a local change in an infinite geometric system be detected in an
 analytic function whose zeros record its spectrum? Which finite sets of sites
@@ -56,7 +56,7 @@ remain open (§5.5).
 
 The concrete Ammann–Beenker results may interest researchers in
 spectral theory, localization on quasiperiodic networks, wave control and
-formal verification. The [scientific audience and possible relevance](scientific-audience.md#scientific-audience-and-possible-relevance)
+formal verification. The [scientific audience and possible relevance](../scientific-audience.md#scientific-audience-and-possible-relevance)
 section explains what each community might find useful and which
 conclusions are not yet established. The broader analytic-product part
 of the program may also interest specialists in entire functions
@@ -68,7 +68,7 @@ associated with operator spectra.
 
 ### 2.1.2. First substantive milestone: finite-coordinate observation
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 Let
 ```math
@@ -99,7 +99,7 @@ chosen eigenvector. It concerns geometric multiplicity and does not require
 the bounded correction to be symmetric.
 
 The foundational Lean declaration is
-[SpectralGeometry.infiniteLocalMatching_full_eigenspace_finrank_le_lowEnergyTiles](../SpectralGeometry/InfiniteLocalFullLowEnergyCounting.lean).
+[SpectralGeometry.infiniteLocalMatching_full_eigenspace_finrank_le_lowEnergyTiles](../../SpectralGeometry/InfiniteLocalFullLowEnergyCounting.lean).
 It assumes finite onsite sublevel sets, a real shift $a$ with
 $V(t)-a\ge1$, the onsite resolvent $R_a^{\mathrm{on}}=(M_V-aI)^{-1}$,
 the bound $\|B R_a^{\mathrm{on}}\|<1$, and the displayed restrictions on
@@ -165,7 +165,7 @@ the operator-theoretic results catalogued in §§2.3–2.4. Its position in the 
 does not assert mathematical priority, a new proof technique or an independent
 research-interest assessment. The proof mechanism is a standard
 quadratic-form and restriction argument. The first registered Palomar
-result is documented in §2.4.78; the historical unsubmitted generator-response proposal is described in §2.4.92. The active tenth candidate and its provenance are documented in [the selected statements](natural-optimal-leakage-palomar.md) and [formalization.yaml](../formalization.yaml); independent scientific assessment remains open (§5.9).
+result is documented in §2.4.78; the historical unsubmitted generator-response proposal is described in §2.4.92. The active tenth candidate and its provenance are documented in [the selected statements](../natural-optimal-leakage-palomar.md) and [formalization.yaml](../../formalization.yaml); independent scientific assessment remains open (§5.9).
 
 <a id="13-the-operator-and-its-geometric-inputs"></a>
 
@@ -173,7 +173,7 @@ result is documented in §2.4.78; the historical unsubmitted generator-response 
 
 ### 2.1.3. The operator and its geometric inputs
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The proposed geometric family is
 ```math
@@ -224,7 +224,7 @@ already establish a representation theorem for every bounded-degree graph.
 
 ### 2.1.4. Confinement, observation and local changes
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 Finite onsite sublevel sets are a genuine growth assumption. On a
 finite-local-complexity tiling, a potential determined only by a finite set of

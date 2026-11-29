@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed scientific results](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed scientific results](chapter2_old/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability)
 
 <a id="tenth-palomar-candidate--optimal-gap-free-leakage-and-exact-saturation"></a>
 

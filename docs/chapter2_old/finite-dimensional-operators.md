@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -22,9 +22,9 @@
 
 ### 2.3.1. Symmetry under controlled perturbations
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-The first theorem about our geometric operator is formalized in **[`SpectralGeometry/FinitePerturbation.lean`](../SpectralGeometry/FinitePerturbation.lean)** and checked by Lean.
+The first theorem about our geometric operator is formalized in **[`SpectralGeometry/FinitePerturbation.lean`](../../SpectralGeometry/FinitePerturbation.lean)** and checked by Lean.
 
 **In simple terms:** imagine a finite collection of tiles. Each tile has its own energy, pairs of tiles interact with symmetric weights, and we add a perturbation matrix `P` whose influence is controlled by `ε`. If both the interaction weights and `P` are symmetric, **the complete matrix remains symmetric whatever real value we choose for `ε`**:
 
@@ -45,9 +45,9 @@ The file also proves that setting `ε=0` recovers exactly the unperturbed geomet
 
 ### 2.3.2. Positivity under controlled perturbations
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-The next theorem is formalized in **[`SpectralGeometry/FinitePositiveEnergy.lean`](../SpectralGeometry/FinitePositiveEnergy.lean)**. It concerns the *quadratic energy* of the very same finite matrix defined in the preceding file. For a state `ψ`, define:
+The next theorem is formalized in **[`SpectralGeometry/FinitePositiveEnergy.lean`](../../SpectralGeometry/FinitePositiveEnergy.lean)**. It concerns the *quadratic energy* of the very same finite matrix defined in the preceding file. For a state `ψ`, define:
 
 ```math
 Q_M(\psi)=\sum_{t,u}\psi(t)\,M_{tu}\,\psi(u).
@@ -76,9 +76,9 @@ The Lean file also proves that **strictly positive** base energy on every nonzer
 
 ### 2.3.3. Nonnegative energy from geometry
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-The third geometric result is developed in **[`SpectralGeometry/FiniteGeometricEnergy.lean`](../SpectralGeometry/FiniteGeometricEnergy.lean)**. It answers the natural question left open by the previous section: *when do the tile energies and interaction weights themselves guarantee nonnegative energy?*
+The third geometric result is developed in **[`SpectralGeometry/FiniteGeometricEnergy.lean`](../../SpectralGeometry/FiniteGeometricEnergy.lean)**. It answers the natural question left open by the previous section: *when do the tile energies and interaction weights themselves guarantee nonnegative energy?*
 
 For a finite set of tiles, assume the individual energies are nonnegative, the pair weights are symmetric and nonnegative, and self-interaction weights vanish (`w(t,t)=0`, consistent with summing only over `u\ne t`). The quadratic energy of the unperturbed matrix can then be rewritten as a **sum of squares**:
 
@@ -100,9 +100,9 @@ Combining this with the preceding perturbation theorem also gives nonnegative en
 
 ### 2.3.4. Strictly positive energies and eigenvalues
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-The next step is formalized in **[`SpectralGeometry/FiniteStrictPositivity.lean`](../SpectralGeometry/FiniteStrictPositivity.lean)**. The preceding theorem ruled out *negative* quadratic energy, but still allowed energy equal to zero. Here we prove a sufficient condition that excludes zero for every nonzero configuration.
+The next step is formalized in **[`SpectralGeometry/FiniteStrictPositivity.lean`](../../SpectralGeometry/FiniteStrictPositivity.lean)**. The preceding theorem ruled out *negative* quadratic energy, but still allowed energy equal to zero. Here we prove a sufficient condition that excludes zero for every nonzero configuration.
 
 Assume **every tile has strictly positive individual energy** (`V(t)>0`), while interactions have symmetric nonnegative weights (`w(t,u)=w(u,t)\ge0`, with `w(t,t)=0`). Then the established sum-of-squares identity gives:
 

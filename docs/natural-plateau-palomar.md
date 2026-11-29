@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Natural plateau architecture](natural-plateau-architecture.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Natural plateau architecture](chapter2_old/natural-plateau-architecture.md)
 
 <a id="eighth-palomar-candidate--local-completeness-and-global-multiplicity"></a>
 

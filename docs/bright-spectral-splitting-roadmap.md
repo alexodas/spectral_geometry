@@ -2,7 +2,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents) · [General roadmap](research-roadmap.md) · [Active L9 roadmap](multi-qubit-roadmap.md) · [Historical control roadmap](bright-spectral-splitting-roadmap-history.md)
 
-**Deferred research.** L9 is the current Track B program; its optimal gap-free leakage proof is complete. See the [L9 roadmap](multi-qubit-roadmap.md) for remaining objectives. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [§§2.4.80–2.4.98](single-edge-control.md) and [§§2.4.99–2.4.111](coordinated-quantum-control.md). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
+**Deferred research.** L9 is the current Track B program; its optimal gap-free leakage proof is complete. See the [L9 roadmap](multi-qubit-roadmap.md) for remaining objectives. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [§§2.4.80–2.4.98](chapter2_old/single-edge-control.md) and [§§2.4.99–2.4.111](chapter2_old/coordinated-quantum-control.md). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
 
 <a id="6-l7--exact-two-mode-preparation-without-leakage-verified"></a>
 

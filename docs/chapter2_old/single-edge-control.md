@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 <a id="4-infinite-dimensional-geometric-operators-and-spectral-theory--480498"></a>
 
@@ -38,14 +38,14 @@
 
 ### 2.4.80. First exact algebraic results for controlling the two compact modes
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 This new step connects the crossing (§§2.4.75, 2.4.78), its certified spectral
 isolation (§2.4.79), and the proposed coherent-control problem (§5.5).
 The modules
-[`AmmannBeenkerEdgeControl.lean`](../SpectralGeometry/AmmannBeenkerEdgeControl.lean)
+[`AmmannBeenkerEdgeControl.lean`](../../SpectralGeometry/AmmannBeenkerEdgeControl.lean)
 and
-[`AmmannBeenkerTwoControlAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTwoControlAlgebra.lean)
+[`AmmannBeenkerTwoControlAlgebra.lean`](../../SpectralGeometry/AmmannBeenkerTwoControlAlgebra.lean)
 extend the previously proved natural-domain equations. Both modules are
 imported by the main Lean library and checked in the full CI proof build.
 The statements here are exact static identities, not yet a dynamical
@@ -93,7 +93,7 @@ preparation. Conditional pulse leakage bounds are established later
 in §§2.4.85–2.4.88; a different coordinated-control construction proves
 exact preparation in §2.4.105.
 
-See [the edge-control research note](edge-control-reachability.md) for
+See [the edge-control research note](../edge-control-reachability.md) for
 the proposed two-pulse strategy, the predicted obstruction to edge-only
 universal preparation, and its currently unproved dynamical requirements.
 These static single-edge and detuning identities are distinct from the
@@ -106,7 +106,7 @@ theorem using coordinated edges.
 
 ### 2.4.81. Exact qubit/leakage bookkeeping after a temporary pulse
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The control goal has three phases: prepare an initial compact mode at the
 crossing, apply a temporary edge pulse (and optionally detune `t`), and
@@ -115,7 +115,7 @@ eigenvalues, eigenspaces and certified gap. **It does not restore the
 initial state**: any amplitude transferred to unwanted modes can remain.
 
 The new
-[`AmmannBeenkerQubitLeakage.lean`](../SpectralGeometry/AmmannBeenkerQubitLeakage.lean)
+[`AmmannBeenkerQubitLeakage.lean`](../../SpectralGeometry/AmmannBeenkerQubitLeakage.lean)
 imports §2.4.80 and defines a decomposition for *every* state `x` in
 the **full real infinite-graph Hilbert space**. Using the original
 orthogonal compact eigenvectors `a,b`, each of squared norm eight, put
@@ -243,7 +243,7 @@ and hence leakage probability at most `η²`, while also
 certifying the desired complex amplitudes and relative phase.
 The existing real spectral gap is a possible input for such an
 estimate, not proof of it. See §5.5 and
-[the research note](edge-control-reachability.md).
+[the research note](../edge-control-reachability.md).
 
 <a id="482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane"></a>
 
@@ -251,7 +251,7 @@ estimate, not proof of it. See §5.5 and
 
 ### 2.4.82. Uniform leakage estimate conditional on a nearby invariant spectral plane
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The most useful next analytical step is not merely to make an edge
 pulse *short*: to produce a significant mixing of A and B using a
@@ -260,7 +260,7 @@ A naive time-integrated bound proportional to `|ε| T` is
 therefore insufficient.
 
 The new
-[`QubitLeakagePulseBound.lean`](../SpectralGeometry/QubitLeakagePulseBound.lean)
+[`QubitLeakagePulseBound.lean`](../../SpectralGeometry/QubitLeakagePulseBound.lean)
 formalizes a **generic, conditional, time-uniform estimate** in a real
 normed space. It assumes three bounded linear maps:
 
@@ -317,10 +317,10 @@ this perturbed-projector construction.
 
 ### 2.4.83. From the certified 1/128 gap to a quantitative bound on nearby eigenvectors
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The next theorem now has a **concrete numerical target**. In
-[`AmmannBeenkerQubitLeakage.lean`](../SpectralGeometry/AmmannBeenkerQubitLeakage.lean),
+[`AmmannBeenkerQubitLeakage.lean`](../../SpectralGeometry/AmmannBeenkerQubitLeakage.lean),
 the rank-one edge operator `W` is shown to have **exact operator norm
 `‖W‖=2`**, not merely a finite-dimensional compression. Hence
 
@@ -329,7 +329,7 @@ the rank-one edge operator `W` is shown to have **exact operator norm
 ```
 
 The new
-[`AmmannBeenkerNearCrossingEigenvectors.lean`](../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
+[`AmmannBeenkerNearCrossingEigenvectors.lean`](../../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
 then sets up an exact full-natural-domain eigenvector comparison. Let
 `K_*` be the crossing Hamiltonian, `P` the orthogonal projection
 onto its two compact modes, `Q=I-P`, `E_*` its crossing energy, and
@@ -413,13 +413,13 @@ coordinated controls are proved in §§2.4.102–2.4.105.
 
 ### 2.4.84. Why spectral isolation yields a residual bound: infinite-dimensional Parseval
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The following link in the proof is represented by two
 Lean-verified theorem packages.
 
 **Generic complete-basis theorem.** The new
-[`DomainEigenbasisGapResidual.lean`](../SpectralGeometry/DomainEigenbasisGapResidual.lean)
+[`DomainEigenbasisGapResidual.lean`](../../SpectralGeometry/DomainEigenbasisGapResidual.lean)
 starts with a genuine complete real *domain eigenbasis* `b_i`
 of a symmetric (possibly unbounded) operator `K`, with energies
 `E_i`. Suppose every energy other than `E_*` has distance at
@@ -439,7 +439,7 @@ participating in it is separated from `E_*`.
 **Specialization to the real Ammann–Beenker crossing.**
 The new `crossingReducedGapResidualEstimate_of_domainEigenbasis`
 in
-[`AmmannBeenkerNearCrossingEigenvectors.lean`](../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
+[`AmmannBeenkerNearCrossingEigenvectors.lean`](../../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
 uses the previously established theorem that the **entire**
 `E_*` eigenspace is `span{a,b}`, plus the explicit
 `1/128` exclusion of every other eigenvalue. It derives the
@@ -489,7 +489,7 @@ bound of §2.4.82.
 
 ### 2.4.85. Uniform post-pulse leakage without a perturbed spectral projector
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The verified §2.4.84 reduced-gap inequality gives a more direct route
 to controlling **all** external modes during a constant-strength
@@ -497,7 +497,7 @@ connecting-edge pulse, without first constructing the perturbed
 two-dimensional spectral projector.
 
 The new
-[`AmmannBeenkerPulseResidualBound.lean`](../SpectralGeometry/AmmannBeenkerPulseResidualBound.lean)
+[`AmmannBeenkerPulseResidualBound.lean`](../../SpectralGeometry/AmmannBeenkerPulseResidualBound.lean)
 introduces the *shifted perturbed-Hamiltonian residual*
 
 ```math
@@ -558,7 +558,7 @@ is documented in §2.4.92 and the later registered L5 selection in §2.4.98.
 
 ### 2.4.86. Residual conservation follows from Hamiltonian intertwining
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 Section 2.4.85 established a time-uniform edge-pulse leakage inequality
 under **two conservation hypotheses** for the full graph. The next
@@ -566,7 +566,7 @@ formal step removes the *independent* shifted-residual-conservation
 assumption: it is a consequence of the operator intertwining identity.
 
 The new
-[`AmmannBeenkerPulseIntertwining.lean`](../SpectralGeometry/AmmannBeenkerPulseIntertwining.lean)
+[`AmmannBeenkerPulseIntertwining.lean`](../../SpectralGeometry/AmmannBeenkerPulseIntertwining.lean)
 takes a continuous real-linear map `U` on the full infinite-graph
 Hilbert space and requires:
 
@@ -625,14 +625,14 @@ hypotheses; it does not certify state preparation.
 
 ### 2.4.87. The actual selected-edge pulse Hamiltonian is self-adjoint on its natural real domain
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The next step specializes the existing genuine Mathlib
 `LinearPMap` self-adjointness theorem to the **same physical
 selected edge** used throughout §§2.4.80–2.4.86.
 
 The new
-[`AmmannBeenkerPulseSelfAdjoint.lean`](../SpectralGeometry/AmmannBeenkerPulseSelfAdjoint.lean)
+[`AmmannBeenkerPulseSelfAdjoint.lean`](../../SpectralGeometry/AmmannBeenkerPulseSelfAdjoint.lean)
 defines the full unbounded partial operator `crossingEdgePulsePMap ε`
 on the real infinite-graph Hilbert space. Its exact domain
 is `infiniteOnsiteDomain potential`; for every real `ε`,
@@ -688,10 +688,10 @@ registration remains immutable.
 
 ### 2.4.88. A controlled pulse followed by free evolution after switching the edge off
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The new
-[`AmmannBeenkerPostpulseSwitchOff.lean`](../SpectralGeometry/AmmannBeenkerPostpulseSwitchOff.lean)
+[`AmmannBeenkerPostpulseSwitchOff.lean`](../../SpectralGeometry/AmmannBeenkerPostpulseSwitchOff.lean)
 formalizes an ON/OFF protocol using the **same selected edge**.
 
 The pulse changes the Hamiltonian from `K_*` to
@@ -764,7 +764,7 @@ full Lean verification, along with §§2.4.85–2.4.87.
 
 ### 2.4.89. An exact complex-phase Schrödinger trajectory for the dark mode
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The selected edge has an exceptional *exact* eigenvector:
 the normalized equal-amplitude combination
@@ -773,7 +773,7 @@ the normalized equal-amplitude combination
 the rank-one edge acts as zero on this vector.
 
 The new
-[`AmmannBeenkerDarkSchrodinger.lean`](../SpectralGeometry/AmmannBeenkerDarkSchrodinger.lean)
+[`AmmannBeenkerDarkSchrodinger.lean`](../../SpectralGeometry/AmmannBeenkerDarkSchrodinger.lean)
 constructs an explicit time-dependent solution, for every
 real `τ`, in the full graph's natural domain:
 
@@ -834,7 +834,7 @@ construction or generic dynamics theorem.
 
 ### 2.4.90. Consolidated verified control checkpoint and outstanding dynamics
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 This section consolidates **previously proved and CI-checked** facts.
 It does not introduce an additional Lean theorem and does not
@@ -959,10 +959,10 @@ is retained as a summary of those earlier results.
 
 ### 2.4.91. Verified bright-amplitude generator identity with explicit leakage forcing
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Verification.** The original fourteen theorems in
-[`AmmannBeenkerBrightAmplitude.lean`](../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
+[`AmmannBeenkerBrightAmplitude.lean`](../../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
 are Lean-verified. The source also includes the combined candidate theorem
 described in §2.4.92.
 
@@ -1019,11 +1019,11 @@ registered theorem remains unchanged.
 
 ### 2.4.92. Earlier, unsubmitted Palomar candidate: exact dark protection and bright feedback
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Earlier unsubmitted candidate, not the later L5 registration; preserved for historical reference.** The declaration
 `SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse`
-in [AmmannBeenkerBrightAmplitude.lean](../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
+in [AmmannBeenkerBrightAmplitude.lean](../../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
 combines previously established conclusions into **one** mathematical
 statement on the full real infinite graph. Let
 `H_ε=K_*+εW` on `D(V)`, `D=(a+b)/4`, `F=(a-b)/4`,
@@ -1071,10 +1071,10 @@ claim of controlled dynamics. Relevant antecedents are Oktel,
 and Röntgen–Morfonios–Schmelcher,
 [Phys. Rev. B 97, 035161 (2018)](https://doi.org/10.1103/PhysRevB.97.035161).
 These are literature references, not endorsements or evidence of novelty;
-see also [scientific audience and possible relevance](scientific-audience.md#scientific-audience-and-possible-relevance).
+see also [scientific audience and possible relevance](../scientific-audience.md#scientific-audience-and-possible-relevance).
 
 **Archived independent Challenge.** The historical
-[`Challenge.lean`](../palomar/dark-bright/Challenge.lean) states this earlier scientific theorem
+[`Challenge.lean`](../../palomar/dark-bright/Challenge.lean) states this earlier scientific theorem
 without importing SpectralGeometry proofs. Six additional selected
 propositions are **technical model witnesses** needed to define the
 origin, graph matchings, compact-domain vectors and edge endpoints.
@@ -1083,9 +1083,9 @@ All model definitions must be compared transitively, with
 discoveries. The Challenge is kept below 300 lines if possible, but
 that earlier independently explicit model required 531 physical
 lines, well below Palomar's hard 1,000-line/100-KiB limit.
-Its [historical per-theorem Comparator](../palomar/dark-bright/comparator.json)
+Its [historical per-theorem Comparator](../../palomar/dark-bright/comparator.json)
 and root-file snapshots are preserved unchanged. The stronger final spectral theorem was registered separately in §2.4.98.
-The seventh registered selection, exact compact-mode replication (§2.4.113), is preserved. The active Comparator selects the [tenth candidate, optimal gap-free leakage and exact saturation](natural-optimal-leakage-palomar.md), whose 31 selected propositions passed independent comparison. Registry review and registration remain outstanding; all nine registered results and the unsubmitted generator-response candidate remain preserved. The fifth registered result remains the exact protected preparation theorem (§2.4.111).
+The seventh registered selection, exact compact-mode replication (§2.4.113), is preserved. The active Comparator selects the [tenth candidate, optimal gap-free leakage and exact saturation](../natural-optimal-leakage-palomar.md), whose 31 selected propositions passed independent comparison. Registry review and registration remain outstanding; all nine registered results and the unsubmitted generator-response candidate remain preserved. The fifth registered result remains the exact protected preparation theorem (§2.4.111).
 
 <a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a>
 
@@ -1093,7 +1093,7 @@ The seventh registered selection, exact compact-mode replication (§2.4.113), is
 
 ### 2.4.93. Verified dark simplicity and a distinct perturbed spectral level
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 This is a **subsequent, Lean-verified spectral result**, separate from the
 generator-level Palomar candidate of §2.4.92 and from the immutable first
@@ -1110,7 +1110,7 @@ The following **distinct** milestones have passed the full Lean build:
 - **L1 — exact dark simplicity.** The two theorems
   `crossingEdge_zero_of_perturbed_crossing_eigen` and
   `crossingPerturbedEnergy_dark_only` in
-  [AmmannBeenkerNearCrossingEigenvectors.lean](../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
+  [AmmannBeenkerNearCrossingEigenvectors.lean](../../SpectralGeometry/AmmannBeenkerNearCrossingEigenvectors.lean)
   show that for every real `ε ≠ 0`, every natural-domain eigenvector
   of `Hε` at `E_*` is a scalar multiple of `D`. Together with the
   exact, normalized dark eigenvector for all `ε`, the eigenspace is
@@ -1121,14 +1121,14 @@ The following **distinct** milestones have passed the full Lean build:
   and supplies `∀ n, |μ n - λ n| ≤ 2|ε|`. The theorem
   `crossingBright_external_edge_norm_sq` proves the **exact**
   infinite-space coupling `‖QWF‖² = 7/16`. Both are in
-  [AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
+  [AmmannBeenkerBrightSpectralSplitting.lean](../../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
   and are Lean-verified.
 - **L2b — multiplicity-faithful consecutive spectral slots.**
   `crossing_exists_ordered_eigenbasis_exact_double` constructs an
   ordered complete eigenbasis in which `levelMultiplicity` at `E_*`
   is precisely two.
   `ordered_levelMultiplicity_two_consecutive` in
-  [OrderedLevelMultiplicityTwo.lean](../SpectralGeometry/OrderedLevelMultiplicityTwo.lean)
+  [OrderedLevelMultiplicityTwo.lean](../../SpectralGeometry/OrderedLevelMultiplicityTwo.lean)
   and `crossing_exists_ordered_eigenbasis_consecutive_pair` then
   certify indices `n, n+1` with
   `λ_n = λ_(n+1) = E_*`, and no other crossing occurrence.
@@ -1179,7 +1179,7 @@ created from this intermediate milestone.
 
 ### 2.4.94. Two simple eigenvalues in a certified perturbed window
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 This **L2d** milestone strengthens the genuine L2c eigenpair existence
 without replacing any older result. It applies to the full confined
@@ -1193,7 +1193,7 @@ Hamiltonian `Hε` of §2.4.93, for
 The theorem
 `SpectralGeometry.AmmannBeenker.crossing_perturbed_isolated_pair_simple`
 in
-[AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
+[AmmannBeenkerBrightSpectralSplitting.lean](../../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
 exhibits a nonzero natural-domain eigenvector `x_b` and energy
 `E_b≠E_*` with `Hε x_b=E_b x_b` and
 
@@ -1245,7 +1245,7 @@ support passed full Lean and independent Comparator checks.
 
 ### 2.4.95. Bright amplitude and quantitative exterior leakage
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The L3 results concern the **actual moving natural-domain eigenvector**
 of the unbounded infinite Ammann–Beenker operator, rather than a
@@ -1321,11 +1321,11 @@ corollary passed full Lean and independent Comparator checks.
 
 ### 2.4.96. A sharp quadratic law for the actual moving level
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **L4 — true spectral-level estimate, not a Rayleigh quotient.**
 The new source declarations in
-[AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
+[AmmannBeenkerBrightSpectralSplitting.lean](../../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
 connect the **genuine** moving natural-domain eigenvector of
 §§2.4.94–2.4.95 with its eigenvalue. For every real perturbation satisfying
 
@@ -1405,11 +1405,11 @@ two-mode states remain outside this static spectral result.
 
 ### 2.4.97. Signed shift and consolidated infinite-operator splitting
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **L5 — the consolidated real point-spectrum theorem for the
 selected-edge perturbation.** The full Lean source
-[AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
+[AmmannBeenkerBrightSpectralSplitting.lean](../../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
 now includes `crossing_moving_energy_shift_sign` and
 `crossing_final_signed_bright_spectral_splitting`. They
 combine the existing L1–L4 results without assuming a
@@ -1490,12 +1490,12 @@ independent Comparator passed.
 
 ### 2.4.98. Palomar registration: signed bright splitting
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Second Palomar registration, with preparation and editorial history.** The
 package selects the fully proved L5 statement
 `SpectralGeometry.AmmannBeenker.crossing_final_signed_bright_spectral_splitting`
-from [AmmannBeenkerBrightSpectralSplitting.lean](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean).
+from [AmmannBeenkerBrightSpectralSplitting.lean](../../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean).
 Unlike the earlier generator-response candidate (§2.4.92), this
 theorem concerns a **genuine moving eigenvalue of the full infinite
 operator**, not just a matrix element calculated on the original
@@ -1513,7 +1513,7 @@ the original two localized states. The result concerns the
 entire infinite network and its natural domain; it is
 not a time-evolution or experimental-control result.
 
-**Independent registered package.** The L5 [Challenge](../palomar/signed-bright-splitting/Challenge.lean) imports only Mathlib and reconstructs the necessary concrete model without source proofs. Its seven selected propositions consist of six technical model witnesses and one scientific conclusion. All definitions are concrete. Its [Solution](../palomar/signed-bright-splitting/Solution.lean) imports the verified proof module and never Challenge. Its [Comparator](../palomar/signed-bright-splitting/comparator.json) and [formalization metadata](../palomar/signed-bright-splitting/formalization.yaml) are preserved with those root-file snapshots. The earlier unsubmitted [generator-response package](../palomar/dark-bright/) is also preserved. The third registered result (§2.4.105) and the fourth registered result (§2.4.110) are preserved as separate packages; the fifth and sixth registered packages (§§2.4.111–2.4.112) are likewise preserved. The active root files now describe the tenth candidate, [optimal gap-free leakage and exact saturation](natural-optimal-leakage-palomar.md), not the seventh registered result. Each Comparator remains in its own directory; there is no root Comparator.
+**Independent registered package.** The L5 [Challenge](../../palomar/signed-bright-splitting/Challenge.lean) imports only Mathlib and reconstructs the necessary concrete model without source proofs. Its seven selected propositions consist of six technical model witnesses and one scientific conclusion. All definitions are concrete. Its [Solution](../../palomar/signed-bright-splitting/Solution.lean) imports the verified proof module and never Challenge. Its [Comparator](../../palomar/signed-bright-splitting/comparator.json) and [formalization metadata](../../palomar/signed-bright-splitting/formalization.yaml) are preserved with those root-file snapshots. The earlier unsubmitted [generator-response package](../../palomar/dark-bright) is also preserved. The third registered result (§2.4.105) and the fourth registered result (§2.4.110) are preserved as separate packages; the fifth and sixth registered packages (§§2.4.111–2.4.112) are likewise preserved. The active root files now describe the tenth candidate, [optimal gap-free leakage and exact saturation](../natural-optimal-leakage-palomar.md), not the seventh registered result. Each Comparator remains in its own directory; there is no root Comparator.
 
 **Verification and registration.** The L5 mathematical source and
 independently assembled package passed full Lean and independent kernel

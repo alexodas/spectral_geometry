@@ -4,7 +4,7 @@
 
 ### 2.4.113. Exact finite-pattern recurrence and separation
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** A finite set of lattice coordinates, including sites
 that are excluded by the octagonal acceptance window, can be translated
@@ -35,7 +35,7 @@ the original lift norms yields an explicit sufficient separation and
 covers excluded as well as admitted coordinates.
 
 **Verified Lean declarations.** In
-[`AmmannBeenkerPatchRecurrence.lean`](../SpectralGeometry/AmmannBeenkerPatchRecurrence.lean):
+[`AmmannBeenkerPatchRecurrence.lean`](../../SpectralGeometry/AmmannBeenkerPatchRecurrence.lean):
 
 - `internal_window_boundary_avoided`: exact avoidance of every supporting line.
 - `internal_inflatedOriginNeighbor`, `recurrence_internal_tendsto_zero`:
@@ -60,7 +60,7 @@ claimed as a new discovery; the concrete replicated spectral statement
 is now proved in L9.2.
 
 **Verified concrete neighborhood transfer.** In
-[`AmmannBeenkerPatchNeighborhood.lean`](../SpectralGeometry/AmmannBeenkerPatchNeighborhood.lean),
+[`AmmannBeenkerPatchNeighborhood.lean`](../../SpectralGeometry/AmmannBeenkerPatchNeighborhood.lean),
 `patchNeighborhoodLifts F` includes F and every signed unit-coordinate
 candidate, admitted or excluded. The concrete `centralRecurrenceLifts`
 applies this enlargement twice to the seventeen central lifts. The
@@ -74,7 +74,7 @@ verification. Both `central_recurrence_neighbors_exact` and
 `central_recurrence_disjoint_copies` passed independent comparison in the seventh registered package.
 
 **Verified full-graph spectral transfer.** The module
-[`AmmannBeenkerTranslatedModes.lean`](../SpectralGeometry/AmmannBeenkerTranslatedModes.lean)
+[`AmmannBeenkerTranslatedModes.lean`](../../SpectralGeometry/AmmannBeenkerTranslatedModes.lean)
 defines a finite state translation as a sum of site vectors with the
 original amplitudes at the translated coordinates. It proves that the
 amplitudes agree at admitted translated sites and vanish elsewhere.
@@ -94,7 +94,7 @@ Full Lean/Mathlib verification passed, and the three eigenvector transfer statem
 The exact normalization and mutual orthogonality of the replicated family are also verified.
 
 
-**Verified finite families.** In [`AmmannBeenkerReplicatedPairs.lean`](../SpectralGeometry/AmmannBeenkerReplicatedPairs.lean),
+**Verified finite families.** In [`AmmannBeenkerReplicatedPairs.lean`](../../SpectralGeometry/AmmannBeenkerReplicatedPairs.lean),
 `translateFiniteState_inner` proves preservation of the inner product on admitted finite patterns;
 `translateFiniteState_inner_of_disjoint` gives orthogonality of disjoint translated lift sets.
 `translatedCompact_inner_products` proves both squared norms are 8 and their inner product is zero.
@@ -103,10 +103,10 @@ The bundled theorem `exact_recurrent_compact_mode_pairs` proves for any finite N
 
 The principal theorem, `translatedCompact_inner_products` and `central_translate_support` are included in the independent selection; the supporting inner-product lemmas are verified in the full library.
 
-The 129-module library is Lean-verified. All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1). L9.2 is mathematically complete. The subsequent natural nondegenerate plateau results are now Lean-verified through exact finite-family preparation, bounded dynamics, sharp gap-free leakage and exact nonlocal saturation; see [§§2.4.114–2.4.123](natural-plateau-architecture.md). The engineered distinct degenerate energies remain an alternative; see the [L9 roadmap](multi-qubit-roadmap.md).
+The 129-module library is Lean-verified. All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1). L9.2 is mathematically complete. The subsequent natural nondegenerate plateau results are now Lean-verified through exact finite-family preparation, bounded dynamics, sharp gap-free leakage and exact nonlocal saturation; see [§§2.4.114–2.4.123](natural-plateau-architecture.md). The engineered distinct degenerate energies remain an alternative; see the [L9 roadmap](../multi-qubit-roadmap.md).
 
 **Scientific context.** General cut-and-project repetitivity is established (see [A characterisation of linear repetitivity for cut and project sets with general polytopal windows](https://doi.org/10.1016/j.indag.2024.03.003)). [M. Ö. Oktel, Phys. Rev. B 104, 014204 (2021)](https://doi.org/10.1103/PhysRevB.104.014204) studies compact localized patterns in the octagonal lattice in a tight-binding zero-energy model, not the present weighted Laplacian. The contribution here is the exact concrete certificate of recurrence, complete-neighbor transfer, full-graph spectral cancellation and disjoint orthogonal replication. No priority claim is made.
 
-See the [executive summary and schematic](../README.md#exact-spatial-replication-of-compact-localized-eigenstates) for a plain-English explanation of the theorem.
+See the [executive summary and schematic](../../README.md#exact-spatial-replication-of-compact-localized-eigenstates) for a plain-English explanation of the theorem.
 
-The subsequent natural-plateau results are documented in [§§2.4.114–2.4.123](natural-plateau-architecture.md). The [historical development chronology](multi-qubit-roadmap-history.md#historical-natural-plateau-development-milestones) preserves the earlier verification milestones without duplicating the current scientific treatment.
+The subsequent natural-plateau results are documented in [§§2.4.114–2.4.123](natural-plateau-architecture.md). The [historical development chronology](../multi-qubit-roadmap-history.md#historical-natural-plateau-development-milestones) preserves the earlier verification milestones without duplicating the current scientific treatment.

@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [L9 roadmap](multi-qubit-roadmap.md)
+[↑ Back to table of contents](../../README.md#table-of-contents) · [L9 roadmap](../multi-qubit-roadmap.md)
 
 <a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a>
 
@@ -6,7 +6,7 @@
 
 ### 2.4.112. Bounded plateau and full real spectral isolation
 
-[↑ Back to table of contents](../README.md#table-of-contents)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The sixth result concerns the same concrete infinite graph as §§2.4.68–2.4.111, but a distinct bounded rest Hamiltonian. All the earlier confined-model theorems and their hypotheses remain unchanged.
 
@@ -19,8 +19,8 @@ The proof uses the central singular-value estimate 1/24, exterior barrier 2 and 
 
 The uniform reference bulk C₀ I + L has its real spectrum enclosed in [C₀,C₀+1], above E*. The canonical Hamiltonian differs from it by a defect vanishing outside the central coordinates. Its range is finite-dimensional, of dimension at most seventeen. This is not a classification of the essential spectrum and does not assert a filled bulk interval.
 
-The principal theorem `canonicalPlateau_isolated_double_eigenvalue` bundles these conclusions at the canonical height. The uniform gap theorem `plateauHamiltonian_realSpectrum_gap` applies to every C ≥ C₀. The substantive modules are [PlateauOperator](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean), [PlateauCrossing](../SpectralGeometry/AmmannBeenkerPlateauCrossing.lean), [PlateauResidual](../SpectralGeometry/AmmannBeenkerPlateauResidual.lean), [PlateauMultiplicity](../SpectralGeometry/AmmannBeenkerPlateauMultiplicity.lean), [BoundedSelfAdjointInverse](../SpectralGeometry/BoundedSelfAdjointInverse.lean), [PlateauSpectrum](../SpectralGeometry/AmmannBeenkerPlateauSpectrum.lean) and [PlateauBulk](../SpectralGeometry/AmmannBeenkerPlateauBulk.lean).
+The principal theorem `canonicalPlateau_isolated_double_eigenvalue` bundles these conclusions at the canonical height. The uniform gap theorem `plateauHamiltonian_realSpectrum_gap` applies to every C ≥ C₀. The substantive modules are [PlateauOperator](../../SpectralGeometry/AmmannBeenkerPlateauOperator.lean), [PlateauCrossing](../../SpectralGeometry/AmmannBeenkerPlateauCrossing.lean), [PlateauResidual](../../SpectralGeometry/AmmannBeenkerPlateauResidual.lean), [PlateauMultiplicity](../../SpectralGeometry/AmmannBeenkerPlateauMultiplicity.lean), [BoundedSelfAdjointInverse](../../SpectralGeometry/BoundedSelfAdjointInverse.lean), [PlateauSpectrum](../../SpectralGeometry/AmmannBeenkerPlateauSpectrum.lean) and [PlateauBulk](../../SpectralGeometry/AmmannBeenkerPlateauBulk.lean).
 
-**Verification:** the substantive Lean library and the [sixth independent package](../palomar/plateau-isolated-double-eigenvalue/) passed Lean and Comparator verification of all 13 selected propositions, including the Lean default, NanoDa and con-ron kernels. The standalone Mathlib-only Challenge has 281 lines and 12,547 bytes. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1). No independent human review or priority assessment is claimed.
+**Verification:** the substantive Lean library and the [sixth independent package](../../palomar/plateau-isolated-double-eigenvalue) passed Lean and Comparator verification of all 13 selected propositions, including the Lean default, NanoDa and con-ron kernels. The standalone Mathlib-only Challenge has 281 lines and 12,547 bytes. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1). No independent human review or priority assessment is claimed.
 
 **Scope:** real spectrum, isolated central rest eigenspace and finite-rank defect. This sixth result does not itself establish recurrent patches or remote preparation. Subsequent results prove exact recurrence (§2.4.113), local completeness and infinite multiplicity of natural remote modes, ideal spatially selective finite-family preparation, bounded evolution and sharp gap-free leakage with nonlocal saturation ([§§2.4.114–2.4.123](natural-plateau-architecture.md)). Individual remote residual gaps are ruled out; collective spectral gaps, arbitrarily weak remote controls and robustness under restricted local perturbations remain open. A general complex self-adjoint perturbation extension remains separate. Track A's analytic objectives are preserved.
