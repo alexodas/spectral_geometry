@@ -297,7 +297,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
+**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.123](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
 - [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, and long-time robustness; see the [L9 roadmap](multi-qubit-roadmap.md).
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
