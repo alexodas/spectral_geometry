@@ -140,7 +140,7 @@ The exact signed spectral-splitting theorem is the second registered result; the
 
 *Figure — The changed edge is highlighted. The dark energy remains fixed and the bright-derived level moves with the sign of the change. The dashed line is the linear approximation, not an exact eigenvalue curve. The displayed bounds hold under the small-change hypotheses.*
 
-**Subsequent developments:** The description above retains the historical scope of the second registration. A general complex quantum propagator for the original unbounded confined Hamiltonian is still open. The later bounded plateau model has its own constructed full-space evolution (§1.10), which does not resolve the confined-model question. The baseline gap and conditional pulse bounds remain separate from the nine registered selections and the tenth candidate.
+**Subsequent developments:** The description above retains the historical scope of the second registration. Its reference to seven registered selections reflects an earlier stage of the research program, not the current count: nine results are registered and the tenth candidate has passed independent comparison but is not yet registered. A general complex quantum propagator for the original unbounded confined Hamiltonian is still open. The later bounded plateau model has its own constructed full-space evolution (§1.10), which does not resolve the confined-model question. The baseline gap and conditional pulse bounds remain separate from the nine registered selections and the tenth candidate.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -370,6 +370,8 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selec
 ![Sharp gap-free leakage and exact saturation](docs/figures/theorem-10-sharp-leakage.svg)
 
 *Figure — The saturation example couples two equal-energy first-ring modes by a nonlocal rank-two exchange, leaving the central modes unchanged in that example. The sine-squared leakage upper bound and cosine-squared retention lower bound apply on the displayed interval, and both are attained by the example. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
+
+**Scope clarification:** The leakage and retention bounds concern finite piecewise-constant protocols: the ideal bounded Hamiltonian is constant on each control interval and may change at switching times. It preserves the selected subspace on every interval, and the same fixed bounded real symmetric perturbation acts throughout the protocol. The trajectory is continuous at the switches; arbitrary continuously time-dependent Hamiltonians or time-dependent perturbations are not covered by this formalization.
 
 [↑ Back to table of contents](#table-of-contents)
 
