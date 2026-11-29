@@ -509,6 +509,6 @@ crossing under arbitrary perturbations, identify the moving eigenvalue
 after the one-edge change, or provide a derivative, remainder or
 finite-patch zero certificate. The **historical first Palomar registration** selected the
 exact-multiplicity statements of §2.4.78. The gap theorems are not
-selected as separate statements in any of the seven registered Palomar selections (§§2.4.78, 2.4.98, 2.4.105, 2.4.110–2.4.113), but remain included
+selected as separate statements in any of the nine registered Palomar selections or the tenth candidate, but remain included
 in the full Lean/Mathlib source build.
 
