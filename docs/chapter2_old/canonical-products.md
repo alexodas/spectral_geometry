@@ -128,7 +128,7 @@ nine distinct zero locations.
 
 [↑ Back to table of contents](../../README.md#table-of-contents)
 
-The relative determinant identity is not a verified theorem. Its precise statement, hypotheses and remaining obligations are now in [§5.6 — Local geometric defects and relative spectral products](../research-roadmap.md#56-local-geometric-defects-and-relative-spectral-products).
+The relative determinant identity is not a verified theorem. Its precise statement, hypotheses and remaining obligations are now in [§5.6 — Local geometric defects and relative spectral products](../research-roadmap.md#56-a3--local-geometric-defects-and-relative-spectral-products).
 
 <a id="24-entire-products-exact-zeros-and-their-orders"></a>
 

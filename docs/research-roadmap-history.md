@@ -442,7 +442,7 @@ static, algebraic and switched dynamical results are Lean-verified in §§4.99�
 
 Static invariance and Lie generation alone would not suffice for a
 preparation theorem; the explicit natural-domain trajectories and endpoint
-proof now supply it. See the [verified L7 and preserved L6 roadmap](bright-spectral-splitting-roadmap.md#6-l7--exact-two-mode-preparation-without-leakage-verified).
+proof now supply it. See the [verified L7 and preserved L6 roadmap](bright-spectral-splitting-roadmap-history.md#6-l7--exact-two-mode-preparation-without-leakage-verified).
 
 **Deferred original research direction: L6 — single-edge approximate control (PRESERVED, OPEN)**
 

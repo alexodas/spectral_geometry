@@ -9,7 +9,7 @@ coordinated eight-edge route has since established exact preparation from
 dark (§2.4.105), centered spectral protection (§2.4.110), and exact preparation
 with arbitrarily weak controls and a prescribed spectral gap (§2.4.111).
 See the [localized-mode roadmap](bright-spectral-splitting-roadmap.md) and
-[research tracks](research-tracks.md#research-tracks-and-current-priority).
+[research tracks](research-tracks.md#51-research-tracks-and-current-priority).
 
 **Verification scope:** the exact full-graph algebra and conditional
 one-edge pulse-leakage bounds described below are Lean-verified. The later
@@ -661,7 +661,7 @@ candidate was later archived as `palomar/dark-bright/`.
 The independently checked and subsequently editorially revised
 L5 package now lives under `palomar/signed-bright-splitting/`
 (see §2.4.98 and the
-[L5 roadmap](bright-spectral-splitting-roadmap.md#5-l5-palomar-candidate-editorial-feedback-and-correction)).
+[L5 roadmap](bright-spectral-splitting-roadmap-history.md#5-l5-palomar-candidate-editorial-feedback-and-correction)).
 These static assertions do **not** construct a time-dependent propagator.
 
 For every real full-domain `x`, with the original two-mode projection
