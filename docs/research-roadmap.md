@@ -10,7 +10,7 @@
 
 **Current priority:** Track B / L9. The optimal gap-free leakage proof is complete and independently compared; documentation review, submission and registry review remain separate steps. The next mathematical target has not yet been designated by the author. Track A is paused; the original L6 and L8b–L8e programs are deferred, not abandoned.
 
-This is a roadmap of remaining work, not a catalogue of completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results), the [archived mathematical foundations and verified results](chapter2_old/README.md), and the [module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record. Section numbers are retained for continuity; §5.3 is reserved for a completed former objective.
+This is a roadmap of remaining work, not a catalogue of completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results) and the [module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record. Section numbers are retained for continuity; §5.3 is reserved for a completed former objective.
 
 **Possible next steps by research track**
 
