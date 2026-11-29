@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc"><title id="title">Signed splitting under a single-edge change</title><desc id="desc">The changed edge is highlighted. The dark energy remains fixed and the bright-derived level moves with the sign of the change. The dashed line is the linear approximation, not an exact eigenvalue curve. The displayed bounds hold under the small-change hypotheses.</desc><defs><marker id="A" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526579"/></marker><marker id="M" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ad257e"/></marker></defs><rect x="1" y="1" width="1198" height="718" rx="14" fill="white" stroke="#b6c6d6"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="34" font-size="17" fill="#087e77" font-weight="700" text-anchor="start">THEOREM 02</text>
+<text x="28" y="73" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Signed splitting under a single-edge change</text>
+<text x="28" y="99" font-size="18" fill="#526579" font-weight="400" text-anchor="start">Infinite confined graph · sufficiently small nonzero signed edge change</text>
+<rect x="22" y="115" width="492" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="41" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">One changed edge</text>
+<line x1="268" y1="330" x2="363" y2="330" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="363" y1="330" x2="430.18" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="363" y1="330" x2="430.18" y2="262.82" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="268" y1="330" x2="335.18" y2="262.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="335.18" y1="262.82" x2="430.18" y2="262.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="335.18" y1="262.82" x2="335.18" y2="167.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="268" y2="235" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="235" x2="335.18" y2="167.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="235" x2="200.82" y2="167.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="200.82" y2="262.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="200.82" y1="262.82" x2="200.82" y2="167.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="200.82" y1="262.82" x2="105.82" y2="262.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="173" y2="330" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="173" y1="330" x2="105.82" y2="262.82" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="173" y1="330" x2="105.82" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="200.82" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="200.82" y1="397.18" x2="105.82" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="200.82" y1="397.18" x2="200.82" y2="492.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="268" y2="425" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="425" x2="200.82" y2="492.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="425" x2="335.18" y2="492.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="268" y1="330" x2="335.18" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="335.18" y1="397.18" x2="335.18" y2="492.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="335.18" y1="397.18" x2="430.18" y2="397.18" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="268" cy="330" r="5.7" fill="#526579" stroke="#526579" stroke-width="0"/>
+<circle cx="363" cy="330" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="363" y="335.434" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="430.18" cy="262.82" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="430.18" y="268.254" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="335.18" cy="262.82" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="335.18" y="268.254" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="335.18" cy="167.82" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="335.18" y="173.254" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="268" cy="235" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="268" y="240.434" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="200.82" cy="167.82" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="200.82" y="173.254" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="200.82" cy="262.82" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="200.82" y="268.254" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="105.82" cy="262.82" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="105.82" y="268.254" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="173" cy="330" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="173" y="335.434" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="105.82" cy="397.18" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="105.82" y="402.61400000000003" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="200.82" cy="397.18" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="200.82" y="402.61400000000003" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="200.82" cy="492.18" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="200.82" y="497.61400000000003" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="268" cy="425" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="268" y="430.434" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="335.18" cy="492.18" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="335.18" y="497.61400000000003" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="335.18" cy="397.18" r="12.35" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="335.18" y="402.61400000000003" font-size="16.6725" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="430.18" cy="397.18" r="12.35" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="430.18" y="402.61400000000003" font-size="16.6725" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<line x1="395" y1="283" x2="452" y2="248" stroke="#ad257e" stroke-width="3" stroke-linecap="round" />
+<text x="452" y="240" font-size="28" fill="#ad257e" font-weight="700" text-anchor="end">δ</text>
+<text x="268" y="551" font-size="22" fill="#ad257e" font-weight="700" text-anchor="middle">One matched edge</text>
+<text x="268" y="582" font-size="20" fill="#172b42" font-weight="400" text-anchor="middle">Dark combination remains exact</text>
+<rect x="530" y="115" width="648" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="549" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Signed spectral splitting</text>
+<line x1="600" y1="346" x2="1124" y2="346" stroke="#526579" stroke-width="3" stroke-linecap="round" marker-end="url(#A)"/>
+<line x1="852" y1="480" x2="852" y2="178" stroke="#526579" stroke-width="3" stroke-linecap="round" marker-end="url(#A)"/>
+<text x="1107" y="375" font-size="20" fill="#172b42" font-weight="400" text-anchor="start">δ</text>
+<text x="826" y="187" font-size="20" fill="#172b42" font-weight="400" text-anchor="start">E</text>
+<line x1="600" y1="346" x2="1110" y2="346" stroke="#1756a9" stroke-width="5" stroke-linecap="round" />
+<path d="M610 457 L1094 235" fill="none" stroke="#b65a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<circle cx="852" cy="346" r="6" fill="#ffffff" stroke="#172b42" stroke-width="2"/>
+<text x="895" y="331" font-size="20" fill="#1756a9" font-weight="700" text-anchor="start">dark: E*</text>
+<text x="902" y="220" font-size="20" fill="#b65a12" font-weight="700" text-anchor="start">bright: E* + δ/4</text>
+<text x="600" y="377" font-size="17" fill="#526579" font-weight="400" text-anchor="start">negative δ</text>
+<text x="842" y="377" font-size="17" fill="#172b42" font-weight="400" text-anchor="start">0</text>
+<text x="1014" y="377" font-size="17" fill="#526579" font-weight="400" text-anchor="start">positive δ</text>
+<text x="567" y="518" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">|Ebright − (E* + δ/4)| ≤ 112δ²</text>
+<text x="567" y="553" font-size="22" fill="#172b42" font-weight="400" text-anchor="start">Exterior amplitude ≤ 64√7 |δ|</text>
+<text x="567" y="592" font-size="18" fill="#526579" font-weight="400" text-anchor="start">Dashed line: linear approximation</text>
+<rect x="22" y="654" width="1156" height="46" rx="10" fill="#e3f5ef" stroke="#a6d6cb" />
+<text x="600" y="683" font-size="20" fill="#087e77" font-weight="700" text-anchor="middle">Exactly two distinct simple levels in the certified window</text>
+</g></svg>

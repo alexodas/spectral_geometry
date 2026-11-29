@@ -13,9 +13,13 @@ Select a chapter or section to open its heading.
 
 - [1. Research overview and main results](#1-research-overview-and-main-results)
   - [1.1. Exactly two localized crossing states](#11-exactly-two-localized-crossing-states)
+    - [1.1.1. Visual summary of the first theorem](#111-visual-summary-of-the-first-theorem)
   - [1.2. A one-edge change splits two energy levels](#12-a-one-edge-change-splits-two-energy-levels)
+    - [1.2.1. Visual summary of the second theorem](#121-visual-summary-of-the-second-theorem)
   - [1.3. Exact leakage-free quantum state preparation](#13-exact-leakage-free-quantum-state-preparation)
+    - [1.3.1. Visual summary of the third theorem](#131-visual-summary-of-the-third-theorem)
   - [1.4. Spectral protection during coordinated control](#14-spectral-protection-during-coordinated-control)
+    - [1.4.1. Visual summary of the fourth theorem](#141-visual-summary-of-the-fourth-theorem)
   - [1.5. Exact protected state preparation with arbitrarily weak controls](#15-exact-protected-state-preparation-with-arbitrarily-weak-controls)
     - [1.5.1. Visual summary of the fifth theorem](#151-visual-summary-of-the-fifth-theorem)
   - [1.6. An isolated double eigenvalue without global confinement](#16-an-isolated-double-eigenvalue-without-global-confinement)
@@ -96,6 +100,16 @@ The exact multiplicity is the registered result; the quantitative baseline gap i
 
 [↑ Back to table of contents](#table-of-contents)
 
+#### 1.1.1. Visual summary of the first theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact multiplicity of the compact crossing](docs/figures/theorem-01-compact-crossing.svg)
+
+*Figure — Actual central seventeen-site geometry with the two eight-site supports A and B. Exterior vertices are omitted. The entire eigenspace at the crossing has dimension two. The baseline gap is a separate Lean-verified result.*
+
+[↑ Back to table of contents](#table-of-contents)
+
 ### 1.2. A one-edge change splits two energy levels
 
 One way to change the energies is to change a parameter that affects the first ring of the network. This raises or lowers the energy of A by exactly the parameter change, while leaving the energy of B unchanged. Both patterns remain exact eigenstates of the infinite system, without spreading outside their original localized forms. The spectral gap was proved at the original setting; for sufficiently small changes to this parameter, separation from the other energy levels also follows from the general eigenvalue-stability estimates already established in Lean.
@@ -118,6 +132,16 @@ The exact signed spectral-splitting theorem is the second registered result; the
 
 [↑ Back to table of contents](#table-of-contents)
 
+#### 1.2.1. Visual summary of the second theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Signed splitting under a single-edge change](docs/figures/theorem-02-single-edge-splitting.svg)
+
+*Figure — The changed edge is highlighted. The dark energy remains fixed and the bright-derived level moves with the sign of the change. The dashed line is the linear approximation, not an exact eigenvalue curve. The displayed bounds hold under the small-change hypotheses.*
+
+[↑ Back to table of contents](#table-of-contents)
+
 ### 1.3. Exact leakage-free quantum state preparation
 
 We study a particular infinite Ammann–Beenker network, an octagonal mathematical graph with a confining potential. At a special energy it supports two localized wave patterns, A and B. Their normalized sum is called the dark state, and their normalized difference the bright state. The result registered as [PALOMAR-2026-11-06-000012 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-06-000012&version=1) proves that the two patterns account for all independent states at the crossing energy, and the result registered as [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1) proves that changing a single edge splits this energy while allowing a small part of the bright-derived wave to spread into the rest of the network.
@@ -131,6 +155,16 @@ The result concerns the actual infinite operator, not a numerical simulation or 
 This is an existence theorem for preparation from the dark state in this specified compact plane with independently tunable signed controls. It does not construct a general complex unitary propagator for arbitrary initial data on the infinite graph, prove phase-sensitive equality without a common phase, claim an optimal number of controlled edges, or establish experimental feasibility or originality. The earlier single-edge spectral-splitting theorem is a separate result.
 
 **Palomar registration.** The third result was registered on 25 November 2026 as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1). Full Lean verification, independent statement comparison and Challenge renderability passed. The automated editorial review reported no identified problems with the selected statements, their presentation or their research relevance. The first two Palomar registrations remain unchanged. Registration establishes mechanical verification of selected statements, not human peer review, novelty or experimental feasibility.
+
+[↑ Back to table of contents](#table-of-contents)
+
+#### 1.3.1. Visual summary of the third theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact leakage-free state preparation](docs/figures/theorem-03-exact-preparation.svg)
+
+*Figure — Eight matched edges and eight first-ring onsite sites provide distinct controls. Three consecutive unit-duration pulses prepare any normalized target from dark, up to a common phase, with zero leakage throughout.*
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -150,6 +184,16 @@ The research direction was conceived and directed by Alessandro Odasso, who is n
 
 **Palomar registration.** The fourth result was registered on 26 November 2026 as [PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
 
+
+[↑ Back to table of contents](#table-of-contents)
+
+#### 1.4.1. Visual summary of the fourth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Spectral protection during coordinated control](docs/figures/theorem-04-spectral-protection.svg)
+
+*Figure — The compact plane is preserved. Under the sufficient control-size condition, the two exact energies are separated from every other real spectral energy by the displayed positive lower bound. The diagram does not specify the exterior spectral distribution.*
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -175,21 +219,9 @@ The substantive proof and all 19 selected candidate propositions passed full Lea
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Verified protected exact preparation: two compact rings, coordinated controls, quadratic confinement and protected energy levels](docs/figures/protected-exact-preparation.svg)
+![Protected preparation with arbitrarily weak controls](docs/figures/theorem-05-weak-protected-preparation.svg)
 
-**Figure.** Schematic illustration of the verified protected exact-preparation protocol.
-The central patch shows the actual two eight-site supports and the eight matched
-inter-ring edges (magenta); the other central edges are gray and the exterior
-neighbors are omitted. The quadratic baseline potential is supplemented by the
-fixed crossing correction on the first ring. Three consecutive equal-duration
-pulses act on the matched edges, the first-ring onsite values, and the matched
-edges again. Pulse heights are illustrative and may be signed or zero. The
-instantaneous plane energies shown correspond to each constant control setting;
-after switching off the controls both return to the common energy E*.
-The certified separation from all other real spectral energies is at least
-f/128 in each setting, not the internal level spacing. The state is prepared
-exactly from dark up to a common phase, with zero leakage throughout.
-No noise robustness or differentiability at switches is asserted.
+*Figure — Longer pulses with inversely reduced amplitudes retain the same target preparation while meeting any positive strength budget and preserving the prescribed fraction of the certified gap. Pulse heights are illustrative and may be signed or zero.*
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -215,9 +247,9 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Bounded plateau potential, two compact modes and full real spectral isolation](docs/figures/plateau-isolated-double-eigenvalue.svg)
+![An isolated double eigenvalue on the bounded plateau](docs/figures/theorem-06-bounded-plateau.svg)
 
-**Figure.** Exact central ring geometry, capped quadratic onsite baseline and discrete first-ring correction. The central modes share E*, with a certified radius 1/122 free of other real spectral energies. The main energy axis shows the reference bulk enclosure; the protected window is magnified separately. The enclosure does not assert a filled spectrum.
+*Figure — The capped radial potential and fixed central correction retain the isolated central double eigenvalue. N remote regions on the constant exterior are schematic; their compact eigenstates are not classified by this theorem. The bulk enclosure is not a filled spectrum, and the central gap is magnified.*
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -239,9 +271,9 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Schematic of arbitrarily many separated copies of two compact localized waves, with exact Laplacian eigenvalues and orthogonal supports](docs/figures/recurrent-compact-mode-pairs.svg)
+![Exact spatial replication of compact modes](docs/figures/theorem-07-compact-replication.svg)
 
-*Figure — Arbitrarily many certified disjoint recurring cells on one infinite graph. The exact ring geometry and signs are retained; positions are schematic. The two shared energies are those of the graph Laplacian alone, not of the plateau Hamiltonian. All 2N modes are mutually orthogonal; no degeneracy, isolation or control is claimed here.*
+*Figure — The central reference patch and arbitrarily many separated remote copies have the same compact Laplacian modes at 3/16 and 1/4. Locations are schematic. This theorem concerns L alone, not the plateau Hamiltonian, and establishes no remote degeneracy or control.*
 
 **Subsequent developments:** The seventh theorem description above is preserved verbatim from its registered package, including its historical research goals. The eighth result (§1.8) establishes local completeness, infinite multiplicity and the obstruction to individual spectral isolation on the natural plateau. The ninth (§1.9) establishes ideal spatially selective finite-family preparation without engineered degeneracy; the tenth candidate (§1.10) establishes sharp gap-free leakage bounds and exact nonlocal saturation. Distinct engineered degenerate rest energies remain a deferred alternative, not a prerequisite for the natural architecture.
 
@@ -269,9 +301,9 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Local completeness in one recurrent cell and infinite multiplicity of the same two energies across remote cells](docs/figures/natural-plateau-local-completeness.svg)
+![Local completeness and infinite global multiplicity](docs/figures/theorem-08-local-completeness.svg)
 
-*Figure — The unchanged canonical plateau has one central defect, with the isolated double energy E*, and no additional permanent remote wells. Every certified remote cell has exactly two supported eigenvector directions at E_A = C + 3/16 and E_B = C + 1/4. Both energies have infinite global multiplicity. The 1/16 internal splitting is not a collective gap. Positions are schematic; the bulk interval is an enclosure. See [the eighth result's selected statements](docs/natural-plateau-palomar.md).*
+*Figure — The central isolated double energy remains distinct from the two natural remote plateau energies. Each of N certified separated cells has exactly two supported eigenvector directions; arbitrary finite replication establishes infinite global multiplicity. The internal splitting is not a collective gap. See [the eighth result's selected statements](docs/natural-plateau-palomar.md).*
 
 **Palomar registration.** The eighth result, **Exact Local Completeness and Infinite Global Multiplicity of Compact Eigenstates on an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
@@ -297,9 +329,9 @@ All 150 substantive Lean modules and all 27 selected propositions have passed Le
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Simultaneous preparation in arbitrarily many disjoint cells with independent three-interval controls and explicit local endpoint phases](docs/figures/natural-finite-preparation.svg)
+![Simultaneous exact preparation in N remote cells](docs/figures/theorem-09-simultaneous-preparation.svg)
 
-*Figure — The rest potential and energy reference are unchanged from theorem 8; driven energies need not equal rest energies. Independently selected onsite and edge-control strengths act on disjoint remote cells during three common unit-time intervals. Each local target has its own retained phase. The central crossing is unchanged, and the normalized weighted direct-sum trajectory has exactly zero leakage throughout. This is not a tensor product. Placements are schematic. See [the ninth result's selected statements](docs/natural-finite-preparation-palomar.md).*
+*Figure — The central crossing is unchanged. In each of N certified disjoint remote cells, independently chosen strengths act over three common unit intervals; local endpoint phases are retained. The normalized weighted direct sum has zero leakage throughout, not tensor-product dynamics. See [the ninth result's selected statements](docs/natural-finite-preparation-palomar.md).*
 
 **Palomar registration.** The ninth result, **Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
 
@@ -331,9 +363,9 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selec
 
 [↑ Back to table of contents](#table-of-contents)
 
-![Schematic exchange between equal-energy remote modes and exact sine-squared leakage and cosine-squared retention up to complete transfer](docs/figures/natural-optimal-leakage.svg)
+![Sharp gap-free leakage and exact saturation](docs/figures/theorem-10-sharp-leakage.svg)
 
-*Figure — Above: a selected two-state cell and a disjoint equal-energy replica, coupled by the nonlocal rank-two exchange P. The circles show only the alternating first-ring mode amplitudes; they are not a drawing of the complete graph. Below: the universal upper bound on leakage and lower bound on retention for 0 ≤ εt ≤ π/2. The explicit exchange attains both curves, reaching complete transfer at εt = π/2. Beyond this time the sine-squared law describes the example, not a universal upper bound. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
+*Figure — The saturation example couples two equal-energy first-ring modes by a nonlocal rank-two exchange, leaving the central modes unchanged in that example. The sine-squared leakage upper bound and cosine-squared retention lower bound apply on the displayed interval, and both are attained by the example. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
 
 [↑ Back to table of contents](#table-of-contents)
 

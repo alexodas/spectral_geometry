@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc"><title id="title">Exact multiplicity of the compact crossing</title><desc id="desc">Actual central seventeen-site geometry with the two eight-site supports A and B. Exterior vertices are omitted. The entire eigenspace at the crossing has dimension two. The baseline gap is a separate Lean-verified result.</desc><defs><marker id="A" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526579"/></marker><marker id="M" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ad257e"/></marker></defs><rect x="1" y="1" width="1198" height="718" rx="14" fill="white" stroke="#b6c6d6"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="34" font-size="17" fill="#087e77" font-weight="700" text-anchor="start">THEOREM 01</text>
+<text x="28" y="73" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Exact multiplicity of the compact crossing</text>
+<text x="28" y="99" font-size="18" fill="#526579" font-weight="400" text-anchor="start">Infinite confined Ammann–Beenker graph · exact central eigenspace</text>
+<rect x="22" y="115" width="575" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="41" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Actual central geometry</text>
+<line x1="309" y1="344" x2="421" y2="344" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="421" y1="344" x2="500.2" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="421" y1="344" x2="500.2" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="388.2" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="388.2" y1="264.8" x2="500.2" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="388.2" y1="264.8" x2="388.2" y2="152.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="309" y2="232" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="232" x2="388.2" y2="152.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="232" x2="229.8" y2="152.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="229.8" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="229.8" y1="264.8" x2="229.8" y2="152.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="229.8" y1="264.8" x2="117.8" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="197" y2="344" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="197" y1="344" x2="117.8" y2="264.8" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="197" y1="344" x2="117.8" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="229.8" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="229.8" y1="423.2" x2="117.8" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="229.8" y1="423.2" x2="229.8" y2="535.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="309" y2="456" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="456" x2="229.8" y2="535.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="456" x2="388.2" y2="535.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="309" y1="344" x2="388.2" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="388.2" y1="423.2" x2="388.2" y2="535.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="388.2" y1="423.2" x2="500.2" y2="423.2" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<circle cx="309" cy="344" r="6.72" fill="#526579" stroke="#526579" stroke-width="0"/>
+<circle cx="421" cy="344" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="421" y="350.4064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="500.2" cy="264.8" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="500.2" y="271.20640000000003" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="388.2" cy="264.8" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="388.2" y="271.20640000000003" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="388.2" cy="152.8" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="388.2" y="159.2064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="309" cy="232" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="309" y="238.4064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="229.8" cy="152.8" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="229.8" y="159.2064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="229.8" cy="264.8" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="229.8" y="271.20640000000003" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="117.8" cy="264.8" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="117.8" y="271.20640000000003" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="197" cy="344" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="197" y="350.4064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="117.8" cy="423.2" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="117.8" y="429.6064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="229.8" cy="423.2" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="229.8" y="429.6064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="229.8" cy="535.2" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="229.8" y="541.6064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="309" cy="456" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="309" y="462.4064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="388.2" cy="535.2" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="388.2" y="541.6064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="388.2" cy="423.2" r="14.56" fill="#e4efff" stroke="#1756a9" stroke-width="1.4"/>
+<text x="388.2" y="429.6064" font-size="19.656000000000002" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="500.2" cy="423.2" r="14.56" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="500.2" y="429.6064" font-size="19.656000000000002" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="90" cy="591" r="9" fill="#e4efff" stroke="#1756a9" stroke-width="1.5"/>
+<text x="108" y="598" font-size="20" fill="#1756a9" font-weight="400" text-anchor="start">A · first ring</text>
+<circle cx="330" cy="591" r="9" fill="#fff0d9" stroke="#b65a12" stroke-width="1.5"/>
+<text x="348" y="598" font-size="20" fill="#b65a12" font-weight="400" text-anchor="start">B · second ring</text>
+<rect x="613" y="115" width="565" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="632" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Full infinite operator</text>
+<text x="895" y="206" font-size="25" fill="#172b42" font-weight="700" text-anchor="middle">HA = E* A,   HB = E* B</text>
+<rect x="670" y="264" width="450" height="128" rx="10" fill="#ffffff" stroke="#b6c6d6" />
+<text x="895" y="296" font-size="19" fill="#526579" font-weight="400" text-anchor="middle">Coincident energy levels</text>
+<line x1="720" y1="333" x2="970" y2="333" stroke="#1756a9" stroke-width="5" stroke-linecap="round" />
+<text x="983" y="339" font-size="21" fill="#1756a9" font-weight="700" text-anchor="start">E*</text>
+<line x1="720" y1="342" x2="970" y2="342" stroke="#b65a12" stroke-width="4" stroke-linecap="round" />
+<text x="895" y="458" font-size="25" fill="#172b42" font-weight="700" text-anchor="middle">ker(H − E*I) = span{A, B}</text>
+<text x="895" y="510" font-size="35" fill="#087e77" font-weight="700" text-anchor="middle">dimension = 2</text>
+<text x="895" y="560" font-size="20" fill="#526579" font-weight="400" text-anchor="middle">No other independent crossing state.</text>
+<rect x="22" y="654" width="1156" height="46" rx="10" fill="#e3f5ef" stroke="#a6d6cb" />
+<text x="600" y="683" font-size="20" fill="#087e77" font-weight="700" text-anchor="middle">Exact multiplicity two · full infinite graph, not a finite sample</text>
+</g></svg>
