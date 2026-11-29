@@ -291,7 +291,7 @@ if eighth_cfg.get("theorem_names", []) != list(eighth_sources):
 eighth_page = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf-8")
 summary = extract_registered_description(
     eighth_page,
-    ("Eighth registered result — selected statements",
+    ("2.4.124. Local completeness and infinite spectral multiplicity (eighth registered result)",
      "Eighth Palomar candidate — local completeness and global multiplicity"),
     "Registered eighth document",
 )
@@ -316,7 +316,7 @@ if ninth_cfg.get("theorem_names", []) != list(ninth_sources):
 candidate = (root / "docs/natural-finite-preparation-palomar.md").read_text(encoding="utf-8")
 summary = extract_registered_description(
     candidate,
-    ("Ninth registered result — simultaneous finite-family preparation",
+    ("2.4.125. Exact simultaneous leakage-free preparation (ninth registered result)",
      "Ninth Palomar candidate — simultaneous finite-family preparation"),
     "Registered ninth document",
 )
@@ -331,7 +331,7 @@ else:
     if executive_summary != ninth_metadata.get("project", {}).get("description"):
         errors.append("Ninth executive summary and formalization description differ")
 tenth_page = (root / "docs/natural-optimal-leakage-palomar.md").read_text(encoding="utf-8")
-summary = extract_registered_description(tenth_page, ("Tenth Palomar candidate — optimal gap-free leakage and exact saturation",), "Tenth document")
+summary = extract_registered_description(tenth_page, ("2.4.126. Sharp gap-free leakage and exact saturation (tenth Palomar candidate)",), "Tenth document")
 if summary != metadata["project"]["description"]:
     errors.append("Tenth document and metadata description differ")
 summary_header = "### 1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph\n\n"

@@ -179,9 +179,10 @@ Select a chapter or section to open its heading.
       - [2.4.121. Effective leakage coupling and differential inequality](docs/natural-plateau-architecture.md#24121-effective-leakage-coupling-and-differential-inequality)
       - [2.4.122. Angular comparison and optimal leakage bound](docs/natural-plateau-architecture.md#24122-angular-comparison-and-optimal-leakage-bound)
       - [2.4.123. Exact saturation on the infinite graph](docs/natural-plateau-architecture.md#24123-exact-saturation-on-the-infinite-graph)
-      - [Eighth registered result — selected statements](docs/natural-plateau-palomar.md#eighth-registered-result--selected-statements)
-      - [Ninth registered result — simultaneous finite-family preparation](docs/natural-finite-preparation-palomar.md#ninth-registered-result--simultaneous-finite-family-preparation)
-      - [Tenth Palomar candidate — optimal gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#tenth-palomar-candidate--optimal-gap-free-leakage-and-exact-saturation)
+    - **2.4.124–2.4.126 — Independent statement verification and Palomar packages**
+      - [2.4.124. Local completeness and infinite spectral multiplicity (eighth registered result)](docs/natural-plateau-palomar.md#24124-local-completeness-and-infinite-spectral-multiplicity-eighth-registered-result)
+      - [2.4.125. Exact simultaneous leakage-free preparation (ninth registered result)](docs/natural-finite-preparation-palomar.md#24125-exact-simultaneous-leakage-free-preparation-ninth-registered-result)
+      - [2.4.126. Sharp gap-free leakage and exact saturation (tenth Palomar candidate)](docs/natural-optimal-leakage-palomar.md#24126-sharp-gap-free-leakage-and-exact-saturation-tenth-palomar-candidate)
 - <a id="scientific-audience-and-possible-relevance"></a>[3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
   - [3.1. Spectral theory and discrete Schrödinger operators](docs/scientific-audience.md#31-spectral-theory-and-discrete-schrödinger-operators)
   - [3.2. Quasicrystals and compact localized states](docs/scientific-audience.md#32-quasicrystals-and-compact-localized-states)

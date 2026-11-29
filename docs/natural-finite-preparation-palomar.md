@@ -2,7 +2,9 @@
 
 <a id="ninth-palomar-candidate--simultaneous-finite-family-preparation"></a>
 
-# Ninth registered result — simultaneous finite-family preparation
+<a id="ninth-registered-result--simultaneous-finite-family-preparation"></a>
+
+# 2.4.125. Exact simultaneous leakage-free preparation (ninth registered result)
 
 **Registration status:** [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The following scientific description is preserved verbatim from the submitted package, including its historical pre-registration wording.
 

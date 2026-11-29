@@ -1,6 +1,8 @@
 [↑ Back to table of contents](../README.md#table-of-contents) · [Detailed scientific results](natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability)
 
-# Tenth Palomar candidate — optimal gap-free leakage and exact saturation
+<a id="tenth-palomar-candidate--optimal-gap-free-leakage-and-exact-saturation"></a>
+
+# 2.4.126. Sharp gap-free leakage and exact saturation (tenth Palomar candidate)
 
 How fast can a perturbation destroy the localization of a quantum state on an infinite Ammann–Beenker graph? Can that speed actually be reached? For the class of perturbations studied here, both questions now have exact answers.
 
