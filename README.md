@@ -58,6 +58,7 @@ Select a chapter or section to open its heading.
     - [4.3.8. Local completeness and infinite spectral multiplicity](docs/building-and-verification.md#438-local-completeness-and-infinite-spectral-multiplicity)
     - [4.3.9. Exact simultaneous leakage-free preparation](docs/building-and-verification.md#439-exact-simultaneous-leakage-free-preparation)
     - [4.3.10. Sharp gap-free leakage and exact saturation](docs/building-and-verification.md#4310-sharp-gap-free-leakage-and-exact-saturation)
+    - [4.3.11. Exact protection against localized defects](docs/building-and-verification.md#4311-exact-protection-against-localized-defects)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)

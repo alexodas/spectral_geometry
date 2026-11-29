@@ -1,8 +1,59 @@
 [↑ Back to theorem 11](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph) · [↑ Back to table of contents](../README.md#table-of-contents)
 
-# Exact protection against localized defects
+# 4.3.11. Exact protection against localized defects
 
-The [eleventh theorem](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph) consolidates the finite spatial support part of B3.1.1. The following record preserves the mathematical steps and formal references developed during that research cycle.
+Can a local defect disturb an infinite network without affecting the preparation and storage of selected localized states? For the Ammann–Beenker graph studied here, the answer is yes.
+
+We use the unchanged bounded plateau Hamiltonian. Each certified remote seventeen-vertex cell carries two compact waves, A and B, which vanish outside their two eight-vertex rings. The seventh and eighth theorems guarantee arbitrarily many separated copies of these cells. The ninth establishes ideal spatially selective control of finite families.
+
+Now add a fixed bounded real symmetric perturbation P, acting on both real and imaginary components, confined to a finite set F of vertices. This includes changes to onsite energies and edges with both endpoints in F. No upper bound on the strength of P is prescribed.
+
+The new theorem proves that, for any finite number N, we can select N certified cells with disjoint complete neighborhoods, beyond any prescribed radius and with any prescribed separation, all avoiding F. If the defect vertices lie within radius R, a cell centered beyond R + 2 cannot meet them. The same selected family works for every perturbation supported on F, regardless of its coefficients.
+
+Write Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:
+
+    ψ_P(t) = ψ_0(t),    L(t) = 0.
+
+This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
+
+The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed. See the [proof details and Lean declarations](docs/natural-local-defect-protection.md).
+
+## Selected statements
+
+The standalone Mathlib-only Challenge selects 30 propositions, including all eight new theorems and supporting previously proved concrete geometry, plateau and dynamics certificates. It has 754 physical lines and 34,192 UTF-8 bytes, within the hard limits but above the preferred review size. The substantive Lean module already passed full checking; independent comparison of this selection is pending. Definitions have no proof holes.
+
+| Lean declaration | Substantive module | Mathematical meaning |
+| --- | --- | --- |
+| `admitted_zero` | [AmmannBeenkerCutProject](../SpectralGeometry/AmmannBeenkerCutProject.lean) | The origin is admitted by the explicit octagonal acceptance window. |
+| `finite_norm_sublevel` | [AmmannBeenkerCutProject](../SpectralGeometry/AmmannBeenkerCutProject.lean) | Every bounded physical-radius region contains only finitely many admitted vertices, so the central sector is finite. |
+| `mate_involutive` | [AmmannBeenkerGraph](../SpectralGeometry/AmmannBeenkerGraph.lean) | Each signed parity matching is an involution, defining the concrete weighted graph Laplacian. |
+| `canonicalPlateauHeight_ge_five` | [AmmannBeenkerPlateauOperator](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean) | The canonical plateau height is at least five, in particular positive. |
+| `plateauPotential_normalized_norm_le` | [AmmannBeenkerPlateauOperator](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean) | For any height at least one, the normalized clipped onsite potential has absolute value at most one, giving a bounded onsite operator. |
+| `centralLift_admitted` | [AmmannBeenkerCentralPatch](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) | All seventeen specified central lattice lifts are admitted vertices. |
+| `centralPatch_card` | [AmmannBeenkerCentralPatch](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) | The original central patch contains exactly seventeen distinct vertices. |
+| `translatedCompactA_eigenvector` | [AmmannBeenkerTranslatedModes](../SpectralGeometry/AmmannBeenkerTranslatedModes.lean) | In every exactly recurrent translate, the first-ring compact wave satisfies the full graph Laplacian eigenvector equation at 3/16. |
+| `translatedCompactB_eigenvector` | [AmmannBeenkerTranslatedModes](../SpectralGeometry/AmmannBeenkerTranslatedModes.lean) | In every exactly recurrent translate, the second-ring compact wave satisfies the full graph Laplacian eigenvector equation at 1/4. |
+| `canonicalPlateau_eq_bulk_of_exterior_support` | [AmmannBeenkerNaturalPlateauPairs](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean) | For any state vanishing on the central sector, the canonical plateau operator agrees with the uniform bulk operator. |
+| `naturalPlateauPair_eigenvectors` | [AmmannBeenkerNaturalPlateauPairs](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean) | On each recurrent remote cell with center norm greater than four, both translated compact waves are actual plateau eigenvectors at C+3/16 and C+1/4. |
+| `exact_recurrent_natural_plateau_pairs` | [AmmannBeenkerNaturalPlateauPairs](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean) | For every finite cardinality and prescribed radius and nonnegative separation, there exists a family of recurrent remote pairs with disjoint complete candidate neighborhoods, the stated energies, squared norms eight and all pairwise orthogonality. |
+| `naturalFamilyHamiltonian_isSelfAdjoint` | [AmmannBeenkerNaturalControlSelectivity](../SpectralGeometry/AmmannBeenkerNaturalControlSelectivity.lean) | Every ideal spatially controlled family Hamiltonian is self-adjoint. |
+| `naturalFamilyProjection_symmetric` | [AmmannBeenkerNaturalFamilyProjection](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) | The finite-family projection is symmetric. |
+| `naturalFamilyProjection_idempotent` | [AmmannBeenkerNaturalFamilyProjection](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) | Disjoint recurrent cell planes give an idempotent projection. |
+| `naturalFamilyProjection_commute` | [AmmannBeenkerNaturalFamilyProjection](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) | The actual spatially controlled ideal Hamiltonians commute with the family projection. |
+| `naturalBoundedEvolution_solvesAt` | [AmmannBeenkerNaturalBoundedEvolution](../SpectralGeometry/AmmannBeenkerNaturalBoundedEvolution.lean) | The actual operator exponential satisfies the full real/imaginary Schrödinger equations. |
+| `naturalBoundedEvolution_weight` | [AmmannBeenkerNaturalBoundedEvolution](../SpectralGeometry/AmmannBeenkerNaturalBoundedEvolution.lean) | The bounded symmetric evolution preserves physical squared norm. |
+| `naturalPiecewiseTrajectory_continuous` | [AmmannBeenkerNaturalPiecewiseEvolution](../SpectralGeometry/AmmannBeenkerNaturalPiecewiseEvolution.lean) | The finite switched trajectory is globally continuous. |
+| `naturalPiecewiseTrajectory_solvesAt` | [AmmannBeenkerNaturalPiecewiseEvolution](../SpectralGeometry/AmmannBeenkerNaturalPiecewiseEvolution.lean) | The trajectory solves the actual full-space equations on every open interval. |
+| `naturalPiecewiseTrajectory_weight` | [AmmannBeenkerNaturalPiecewiseEvolution](../SpectralGeometry/AmmannBeenkerNaturalPiecewiseEvolution.lean) | The physical weight is conserved over the entire protocol. |
+| `naturalPiecewiseTrajectory_zero_coupling` | [AmmannBeenkerNaturalLeakageCoupling](../SpectralGeometry/AmmannBeenkerNaturalLeakageCoupling.lean) | Zero effective coupling implies exact confinement. |
+| `naturalLocalizedDefect_zero_of_vanish` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | A perturbation confined to F annihilates every vector vanishing on F. |
+| `naturalRemoteCell_avoids_defect_of_far` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | A recurrent cell centered beyond the defect radius plus two avoids F. |
+| `naturalLocalizedDefect_zero_of_cell_avoids` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | Such a perturbation annihilates every translated finite state on a certified cell avoiding F. |
+| `naturalLocalizedDefect_family_annihilation` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | The perturbation annihilates the full finite-family projection. |
+| `exact_recurrent_natural_defect_free_families` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | For any finite F, finite cardinality, prescribed center radius and nonnegative mutual separation, a disjoint recurrent family avoiding F exists, uniformly for all bounded perturbations supported on F. |
+| `naturalLeakageCoupling_eq_zero_of_annihilation` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | Annihilation of the selected projection gives zero effective leakage coupling. |
+| `naturalPiecewiseTrajectory_eq_ideal_of_annihilation` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | For finite switched ideal symmetric Hamiltonians preserving the selected plane, the perturbed and ideal trajectories coincide throughout the closed protocol interval if the perturbation annihilates the plane. |
+| `naturalPiecewiseFamily_local_defect_protection` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | For the actual canonical plateau and finite-family local controls, perturbed and ideal trajectories coincide and leakage vanishes throughout the finite protocol. |
 
 ## Proof development and verified statements
 
@@ -27,3 +78,12 @@ For normalized initial data this also means unit retention and exact preservatio
 The exact finite-support objective is established. Finite-rank operators without finite spatial support, compact or decaying perturbations, and distributed defects are not covered by this exact immunity statement. Quantitative spatial availability is open under [B3.1.2](multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells); approximate extensions remain under [B3.1.1](multi-qubit-roadmap.md#b311--exact-protection-against-localized-defects). Scientific novelty and independent human assessment remain open under [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
 
 [↑ Back to table of contents](../README.md#table-of-contents)
+
+## Package and verification
+
+- [Challenge.lean](../palomar/natural-local-defect-protection/Challenge.lean)
+- [Solution.lean](../palomar/natural-local-defect-protection/Solution.lean)
+- [Comparator](../palomar/natural-local-defect-protection/comparator.json)
+- [Formalization metadata](../palomar/natural-local-defect-protection/formalization.yaml)
+
+The eleven predecessor snapshots are preserved. The present candidate has not been submitted or registered. Its independent comparison must pass before submission.

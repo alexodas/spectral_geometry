@@ -242,6 +242,10 @@ The ten results are listed in the same order as in Chapter 1. The first nine are
 
 [Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry.
 
+#### 4.3.11. Exact protection against localized defects
+
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved; independent comparison pending; not registered in the Palomar Registry.
+
 ### 4.4. Human direction and AI-generated mathematics
 
 [↑ Back to table of contents](../README.md#table-of-contents)
