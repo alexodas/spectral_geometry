@@ -276,9 +276,7 @@ independently authored the formal mathematics, or that AI-generated claims
 were accepted without checking: substantive Lean proofs are verified by
 the Lean kernel, and the independently specified Palomar selection requires
 its own Comparator verification. Formal correctness does not by itself
-establish mathematical novelty or scientific importance. See the [archived generator-response package](../palomar/dark-bright/) and
-[formalization.yaml](../formalization.yaml) for the mathematical scope, research
-provenance, and intended audiences.
+establish mathematical novelty or scientific importance.
 
 <a id="running-independent-verification"></a>
 
