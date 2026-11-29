@@ -86,7 +86,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the main results of this ongoing research project, some of which have been registered in the Palomar Registry. The original scientific descriptions of registered results are preserved to document their scope.
+The following sections present the main results of this ongoing research project, some of which have been registered in the Palomar Registry.
 
 [↑ Back to table of contents](#table-of-contents)
 
