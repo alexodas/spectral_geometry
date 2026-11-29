@@ -1,12 +1,4 @@
-<a id="5-building-and-verification"></a>
-
-<a id="7-building-and-verification"></a>
-
 ## 4. Building and verification
-
-<a id="lean-module-catalogue"></a>
-
-<a id="71-canonical-lean-module-catalogue"></a>
 
 ### 4.1. Canonical Lean module catalogue
 
@@ -185,10 +177,6 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 
-<a id="lean-build-commands"></a>
-
-<a id="72-lean-toolchain-and-build-commands"></a>
-
 ### 4.2. Lean toolchain and build commands
 
 [↑ Back to table of contents](../README.md#table-of-contents)
@@ -206,10 +194,6 @@ dependencies, not as part of routine verification. `Challenge.lean`
 contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
-
-<a id="palomar-independent-verification"></a>
-
-<a id="73-palomar-and-independent-statement-verification"></a>
 
 ### 4.3. Palomar and independent statement verification
 
@@ -257,10 +241,6 @@ The ten results are listed in the same order as in Chapter 1. The first nine are
 
 [Palomar package](../palomar/natural-optimal-leakage/) — awaiting registry review and registration.
 
-<a id="human-direction-and-ai-mathematics"></a>
-
-<a id="74-human-direction-and-ai-generated-mathematics"></a>
-
 ### 4.4. Human direction and AI-generated mathematics
 
 [↑ Back to table of contents](../README.md#table-of-contents)
@@ -277,10 +257,6 @@ were accepted without checking: substantive Lean proofs are verified by
 the Lean kernel, and the independently specified Palomar selection requires
 its own Comparator verification. Formal correctness does not by itself
 establish mathematical novelty or scientific importance.
-
-<a id="running-independent-verification"></a>
-
-<a id="75-running-independent-verification"></a>
 
 ### 4.5. Running independent verification
 

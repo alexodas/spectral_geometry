@@ -56,7 +56,7 @@ remain open (§5.5).
 
 The concrete Ammann–Beenker results may interest researchers in
 spectral theory, localization on quasiperiodic networks, wave control and
-formal verification. The [scientific audience and possible relevance](../scientific-audience.md#scientific-audience-and-possible-relevance)
+formal verification. The [scientific audience and possible relevance](../scientific-audience.md#3-scientific-audience-and-possible-relevance)
 section explains what each community might find useful and which
 conclusions are not yet established. The broader analytic-product part
 of the program may also interest specialists in entire functions

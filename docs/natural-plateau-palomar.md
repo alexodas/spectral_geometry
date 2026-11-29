@@ -1,13 +1,5 @@
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-<a id="eighth-palomar-candidate--local-completeness-and-global-multiplicity"></a>
-
-<a id="eighth-registered-result--selected-statements"></a>
-
-<a id="24124-local-completeness-and-infinite-spectral-multiplicity-eighth-registered-result"></a>
-
-<a id="24124-local-completeness-and-infinite-spectral-multiplicity"></a>
-
 # 4.3.8. Local completeness and infinite spectral multiplicity
 
 **Registration status:** [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The following scientific description is preserved verbatim from the submitted package, including its historical pre-registration wording.

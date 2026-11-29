@@ -1071,7 +1071,7 @@ claim of controlled dynamics. Relevant antecedents are Oktel,
 and Röntgen–Morfonios–Schmelcher,
 [Phys. Rev. B 97, 035161 (2018)](https://doi.org/10.1103/PhysRevB.97.035161).
 These are literature references, not endorsements or evidence of novelty;
-see also [scientific audience and possible relevance](../scientific-audience.md#scientific-audience-and-possible-relevance).
+see also [scientific audience and possible relevance](../scientific-audience.md#3-scientific-audience-and-possible-relevance).
 
 **Archived independent Challenge.** The historical
 [`Challenge.lean`](../../palomar/dark-bright/Challenge.lean) states this earlier scientific theorem
