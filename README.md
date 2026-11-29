@@ -86,7 +86,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not yet registered. The original scientific descriptions of the registered results are preserved to document their scope.
+The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not yet registered. The original scientific descriptions of the registered results are preserved to document their scope. In particular, the scientific descriptions in §§1.8–1.9 are reproduced from before registration; the notes following their figures record their subsequent registration.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -124,11 +124,11 @@ This means that we can make the external part of the moving wave as small as des
 
 What happens if the edge change is temporary? Separate theorems, already proved in Lean, study an edge change applied for a period of time and then switched off. They give a bound on the wave's component outside the original two-state space: no more than 512 times the absolute size of the edge change, multiplied by the initial wave's size. This bound is independent of the duration of the pulse and of the time elapsed after switching it off.
 
-These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator for this unbounded confined Hamiltonian has not yet been constructed. The later bounded plateau model has its own constructed full-space evolution (see [the bounded plateau results](#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph)); that construction does not discharge the confined-model obligation.
+These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator has not yet been constructed in this formalization.
 
 The results fit together in a natural way. Changing the first-ring parameter offers an exact way to adjust the relative energies of the two original patterns without changing their shapes. Changing the connecting edge produces a genuine energy separation involving a bright-derived state, while the associated spreading into the infinite network can be kept small. The temporal results complement these spectral findings by showing that, under suitable evolution assumptions, the wave remains close to the original two-state space during and after a temporary edge change.
 
-The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements in the nine registered selections or the tenth candidate.
+The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements in the seven registered selections.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -139,6 +139,8 @@ The exact signed spectral-splitting theorem is the second registered result; the
 ![Signed splitting under a single-edge change](docs/figures/theorem-02-single-edge-splitting.svg)
 
 *Figure — The changed edge is highlighted. The dark energy remains fixed and the bright-derived level moves with the sign of the change. The dashed line is the linear approximation, not an exact eigenvalue curve. The displayed bounds hold under the small-change hypotheses.*
+
+**Subsequent developments:** The description above retains the historical scope of the second registration. A general complex quantum propagator for the original unbounded confined Hamiltonian is still open. The later bounded plateau model has its own constructed full-space evolution (§1.10), which does not resolve the confined-model question. The baseline gap and conditional pulse bounds remain separate from the nine registered selections and the tenth candidate.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -250,6 +252,8 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 ![An isolated double eigenvalue on the bounded plateau](docs/figures/theorem-06-bounded-plateau.svg)
 
 *Figure — The capped radial potential and fixed central correction retain the isolated central double eigenvalue. N remote regions on the constant exterior are schematic; their compact eigenstates are not classified by this theorem. The bulk enclosure is not a filled spectrum, and the central gap is magnified.*
+
+**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These later results extend the scope of the sixth theorem; they do not establish tensor-product qubits or experimental feasibility.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -379,6 +383,8 @@ These references provide scientific and formalization context.
 - M. Röntgen, C. V. Morfonios, P. Schmelcher. [Compact localized states and flat bands from local symmetry partitioning](https://doi.org/10.1103/PhysRevB.97.035161). DOI: `10.1103/PhysRevB.97.035161`.
 - James J. Walton. [A characterisation of linear repetitivity for cut and project sets with general polytopal windows](https://doi.org/10.1016/j.indag.2024.03.003). DOI: `10.1016/j.indag.2024.03.003`.
 - F. P. M. Beenker. [Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus](https://pure.tue.nl/ws/files/4269555/253166.pdf).
+- S. Albeverio, A. K. Motovilov. [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778). arXiv:2011.02778.
+- S. Albeverio, A. K. Motovilov. [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). arXiv:2111.05677.
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)
