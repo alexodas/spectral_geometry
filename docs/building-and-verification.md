@@ -219,39 +219,39 @@ The ten results are listed in the same order as in Chapter 1. The first nine are
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
-[Palomar package](../palomar/compact-crossing-multiplicity/).
+[Palomar package](../palomar/compact-crossing-multiplicity/) · [PALOMAR-2026-11-06-000012 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-06-000012&version=1).
 
 #### 4.3.2. Signed spectral splitting under a single-edge perturbation
 
-[Palomar package](../palomar/signed-bright-splitting/).
+[Palomar package](../palomar/signed-bright-splitting/) · [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
 
 #### 4.3.3. Exact leakage-free preparation by coordinated controls
 
-[Palomar package](../palomar/exact-leakage-free-preparation/).
+[Palomar package](../palomar/exact-leakage-free-preparation/) · [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1).
 
 #### 4.3.4. Spectral protection during coordinated control
 
-[Palomar package](../palomar/spectral-protection-during-coordinated-control/).
+[Palomar package](../palomar/spectral-protection-during-coordinated-control/) · [PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
 
 #### 4.3.5. Exact protected preparation with arbitrarily weak controls
 
-[Palomar package](../palomar/protected-exact-preparation/).
+[Palomar package](../palomar/protected-exact-preparation/) · [PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1).
 
 #### 4.3.6. Isolated double eigenvalue on the bounded plateau
 
-[Palomar package](../palomar/plateau-isolated-double-eigenvalue/).
+[Palomar package](../palomar/plateau-isolated-double-eigenvalue/) · [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1).
 
 #### 4.3.7. Exact recurrence and replication of compact modes
 
-[Palomar package](../palomar/recurrent-compact-mode-pairs/).
+[Palomar package](../palomar/recurrent-compact-mode-pairs/) · [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1).
 
 #### 4.3.8. Local completeness and infinite spectral multiplicity
 
-[Palomar package](../palomar/natural-plateau-local-completeness/).
+[Palomar package](../palomar/natural-plateau-local-completeness/) · [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1).
 
 #### 4.3.9. Exact simultaneous leakage-free preparation
 
-[Palomar package](../palomar/natural-finite-preparation/).
+[Palomar package](../palomar/natural-finite-preparation/) · [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1).
 
 #### 4.3.10. Sharp gap-free leakage and exact saturation
 
