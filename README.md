@@ -93,6 +93,7 @@ Select a chapter or section to open its heading.
   - [6.3. Verification and Palomar packaging](docs/maintenance-rules.md#63-verification-and-palomar-packaging)
   - [6.4. Plain English and scientific documentation](docs/maintenance-rules.md#64-plain-english-and-scientific-documentation)
   - [6.5. Scientific significance and mathematical distinctiveness](docs/maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness)
+  - [6.6. Research workflow](docs/maintenance-rules.md#66-research-workflow)
 - [7. References](#7-references)
 
 ## 1. Research overview and main results
