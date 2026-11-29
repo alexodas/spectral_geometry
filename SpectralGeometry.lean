@@ -157,6 +157,7 @@ public import SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
 public import SpectralGeometry.AmmannBeenkerNaturalSharpLeakage
 public import SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
 public import SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
+public import SpectralGeometry.AmmannBeenkerNaturalProtectedCellCount
 
 public section
 
