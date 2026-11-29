@@ -75,11 +75,14 @@ Select a chapter or section to open its heading.
   - [5.11. B1–B5 — Natural localized-state architecture (current direction)](docs/research-roadmap.md#511-b1b5--natural-localized-state-architecture-current-direction)
     - [B1–B5 — Detailed bounded-plateau roadmap](docs/multi-qubit-roadmap.md#b1b5--detailed-bounded-plateau-roadmap)
       - [B3 — Remaining leakage and robustness questions](docs/multi-qubit-roadmap.md#b3--remaining-leakage-and-robustness-questions)
+      - [B3 — Storage and perturbation refinements](docs/multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements)
+        - [B3.1 — Cell selection under distributed perturbations](docs/multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations)
 - [6. Research methodology and maintenance rules](docs/maintenance-rules.md#6-research-methodology-and-maintenance-rules)
   - [6.1. Scientific record and navigation](docs/maintenance-rules.md#61-scientific-record-and-navigation)
   - [6.2. Roadmap policy: remaining work only](docs/maintenance-rules.md#62-roadmap-policy-remaining-work-only)
   - [6.3. Verification and Palomar packaging](docs/maintenance-rules.md#63-verification-and-palomar-packaging)
   - [6.4. Plain English and scientific documentation](docs/maintenance-rules.md#64-plain-english-and-scientific-documentation)
+  - [6.5. Scientific significance and mathematical distinctiveness](docs/maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness)
 - [7. References](#7-references)
 
 ## 1. Research overview and main results

@@ -43,3 +43,13 @@ Preserve a separate Comparator inside each `palomar/<candidate>/` directory, pre
 Keep the README and linked scientific documentation cumulative and readable in plain English. Explain each result's mathematical meaning, assumptions, exact conclusions, limitations and relationship to earlier theorems. Retain useful formulas and Lean declaration names, with accessible explanations. Distinguish established results from conjecture, exploratory computation and application hypotheses. Review obsolete status sentences and open-problem descriptions when later proofs resolve them without erasing historical context.
 
 Do not include commit hashes, pull request references, numbered CI runs, build logs, failed proof attempts or operational development chronology in the README. Such provenance belongs in repository history, CI records or separate technical notes. Keep existing Palomar registry identifiers and links, since they identify independently registered mathematical statements. Report verification status and scope without operational identifiers.
+
+### 6.5. Scientific significance and mathematical distinctiveness
+
+[↑ Back to table of contents](../README.md#table-of-contents)
+
+Before selecting a new target theorem in either research track, identify the scientific question it addresses, examine relevant results in the literature, and articulate the expected mathematical contribution beyond established general theorems and previously proved results.
+
+When applying a general theorem to the Ammann–Beenker graph, investigate whether the application reveals a substantive geometric, spectral or dynamical consequence specific to the model, or a broader mathematically significant distinction. Identify the assumptions and limitations of the proposed contribution, and distinguish a new mathematical consequence from a new formalization or a direct application of known results. Treat anticipated contributions as research objectives, not established claims.
+
+Formal verification establishes mathematical correctness within the formalized scope, but does not by itself establish novelty or scientific significance. Reassess the contribution as the research develops and compare the established results with the relevant literature under [C3 (§5.9)](research-roadmap.md#59-c3--independent-verification-and-scientific-assessment).
