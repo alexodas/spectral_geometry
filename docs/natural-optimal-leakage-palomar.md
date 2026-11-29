@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed scientific results](chapter2_old/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <a id="tenth-palomar-candidate--optimal-gap-free-leakage-and-exact-saturation"></a>
 
@@ -26,7 +26,7 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. Sections 2.4.119–2.4.123 of the mathematical foundations chapter give the precise hypotheses, proofs and literature context.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
 
 ## Selected statements
 

@@ -10,7 +10,7 @@
 
 **Current priority:** documentation review of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
-The optimal gap-free leakage proof program is complete; see [§§2.4.119–2.4.123](chapter2_old/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
+The optimal gap-free leakage proof program is complete; see [the optimal gap-free leakage result](../README.md#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -45,7 +45,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The real spectral foundations are established in [§§2.4.1–2.4.39](chapter2_old/infinite-spectral-theory.md). The remaining interface is complex, on the original confined natural domain.
+**Paused — Track A.** The real spectral foundations are established in [the infinite-dimensional spectral theory modules](building-and-verification.md#41-canonical-lean-module-catalogue). The remaining interface is complex, on the original confined natural domain.
 
 - [ ] Construct the required complexification and complex shifted inverse
   on the natural domain, and relate it to the verified real spectral data.
@@ -61,7 +61,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The full products and zero-counting results are documented in [§§2.4.49–2.4.67](chapter2_old/infinite-spectral-theory.md). Only the following refinements remain.
+**Paused — Track A.** The full products and zero-counting results are documented in [the canonical product and certified zero-counting modules](building-and-verification.md#41-canonical-lean-module-catalogue). Only the following refinements remain.
 
 - [ ] Derive numerical cofactor and isolation-radius certificates for
   this interacting geometric product. The linear onsite constants cannot
@@ -78,7 +78,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [§§2.4.68–2.4.79](chapter2_old/ammann-beenker-geometry.md), [§§2.4.80–2.4.98](chapter2_old/single-edge-control.md) and [§§2.4.99–2.4.111](chapter2_old/coordinated-quantum-control.md). The unbounded confined operator still requires general complex propagation; the bounded plateau evolution of §2.4.117 does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
+**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [the graph geometry and exact crossing results](../README.md#11-exactly-two-localized-crossing-states), [the signed spectral splitting result](../README.md#12-a-one-edge-change-splits-two-energy-levels) and [the coordinated preparation and protection results](../README.md#13-exact-leakage-free-quantum-state-preparation). The unbounded confined operator still requires general complex propagation; the verified bounded plateau evolution does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
 
 - [ ] Construct a general full complex Hilbert-space unitary propagator.
 - [ ] **L6 (deferred): define the single-edge controlled dynamics.** Extend the relevant setting to
@@ -104,14 +104,14 @@ See [research tracks and current priority](research-tracks.md) for the compariso
   Account for multiplicity; do not assume simple spectrum.
 - [ ] Combine these data with a quantitative spectral-tail bound to
   certify a finite-product cutoff and exact disk zero count (§5.4).
-  The onsite constants of §2.4.67 do not automatically apply here.
+  The constants of the worked linear onsite example do not automatically apply here.
 - [ ] Prove a uniform vertex-separation estimate if needed for sharper
   geometric estimates; it is not a prerequisite for the established
   summability and full-product application.
 - [ ] Formalize global rotational symmetry, polygonal tiling coverage and
   aperiodicity when these properties are part of a claimed application.
   The present spectral theorem is about the explicitly defined graph.
-- [ ] Compare the proved multiplicity-two classification of §2.4.78 with
+- [ ] Compare the proved multiplicity-two classification of the confined crossing with
   the compact-state literature and obtain an expert assessment (§5.9).
 
 <a id="65-local-geometric-defects-and-relative-spectral-products"></a>
@@ -162,7 +162,7 @@ the infinite operator. Certified finite-patch approximation is therefore part
 of the intended result, rather than a consequence of the determinant's size.
 The framework of finite-rank perturbation determinants is classical; see,
 for example, [Golinskii, Spectra of infinite graphs with tails](https://doi.org/10.1080/03081087.2016.1155529).
-The new §2.4.52 indexed zero-displacement inequality compares the products'
+The verified indexed zero-displacement inequality compares the products'
 zeros without a relative determinant; it does not establish the proposed
 identity or approximate a determinant. Any originality claim must concern a
 precisely identified geometric or quantitative contribution beyond that
@@ -208,15 +208,15 @@ framework.
   do not assume a universal exponential rate.
 - [ ] Propagate the matrix error to the relative determinant and the
   analytic products, controlling their normalizations. The absolute
-  scalar tail budget of §2.4.61 and the linear-growth rate of §2.4.66 are
+  scalar tail budget and the verified linear-growth tail rate are
   available for a fixed spectral sequence; deriving the required data
   from a finite-patch matrix remains to be justified. The worked numerical
-  onsite certificate of §2.4.67 does not supply such a matrix error.
+  onsite certificate for the linear-growth example does not supply such a matrix error.
 - [ ] Certify zero counts in contours and intervals for the finite-patch
   approximation, with multiplicities. The bounded common-domain operator
-  certificate of §2.4.56 is available only after a compatible error bound
+  spectral zero-cluster certificate is available only after a compatible error bound
   has been proved; it does not identify a finite matrix with the infinite
-  operator. Sections 2.4.60–2.4.65 supply local location estimates with
+  operator. The scalar approximation and disk zero-count theorems supply local location estimates with
   exponent $1/m$ and exact counts with multiplicities on disks under a
   strict scalar boundary error. A finite-patch application must still
   construct that error certificate and its boundary margins. Counts on
@@ -285,7 +285,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [§§2.4.106–2.4.111](chapter2_old/coordinated-quantum-control.md). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
+**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [the protected preparation results](../README.md#15-exact-protected-state-preparation-with-arbitrarily-weak-controls). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
 - [ ] Investigate further sharp bounds and imperfect control dynamics.
 
@@ -297,7 +297,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.123](chapter2_old/natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
+**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
 - [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, and long-time robustness; see the [L9 roadmap](multi-qubit-roadmap.md).
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.

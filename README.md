@@ -34,7 +34,6 @@ Select a chapter or section to open its heading.
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
-  - <a id="1-research-program-and-geometric-model"></a><a id="11-the-research-question"></a><a id="12-first-substantive-milestone-finite-coordinate-observation"></a><a id="13-the-operator-and-its-geometric-inputs"></a><a id="14-confinement-observation-and-local-changes"></a><a id="2-canonical-product-and-analytic-foundations"></a><a id="21-verified-analytic-core"></a><a id="22-a-common-analytic-coordinate-for-geometric-operators"></a><a id="23-target-a-relative-product-for-a-finite-geometric-defect"></a><a id="24-entire-products-exact-zeros-and-their-orders"></a><a id="25-certified-zero-clusters-from-bounded-operator-error"></a><a id="26-scalar-approximation-near-a-multiple-spectral-zero"></a><a id="3-finite-dimensional-geometric-operators"></a><a id="31-symmetry-under-controlled-perturbations"></a><a id="32-positivity-under-controlled-perturbations"></a><a id="33-nonnegative-energy-from-geometry"></a><a id="34-strictly-positive-energies-and-eigenvalues"></a><a id="4-infinite-dimensional-geometric-operators-and-spectral-theory"></a><a id="41-square-summable-states-and-the-natural-operator-domain"></a><a id="42-density-of-the-natural-operator-domain"></a><a id="43-point-eigenvalues-and-positivity"></a><a id="44-a-sufficient-growth-condition-for-summable-spectral-levels"></a><a id="45-power-law-growth-the-critical-exponent-one-half"></a><a id="46-geometric-interactions-acting-on-infinite-square-summable-states"></a><a id="47-combining-infinite-onsite-energies-interactions-and-perturbations"></a><a id="48-countably-infinite-geometric-interactions-with-summable-weights"></a><a id="49-bounded-degree-local-interactions-from-infinite-matching-families"></a><a id="410-lower-bounds-on-point-eigenvalues-of-infinite-local-operators"></a><a id="411-stable-spectral-lower-bounds-under-signed-bounded-perturbations"></a><a id="412-coercive-energy-and-residual-gap-for-infinite-local-operators"></a><a id="413-graph-norm-control-for-infinite-local-operators"></a><a id="414-closed-graphs-of-the-onsite-and-full-infinite-local-operators"></a><a id="415-explicit-adjoint-characterization-and-self-adjointness-criterion"></a><a id="416-solving-a-real-shifted-onsite-resolvent-equation"></a><a id="417-finite-low-energy-sectors-under-a-proper-onsite-potential"></a><a id="418-compact-resolvent-of-a-proper-onsite-potential"></a><a id="419-the-bounded-onsite-resolvent-is-the-shifted-inverse-on-its-natural-domain"></a><a id="420-compact-resolvent-under-small-bounded-interactions-and-perturbations"></a><a id="421-quantitative-compact-resolvent-bounds-and-sufficiently-negative-shifts"></a><a id="422-self-adjoint-onsite-and-infinite-local-operators-in-mathlibs-partial-operator-api"></a><a id="423-compact-self-adjoint-resolvents-and-their-eigenspaces"></a><a id="424-eigenpair-correspondence-between-the-compact-resolvent-and-the-full-operator"></a><a id="425-finite-multiplicity-and-orthogonality-of-full-local-eigenvectors"></a><a id="426-fredholm-spectral-exhaustion-for-the-nonzero-local-resolvent-spectrum"></a><a id="427-completeness-of-genuine-eigenvectors-of-the-full-infinite-local-operator"></a><a id="428-a-resolvent-norm-exclusion-zone-for-full-operator-eigenvalues"></a><a id="429-isolation-of-nonzero-points-in-the-compact-resolvent-spectrum"></a><a id="430-isolation-and-local-finiteness-of-genuine-full-operator-eigenvalues"></a><a id="431-countability-and-a-complete-unordered-listing-of-full-operator-eigenvalues"></a><a id="432-the-full-real-bounded-inverse-spectrum-on-the-natural-domain"></a><a id="433-countable-eigenvalue-enumeration-with-eigenspace-multiplicity-tags"></a><a id="434-positive-geometric-multiplicity-and-exact-tagged-spectrum-coverage"></a><a id="435-completeness-indexed-by-the-full-real-bounded-inverse-spectrum"></a><a id="436-ordered-finite-spectral-windows-with-exact-multiplicity-tags"></a><a id="437-globally-ordered-infinite-spectrum-with-exact-geometric-multiplicities"></a><a id="438-divergence-to--of-the-globally-ordered-full-real-spectrum"></a><a id="439-variational-comparison-and-uniform-real-spectral-gap-for-the-full-operator"></a><a id="440-low-energy-coordinate-injection-and-eigenspace-multiplicity-counting"></a><a id="441-simultaneous-spectral-subspaces-on-the-natural-domain"></a><a id="442-quantitative-finite-sector-observation-and-closedness"></a><a id="443-total-low-energy-counting-with-the-original-multiplicities"></a><a id="444-complete-eigenbases-with-exact-multiplicity-tags"></a><a id="445-a-variational-characterization-of-the-ordered-levels"></a><a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a><a id="446-ordered-onsite-comparison-and-finite-sector-response"></a><a id="447-existence-and-operator-hypotheses-along-the-perturbation"></a><a id="448-full-spectrum-summability-and-a-controlled-positive-family"></a><a id="449-full-spectral-products-with-exact-geometric-zero-multiplicities"></a><a id="450-algebraic-identities-for-indexed-spectral-points"></a><a id="451-matching-the-variational-levels-to-exact-geometric-zero-orders"></a><a id="452-effective-finite-sector-displacement-of-full-product-zeros"></a><a id="453-ordered-windows-certified-by-neighboring-levels"></a><a id="454-counting-exact-analytic-orders-on-the-complex-line"></a><a id="455-small-symmetric-bounded-errors-ordered-levels-gap-and-summability"></a><a id="456-full-spectral-zero-cluster-certificates-under-operator-error"></a><a id="457-sorted-onsite-enumeration-from-properness"></a><a id="458-positive-interaction-gaps-summability-and-sharper-spectral-response"></a><a id="459-sharpened-full-product-zero-response-for-positive-interactions"></a><a id="460-local-zero-certificates-from-scalar-boundary-error"></a><a id="461-explicit-inverse-square-tail-errors-for-canonical-products"></a><a id="462-scalar-approximation-at-full-spectral-zeros"></a><a id="463-finite-disk-zero-counts-and-the-argument-principle"></a><a id="464-rouché-conservation-and-exact-local-multiplicity"></a><a id="465-exact-approximation-counts-at-full-spectral-zeros"></a><a id="466-numerical-tail-rates-and-finite-factor-lower-certificates"></a><a id="467-a-numerical-certificate-for-the-complete-linear-onsite-spectrum"></a><a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a><a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a><a id="470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a><a id="471-planar-vertex-counting-and-geometric-inverse-square-summability"></a><a id="472-exact-geometric-full-products-and-nine-level-zero-response"></a><a id="473-a-radial-gap-and-a-stronger-nine-level-response"></a><a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a><a id="475-a-ring-crossing-and-a-single-edge-change"></a><a id="476-the-exact-central-sector-and-its-boundary"></a><a id="477-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a><a id="478-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a><a id="479-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a><a id="480-first-exact-algebraic-results-for-controlling-the-two-compact-modes"></a><a id="481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse"></a><a id="482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane"></a><a id="483-from-the-certified-1128-gap-to-a-quantitative-bound-on-nearby-eigenvectors"></a><a id="484-why-spectral-isolation-yields-a-residual-bound-infinite-dimensional-parseval"></a><a id="485-uniform-post-pulse-leakage-without-a-perturbed-spectral-projector"></a><a id="486-residual-conservation-follows-from-hamiltonian-intertwining"></a><a id="487-the-actual-selected-edge-pulse-hamiltonian-is-self-adjoint-on-its-natural-real-domain"></a><a id="488-a-controlled-pulse-followed-by-free-evolution-after-switching-the-edge-off"></a><a id="489-an-exact-complex-phase-schrödinger-trajectory-for-the-dark-mode"></a><a id="490-consolidated-verified-control-checkpoint-and-outstanding-dynamics"></a><a id="491-verified-bright-amplitude-generator-identity-with-explicit-leakage-forcing"></a><a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a><a id="492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback"></a><a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a><a id="494-two-simple-eigenvalues-in-a-certified-perturbed-window"></a><a id="495-bright-amplitude-and-quantitative-exterior-leakage"></a><a id="496-a-sharp-quadratic-law-for-the-actual-moving-level"></a><a id="497-signed-shift-and-consolidated-infinite-operator-splitting"></a><a id="498-palomar-candidate-signed-bright-splitting"></a><a id="498-palomar-registration-signed-bright-splitting"></a><a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a><a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a><a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a><a id="4101-full-lie-generation-and-constructive-two-state-rotations"></a><a id="4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes"></a><a id="4103-exact-identification-of-physical-pulses-with-pauli-rotations"></a><a id="4104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a><a id="4105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a><a id="4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a><a id="4107-exact-controlled-plane-energies-and-natural-domain-reduction"></a><a id="4108-quantitative-exclusion-of-exterior-real-spectral-levels"></a><a id="4109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a><a id="4110-spectral-protection-during-coordinated-control"></a><a id="4111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a><a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a><a id="4113-exact-finite-pattern-recurrence-and-separation"></a><a id="4114-exact-energies-and-local-completeness-l93"></a><a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a><a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a><a id="4117-free-storage-and-finite-time-stability-l97"></a><a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>[Archived mathematical foundations and verified results (former Chapter 2)](docs/chapter2_old/README.md)
 - <a id="scientific-audience-and-possible-relevance"></a>[3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
   - [3.1. Spectral theory and discrete Schrödinger operators](docs/scientific-audience.md#31-spectral-theory-and-discrete-schrödinger-operators)
   - [3.2. Quasicrystals and compact localized states](docs/scientific-audience.md#32-quasicrystals-and-compact-localized-states)
@@ -82,6 +81,147 @@ Select a chapter or section to open its heading.
   - [6.4. Plain English and scientific documentation](docs/maintenance-rules.md#64-plain-english-and-scientific-documentation)
 - [7. References](#7-references)
 
+<a id="1-research-program-and-geometric-model"></a>
+<a id="11-the-research-question"></a>
+<a id="12-first-substantive-milestone-finite-coordinate-observation"></a>
+<a id="13-the-operator-and-its-geometric-inputs"></a>
+<a id="14-confinement-observation-and-local-changes"></a>
+<a id="2-canonical-product-and-analytic-foundations"></a>
+<a id="21-verified-analytic-core"></a>
+<a id="22-a-common-analytic-coordinate-for-geometric-operators"></a>
+<a id="23-target-a-relative-product-for-a-finite-geometric-defect"></a>
+<a id="24-entire-products-exact-zeros-and-their-orders"></a>
+<a id="25-certified-zero-clusters-from-bounded-operator-error"></a>
+<a id="26-scalar-approximation-near-a-multiple-spectral-zero"></a>
+<a id="3-finite-dimensional-geometric-operators"></a>
+<a id="31-symmetry-under-controlled-perturbations"></a>
+<a id="32-positivity-under-controlled-perturbations"></a>
+<a id="33-nonnegative-energy-from-geometry"></a>
+<a id="34-strictly-positive-energies-and-eigenvalues"></a>
+<a id="4-infinite-dimensional-geometric-operators-and-spectral-theory"></a>
+<a id="41-square-summable-states-and-the-natural-operator-domain"></a>
+<a id="42-density-of-the-natural-operator-domain"></a>
+<a id="43-point-eigenvalues-and-positivity"></a>
+<a id="44-a-sufficient-growth-condition-for-summable-spectral-levels"></a>
+<a id="45-power-law-growth-the-critical-exponent-one-half"></a>
+<a id="46-geometric-interactions-acting-on-infinite-square-summable-states"></a>
+<a id="47-combining-infinite-onsite-energies-interactions-and-perturbations"></a>
+<a id="48-countably-infinite-geometric-interactions-with-summable-weights"></a>
+<a id="49-bounded-degree-local-interactions-from-infinite-matching-families"></a>
+<a id="410-lower-bounds-on-point-eigenvalues-of-infinite-local-operators"></a>
+<a id="411-stable-spectral-lower-bounds-under-signed-bounded-perturbations"></a>
+<a id="412-coercive-energy-and-residual-gap-for-infinite-local-operators"></a>
+<a id="413-graph-norm-control-for-infinite-local-operators"></a>
+<a id="414-closed-graphs-of-the-onsite-and-full-infinite-local-operators"></a>
+<a id="415-explicit-adjoint-characterization-and-self-adjointness-criterion"></a>
+<a id="416-solving-a-real-shifted-onsite-resolvent-equation"></a>
+<a id="417-finite-low-energy-sectors-under-a-proper-onsite-potential"></a>
+<a id="418-compact-resolvent-of-a-proper-onsite-potential"></a>
+<a id="419-the-bounded-onsite-resolvent-is-the-shifted-inverse-on-its-natural-domain"></a>
+<a id="420-compact-resolvent-under-small-bounded-interactions-and-perturbations"></a>
+<a id="421-quantitative-compact-resolvent-bounds-and-sufficiently-negative-shifts"></a>
+<a id="422-self-adjoint-onsite-and-infinite-local-operators-in-mathlibs-partial-operator-api"></a>
+<a id="423-compact-self-adjoint-resolvents-and-their-eigenspaces"></a>
+<a id="424-eigenpair-correspondence-between-the-compact-resolvent-and-the-full-operator"></a>
+<a id="425-finite-multiplicity-and-orthogonality-of-full-local-eigenvectors"></a>
+<a id="426-fredholm-spectral-exhaustion-for-the-nonzero-local-resolvent-spectrum"></a>
+<a id="427-completeness-of-genuine-eigenvectors-of-the-full-infinite-local-operator"></a>
+<a id="428-a-resolvent-norm-exclusion-zone-for-full-operator-eigenvalues"></a>
+<a id="429-isolation-of-nonzero-points-in-the-compact-resolvent-spectrum"></a>
+<a id="430-isolation-and-local-finiteness-of-genuine-full-operator-eigenvalues"></a>
+<a id="431-countability-and-a-complete-unordered-listing-of-full-operator-eigenvalues"></a>
+<a id="432-the-full-real-bounded-inverse-spectrum-on-the-natural-domain"></a>
+<a id="433-countable-eigenvalue-enumeration-with-eigenspace-multiplicity-tags"></a>
+<a id="434-positive-geometric-multiplicity-and-exact-tagged-spectrum-coverage"></a>
+<a id="435-completeness-indexed-by-the-full-real-bounded-inverse-spectrum"></a>
+<a id="436-ordered-finite-spectral-windows-with-exact-multiplicity-tags"></a>
+<a id="437-globally-ordered-infinite-spectrum-with-exact-geometric-multiplicities"></a>
+<a id="438-divergence-to--of-the-globally-ordered-full-real-spectrum"></a>
+<a id="439-variational-comparison-and-uniform-real-spectral-gap-for-the-full-operator"></a>
+<a id="440-low-energy-coordinate-injection-and-eigenspace-multiplicity-counting"></a>
+<a id="441-simultaneous-spectral-subspaces-on-the-natural-domain"></a>
+<a id="442-quantitative-finite-sector-observation-and-closedness"></a>
+<a id="443-total-low-energy-counting-with-the-original-multiplicities"></a>
+<a id="444-complete-eigenbases-with-exact-multiplicity-tags"></a>
+<a id="445-a-variational-characterization-of-the-ordered-levels"></a>
+<a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a>
+<a id="446-ordered-onsite-comparison-and-finite-sector-response"></a>
+<a id="447-existence-and-operator-hypotheses-along-the-perturbation"></a>
+<a id="448-full-spectrum-summability-and-a-controlled-positive-family"></a>
+<a id="449-full-spectral-products-with-exact-geometric-zero-multiplicities"></a>
+<a id="450-algebraic-identities-for-indexed-spectral-points"></a>
+<a id="451-matching-the-variational-levels-to-exact-geometric-zero-orders"></a>
+<a id="452-effective-finite-sector-displacement-of-full-product-zeros"></a>
+<a id="453-ordered-windows-certified-by-neighboring-levels"></a>
+<a id="454-counting-exact-analytic-orders-on-the-complex-line"></a>
+<a id="455-small-symmetric-bounded-errors-ordered-levels-gap-and-summability"></a>
+<a id="456-full-spectral-zero-cluster-certificates-under-operator-error"></a>
+<a id="457-sorted-onsite-enumeration-from-properness"></a>
+<a id="458-positive-interaction-gaps-summability-and-sharper-spectral-response"></a>
+<a id="459-sharpened-full-product-zero-response-for-positive-interactions"></a>
+<a id="460-local-zero-certificates-from-scalar-boundary-error"></a>
+<a id="461-explicit-inverse-square-tail-errors-for-canonical-products"></a>
+<a id="462-scalar-approximation-at-full-spectral-zeros"></a>
+<a id="463-finite-disk-zero-counts-and-the-argument-principle"></a>
+<a id="464-rouché-conservation-and-exact-local-multiplicity"></a>
+<a id="465-exact-approximation-counts-at-full-spectral-zeros"></a>
+<a id="466-numerical-tail-rates-and-finite-factor-lower-certificates"></a>
+<a id="467-a-numerical-certificate-for-the-complete-linear-onsite-spectrum"></a>
+<a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a>
+<a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a>
+<a id="470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a>
+<a id="471-planar-vertex-counting-and-geometric-inverse-square-summability"></a>
+<a id="472-exact-geometric-full-products-and-nine-level-zero-response"></a>
+<a id="473-a-radial-gap-and-a-stronger-nine-level-response"></a>
+<a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a>
+<a id="475-a-ring-crossing-and-a-single-edge-change"></a>
+<a id="476-the-exact-central-sector-and-its-boundary"></a>
+<a id="477-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a>
+<a id="478-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a>
+<a id="479-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a>
+<a id="480-first-exact-algebraic-results-for-controlling-the-two-compact-modes"></a>
+<a id="481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse"></a>
+<a id="482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane"></a>
+<a id="483-from-the-certified-1128-gap-to-a-quantitative-bound-on-nearby-eigenvectors"></a>
+<a id="484-why-spectral-isolation-yields-a-residual-bound-infinite-dimensional-parseval"></a>
+<a id="485-uniform-post-pulse-leakage-without-a-perturbed-spectral-projector"></a>
+<a id="486-residual-conservation-follows-from-hamiltonian-intertwining"></a>
+<a id="487-the-actual-selected-edge-pulse-hamiltonian-is-self-adjoint-on-its-natural-real-domain"></a>
+<a id="488-a-controlled-pulse-followed-by-free-evolution-after-switching-the-edge-off"></a>
+<a id="489-an-exact-complex-phase-schrödinger-trajectory-for-the-dark-mode"></a>
+<a id="490-consolidated-verified-control-checkpoint-and-outstanding-dynamics"></a>
+<a id="491-verified-bright-amplitude-generator-identity-with-explicit-leakage-forcing"></a>
+<a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>
+<a id="492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>
+<a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a>
+<a id="494-two-simple-eigenvalues-in-a-certified-perturbed-window"></a>
+<a id="495-bright-amplitude-and-quantitative-exterior-leakage"></a>
+<a id="496-a-sharp-quadratic-law-for-the-actual-moving-level"></a>
+<a id="497-signed-shift-and-consolidated-infinite-operator-splitting"></a>
+<a id="498-palomar-candidate-signed-bright-splitting"></a>
+<a id="498-palomar-registration-signed-bright-splitting"></a>
+<a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a>
+<a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
+<a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a>
+<a id="4101-full-lie-generation-and-constructive-two-state-rotations"></a>
+<a id="4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes"></a>
+<a id="4103-exact-identification-of-physical-pulses-with-pauli-rotations"></a>
+<a id="4104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a>
+<a id="4105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a>
+<a id="4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a>
+<a id="4107-exact-controlled-plane-energies-and-natural-domain-reduction"></a>
+<a id="4108-quantitative-exclusion-of-exterior-real-spectral-levels"></a>
+<a id="4109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a>
+<a id="4110-spectral-protection-during-coordinated-control"></a>
+<a id="4111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>
+<a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a>
+<a id="4113-exact-finite-pattern-recurrence-and-separation"></a>
+<a id="4114-exact-energies-and-local-completeness-l93"></a>
+<a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a>
+<a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a>
+<a id="4117-free-storage-and-finite-time-stability-l97"></a>
+<a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>
+
 <a id="executive-summary"></a>
 
 <a id="research-overview-and-main-results"></a>
@@ -124,7 +264,7 @@ This means that we can make the external part of the moving wave as small as des
 
 What happens if the edge change is temporary? Separate theorems, already proved in Lean, study an edge change applied for a period of time and then switched off. They give a bound on the wave's component outside the original two-state space: no more than 512 times the absolute size of the edge change, multiplied by the initial wave's size. This bound is independent of the duration of the pulse and of the time elapsed after switching it off.
 
-These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator for this unbounded confined Hamiltonian has not yet been constructed. The later bounded plateau model has its own constructed full-space evolution (see [§§2.4.117–2.4.123](docs/chapter2_old/natural-plateau-architecture.md)); that construction does not discharge the confined-model obligation.
+These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator for this unbounded confined Hamiltonian has not yet been constructed. The later bounded plateau model has its own constructed full-space evolution (see [the bounded plateau results](#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph)); that construction does not discharge the confined-model obligation.
 
 The results fit together in a natural way. Changing the first-ring parameter offers an exact way to adjust the relative energies of the two original patterns without changing their shapes. Changing the connecting edge produces a genuine energy separation involving a bright-derived state, while the associated spreading into the infinite network can be kept small. The temporal results complement these spectral findings by showing that, under suitable evolution assumptions, the wave remains close to the original two-state space during and after a temporary edge change.
 
@@ -364,7 +504,7 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. Sections 2.4.119–2.4.123 of the mathematical foundations chapter give the precise hypotheses, proofs and literature context.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
 
 #### 1.10.1. Visual summary of the tenth theorem
 
@@ -372,7 +512,7 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selec
 
 ![Schematic exchange between equal-energy remote modes and exact sine-squared leakage and cosine-squared retention up to complete transfer](docs/figures/natural-optimal-leakage.svg)
 
-*Figure — Above: a selected two-state cell and a disjoint equal-energy replica, coupled by the nonlocal rank-two exchange P. The circles show only the alternating first-ring mode amplitudes; they are not a drawing of the complete graph. Below: the universal upper bound on leakage and lower bound on retention for 0 ≤ εt ≤ π/2. The explicit exchange attains both curves, reaching complete transfer at εt = π/2. Beyond this time the sine-squared law describes the example, not a universal upper bound. See [the sharp bound](docs/chapter2_old/natural-plateau-architecture.md#24122-angular-comparison-and-optimal-leakage-bound) and [the saturation theorem](docs/chapter2_old/natural-plateau-architecture.md#24123-exact-saturation-on-the-infinite-graph).*
+*Figure — Above: a selected two-state cell and a disjoint equal-energy replica, coupled by the nonlocal rank-two exchange P. The circles show only the alternating first-ring mode amplitudes; they are not a drawing of the complete graph. Below: the universal upper bound on leakage and lower bound on retention for 0 ≤ εt ≤ π/2. The explicit exchange attains both curves, reaching complete transfer at εt = π/2. Beyond this time the sine-squared law describes the example, not a universal upper bound. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
 
 [↑ Back to table of contents](#table-of-contents)
 

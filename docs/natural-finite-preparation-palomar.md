@@ -1,4 +1,4 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Detailed control results, §§2.4.116 and 2.4.118](chapter2_old/natural-plateau-architecture.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <a id="ninth-palomar-candidate--simultaneous-finite-family-preparation"></a>
 
