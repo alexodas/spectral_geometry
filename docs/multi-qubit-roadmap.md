@@ -12,7 +12,7 @@ The verified single-cell storage theorem in [§2.4.117](natural-plateau-architec
 
 ### Remaining proof obligation (original step number)
 
-5. [ ] **Certify saturation on the actual infinite graph.** Use two certified disjoint recurrent cells c and c′, with normalized orthogonal A modes a and a′ at the same energy C+3/16. Select only c in F. Instantiate the verified exchange operator and its exact norm certificates on these modes, and verify its full-space evolution with K=H_C and initial a. Aim to prove L(s)=sin²(εs) for all s≥0, including complete transfer at π/(2ε). The example would certify sharpness for unrestricted bounded static perturbations, not necessarily for local physical defects.
+5. [ ] **Certify exact saturating dynamics on the actual infinite graph.** Reuse the verified recurrent equal-energy unit modes a,b, singleton projection and exchange with ‖P‖=‖QPΠ‖=ε. Verify the full-space evolution with K=H_C and initial a; prove L(t)=sin²(εt) for all t≥0, including complete transfer at π/(2ε) for ε>0. This would certify sharpness for unrestricted bounded static real symmetric perturbations, not necessarily for local physical defects.
 
 ### Planned proof architecture
 
@@ -20,9 +20,7 @@ This is the technical working plan for the remaining step above. It records the 
 
 #### Step 5 — Exact saturation by equal-energy replicas
 
-Obtain two distinct certified remote cells c,c′ with complete candidate neighborhoods disjoint, using `exact_recurrent_natural_plateau_pairs`. Let a and a′ be their normalized A modes (divide the translated compact modes by √8), with common energy E=C+3/16. Select only c in F, so Πa=a, Qa′=a′ and Πa′=0. Use the verified projection results in §2.4.119 and the known orthogonality.
-
-Reuse the verified `naturalLeakageExchange` and its exact norm, range and escape-block certificates (see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)). Verify the normalized concrete modes and their projection relations.
+Reuse `naturalExchange_recurrent_partner` and `naturalExchange_singleton_projection`, which certify the equal-energy modes, separation, projection relations and exact exchange norms on the actual infinite graph (see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)).
 
 The restriction of H_C+P to span{a,a′} has equal diagonal entries E and off-diagonal entries ε. Propose the explicit complex trajectory
 
@@ -43,9 +41,9 @@ Names are provisional; split or combine modules if the proof dependencies warran
 | `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
 | `LeakageCoupling` | Verified block cancellation, escape norm bound, effective differential inequality, zero-coupling confinement and finite-family specialization; reuse for angular comparison. |
 | `SharpLeakage` | Verified angular comparison and sinusoidal leakage/retention bound; reuse for saturation. |
-| `LeakageSaturation` | Verified symmetric exchange, exact range and exact perturbation/escape norms; remaining concrete recurrent modes and full-space trajectory. |
+| `LeakageSaturation` | Verified exchange, exact range and norms, and concrete recurrent partners; remaining full-space trajectory. |
 
-The remaining work concerns the concrete recurrent-cell certificates and the saturating trajectory.
+The remaining work concerns only the saturating trajectory and exact leakage law.
 
 Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §4 module catalogue, and only after successful verification move the corresponding result into the scientific chapter. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 6](maintenance-rules.md).
 
