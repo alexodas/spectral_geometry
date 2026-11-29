@@ -18,7 +18,7 @@ The project has **two complementary research tracks**. Track A is the original a
 
 **Current research direction:** Track B, specifically [L9](multi-qubit-roadmap.md). The optimal gap-free leakage proof is complete in Lean and all 31 selected propositions passed independent comparison. The [tenth candidate](natural-optimal-leakage-palomar.md) is not yet registered; documentation review precedes submission.
 
-**Next mathematical target:** not yet designated by the author. The current work-in-progress chapter therefore remains empty. The L9 roadmap proposes collective spectral questions first, then weak controls and robustness, subject to a separate priority decision. Track A remains paused, not cancelled; L6 and L8b–L8e remain deferred.
+**Next mathematical target:** not yet designated by the author. The current work-in-progress chapter therefore remains empty. The [numbered possible next steps](research-roadmap.md#5-research-roadmap-and-open-questions) use A1–A6 for Track A, B1–B9 for Track B and C1–C3 for common work. B1 (collective spectral questions), then B2–B3 (weak controls and robustness), are suggested candidates, subject to a separate priority decision. The numbers are reference identifiers, not a mandated sequence. Track A remains paused, not cancelled; L6 and L8b–L8e remain deferred.
 
 <a id="research-track-comparison"></a>
 

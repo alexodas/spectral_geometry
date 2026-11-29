@@ -12,17 +12,37 @@
 
 This is a roadmap of remaining work, not a catalogue of completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results), the [archived mathematical foundations and verified results](chapter2_old/README.md), and the [module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record. Section numbers are retained for continuity; §5.3 is reserved for a completed former objective.
 
-**Open work by research track**
+**Possible next steps by research track**
 
-| Scope | Status | Remaining objectives |
+A1–A6 and B1–B9 are the new identifiers for remaining research objectives; C1–C3 identify shared work. These are reference numbers, not an approved execution order or a promise that an objective will succeed. The existing section numbers and historical P/L milestone labels remain for navigation and traceability. Detailed checklists below and in the specialist roadmaps use the same identifiers.
+
+| ID | Remaining research objective | Status / detailed roadmap |
 | --- | --- | --- |
-| **Track A — Spectral geometry and analytic zeros** | Paused | [§5.2 Complex resolvent](#52-p2--spectral-foundations-and-the-complex-resolvent-interface), [§5.4 Products and zero certificates](#54-p3--full-spectral-products-and-their-exact-zero-divisors), [§5.5 P4 (Track A part)](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention), [§5.6 Relative determinant](#56-local-geometric-defects-and-relative-spectral-products), [§5.7 Finite patches](#57-certified-finite-patch-approximation-and-zero-response), [§5.8 Zero statistics](#58-exploratory-objectives-zero-statistics-and-structural-constraints). |
-| **Track B — Localized modes and coherent control** | L9 active; L6 and L8 deferred | [§5.11 Natural remote architecture](#511-l9--independently-controllable-spectrally-protected-localized-qubits-open); deferred [§5.5 Confined dynamics and L6 (Track B part)](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention) and [§5.10 Imperfect controls](#510-l8--deferred-robustness-and-control-refinements). |
-| **Common foundations and assessment (A + B)** | Conditional or ongoing, according to each application | [§5.2 Shared complex operator foundation](#52-p2--spectral-foundations-and-the-complex-resolvent-interface), [§5.5 Shared geometric refinements](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention), [§5.9 Verification and scientific assessment](#59-independent-statement-verification-and-research-interest-assessment). |
+| **Track A** | **Spectral geometry and analytic zeros** | **Paused** |
+| A1 | Complex resolvent and Green-matrix interface | [§5.2](#52-p2--spectral-foundations-and-the-complex-resolvent-interface); depends on C1 |
+| A2 | Quantitative cofactor, isolation and zero-count certificates for the geometric product; noncircular contours if needed | [§5.4](#54-p3--full-spectral-products-and-their-exact-zero-divisors), [§5.5](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention) |
+| A3 | Relative perturbation determinant and geometric application | [§5.6](#56-local-geometric-defects-and-relative-spectral-products); depends on A1 |
+| A4 | Certified finite-patch approximation and zero response | [§5.7](#57-certified-finite-patch-approximation-and-zero-response); uses A1–A3 as applicable |
+| A5 | Zero statistics, symmetry classes and correlations | [§5.8](#58-exploratory-objectives-zero-statistics-and-structural-constraints); exploratory |
+| A6 | Independently defined analytic object with structural zero constraints | [§5.8](#58-exploratory-objectives-zero-statistics-and-structural-constraints); exploratory |
+| **Track B** | **Localized modes and coherent control** | **L9 current direction; no next theorem selected** |
+| B1 | Collective spectral environment and possible collective gaps | [L9.4](multi-qubit-roadmap.md#l94--collective-spectral-environment); suggested next candidate |
+| B2 | Weak remote controls, duration and collective protection | [L9.5–L9.6](multi-qubit-roadmap.md#l95--control-strength-and-protection-refinements) |
+| B3 | Local perturbations, distance-dependent transfer, fidelity, active storage and longer-time robustness; complex perturbation extension | [L9.7](multi-qubit-roadmap.md#l97--storage-and-perturbation-refinements) |
+| B4 | Compact modes with larger support | [L9.3](multi-qubit-roadmap.md#l93--larger-compact-support-geometry); secondary |
+| B5 | Natural versus engineered architecture; distinct degenerate pairs only if needed | [L9.8](multi-qubit-roadmap.md#l98--architecture-decision-and-research-assessment); alternative deferred |
+| B6 | General complex dynamics of the original confined Hamiltonian | [§5.5](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention); deferred, uses C1 |
+| B7 | Original single-edge approximate preparation and reachability | [L6](bright-spectral-splitting-roadmap.md#preserved-original-direction-l6--single-edge-approximate-control-deferred-not-cancelled); deferred, uses B6 |
+| B8 | Minimal exact phase-control resources | [L7 extensions](bright-spectral-splitting-roadmap.md#l7--remaining-full-space-dynamics-and-minimal-control-questions); deferred, optional |
+| B9 | Imperfect coordinated control in the confined model | [§5.10 / L8](#510-l8--deferred-robustness-and-control-refinements); deferred |
+| **Common (A + B)** | **Shared foundations and assessment** | **Conditional or ongoing** |
+| C1 | Complexification of the original confined operator and natural domain | [§5.2](#52-p2--spectral-foundations-and-the-complex-resolvent-interface) |
+| C2 | Additional geometric properties when required | [§5.5](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention) |
+| C3 | Literature comparison and independent scientific assessment | [§5.9](#59-independent-statement-verification-and-research-interest-assessment); ongoing, not a proof obligation |
 
 The shared foundations are not a third track and do not impose new prerequisites on either program. In particular, the bounded plateau dynamics in Track B do not resolve the confined complex-resolvent problem in Track A; Track A need not wait for quantum-control results.
 
-**Immediate decision point (Track B).** Complete the documentation and verification review of the [tenth candidate](natural-optimal-leakage-palomar.md), which has passed independent comparison but is not registered. Then choose the next mathematical target separately. The [L9 roadmap](multi-qubit-roadmap.md) suggests collective spectral questions (L9.4), followed by control and robustness refinements (L9.5–L9.7), subject to that decision. No positive collective gap, local optimal bound or long-time robustness is assumed.
+**Immediate decision point (Track B).** Complete the documentation and verification review of the [tenth candidate](natural-optimal-leakage-palomar.md), which has passed independent comparison but is not registered. Then choose the next mathematical target separately. The [L9 roadmap](multi-qubit-roadmap.md) suggests B1 (collective spectral questions), followed by B2 and B3 (control and robustness refinements), subject to that decision. No positive collective gap, local optimal bound or long-time robustness is assumed.
 
 <a id="81-research-tracks-and-current-priority"></a>
 
@@ -44,11 +64,11 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 **Paused — primarily Track A, with a shared operator foundation.** The real spectral foundations are established in [the infinite-dimensional spectral theory modules](building-and-verification.md#41-canonical-lean-module-catalogue). The remaining interface is complex, on the original confined natural domain.
 
-**Common foundation (A + B):**
+**C1 — Common complex operator foundation:**
 
 - [ ] Construct the required complexification of the confined operator and its natural domain, and relate it to the verified real spectral data. Reuse this foundation where applicable to Track B's confined propagator; it does not block the already verified bounded plateau dynamics.
 
-**Track A — complex resolvent:**
+**A1 — Complex resolvent (Track A):**
 
 - [ ] Construct the complex shifted inverse on that natural domain.
 - [ ] Prove the resolvent identities, analyticity and compression facts
@@ -63,7 +83,7 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The full products and zero-counting results are documented in [the canonical product and certified zero-counting modules](building-and-verification.md#41-canonical-lean-module-catalogue). Only the following refinements remain.
+**Paused — Track A.** The full products and zero-counting results are documented in [the canonical product and certified zero-counting modules](building-and-verification.md#41-canonical-lean-module-catalogue). Only the following refinements remain under **A2 — Quantitative geometric product certificates**.
 
 - [ ] Derive numerical cofactor and isolation-radius certificates for
   this interacting geometric product. The linear onsite constants cannot
@@ -82,22 +102,17 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 **Mixed scope — Track A paused; Track B confined dynamics and L6 deferred; shared geometry conditional.** The concrete graph, compact crossing and coordinated preparation are documented in [Chapter 1](../README.md#1-research-overview-and-main-results). The original confined operator and the bounded plateau are different models. The latter's verified evolution does not discharge the former's complex-dynamics obligations.
 
-**Track A — analytic and quantitative spectral certificates (paused):**
+**A2 — Geometric application of quantitative spectral certificates (Track A, paused):**
 
-- [ ] Derive an isolation radius and a nonzero analytic-cofactor lower
-  certificate for a specified geometric spectral level or cluster.
-  Account for multiplicity; do not assume simple spectrum.
-- [ ] Combine these data with a quantitative spectral-tail bound to
-  certify a finite-product cutoff and exact disk zero count (§5.4).
-  The constants of the worked linear onsite example do not automatically apply here.
+- [ ] Apply the cofactor and isolation-radius refinements of §5.4 to a specified geometric spectral level or cluster. Account for multiplicity; do not assume simple spectrum. For the confined crossing, the conservative isolation radius 1/128 is already certified; reuse it if that is the selected level rather than re-proving isolation. The remaining task there is the numerical nonzero cofactor lower certificate and its combination with a quantitative spectral-tail bound to certify a finite-product cutoff and exact disk zero count. The constants of the worked linear onsite example do not automatically apply here.
 
-**Track B — confined dynamics and original single-edge program L6 (deferred):**
+**B6–B7 — Confined dynamics and original single-edge program L6 (Track B, deferred):**
 
-- [ ] Construct a general full complex Hilbert-space unitary propagator for the confined natural-domain Hamiltonian, using the shared foundation of §5.2 where applicable. Prove natural-domain invariance and generator commutation. Define the time-dependent single-edge control and switch-on/off sequence with a well-defined infinite operator and domain.
-- [ ] Establish the conserved dark-state occupation for edge-only time-dependent dynamics and characterize the interaction of bright and compact-mode amplitudes with exterior modes.
-- [ ] Apply the proved conditional leakage estimates to the constructed evolution. Starting from one compact mode, test a weak edge pulse followed by restoration of the edge and ring-parameter detuning. Certify nontrivial bright mixing, target amplitudes, relative phase, preparation error and leakage; determine the reachability and resource limitations. See the [single-edge research note](edge-control-reachability.md) and [specialized L6/L7/L8 roadmap](bright-spectral-splitting-roadmap.md).
+- [ ] **B6.** Construct a general full complex Hilbert-space unitary propagator for the confined natural-domain Hamiltonian, using the shared foundation of §5.2 where applicable. Prove natural-domain invariance and generator commutation. Define the time-dependent single-edge control and switch-on/off sequence with a well-defined infinite operator and domain.
+- [ ] **B7.** Formalize conserved dark-state occupation for the actual complex edge-only time-dependent dynamics, using the established common dark eigenvector identity and the documented conditional conservation argument. Characterize the remaining bright/exterior amplitude dynamics; do not re-prove the static identity.
+- [ ] **B7 (continued).** Apply the proved conditional leakage estimates to the constructed evolution. Starting from one compact mode, test a weak edge pulse followed by restoration of the edge and ring-parameter detuning. Certify nontrivial bright mixing, target amplitudes, relative phase, preparation error and leakage; determine the reachability and resource limitations. See the [single-edge research note](edge-control-reachability.md) and [specialized L6/L7/L8 roadmap](bright-spectral-splitting-roadmap.md).
 
-**Common geometric refinements (A + B, only if needed):**
+**C2 — Common geometric refinements (A + B, only if needed):**
 
 - [ ] Prove a uniform vertex-separation estimate if needed for sharper
   geometric estimates; it is not a prerequisite for the established
@@ -116,7 +131,7 @@ The literature comparison and expert assessment of the confined crossing belong 
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The relative determinant and its geometric application remain open.
+**A3 — Paused, Track A.** The relative determinant and its geometric application remain open.
 
 <a id="43-target-a-relative-product-for-a-finite-geometric-defect"></a>
 
@@ -191,7 +206,7 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The objective is a certified approximation to the infinite operator, not merely a finite numerical spectrum.
+**A4 — Paused, Track A.** The objective is a certified approximation to the infinite operator, not merely a finite numerical spectrum.
 
 - [ ] Define a finite-patch operator with explicit boundary conditions and
   its embedded resolvent. Preserve the distinction between truncating a
@@ -232,6 +247,8 @@ framework.
 
 **Exploratory / paused — Track A.** These questions are independent of the established exact zero locations.
 
+**A5 — Zero statistics and symmetry classes:**
+
 - [ ] Define the energy windows, symmetry sectors, normalization and
   averaging procedure for the zero statistics being compared.
 - [ ] Investigate whether a specified model or geometric family has local
@@ -242,10 +259,10 @@ framework.
   not automatically provide unitary-class statistics; any magnetic
   extension requires complex couplings, verified self-adjointness and
   analysis of residual symmetries.
-- [ ] Treat convergence of pair correlations, convergence of all local
-  correlations and evidence from finite spectra as different claims.
-  None follows from the prescribed line or from the relative-product
-  identity.
+Treat convergence of pair correlations, convergence of all local correlations and evidence from finite spectra as different claims. This is a methodological boundary, not a separate theorem to prove. None follows from the prescribed line or from the relative-product identity.
+
+**A6 — Structural zero constraints:**
+
 - [ ] Define an analytically meaningful object from an independently
   specified geometric construction without encoding a desired zero line
   in its factors or an affine coordinate. Investigate whether a proved
@@ -259,10 +276,10 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Common to Track A and Track B — ongoing assessment.** Registry acceptance and mechanical verification do not establish mathematical novelty or experimental relevance.
+**C3 — Common to Track A and Track B, ongoing assessment.** Registry acceptance and mechanical verification do not establish mathematical novelty or experimental relevance.
 
 - [ ] Compare the precise results of both tracks with the relevant specialist literature and obtain independent expert assessment of interest and novelty. For Track B this includes the confined multiplicity-two crossing, the natural finite-family architecture and the completed sharp gap-free leakage result.
-- [ ] Keep proof checking, independent comparison of selected statements, registry review and human scientific assessment distinct for each result.
+Permanent methodological rule (not a research checklist item): keep proof checking, independent comparison of selected statements, registry review and human scientific assessment distinct for each result, as required by [§6.3](maintenance-rules.md#63-verification-and-palomar-packaging).
 
 The outstanding scalar cofactor and finite-patch certificates are mathematical work in Track A (§§5.4, 5.6 and 5.7), not independent-verification obligations.
 
@@ -278,7 +295,7 @@ The outstanding scalar cofactor and finite-patch certificates are mathematical w
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [the protected preparation results](../README.md#15-exact-protected-state-preparation-with-arbitrarily-weak-controls). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
+**B9 — Deferred, Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [the protected preparation results](../README.md#15-exact-protected-state-preparation-with-arbitrarily-weak-controls). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
 - [ ] Investigate nonuniform and imperfect coordinated controls, with quantitative leakage, target-state fidelity and robust pulse design. Seek stronger bounds only under additional hypotheses specific to the confined control model; the bounded plateau's sharp universal gap-free result is already proved and is not an open L8 task.
 
@@ -292,12 +309,13 @@ The outstanding scalar cofactor and finite-patch certificates are mathematical w
 
 **Active research direction — Track B; next theorem not yet designated.** The remaining scientific program is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
-- [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, target-state fidelity, long-time robustness and extension to arbitrary complex self-adjoint perturbations; see the [L9 roadmap](multi-qubit-roadmap.md).
-- [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
-- [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
-- [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
-- [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Assess related literature and the research significance of the completed leakage result. The ninth result is registered and the tenth candidate passed independent comparison; registry review and registration are still outstanding.
+- [ ] **B1.** Determine whether the full eigenspaces at the two natural energies have positive collective gaps or other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
+- [ ] **B2.** Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
+- [ ] **B3.** Assess stronger bounds for local onsite or edge perturbations, distance-dependent transfer, target-state fidelity, concrete disorder, replica mixing, active storage and longer-time robustness; extend the analysis to arbitrary complex self-adjoint perturbations. The sharp bound for fixed bounded real symmetric perturbations, its nonlocal saturation, and ideal free storage are already established.
+- [ ] **B4.** Investigate larger compact-supported modes beyond the classified seventeen-site cells.
+- [ ] **B5.** Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
+
+The scientific assessment of the ninth and tenth results is part of C3 in §5.9. The tenth candidate has passed independent comparison; its remaining documentation review, submission and registry review are editorial/verification stages, not unfinished mathematics.
 
 <a id="historical-references"></a>
 <a id="812-historical-references"></a>

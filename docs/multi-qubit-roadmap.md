@@ -2,7 +2,7 @@
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Track B — active research direction on the bounded plateau.** The optimal gap-free leakage proof program is complete; the next theorem has not yet been designated. The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; final documentation review precedes submission. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [the bounded plateau result](../README.md#16-an-isolated-double-eigenvalue-without-global-confinement), [the compact-mode recurrence result](../README.md#17-exact-spatial-replication-of-compact-localized-eigenstates) and [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Track B — active research direction on the bounded plateau.** The optimal gap-free leakage proof program is complete; the next theorem has not yet been designated. The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; final documentation review precedes submission. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [the bounded plateau result](../README.md#16-an-isolated-double-eigenvalue-without-global-confinement), [the compact-mode recurrence result](../README.md#17-exact-spatial-replication-of-compact-localized-eigenstates) and [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred. The current next-step identifiers B1–B5 refer to the [general roadmap](research-roadmap.md#5-research-roadmap-and-open-questions); the L9 section numbers retain their historical meaning.
 
 <a id="priority-research-question--optimal-gap-free-leakage"></a>
 
@@ -18,7 +18,7 @@ Prioritize natural nondegenerate remote pairs on the existing plateau. Do not re
 
 ## L9.3 — Larger compact-support geometry
 
-The seventeen-site classification is complete. The remaining geometry task concerns larger supports.
+**B4 — Larger-support geometry.** The seventeen-site classification is complete. The remaining geometry task concerns larger supports.
 
 - [ ] As a secondary geometry question, enumerate the next graph-distance shells and their full degrees, then test for other compact modes with exact boundary cancellation. A uniform degree alone does not establish an eigenvector. Treat exploratory calculations as unverified until proved.
 
@@ -26,18 +26,22 @@ The seventeen-site classification is complete. The remaining geometry task conce
 
 ## L9.4 — Collective spectral environment
 
-The same two natural energies have infinite multiplicity. Individual residual gaps are ruled out, and any collective residual bound is at most 1/16. No positive collective gap has been proved.
+**B1 — Collective spectral environment.** The same two natural energies have infinite multiplicity. Individual residual gaps are ruled out, and any collective residual bound is at most 1/16. No positive collective gap has been proved.
 
-- [ ] Distinguish the exact internal level splitting 1/16 from spectral gaps. Determine whether E_A and E_B are isolated spectral points of infinite multiplicity, embedded or accumulation points; investigate gaps between or around them and the distance to the spectrum outside their **full** eigenspaces. No positive collective gap is assumed.
+The exact internal splitting 1/16 is already established and is not a spectral gap.
+
+- [ ] Determine whether E_A and E_B are isolated spectral points of infinite multiplicity, embedded or accumulation points; investigate gaps between or around them and the distance to the spectrum outside their **full** eigenspaces. No positive collective gap is assumed.
 - [ ] Study the uniform bulk L and C I + L, the full canonical H_C and the finite-rank central defect separately. Establish any required essential-spectrum or bounded-inverse claims rigorously; the enclosure [C,C+1] does not imply an interval of spectrum or absence of internal gaps.
 - [ ] Where appropriate, use exact local residuals, rigorous finite-region bounds, and full-space estimates with justified invertibility. Numerical spectra can guide conjectures but cannot certify absence of spectrum on the infinite graph.
-- [ ] Identify what protection is available through exact local reducing planes even if a global gap is impossible for an individual cell. If a collective spectral gap exists, determine its scope and whether controls preserve it.
+Exact local reducing planes already give ideal invariance without an individual gap.
+
+- [ ] If a positive collective gap is established, determine its scope, whether controls preserve it, and what additional protection it gives beyond the proved geometric invariance.
 
 <a id="l95--local-addressing-without-additional-static-wells"></a>
 
 ## L9.5 — Control strength and protection refinements
 
-Ideal independent spatial addressing and finite-family reduction are proved. Energy selectivity is not required for those ideal protocols; what remains is quantitative refinement under spectral or nonideal constraints.
+**B2 — Control strength and protection.** Ideal independent spatial addressing and finite-family reduction are proved. Energy selectivity is not required for those ideal protocols; what remains is quantitative refinement under spectral or nonideal constraints.
 
 - [ ] Assess control strengths and any attainable protection against rigorously certified spectral bounds; analyze departures from ideal spatial selectivity.
 
@@ -45,7 +49,7 @@ Ideal independent spatial addressing and finite-family reduction are proved. Ene
 
 ## L9.6 — Weak-control preparation refinements
 
-Exact simultaneous finite-family preparation is proved with the natural rest drift included. Arbitrarily weak controls on the remote pairs are not established.
+**B2 (continued) — Weak-control preparation.** Exact simultaneous finite-family preparation is proved with the natural rest drift included. Arbitrarily weak controls on the remote pairs are not established.
 
 - [ ] Investigate arbitrary weakness of controls, pulse durations and any attainable spectral protection separately. Do not transfer the fifth registered theorem's prescribed gap fraction without proving appropriate hypotheses.
 
@@ -53,9 +57,11 @@ Exact simultaneous finite-family preparation is proved with the natural rest dri
 
 ## L9.7 — Storage and perturbation refinements
 
-Ideal free evolution and bounded finite-time perturbation estimates are proved. The sharp gap-free bounds and their nonlocal saturation are established in the scientific chapter. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
+**B3 — Storage and robustness.** Ideal free evolution and bounded finite-time perturbation estimates are proved. The sharp gap-free bounds and their nonlocal saturation are established in the scientific chapter. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
 
-- [ ] Study known-phase tracking, refocusing or other storage strategies if needed. Compare the uniform-zero-potential model with the canonical plateau, retaining the central defect distinction.
+Ideal free storage already preserves the plane and norm, with known relative phase rotation at frequency 1/16 and ray return after 32π. Reuse these exact results.
+
+- [ ] If needed, develop active refocusing, phase compensation or other storage protocols beyond the known free evolution. Compare the uniform-zero-potential model with the canonical plateau for the proposed storage protocol, retaining the central defect distinction.
 - [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger local or distance-dependent bounds, target-state fidelity estimates or long-time bounds hold.
 - [ ] Extend the gap-free leakage analysis to arbitrary complex self-adjoint perturbations, distinguishing this extension from the verified real symmetric class.
 - [ ] Identify concrete obstructions, and only then consider the smallest additional static local intervention that resolves them. A plateau or a tuned well is not assumed necessary for remote control.
@@ -64,14 +70,14 @@ Ideal free evolution and bounded finite-time perturbation estimates are proved. 
 
 ## L9.8 — Architecture decision and research assessment
 
-Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
+**B5 — Architecture decision.** Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
 
 - [ ] Compare the natural nondegenerate architecture against the alternative engineered architecture below, based on proved results rather than assumed requirements. If an essential objective fails, investigate minimal modifications before pursuing distinct degenerate rest energies.
-- [ ] Examine related literature and assess the [ninth registered result](natural-finite-preparation-palomar.md) and [tenth independently compared result](natural-optimal-leakage-palomar.md), including precedents for subspace speed limits and the specific infinite-graph realization, without claiming priority or hardware feasibility. See the common assessment obligations in [§5.9](research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment).
+- [ ] **C3 (shared scientific assessment).** Examine related literature and assess the [ninth registered result](natural-finite-preparation-palomar.md) and [tenth independently compared result](natural-optimal-leakage-palomar.md), including precedents for subspace speed limits and the specific infinite-graph realization, without claiming priority or hardware feasibility. See the common assessment obligations in [§5.9](research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment).
 
 ## Alternative architecture — engineered degenerate rest energies (deferred)
 
-The previous L9.3–L9.8 proposal is retained here in full. Its individual spectral isolation and stationary-ray storage targets are stronger and different from exact local addressing in the natural plateau. Pursue this route if the natural architecture proves insufficient for the chosen application, not by default.
+**B5 — Deferred conditional branch, not an active sequence.** The previous L9.3–L9.8 proposal is retained here in full. Its individual spectral isolation and stationary-ray storage targets are stronger and different from exact local addressing in the natural plateau. Pursue this route if the natural architecture proves insufficient for the chosen application, not by default.
 
 ![Conceptual energy diagram of two individually protected localized qubits below the bulk spectral enclosure](figures/l9-two-protected-qubits.svg)
 
@@ -158,7 +164,7 @@ The previous L9.3–L9.8 proposal is retained here in full. Its individual spect
 
 ## Working order and boundaries
 
-After the documentation review, and subject to a separate research-priority decision, consider L9.4, then weak controls and robustness in L9.5–L9.7; pursue larger-support geometry as a secondary question. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
+After the documentation review, and subject to a separate research-priority decision, consider B1, then B2–B3; pursue B4 as a secondary question. B5 is an architecture decision rather than a default construction program. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
 
 ## Historical references
 
