@@ -29,6 +29,8 @@ Select a chapter or section to open its heading.
     - [1.8.1. Visual summary of the eighth theorem](#181-visual-summary-of-the-eighth-theorem)
   - [1.9. Exact simultaneous leakage-free preparation of localized states](#19-exact-simultaneous-leakage-free-preparation-of-localized-states)
     - [1.9.1. Visual summary of the ninth theorem](#191-visual-summary-of-the-ninth-theorem)
+  - [1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph](#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph)
+    - [1.10.1. Visual summary of the tenth theorem](#1101-visual-summary-of-the-tenth-theorem)
 - [2. Mathematical foundations and verified results](docs/research-program.md#2-mathematical-foundations-and-verified-results)
   - <a id="1-research-program-and-geometric-model"></a>[2.1. Geometric model and mathematical foundations](docs/research-program.md#21-geometric-model-and-mathematical-foundations)
     - <a id="11-the-research-question"></a>[2.1.1. The research question](docs/research-program.md#211-the-research-question)
@@ -224,7 +226,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nine results registered with Palomar. Their original scientific descriptions are preserved to document the scope of each registered result.
+The following sections present the nine results registered with Palomar, followed by the tenth, Lean-verified result on optimal gap-free leakage, not yet separately registered. The original scientific descriptions of the registered results are preserved to document their scope.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -473,6 +475,38 @@ All 150 substantive Lean modules and all 27 selected propositions have passed Le
 *Figure — The rest potential and energy reference are unchanged from theorem 8; driven energies need not equal rest energies. Independently selected onsite and edge-control strengths act on disjoint remote cells during three common unit-time intervals. Each local target has its own retained phase. The central crossing is unchanged, and the normalized weighted direct-sum trajectory has exactly zero leakage throughout. This is not a tensor product. Placements are schematic. See [the ninth result's selected statements](docs/natural-finite-preparation-palomar.md).*
 
 **Palomar registration.** The ninth result, **Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph**, was registered on 28 November 2026 as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The registered formalization and its submitted files are preserved unchanged; the description above is retained verbatim as the pre-registration scientific description. Registration does not establish independent human peer review or scientific novelty.
+
+[↑ Back to table of contents](#table-of-contents)
+
+### 1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph
+
+How fast can a perturbation destroy the localization of a quantum state on an infinite Ammann–Beenker graph? Can that speed actually be reached? For the class of perturbations studied here, both questions now have exact answers.
+
+We use the same bounded Hamiltonian as in the sixth, eighth and ninth registered results. Select any finite family of certified, separated recurrent cells on the unchanged plateau. Each cell has two compact localized modes. Together they define a subspace of the full infinite state space. Start with a normalized state entirely in that subspace. The ideal Hamiltonian may change between successive control intervals, but it preserves the selected subspace on each interval.
+
+Now add a fixed bounded real symmetric perturbation P. It acts on both real and imaginary components of the quantum state. Write Π for the orthogonal projection onto the selected subspace and Q = I − Π for the projection onto its complement. The leakage weight L(t) is the probability outside the selected subspace at elapsed time t; the retained weight is 1 − L(t). Leakage can include other wave patterns inside the same cells. It need not mean spatial escape from their vertices.
+
+Only the part QPΠ of the perturbation couples the selected subspace to its complement. Its operator norm ε = ‖QPΠ‖ is the effective coupling strength, which is no larger than ‖P‖. By constructing the actual full-space evolution and controlling its leakage derivative on every control interval, the proof establishes
+
+    L(t) ≤ sin²(εt),    retained weight ≥ cos²(εt),    when 0 ≤ εt ≤ π/2.
+
+These bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε²t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.
+
+The final part establishes exact attainability on the infinite graph itself. For any certified remote cell, recurrence supplies another cell beyond any prescribed separation, with disjoint complete candidate neighborhoods. Choose their normalized first-ring modes a and b, which have exactly the same energy C + 3/16, where C = 4 + 2√2. Select only the first cell's two-state subspace. A static symmetric exchange of strength ε > 0 maps a to εb and b to εa, vanishing on their common orthogonal complement. It has rank two, and both its full operator norm and its effective leakage coupling equal ε.
+
+Starting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(εt) and retained weight exactly cos²(εt) for every t ≥ 0. At π/(2ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.
+
+The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
+
+All 156 substantive Lean modules have passed Lean/Mathlib checking. The new leakage results have not yet undergone a separate independent Comparator selection or Palomar registration. See [§§2.4.119–2.4.123](docs/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability) for the precise hypotheses, proofs and literature context.
+
+#### 1.10.1. Visual summary of the tenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Schematic exchange between equal-energy remote modes and exact sine-squared leakage and cosine-squared retention up to complete transfer](docs/figures/natural-optimal-leakage.svg)
+
+*Figure — Above: a selected two-state cell and a disjoint equal-energy replica, coupled by the nonlocal rank-two exchange P. The circles show only the alternating first-ring mode amplitudes; they are not a drawing of the complete graph. Below: the universal upper bound on leakage and lower bound on retention for 0 ≤ εt ≤ π/2. The explicit exchange attains both curves, reaching complete transfer at εt = π/2. Beyond this time the sine-squared law describes the example, not a universal upper bound. See [the sharp bound](docs/natural-plateau-architecture.md#24122-angular-comparison-and-optimal-leakage-bound) and [the saturation theorem](docs/natural-plateau-architecture.md#24123-exact-saturation-on-the-infinite-graph).*
 
 [↑ Back to table of contents](#table-of-contents)
 
