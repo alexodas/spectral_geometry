@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **156 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-one infinite geometry/operator/spectral modules.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **157 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-two infinite geometry/operator/spectral modules.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -166,6 +166,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerNaturalLeakageCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageCoupling.lean)
   - [`AmmannBeenkerNaturalSharpLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalSharpLeakage.lean)
   - [`AmmannBeenkerNaturalLeakageSaturation.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageSaturation.lean)
+  - [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean)
   - [`AmmannBeenkerCentralPatch.lean`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
   - [`AmmannBeenkerCentralKernel.lean`](../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
   - [`AmmannBeenkerCrossingMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)

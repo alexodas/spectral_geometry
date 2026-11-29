@@ -24,4 +24,10 @@ When the target theorem has been established and verified, retain the acquired r
 
 ### 2.2. Intermediate steps
 
-No steps recorded yet.
+**B3.1.1 — First formalization checkpoint (verification pending).** A candidate Lean development is in [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean). It uses the previously verified coordinate projection, exact recurrence and finite-family dynamics to pursue the following intermediate results:
+
+- Finite spatial support of a perturbation and annihilation on vectors vanishing on the defect set.
+- Exact avoidance of the finite defect region by recurrent cells, and annihilation of the entire selected family projection, uniformly for perturbations with that support.
+- Zero effective coupling, followed by equality of the ideal and perturbed switched trajectories using the existing uniqueness theorem.
+
+These are candidate formal statements and proof scripts, not yet acquired Lean-verified results. Their verification status must be updated only after the required checks succeed. No quantitative spatial-density result, compact-perturbation extension or scientific novelty is claimed.
