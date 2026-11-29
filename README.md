@@ -86,7 +86,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not registered with Palomar. The original scientific descriptions of the registered results are preserved to document their scope. In particular, the scientific descriptions in §§1.8–1.9 are reproduced from before registration; the notes following their figures record their subsequent registration.
+The following sections present the main results of this ongoing research project, some of which have been registered with Palomar. The original scientific descriptions of registered results are preserved to document their scope.
 
 [↑ Back to table of contents](#table-of-contents)
 
