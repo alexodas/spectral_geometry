@@ -8,11 +8,11 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active priority:** Track B / L9 (§5.11), specifically optimal gap-free leakage. Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
+**Current priority:** documentation review and assessment of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
 **First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
 
-The remaining priority is to certify exact saturation of the verified sinusoidal leakage bound on the actual infinite graph using equal-energy remote replicas. See the established results in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families) and follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage). A standalone submission of the quadratic estimate is deferred; a stronger future selection is conditional on the proofs and review.
+The optimal gap-free leakage proof program is complete; see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). Assess a prospective independent selection of the stronger result after the mandatory documentation review; no new registry status is claimed.
 
 <details>
 <summary>Open research objectives by section</summary>
@@ -299,12 +299,12 @@ framework.
 
 **Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
-- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): certify the exact saturating trajectory using the verified recurrent exchange partners.
+- [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, and long-time robustness; see the [L9 roadmap](multi-qubit-roadmap.md).
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a future stronger leakage selection after the priority proofs; the already verified quadratic result remains in §2.4.117.
+- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a prospective independent selection of the completed optimal leakage result after the documentation review; the already verified quadratic result remains in §2.4.117.
 
 <a id="historical-references"></a>
 <a id="812-historical-references"></a>

@@ -2,54 +2,13 @@
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Active priority: optimal gap-free leakage.** Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and [§§2.4.114–2.4.119](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Current status:** the optimal gap-free leakage proof program is complete. The next immediate task is documentation review and assessment of a prospective independent statement selection. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [§2.4.112](plateau-spectral-isolation.md), [§2.4.113](compact-patch-recurrence.md) and [§§2.4.114–2.4.119](natural-plateau-architecture.md) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
 
-## Priority research question — optimal gap-free leakage
+<a id="priority-research-question--optimal-gap-free-leakage"></a>
 
-**How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?**
+## Remaining leakage and robustness questions
 
-The verified single-cell storage theorem in [§2.4.117](natural-plateau-architecture.md#4117-free-storage-and-finite-time-stability-l97) is the starting point, not a new task. Keep the quadratic estimate in the scientific record; defer any standalone Palomar submission of that estimate while investigating a stronger result. The following are remaining proof obligations, not Lean-verified conclusions. The bounded finite-family projection, complement algebra, norm budgets, contractions, nearest-subspace identity, exact range characterization and ideal-Hamiltonian commutation and the constant-Hamiltonian finite-family quadratic leakage and retention theorem are established in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families).
-
-### Remaining proof obligation (original step number)
-
-5. [ ] **Certify exact saturating dynamics on the actual infinite graph.** Reuse the verified recurrent equal-energy unit modes a,b, singleton projection and exchange with ‖P‖=‖QPΠ‖=ε. Verify the full-space evolution with K=H_C and initial a; prove L(t)=sin²(εt) for all t≥0, including complete transfer at π/(2ε) for ε>0. This would certify sharpness for unrestricted bounded static real symmetric perturbations, not necessarily for local physical defects.
-
-### Planned proof architecture
-
-This is the technical working plan for the remaining step above. It records the proposed mathematical route, not additional proved theorems. Keep general Hilbert-space arguments separate from the concrete graph certificates, and reuse the existing real/imaginary representation of complex states. In the current formalization, the underlying operators act on the real Hilbert space `TileHilbert Vertex`; a complex state is represented by a pair (r,i) with physical squared norm ‖r‖²+‖i‖². The product Banach norm used to construct the exponential is not this physical Hilbert norm. The planned claims concern bounded real symmetric operators acting on both components; extending them to arbitrary complex self-adjoint operators is a separate obligation, not an automatic consequence.
-
-#### Step 5 — Exact saturation by equal-energy replicas
-
-Reuse `naturalExchange_recurrent_partner` and `naturalExchange_singleton_projection`, which certify the equal-energy modes, separation, projection relations and exact exchange norms on the actual infinite graph (see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families)).
-
-The restriction of H_C+P to span{a,a′} has equal diagonal entries E and off-diagonal entries ε. Propose the explicit complex trajectory
-
-    ψ(t)=exp(−iEt)(cos(εt)a − i sin(εt)a′).
-
-Expand it into real and imaginary components, verify the full-space Schrödinger equations using the actual eigenvector equations and the action of P, verify the normalized initial condition, and identify it with the constructed bounded evolution via uniqueness. Then L(t)=sin²(εt) for all t≥0 and complete transfer occurs at π/(2ε). Equality holds in the sharp bound throughout its guaranteed interval; the formula for this particular trajectory remains valid afterwards, but is not a universal all-time upper bound.
-
-The saturating operator is bounded and static but directly couples two spatially separated modes. It is not claimed to be a nearest-neighbor or finite-range physical defect. The general speed bound may already be known; the explicit graph realization and exact formal proof are the focus here.
-
-#### Proposed module boundaries and verification sequence
-
-Names are provisional; split or combine modules if the proof dependencies warrant it. Keep substantive general lemmas reusable rather than duplicating them for every family size.
-
-| Planned module (prefix `AmmannBeenkerNatural`) | Responsibility and dependencies |
-| --- | --- |
-| `FamilyProjection` | Verified bounded projection, complement, range and ideal-Hamiltonian commutation; reuse this module. |
-| `FamilyStability` | Verified constant-Hamiltonian finite-family quadratic estimate; reuse for controlled evolution. |
-| `PiecewiseEvolution` | Verified finite-protocol construction, continuity, uniqueness, weight and cumulative stability; reuse for the remaining estimates. |
-| `LeakageCoupling` | Verified block cancellation, escape norm bound, effective differential inequality, zero-coupling confinement and finite-family specialization; reuse for angular comparison. |
-| `SharpLeakage` | Verified angular comparison and sinusoidal leakage/retention bound; reuse for saturation. |
-| `LeakageSaturation` | Verified exchange, exact range and norms, and concrete recurrent partners; remaining full-space trajectory. |
-
-The remaining work concerns only the saturating trajectory and exact leakage law.
-
-Work incrementally: verify each new substantive module with the pinned Lean/Mathlib environment, update the aggregate imports and §4 module catalogue, and only after successful verification move the corresponding result into the scientific chapter. Reduce the active roadmap to remaining obligations as steps are completed. Keep the current Palomar packages and root submission files unchanged during mathematical development. The stronger result is only a prospective single submission after all five steps; assess statement selection, Challenge size and official Palomar guidelines at that later stage. Before any merge follow the full documentation review in [Chapter 6](maintenance-rules.md).
-
-**Physical interpretation and limits.** The leakage coupling can represent imperfections in site energies or bond strengths; a large perturbation preserving S may still change its internal state. The proposed saturation example couples spatially separated compact modes directly, so it need not be a realistic local perturbation. After the general result, investigate genuinely local diagonal disorder and edge changes, distance-dependent transfer, state fidelity and long-time behavior. Retain the collective-gap and weak-control questions below; neither is a prerequisite for this gap-free program.
-
-**Literature context.** Compare the planned result with Sergio Albeverio and Alexander K. Motovilov, [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778) and [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). The general subspace speed limit is not claimed as new. The concrete graph saturation, exact formalization and physically restricted perturbation classes are the scientific questions to assess. Any future registry selection is conditional on completed proofs, independent comparison and scope assessment.
+The priority leakage proof program is complete; see the verified results in [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). The remaining mathematical questions concern physically restricted onsite and edge perturbations, distance-dependent transfer, target-state fidelity and long-time robustness (see L9.7 below). The exact saturating exchange is nonlocal. Extending the formalization to arbitrary complex self-adjoint perturbations rather than real symmetric maps acting on both components is also open. Assess the completed result for independent statement selection only after the mandatory documentation review and consultation of the official Palomar guidelines; no tenth registration is yet claimed.
 
 ## Motivation and target architecture
 
@@ -94,7 +53,7 @@ Exact simultaneous finite-family preparation is proved with the natural rest dri
 
 ## L9.7 — Storage and perturbation refinements
 
-Ideal free evolution and bounded finite-time perturbation estimates are proved. The priority proof sequence above addresses the sharp gap-free bounds. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
+Ideal free evolution and bounded finite-time perturbation estimates are proved. The sharp gap-free bounds and their nonlocal saturation are established in the scientific chapter. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
 
 - [ ] Study known-phase tracking, refocusing or other storage strategies if needed. Compare the uniform-zero-potential model with the canonical plateau, retaining the central defect distinction.
 - [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger or long-time bounds hold.
@@ -198,7 +157,7 @@ The previous L9.3–L9.8 proposal is retained here in full. Its individual spect
 
 ## Working order and boundaries
 
-Prioritize L9.4, then weak controls and robustness in L9.5–L9.7; pursue larger-support geometry as a secondary question. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
+After the documentation review and prospective submission assessment, prioritize L9.4, then weak controls and robustness in L9.5–L9.7; pursue larger-support geometry as a secondary question. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
 
 ## Historical references
 
