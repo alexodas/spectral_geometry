@@ -225,6 +225,27 @@ if seventh_cfg.get("theorem_names", []) != list(seventh_sources):
 seventh_summary = readme.split("### 1.7. Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### 1.7.1. Visual summary of the seventh theorem", 1)[0]
 if seventh_summary != json.loads((seventh / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered seventh description must be preserved")
+def extract_registered_description(page, titles, label):
+    """Extract the verbatim deposited description, not editorial status notes."""
+    markers = [f"# {title}\n\n" for title in titles]
+    matches = [marker for marker in markers if marker in page]
+    if len(matches) != 1 or page.count(matches[0]) != 1:
+        errors.append(f"{label}: expected exactly one scientific description heading")
+        return None
+    body = page.split(matches[0], 1)[1]
+    end = "\n\n## Selected statements"
+    if body.count(end) != 1:
+        errors.append(f"{label}: missing or ambiguous Selected statements boundary")
+        return None
+    description = body.split(end, 1)[0]
+    if description.startswith("**Registration status:**"):
+        _, separator, description = description.partition("\n\n")
+        if not separator or not description:
+            errors.append(f"{label}: missing description after registration note")
+            return None
+    return description
+
+
 eighth = root / "palomar/natural-plateau-local-completeness"
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
     if not (eighth / filename).is_file():
@@ -234,7 +255,12 @@ eighth_metadata = json.loads((eighth / "formalization.yaml").read_text())
 if eighth_cfg.get("theorem_names", []) != list(eighth_sources):
     errors.append("Registered eighth theorem selection must be preserved")
 eighth_page = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf-8")
-summary = eighth_page.split("# Eighth Palomar candidate — local completeness and global multiplicity\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+summary = extract_registered_description(
+    eighth_page,
+    ("Eighth registered result — selected statements",
+     "Eighth Palomar candidate — local completeness and global multiplicity"),
+    "Registered eighth document",
+)
 if summary != eighth_metadata["project"]["description"]:
     errors.append("Registered eighth document description must be preserved")
 summary_header = "### 1.8. Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
@@ -246,7 +272,12 @@ else:
     if executive_summary != eighth_metadata["project"]["description"]:
         errors.append("Registered eighth executive summary must be preserved")
 candidate = (root / "docs/natural-finite-preparation-palomar.md").read_text(encoding="utf-8")
-summary = candidate.split("# Ninth Palomar candidate — simultaneous finite-family preparation\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+summary = extract_registered_description(
+    candidate,
+    ("Ninth registered result — simultaneous finite-family preparation",
+     "Ninth Palomar candidate — simultaneous finite-family preparation"),
+    "Registered ninth document",
+)
 if summary != metadata.get("project", {}).get("description"):
     errors.append("Ninth candidate description and formalization description differ")
 summary_header = "### 1.9. Exact simultaneous leakage-free preparation of localized states\n\n"
