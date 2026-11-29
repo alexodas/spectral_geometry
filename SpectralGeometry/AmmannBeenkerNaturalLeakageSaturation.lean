@@ -297,5 +297,220 @@ theorem naturalExchange_recurrent_partner (v : Vertex)
   exact naturalLeakageExchange_coupling_norm _ hs hi _ _ ha hb hab hpa hpb ε hε
 
 
+
+/-- Real and imaginary components of exp(-i E t)
+times cos(ε t) a - i sin(ε t) b. -/
+@[expose] def naturalExchangeReal (a b : TileHilbert Vertex)
+    (E ε t : ℝ) : TileHilbert Vertex :=
+  (Real.cos (E * t) * Real.cos (ε * t)) • a +
+    (-(Real.sin (E * t) * Real.sin (ε * t))) • b
+
+@[expose] def naturalExchangeImag (a b : TileHilbert Vertex)
+    (E ε t : ℝ) : TileHilbert Vertex :=
+  (-(Real.sin (E * t) * Real.cos (ε * t))) • a +
+    (-(Real.cos (E * t) * Real.sin (ε * t))) • b
+
+theorem naturalExchangeTrajectory_initial (a b : TileHilbert Vertex) (E ε : ℝ) :
+    (naturalExchangeReal a b E ε 0, naturalExchangeImag a b E ε 0) = (a, 0) := by
+  simp [naturalExchangeReal, naturalExchangeImag]
+
+/-- The explicit trajectory solves the actual full-space equations
+for the perturbed bounded Hamiltonian, rather than just a compression. -/
+theorem naturalExchangeTrajectory_solvesAt
+    (K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (a b : TileHilbert Vertex) (E ε : ℝ)
+    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : inner ℝ a b = 0)
+    (hKa : K a = E • a) (hKb : K b = E • b)
+    (t : ℝ) :
+    naturalFullSolvesAt (K + naturalLeakageExchange a b ε)
+      (naturalExchangeReal a b E ε) (naturalExchangeImag a b E ε) t := by
+  let H := K + naturalLeakageExchange a b ε
+  have hA : H a = E • a + ε • b := by
+    simp only [H, ContinuousLinearMap.add_apply, hKa,
+      naturalLeakageExchange_left a b ha hab ε]
+  have hB : H b = E • b + ε • a := by
+    simp only [H, ContinuousLinearMap.add_apply, hKb,
+      naturalLeakageExchange_right a b hb hab ε]
+  have he : HasDerivAt (fun s : ℝ => E * s) E t := by
+    simpa only [mul_one] using (hasDerivAt_id t).const_mul E
+  have hε : HasDerivAt (fun s : ℝ => ε * s) ε t := by
+    simpa only [mul_one] using (hasDerivAt_id t).const_mul ε
+  have hR := ((he.cos.mul hε.cos).smul_const a).add
+    (((he.sin.mul hε.sin).neg).smul_const b)
+  have hI := (((he.sin.mul hε.cos).neg).smul_const a).add
+    (((he.cos.mul hε.sin).neg).smul_const b)
+  change HasDerivAt (naturalExchangeReal a b E ε)
+      (((-Real.sin (E * t) * E) * Real.cos (ε * t) +
+        Real.cos (E * t) * (-Real.sin (ε * t) * ε)) • a +
+        (-((Real.cos (E * t) * E) * Real.sin (ε * t) +
+          Real.sin (E * t) * (Real.cos (ε * t) * ε))) • b) t at hR
+  change HasDerivAt (naturalExchangeImag a b E ε)
+      ((-((Real.cos (E * t) * E) * Real.cos (ε * t) +
+        Real.sin (E * t) * (-Real.sin (ε * t) * ε))) • a +
+        (-((-Real.sin (E * t) * E) * Real.sin (ε * t) +
+          Real.cos (E * t) * (Real.cos (ε * t) * ε))) • b) t at hI
+  change HasDerivAt (naturalExchangeReal a b E ε)
+    (H (naturalExchangeImag a b E ε t)) t ∧
+    HasDerivAt (naturalExchangeImag a b E ε)
+      (-(H (naturalExchangeReal a b E ε t))) t
+  constructor
+  · have h : H (naturalExchangeImag a b E ε t) =
+      ((-Real.sin (E * t) * E) * Real.cos (ε * t) +
+        Real.cos (E * t) * (-Real.sin (ε * t) * ε)) • a +
+      (-((Real.cos (E * t) * E) * Real.sin (ε * t) +
+        Real.sin (E * t) * (Real.cos (ε * t) * ε))) • b := by
+      simp only [naturalExchangeImag, map_add, map_smul, hA, hB]
+      module
+    rw [h]
+    exact hR
+  · have h : -(H (naturalExchangeReal a b E ε t)) =
+      (-((Real.cos (E * t) * E) * Real.cos (ε * t) +
+        Real.sin (E * t) * (-Real.sin (ε * t) * ε))) • a +
+      (-((-Real.sin (E * t) * E) * Real.sin (ε * t) +
+        Real.cos (E * t) * (Real.cos (ε * t) * ε))) • b := by
+      simp only [naturalExchangeReal, map_add, map_smul, hA, hB]
+      module
+    rw [h]
+    exact hI
+
+/-- Uniqueness identifies the explicit solution with the previously
+constructed operator-exponential evolution for every nonnegative time. -/
+theorem naturalExchangeTrajectory_eq_evolution
+    (K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hK : ∀ x y, inner ℝ (K x) y = inner ℝ x (K y))
+    (a b : TileHilbert Vertex) (E ε : ℝ)
+    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : inner ℝ a b = 0)
+    (hKa : K a = E • a) (hKb : K b = E • b)
+    (t : ℝ) (ht : 0 ≤ t) :
+    naturalBoundedEvolution (K + naturalLeakageExchange a b ε) (a, 0) t =
+      (naturalExchangeReal a b E ε t, naturalExchangeImag a b E ε t) := by
+  let H := K + naturalLeakageExchange a b ε
+  let f := naturalBoundedEvolution H (a, 0)
+  let g := fun s => (naturalExchangeReal a b E ε s, naturalExchangeImag a b E ε s)
+  have hH (x y : TileHilbert Vertex) : inner ℝ (H x) y = inner ℝ x (H y) := by
+    simp only [H, ContinuousLinearMap.add_apply, inner_add_left, inner_add_right,
+      hK, naturalLeakageExchange_symmetric]
+  have hg (s : ℝ) :
+      naturalFullSolvesAt H (fun v => (g v).1) (fun v => (g v).2) s :=
+    naturalExchangeTrajectory_solvesAt K a b E ε ha hb hab hKa hKb s
+  have hfc : Continuous f := by
+    apply continuous_iff_continuousAt.mpr
+    intro s
+    exact (naturalBoundedEvolution_deriv H (a, 0) s).continuousAt
+  have hgc : Continuous g := by
+    apply continuous_iff_continuousAt.mpr
+    intro s
+    exact (hg s).1.continuousAt.prodMk (hg s).2.continuousAt
+  have hinit : f 0 = g 0 := by
+    change naturalBoundedEvolution H (a, 0) 0 =
+      (naturalExchangeReal a b E ε 0, naturalExchangeImag a b E ε 0)
+    rw [naturalBoundedEvolution_initial, naturalExchangeTrajectory_initial]
+  exact naturalFullSolution_unique_Icc H hH f g 0 t hfc.continuousOn hgc.continuousOn
+    (fun s _ => naturalBoundedEvolution_solvesAt H (a, 0) s)
+    (fun s _ => hg s) hinit t ⟨ht, le_rfl⟩
+
+/-- The selected and complementary weights of the explicit trajectory
+are independent of the common rest energy. -/
+theorem naturalExchangeTrajectory_weights
+    (p : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (a b : TileHilbert Vertex) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (hpa : p a = a) (hpb : p b = 0) (E ε t : ℝ) :
+    let z := (naturalExchangeReal a b E ε t, naturalExchangeImag a b E ε t)
+    naturalProjectionLeakageWeight p z = Real.sin (ε * t) ^ 2 ∧
+      naturalProjectionRetainedWeight p z = Real.cos (ε * t) ^ 2 := by
+  let q := naturalProjectionComplement p
+  have hqa : q a = 0 := by
+    rw [show q a = a - p a from naturalProjectionComplement_apply p a, hpa, sub_self]
+  have hqb : q b = b := by
+    rw [show q b = b - p b from naturalProjectionComplement_apply p b, hpb, sub_zero]
+  change (‖q (naturalExchangeReal a b E ε t)‖ ^ 2 +
+      ‖q (naturalExchangeImag a b E ε t)‖ ^ 2 = Real.sin (ε * t) ^ 2) ∧
+    (‖p (naturalExchangeReal a b E ε t)‖ ^ 2 +
+      ‖p (naturalExchangeImag a b E ε t)‖ ^ 2 = Real.cos (ε * t) ^ 2)
+  constructor
+  · simp only [naturalExchangeReal, naturalExchangeImag, map_add, map_smul,
+      hqa, hqb, smul_zero, zero_add, norm_smul, Real.norm_eq_abs, hb, mul_one,
+      sq_abs, neg_sq]
+    calc
+      _ = (Real.sin (E * t) ^ 2 + Real.cos (E * t) ^ 2) * Real.sin (ε * t) ^ 2 := by ring
+      _ = _ := by rw [Real.sin_sq_add_cos_sq, one_mul]
+  · simp only [naturalExchangeReal, naturalExchangeImag, map_add, map_smul,
+      hpa, hpb, smul_zero, add_zero, norm_smul, Real.norm_eq_abs, ha, mul_one,
+      sq_abs, neg_sq]
+    calc
+      _ = (Real.sin (E * t) ^ 2 + Real.cos (E * t) ^ 2) * Real.cos (ε * t) ^ 2 := by ring
+      _ = _ := by rw [Real.sin_sq_add_cos_sq, one_mul]
+
+/-- Exact leakage and retention of the actual full-space evolution. -/
+theorem naturalExchangeEvolution_weights
+    (p K : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hK : ∀ x y, inner ℝ (K x) y = inner ℝ x (K y))
+    (a b : TileHilbert Vertex) (E ε : ℝ)
+    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : inner ℝ a b = 0)
+    (hKa : K a = E • a) (hKb : K b = E • b)
+    (hpa : p a = a) (hpb : p b = 0)
+    (t : ℝ) (ht : 0 ≤ t) :
+    let z := naturalBoundedEvolution (K + naturalLeakageExchange a b ε) (a, 0) t
+    naturalProjectionLeakageWeight p z = Real.sin (ε * t) ^ 2 ∧
+      naturalProjectionRetainedWeight p z = Real.cos (ε * t) ^ 2 := by
+  dsimp only
+  rw [naturalExchangeTrajectory_eq_evolution K hK a b E ε ha hb hab hKa hKb t ht]
+  exact naturalExchangeTrajectory_weights p a b ha hb hpa hpb E ε t
+
+/-- Exact graph realization for any prescribed remote recurrent cell
+and arbitrarily large requested separation. The bounded static
+perturbation directly couples distant compact modes and need not
+be a nearest-neighbor defect. -/
+theorem naturalExchange_exact_saturation (v : Vertex)
+    (hr : 4 < ‖position v‖)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (R D : ℝ) (hD : 0 ≤ D) (ε : ℝ) (hε : 0 < ε) :
+    ∃ w : Vertex, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
+      D < dist (position v) (position w) ∧
+      (∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) ∧
+      (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + v.val ≠ m + w.val) ∧
+      let a := naturalExchangeUnitA v
+      let b := naturalExchangeUnitA w
+      let p := naturalFamilyProjection {v}
+      let P := naturalLeakageExchange a b ε
+      ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ inner ℝ a b = 0 ∧
+      p a = a ∧ p b = 0 ∧
+      (∀ x y, inner ℝ (P x) y = inner ℝ x (P y)) ∧
+      ‖P‖ = ε ∧ ‖naturalLeakageCoupling p P‖ = ε ∧
+      (∀ t : ℝ, 0 ≤ t →
+        let z := naturalBoundedEvolution (canonicalPlateauHamiltonian + P) (a, 0) t
+        naturalProjectionLeakageWeight p z = Real.sin (ε * t) ^ 2 ∧
+          naturalProjectionRetainedWeight p z = Real.cos (ε * t) ^ 2) ∧
+      (let z := naturalBoundedEvolution (canonicalPlateauHamiltonian + P) (a, 0)
+          (Real.pi / (2 * ε))
+       naturalProjectionLeakageWeight p z = 1 ∧ naturalProjectionRetainedWeight p z = 0) := by
+  obtain ⟨w, hwR, hw4, hdist, hwrec, hdis, ha, hb, hab, hKa, hKb, hpa, hpb, hn, hcouple⟩ :=
+    naturalExchange_recurrent_partner v hr hrec R D hD ε hε.le
+  let a := naturalExchangeUnitA v
+  let b := naturalExchangeUnitA w
+  let p := naturalFamilyProjection {v}
+  let P := naturalLeakageExchange a b ε
+  have hK (x y : TileHilbert Vertex) :
+      inner ℝ (canonicalPlateauHamiltonian x) y =
+        inner ℝ x (canonicalPlateauHamiltonian y) :=
+    (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
+      canonicalPlateau_isolated_double_eigenvalue.1) x y
+  have hweights (t : ℝ) (ht : 0 ≤ t) :
+      let z := naturalBoundedEvolution (canonicalPlateauHamiltonian + P) (a, 0) t
+      naturalProjectionLeakageWeight p z = Real.sin (ε * t) ^ 2 ∧
+        naturalProjectionRetainedWeight p z = Real.cos (ε * t) ^ 2 :=
+    naturalExchangeEvolution_weights p canonicalPlateauHamiltonian hK a b
+      (canonicalPlateauHeight + 3 / 16) ε ha hb hab hKa hKb hpa hpb t ht
+  refine ⟨w, hwR, hw4, hdist, hwrec, hdis, ha, hb, hab, hpa, hpb,
+    naturalLeakageExchange_symmetric a b ε, hn, hcouple, hweights, ?_⟩
+  have h := hweights (Real.pi / (2 * ε)) (by positivity)
+  dsimp only at h
+  have he : ε * (Real.pi / (2 * ε)) = Real.pi / 2 := by
+    field_simp [ne_of_gt hε] <;> ring
+  rw [he, Real.sin_pi_div_two, Real.cos_pi_div_two, one_pow, zero_pow (by decide)] at h
+  exact h
+
+
 end
 end SpectralGeometry.AmmannBeenker
