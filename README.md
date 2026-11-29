@@ -32,6 +32,8 @@ Select a chapter or section to open its heading.
     - [1.9.1. Visual summary of the ninth theorem](#191-visual-summary-of-the-ninth-theorem)
   - [1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph](#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph)
     - [1.10.1. Visual summary of the tenth theorem](#1101-visual-summary-of-the-tenth-theorem)
+  - [1.11. Exact protection against localized defects on an infinite Ammann–Beenker graph](#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph)
+    - [1.11.1. Visual summary of the eleventh theorem](#1111-visual-summary-of-the-eleventh-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -393,6 +395,34 @@ All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selec
 *Figure — The saturation example couples two equal-energy first-ring modes by a nonlocal rank-two exchange, leaving the central modes unchanged in that example. The sine-squared leakage upper bound and cosine-squared retention lower bound apply on the displayed interval, and both are attained by the example. See [the selected mathematical statements](docs/natural-optimal-leakage-palomar.md#selected-statements).*
 
 **Scope clarification:** The leakage and retention bounds concern finite piecewise-constant protocols: the ideal bounded Hamiltonian is constant on each control interval and may change at switching times. It preserves the selected subspace on every interval, and the same fixed bounded real symmetric perturbation acts throughout the protocol. The trajectory is continuous at the switches; arbitrary continuously time-dependent Hamiltonians or time-dependent perturbations are not covered by this formalization.
+
+[↑ Back to table of contents](#table-of-contents)
+
+### 1.11. Exact protection against localized defects on an infinite Ammann–Beenker graph
+
+Can a local defect disturb an infinite network without affecting the preparation and storage of selected localized states? For the Ammann–Beenker graph studied here, the answer is yes.
+
+We use the unchanged bounded plateau Hamiltonian. Each certified remote seventeen-vertex cell carries two compact waves, A and B, which vanish outside their two eight-vertex rings. The seventh and eighth theorems guarantee arbitrarily many separated copies of these cells. The ninth establishes ideal spatially selective control of finite families.
+
+Now add a fixed bounded real symmetric perturbation P, acting on both real and imaginary components, confined to a finite set F of vertices. This includes changes to onsite energies and edges with both endpoints in F. No upper bound on the strength of P is prescribed.
+
+The new theorem proves that, for any finite number N, we can select N certified cells with disjoint complete neighborhoods, beyond any prescribed radius and with any prescribed separation, all avoiding F. If the defect vertices lie within radius R, a cell centered beyond R + 2 cannot meet them. The same selected family works for every perturbation supported on F, regardless of its coefficients.
+
+Write Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:
+
+    ψ_P(t) = ψ_0(t),    L(t) = 0.
+
+This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
+
+The result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. This theorem is formally proved but is not registered in the Palomar Registry; its new statements have not been independently compared by Comparator. Scientific novelty and independent human peer review are not claimed. See the [proof details and Lean declarations](docs/natural-local-defect-protection.md).
+
+#### 1.11.1. Visual summary of the eleventh theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact protection against localized defects](docs/figures/theorem-11-local-defect-protection.svg)
+
+*Figure — A finite defect region and four illustrative selected cells outside it. Any finite number of separated certified cells can be selected; their positions are schematic, not a finite-sample simulation.*
 
 [↑ Back to table of contents](#table-of-contents)
 
