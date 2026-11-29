@@ -1,6 +1,10 @@
 [↑ Back to table of contents](../README.md#table-of-contents) · [Detailed control results, §§2.4.116 and 2.4.118](natural-plateau-architecture.md)
 
-# Ninth Palomar candidate — simultaneous finite-family preparation
+<a id="ninth-palomar-candidate--simultaneous-finite-family-preparation"></a>
+
+# Ninth registered result — simultaneous finite-family preparation
+
+**Registration status:** [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The following scientific description is preserved verbatim from the submitted package, including its historical pre-registration wording.
 
 Can we prepare different wave patterns at many separated locations of one infinite network at the same time, without any wave escaping its own local two-state space? For the particular Ammann–Beenker graph studied here, the answer is yes.
 
@@ -61,4 +65,4 @@ The central result is `naturalFinite_exact_preparation` for a certified finite s
 - [Comparator](../palomar/natural-finite-preparation/comparator.json)
 - [Formalization metadata](../palomar/natural-finite-preparation/formalization.yaml)
 
-The earlier eight registered results and all predecessor packages remain unchanged. The ninth candidate is not registered. Full Lean and independent Comparator checks have passed; registry review remains pending. The Challenge is within the official hard limits but exceeds the preferred review surface (300 lines and 32 KiB). The concrete geometry, bounded operator, controls and full trajectories are retained explicitly rather than abstracted away. See the [official submission guidelines](https://palomar-registry.org/how-to-submit) and [maintenance policy](maintenance-rules.md).
+All nine registered results and all predecessor packages remain unchanged. The ninth result was registered on 28 November 2026 as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). Full Lean and independent Comparator checks passed for the submitted selection. The description above is preserved verbatim; no submitted artifact has been changed. The Challenge is within the official hard limits but exceeds the preferred review surface (300 lines and 32 KiB). The concrete geometry, bounded operator, controls and full trajectories are retained explicitly rather than abstracted away. See the [official submission guidelines](https://palomar-registry.org/how-to-submit) and [maintenance policy](maintenance-rules.md).

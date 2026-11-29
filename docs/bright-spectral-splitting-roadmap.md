@@ -2,11 +2,13 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents) · [General roadmap](research-roadmap.md) · [Active L9 roadmap](multi-qubit-roadmap.md) · [Historical control roadmap](bright-spectral-splitting-roadmap-history.md)
 
-**Deferred research.** L9 is the current Track B priority, specifically the [optimal gap-free leakage proof sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage) on the bounded plateau. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [§§2.4.80–2.4.98](single-edge-control.md) and [§§2.4.99–2.4.111](coordinated-quantum-control.md). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
+**Deferred research.** L9 is the current Track B program; its optimal gap-free leakage proof is complete. See the [L9 roadmap](multi-qubit-roadmap.md) for remaining objectives. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [§§2.4.80–2.4.98](single-edge-control.md) and [§§2.4.99–2.4.111](coordinated-quantum-control.md). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
 
 <a id="6-l7--exact-two-mode-preparation-without-leakage-verified"></a>
 
-## 6. L7 — Remaining full-space dynamics and minimal-control questions
+<a id="6-l7--remaining-full-space-dynamics-and-minimal-control-questions"></a>
+
+## L7 — Remaining full-space dynamics and minimal-control questions
 
 The exact plane preparation theorem is complete. The following extensions remain.
 
@@ -17,7 +19,9 @@ The exact plane preparation theorem is complete. The following extensions remain
       can realize a nontrivial exact phase control. No minimality claim
       is made yet.
 
-## 7. Preserved original direction: L6 — single-edge approximate control (DEFERRED, NOT CANCELLED)
+<a id="7-preserved-original-direction-l6--single-edge-approximate-control-deferred-not-cancelled"></a>
+
+## Preserved original direction: L6 — single-edge approximate control (DEFERRED, NOT CANCELLED)
 
 The original single-edge and ring-parameter protocol is a distinct objective. Preserve the [research note](edge-control-reachability.md) and prove the dynamical dark-occupation constraint and controlled bright mixing; conditional leakage estimates are not a propagator theorem.
 
@@ -36,7 +40,9 @@ The original single-edge and ring-parameter protocol is a distinct objective. Pr
 
 <a id="8-l8--robustness-of-the-embedded-qubit-open"></a>
 
-## 8. L8 — Deferred imperfect-control robustness
+<a id="8-l8--deferred-imperfect-control-robustness"></a>
+
+## L8 — Deferred imperfect-control robustness
 
 <a id="l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>
 

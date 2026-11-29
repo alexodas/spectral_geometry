@@ -10,8 +10,6 @@
 
 **Current priority:** documentation review and assessment of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
 
-**First research question:** How fast can a perturbation destroy the localization of quantum states on an infinite Ammann–Beenker graph, and can this limit actually be reached?
-
 The optimal gap-free leakage proof program is complete; see [§2.4.119](natural-plateau-architecture.md#4119-bounded-orthogonal-projection-for-finite-families). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). Assess a prospective independent selection of the stronger result after the mandatory documentation review; no new registry status is claimed.
 
 <details>
@@ -31,7 +29,9 @@ The optimal gap-free leakage proof program is complete; see [§2.4.119](natural-
 
 <a id="81-research-tracks-and-current-priority"></a>
 
-### 5.1. Research tracks and current priority
+<a id="51-research-tracks-and-current-priority"></a>
+
+**Research tracks and current priority**
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
@@ -304,7 +304,7 @@ framework.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
 - [ ] Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
-- [ ] Complete registry review of the independently compared [ninth candidate](natural-finite-preparation-palomar.md), assess related literature. Assess a prospective independent selection of the completed optimal leakage result after the documentation review; the already verified quadratic result remains in §2.4.117.
+- [ ] Assess related literature and the research significance of the completed leakage result. The ninth result is already registered; any further independent selection is deferred pending documentation review and an explicit decision.
 
 <a id="historical-references"></a>
 <a id="812-historical-references"></a>

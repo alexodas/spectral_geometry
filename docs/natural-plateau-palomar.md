@@ -1,6 +1,10 @@
 [↑ Back to table of contents](../README.md#table-of-contents) · [Natural plateau architecture](natural-plateau-architecture.md)
 
-# Eighth Palomar candidate — local completeness and global multiplicity
+<a id="eighth-palomar-candidate--local-completeness-and-global-multiplicity"></a>
+
+# Eighth registered result — selected statements
+
+**Registration status:** [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The following scientific description is preserved verbatim from the submitted package, including its historical pre-registration wording.
 
 Can a small region of an infinite network have exactly two localized wave patterns, while the same two energies occur infinitely many times elsewhere? For the Ammann–Beenker graph studied here, the answer is yes.
 
@@ -45,4 +49,4 @@ All 150 substantive Lean modules and all 22 selected propositions have passed Le
 
 ## Verification and submission status
 
-The 22-statement selection includes nine supporting concrete-model propositions and thirteen natural-plateau conclusions. The standalone Challenge is 463 physical lines and 21,695 UTF-8 bytes; this is below both hard limits and the preferred byte count, but exceeds the preferred 300-line review surface. The standalone Challenge imports only Mathlib; Solution imports the proved mathematical library, not Challenge. The seven previous packages remain preserved. All 22 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. The eighth result was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The description above is preserved verbatim from the submitted package, including its pre-registration wording. No submitted artifact has been changed. See the [ninth candidate](natural-finite-preparation-palomar.md) for the separate control theorem.
+The 22-statement selection includes nine supporting concrete-model propositions and thirteen natural-plateau conclusions. The standalone Challenge is 463 physical lines and 21,695 UTF-8 bytes; this is below both hard limits and the preferred byte count, but exceeds the preferred 300-line review surface. The standalone Challenge imports only Mathlib; Solution imports the proved mathematical library, not Challenge. The seven previous packages remain preserved. All 22 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. The eighth result was registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The description above is preserved verbatim from the submitted package, including its pre-registration wording. No submitted artifact has been changed. See the [ninth registered result](natural-finite-preparation-palomar.md) for the separate control theorem.
