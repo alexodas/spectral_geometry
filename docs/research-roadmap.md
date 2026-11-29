@@ -4,7 +4,7 @@
 
 The project has two complementary research tracks based on the same verified geometric and spectral foundations. This chapter lists remaining research milestones, not completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results) and the [canonical Lean module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record.
 
-**Current priority:** Track B (B1–B5). Track A is paused, not cancelled; B6–B9 are deferred. The next mathematical target has not been designated by the author. Milestone identifiers A1–A6, B1–B9 (including B3.1 and B5.1–B5.6) and C1–C3 remain stable and do not prescribe an execution order. Select targets in accordance with [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+**Current priority:** Track B (B1–B5). Track A is paused, not cancelled; B6–B9 are deferred. The next mathematical target has not been designated by the author. Milestone identifiers A1–A6, B1–B9 (including B3.1, B3.1.1–B3.1.7 and B5.1–B5.6) and C1–C3 remain stable and do not prescribe an execution order. Select targets in accordance with [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
 
 - [5.1. Track A — Spectral geometry and analytic zeros](research-tracks.md#51-track-a--spectral-geometry-and-analytic-zeros)
 - [5.2. Track B — Localized modes and coherent control](multi-qubit-roadmap.md#52-track-b--localized-modes-and-coherent-control)

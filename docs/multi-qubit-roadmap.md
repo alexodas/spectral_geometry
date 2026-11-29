@@ -48,10 +48,74 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem gives the leakage bound in terms of ε_j; it does not establish that this quantity can be made small by choosing a cell. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
 
-- [ ] Start with bounded distributed onsite disorder and bounded symmetric finite-range edge perturbations, keeping the perturbation fixed before selecting the cell. Derive local expressions or sharp estimates for ε_j from the actual compact ring modes, their neighborhoods and boundary cancellation.
-- [ ] Identify deterministic conditions and, where appropriate, explicitly specified stochastic assumptions that permit arbitrarily small coupling, together with quantitative finite-family estimates and counterexamples where every eligible cell has coupling bounded away from zero. Distinguish selecting a cell for a fixed perturbation from uniform guarantees over a perturbation class.
-- [ ] Seek a substantive consequence of the Ammann–Beenker geometry and exact recurrence beyond generic Hilbert-space projection bounds, compact perturbations or the elementary avoidance of finite-support defects. Compare with relevant literature under C3 before asserting novelty.
-- [ ] Translate any established coupling estimates into finite-time leakage and retention guarantees using the tenth theorem. Keep leakage distinct from internal phase errors and target-state fidelity; do not infer physical qubit implementation or long-time protection.
+**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. They are open research targets, not verified statements or separately designated theorem candidates. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
+
+###### B3.1.1 — Exact protection against localized defects
+
+**Foundation.** For a fixed bounded real symmetric perturbation supported on finitely many vertices or edges, use the established exact recurrence and spatial separation to seek arbitrarily many cells whose two-state supports avoid the defect region (including both endpoints of perturbed edges).
+
+- [ ] Prove that the perturbation annihilates each selected plane and their finite direct sum; derive exact invariance and zero leakage for all times under the corresponding ideal dynamics with this fixed perturbation. No smallness assumption or positive spectral gap should be required. Distinguish this exact annihilation case from perturbations that merely preserve the plane but change its internal evolution.
+- [ ] Establish the precise locality and separation assumptions. Investigate the extension to compact perturbations or perturbations decaying away from a finite region, distinguishing exact from approximate protection. These are useful baseline results, not by themselves a claim of scientific novelty.
+
+###### B3.1.2 — Quantitative availability of protected cells
+
+**From existence to spatial availability.** Let N(R) count a specified family of certified cells with pairwise disjoint supports in a physical disk of radius R (with a stated boundary convention). Investigate how many of them can remain protected after local defects are introduced.
+
+- [ ] For onsite defects at m vertices, prove the elementary lower bound max(0, N(R) − m) on the number of unaffected cells. For edge defects, count the relevant endpoints or derive sharper bounds from the actual incidence geometry.
+- [ ] Establish quantitative recurrence or packing estimates for the certified cells within a finite region; do not infer positive density or a recurrence rate from the existing arbitrary-distance replication theorem alone.
+- [ ] Investigate conditions on the number, density and spatial distribution of defects under which a positive density of unaffected cells survives. Distinguish adversarial placement from statistical assumptions and individual-cell counts from disjoint selectable families.
+
+###### B3.1.3 — Exact characterization of leakage coupling
+
+**Local structure.** Exploit the two disjoint eight-vertex rings A_j and B_j, whose normalized compact modes have constant absolute amplitude 1/√8. For a real onsite multiplication perturbation p, the proposed identity is
+
+```math
+\varepsilon_j=\max\left\{\sqrt{\frac18\sum_{v\in A_j}(p(v)-\bar p_{A_j})^2},\sqrt{\frac18\sum_{v\in B_j}(p(v)-\bar p_{B_j})^2}\right\},
+\qquad \bar p_S=\frac18\sum_{v\in S}p(v).
+```
+
+- [ ] Derive and formally verify this identity using the exact normalized modes and orthogonal projections. Characterize zero leakage coupling by constancy of p separately on each ring, allowing different constants on the two rings and arbitrary values outside their supports. Keep internal relative-phase errors distinct from leakage.
+- [ ] For bounded symmetric finite-range edge perturbations, derive the two residual vectors Q_j P a_j and Q_j P b_j for the normalized modes a_j, b_j, using the actual edges, exterior neighborhoods and cancellation identities. Investigate the exact coupling through the largest eigenvalue of their two-by-two Gram matrix and characterize the local linear constraints for zero coupling.
+- [ ] Seek sharp local estimates for combined onsite and edge perturbations. Identify which features follow from generic projection algebra and which require the particular graph geometry.
+
+###### B3.1.4 — Obstructions and limits of cell selection
+
+**Negative results are part of the objective.**
+
+- [ ] Construct or rule out admissible bounded distributed perturbations for which every eligible recurrent cell has ε_j bounded below by the same positive constant. Examine onsite and finite-range edge classes separately.
+- [ ] Distinguish selection after fixing P from guarantees uniform over a perturbation class. Specify which conditions are necessary, sufficient or sharp; infinite recurrence alone must not be treated as a proof of small coupling.
+- [ ] For explicitly specified stochastic disorder, investigate small-coupling probabilities, dependence between cell neighborhoods and quantitative bounds for the minimum over N separated cells. Compare with elementary extreme-value estimates for independent samples; seek additional consequences specific to the graph rather than assuming they exist.
+
+###### B3.1.5 — Geometry-induced protection under quasiperiodic perturbations
+
+**Promising geometric direction.** Consider fixed nondecaying distributed onsite perturbations defined by p(v) = f(v_perp), where v_perp is the internal projection in the four-dimensional cut-and-project construction. Specify boundedness on the acceptance window, the allowed functions f, and the internal parameters for which the complete certified cell neighborhood recurs.
+
+- [ ] Derive the dependence of the local coupling on the internal coordinate of the cell center using B3.1.3. Characterize internal parameters that yield zero or small coupling and prove that they can be approached by admissible recurrent cells. Establish the relevant patch acceptance region, rather than assuming every internal parameter is eligible.
+- [ ] As a concrete candidate, investigate f(u) = a‖u − w‖² on the bounded internal window. Check whether each ring's internal offsets have equal lengths and suitable moment identities, and whether the necessary symmetry point lies in the admissible patch region. If so, derive the exact dependence of ε_j on the displacement from that point; otherwise identify the obstruction or a better justified perturbation class.
+- [ ] Seek results stable under a meaningful class of perturbations, not merely a specially tuned example. Where possible extend to correlated onsite and edge perturbations respecting the cut-and-project structure. Compare with periodic lattices and other recurrent geometries to identify the actual mathematical distinction.
+
+###### B3.1.6 — Geometric abundance of protected cells
+
+**Quantitative scientific target.** For eligible cell centers x_j and tolerance δ > 0, define N_δ(R) as the number of certified centers in a physical disk of radius R with ε_j ≤ δ. Distinguish this count from the size of a pairwise separated subfamily. Investigate whether
+
+```math
+\lim_{R\to\infty}\frac{N_\delta(R)}{\pi R^2}=\rho(\delta)
+```
+
+exists and how ρ(δ) behaves as δ decreases to zero.
+
+- [ ] Relate N_δ(R) to the internal acceptance region for the full certified patch and the sublevel set of the coupling derived in B3.1.5. Prove or justify the required equidistribution, regularity of boundaries and normalization of density for the actual cut-and-project lattice; known patch-frequency results may be reusable but are not yet certified here.
+- [ ] Seek a graph-specific formula or sharp asymptotic for ρ(δ), including a possible positive power law ρ(δ) ∼ c δ^α under explicit nondegeneracy and geometric hypotheses. Determine the constants and exponent rather than postulating them. Account for cases in which the sublevel set is empty or zero-coupling cells have positive density.
+- [ ] Investigate finite-radius error or recurrence bounds and the resulting estimates for the smallest accessible coupling within a prescribed spatial region. An asymptotic density at fixed δ does not by itself give a finite-radius rate as δ tends to zero. Quantify how many cells with prescribed separation can actually be selected.
+- [ ] Assess whether the derived quantitative protection law supplies a substantive geometric, spectral or dynamical contribution beyond known patch frequencies, generic projection estimates and statistical selection, following [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment) and [§6.5](maintenance-rules.md#65-scientific-significance-and-mathematical-distinctiveness).
+
+###### B3.1.7 — Arbitrary finite families of protected localized systems
+
+**Dynamical consequence.** Combine any established cell-selection estimates with the ninth and tenth results.
+
+- [ ] Seek explicit sufficient conditions under which, for every finite N, finite protocol duration T and positive leakage tolerance η, N suitably separated certified cells can be selected for the same fixed perturbation, with their full direct-sum plane admitting leakage at most η throughout the ideal control protocol with the perturbation present.
+- [ ] Bound the effective coupling for the full selected projection, rather than assuming individual-cell bounds automatically control it. For onsite or sufficiently separated finite-range perturbations, investigate disjointness of the residual supports; otherwise control their interactions explicitly.
+- [ ] Translate the coupling bound into finite-time retention using the tenth theorem, with quantitative dependence on spatial availability, N, T and η. Bound within-family mixing and target-state fidelity separately if claimed; small exterior leakage alone does not guarantee the desired prepared state. Do not infer arbitrary-time approximate protection, tensor-product qubits or hardware feasibility.
 
 #### B4 — Larger compact-support geometry
 
