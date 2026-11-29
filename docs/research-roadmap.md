@@ -299,7 +299,7 @@ framework.
 
 **Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [§§2.4.114–2.4.118](natural-plateau-architecture.md) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
-- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): construct an exact saturating pair of recurrent modes for the verified sinusoidal estimate.
+- [ ] Follow the [priority research sequence](multi-qubit-roadmap.md#priority-research-question--optimal-gap-free-leakage): instantiate the verified exchange on recurrent modes and certify the exact saturating trajectory.
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.
