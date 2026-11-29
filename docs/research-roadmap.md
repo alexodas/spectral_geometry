@@ -8,24 +8,21 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Current priority:** documentation review of the completed optimal gap-free leakage result in Track B / L9 (§5.11). Track A is paused, and the original L6 and L8b–L8e programs are deferred, not abandoned. This roadmap contains remaining objectives only. Results already proved are recorded in the scientific chapters. The completed former roadmap §6.2 is reserved as §5.3 and is not an active objective.
+**Current priority:** Track B / L9. The optimal gap-free leakage proof is complete and independently compared; documentation review, submission and registry review remain separate steps. The next mathematical target has not yet been designated by the author. Track A is paused; the original L6 and L8b–L8e programs are deferred, not abandoned.
 
-The optimal gap-free leakage proof program is complete; see [the optimal gap-free leakage result](../README.md#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph). Remaining mathematical questions are in the [L9 roadmap](multi-qubit-roadmap.md). The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; remaining editorial review, submission and registration are separate from the completed proof program.
+This is a roadmap of remaining work, not a catalogue of completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results), the [archived mathematical foundations and verified results](chapter2_old/README.md), and the [module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record. Section numbers are retained for continuity; §5.3 is reserved for a completed former objective.
 
-<details>
-<summary>Open research objectives by section</summary>
+**Open work by research track**
 
-- [5.2. P2 — Spectral foundations and the complex-resolvent interface](#61-p2--spectral-foundations-and-the-complex-resolvent-interface)
-- [5.4. P3 — Full spectral products and their exact zero divisors](#63-p3--full-spectral-products-and-their-exact-zero-divisors)
-- [5.5. P4 — A confined Ammann–Beenker model and a finite intervention](#64-p4--a-confined-ammannbeenker-model-and-a-finite-intervention)
-- [5.6. Local geometric defects and relative spectral products](#65-local-geometric-defects-and-relative-spectral-products)
-- [5.7. Certified finite-patch approximation and zero response](#66-certified-finite-patch-approximation-and-zero-response)
-- [5.8. Exploratory objectives: zero statistics and structural constraints](#67-exploratory-objectives-zero-statistics-and-structural-constraints)
-- [5.9. Independent statement verification and research-interest assessment](#68-independent-statement-verification-and-research-interest-assessment)
-- [5.10. L8 — Deferred robustness and control refinements](#69-l8--deferred-robustness-and-control-refinements)
-- [5.11. L9 — Independently controllable spectrally protected localized qubits (open)](#610-l9--independently-controllable-spectrally-protected-localized-qubits-open)
+| Scope | Status | Remaining objectives |
+| --- | --- | --- |
+| **Track A — Spectral geometry and analytic zeros** | Paused | [§5.2 Complex resolvent](#52-p2--spectral-foundations-and-the-complex-resolvent-interface), [§5.4 Products and zero certificates](#54-p3--full-spectral-products-and-their-exact-zero-divisors), [§5.5 P4 (Track A part)](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention), [§5.6 Relative determinant](#56-local-geometric-defects-and-relative-spectral-products), [§5.7 Finite patches](#57-certified-finite-patch-approximation-and-zero-response), [§5.8 Zero statistics](#58-exploratory-objectives-zero-statistics-and-structural-constraints). |
+| **Track B — Localized modes and coherent control** | L9 active; L6 and L8 deferred | [§5.11 Natural remote architecture](#511-l9--independently-controllable-spectrally-protected-localized-qubits-open); deferred [§5.5 Confined dynamics and L6 (Track B part)](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention) and [§5.10 Imperfect controls](#510-l8--deferred-robustness-and-control-refinements). |
+| **Common foundations and assessment (A + B)** | Conditional or ongoing, according to each application | [§5.2 Shared complex operator foundation](#52-p2--spectral-foundations-and-the-complex-resolvent-interface), [§5.5 Shared geometric refinements](#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention), [§5.9 Verification and scientific assessment](#59-independent-statement-verification-and-research-interest-assessment). |
 
-</details>
+The shared foundations are not a third track and do not impose new prerequisites on either program. In particular, the bounded plateau dynamics in Track B do not resolve the confined complex-resolvent problem in Track A; Track A need not wait for quantum-control results.
+
+**Immediate decision point (Track B).** Complete the documentation and verification review of the [tenth candidate](natural-optimal-leakage-palomar.md), which has passed independent comparison but is not registered. Then choose the next mathematical target separately. The [L9 roadmap](multi-qubit-roadmap.md) suggests collective spectral questions (L9.4), followed by control and robustness refinements (L9.5–L9.7), subject to that decision. No positive collective gap, local optimal bound or long-time robustness is assumed.
 
 <a id="81-research-tracks-and-current-priority"></a>
 
@@ -45,10 +42,15 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused — Track A.** The real spectral foundations are established in [the infinite-dimensional spectral theory modules](building-and-verification.md#41-canonical-lean-module-catalogue). The remaining interface is complex, on the original confined natural domain.
+**Paused — primarily Track A, with a shared operator foundation.** The real spectral foundations are established in [the infinite-dimensional spectral theory modules](building-and-verification.md#41-canonical-lean-module-catalogue). The remaining interface is complex, on the original confined natural domain.
 
-- [ ] Construct the required complexification and complex shifted inverse
-  on the natural domain, and relate it to the verified real spectral data.
+**Common foundation (A + B):**
+
+- [ ] Construct the required complexification of the confined operator and its natural domain, and relate it to the verified real spectral data. Reuse this foundation where applicable to Track B's confined propagator; it does not block the already verified bounded plateau dynamics.
+
+**Track A — complex resolvent:**
+
+- [ ] Construct the complex shifted inverse on that natural domain.
 - [ ] Prove the resolvent identities, analyticity and compression facts
   needed to define $G_S(z)$. The real completeness theorem is not by
   itself this complex-resolvent interface.
@@ -78,41 +80,33 @@ See [research tracks and current priority](research-tracks.md) for the compariso
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Paused / deferred.** The concrete graph, compact crossing and exact coordinated preparation are documented in [the graph geometry and exact crossing results](../README.md#11-exactly-two-localized-crossing-states), [the signed spectral splitting result](../README.md#12-a-one-edge-change-splits-two-energy-levels) and [the coordinated preparation and protection results](../README.md#13-exact-leakage-free-quantum-state-preparation). The unbounded confined operator still requires general complex propagation; the verified bounded plateau evolution does not discharge that obligation. The original L6 single-edge program remains separate from the completed L7 protocol.
+**Mixed scope — Track A paused; Track B confined dynamics and L6 deferred; shared geometry conditional.** The concrete graph, compact crossing and coordinated preparation are documented in [Chapter 1](../README.md#1-research-overview-and-main-results). The original confined operator and the bounded plateau are different models. The latter's verified evolution does not discharge the former's complex-dynamics obligations.
 
-- [ ] Construct a general full complex Hilbert-space unitary propagator.
-- [ ] **L6 (deferred): define the single-edge controlled dynamics.** Extend the relevant setting to
-  complex quantum states and a time-dependent edge weight, while keeping
-  the underlying infinite operator and its domain well defined. Determine
-  how the two compact-mode amplitudes interact with the remaining modes.
-- [ ] **L6 (deferred): characterize reachability and test a two-control protocol.**
-  Prove the conserved dark-state occupation for edge-only time-dependent
-  dynamics. Starting from one compact mode, test a weak edge pulse to
-  change the amplitudes, then restore the edge and detune `t` to
-  adjust their relative phase. Seek an explicit bound on preparation
-  error and leakage into other energy levels; determine whether this
-  achieves arbitrary targets in the compact plane up to a chosen error.
-  See [the research note](edge-control-reachability.md) for the
-  proposed protocol and its limitations.
-- [ ] **General complex dynamics and L6 controlled A/B preparation (open).** Build the genuine complex-Hilbert-space
-  unitary evolution with natural-domain invariance and generator
-  commutation, apply the proved leakage bounds to it, and then
-  certify nontrivial bright-mode mixing, target amplitudes,
-  relative phase and reachability limitations.
+**Track A — analytic and quantitative spectral certificates (paused):**
+
 - [ ] Derive an isolation radius and a nonzero analytic-cofactor lower
   certificate for a specified geometric spectral level or cluster.
   Account for multiplicity; do not assume simple spectrum.
 - [ ] Combine these data with a quantitative spectral-tail bound to
   certify a finite-product cutoff and exact disk zero count (§5.4).
   The constants of the worked linear onsite example do not automatically apply here.
+
+**Track B — confined dynamics and original single-edge program L6 (deferred):**
+
+- [ ] Construct a general full complex Hilbert-space unitary propagator for the confined natural-domain Hamiltonian, using the shared foundation of §5.2 where applicable. Prove natural-domain invariance and generator commutation. Define the time-dependent single-edge control and switch-on/off sequence with a well-defined infinite operator and domain.
+- [ ] Establish the conserved dark-state occupation for edge-only time-dependent dynamics and characterize the interaction of bright and compact-mode amplitudes with exterior modes.
+- [ ] Apply the proved conditional leakage estimates to the constructed evolution. Starting from one compact mode, test a weak edge pulse followed by restoration of the edge and ring-parameter detuning. Certify nontrivial bright mixing, target amplitudes, relative phase, preparation error and leakage; determine the reachability and resource limitations. See the [single-edge research note](edge-control-reachability.md) and [specialized L6/L7/L8 roadmap](bright-spectral-splitting-roadmap.md).
+
+**Common geometric refinements (A + B, only if needed):**
+
 - [ ] Prove a uniform vertex-separation estimate if needed for sharper
   geometric estimates; it is not a prerequisite for the established
   summability and full-product application.
 - [ ] Formalize global rotational symmetry, polygonal tiling coverage and
   aperiodicity when these properties are part of a claimed application.
   The present spectral theorem is about the explicitly defined graph.
-- [ ] Compare the proved multiplicity-two classification of the confined crossing with
-  the compact-state literature and obtain an expert assessment (§5.9).
+
+The literature comparison and expert assessment of the confined crossing belong to the common scientific assessment in [§5.9](#59-independent-statement-verification-and-research-interest-assessment).
 
 <a id="65-local-geometric-defects-and-relative-spectral-products"></a>
 
@@ -265,13 +259,12 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Open — scientific assessment.** Registry acceptance and mechanical verification do not establish mathematical novelty or experimental relevance.
+**Common to Track A and Track B — ongoing assessment.** Registry acceptance and mechanical verification do not establish mathematical novelty or experimental relevance.
 
-- [ ] Compare the precise new theorem against the specialist
-  literature and obtain independent expert assessment of interest
-  and novelty independently of registry verification.
-- [ ] Continue the separate scalar cofactor and finite-patch
-  certificates required in §§5.4, 5.6 and 5.7.
+- [ ] Compare the precise results of both tracks with the relevant specialist literature and obtain independent expert assessment of interest and novelty. For Track B this includes the confined multiplicity-two crossing, the natural finite-family architecture and the completed sharp gap-free leakage result.
+- [ ] Keep proof checking, independent comparison of selected statements, registry review and human scientific assessment distinct for each result.
+
+The outstanding scalar cofactor and finite-patch certificates are mathematical work in Track A (§§5.4, 5.6 and 5.7), not independent-verification obligations.
 
 <a id="69-l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>
 
@@ -287,7 +280,7 @@ framework.
 
 **Deferred — Track B.** Ideal spectral protection and arbitrarily weak protected preparation are completed in [the protected preparation results](../README.md#15-exact-protected-state-preparation-with-arbitrarily-weak-controls). Future L8b–L8e concern nonuniform control errors, leakage, preparation fidelity and robust pulse design; see the [specialized control roadmap](bright-spectral-splitting-roadmap.md).
 
-- [ ] Investigate further sharp bounds and imperfect control dynamics.
+- [ ] Investigate nonuniform and imperfect coordinated controls, with quantitative leakage, target-state fidelity and robust pulse design. Seek stronger bounds only under additional hypotheses specific to the confined control model; the bounded plateau's sharp universal gap-free result is already proved and is not an open L8 task.
 
 <a id="610-l9--independently-controllable-spectrally-protected-localized-qubits-open"></a>
 
@@ -297,9 +290,9 @@ framework.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Active — Track B.** The immediate target is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
+**Active research direction — Track B; next theorem not yet designated.** The remaining scientific program is to determine the spectral and robustness limits of the natural remote two-state architecture on the unchanged canonical plateau. See [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for the established results and the [L9 roadmap](multi-qubit-roadmap.md) for the detailed open tasks.
 
-- [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, and long-time robustness; see the [L9 roadmap](multi-qubit-roadmap.md).
+- [ ] Assess stronger bounds for genuinely local onsite or edge perturbations, distance-dependent transfer, target-state fidelity, long-time robustness and extension to arbitrary complex self-adjoint perturbations; see the [L9 roadmap](multi-qubit-roadmap.md).
 - [ ] Determine whether the full eigenspaces at the two natural energies have positive collective gaps, or whether other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] Study larger supported modes, concrete disorder, mixing of equal-energy replicas, refocusing and long-time robustness.

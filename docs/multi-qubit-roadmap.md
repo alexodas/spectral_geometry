@@ -1,8 +1,8 @@
-[↑ Back to table of contents](../README.md#table-of-contents) · [Research roadmap §5.11](research-roadmap.md#610-l9--independently-controllable-spectrally-protected-localized-qubits-open) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Historical L9 roadmap](multi-qubit-roadmap-history.md)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Research roadmap §5.11](research-roadmap.md#511-l9--independently-controllable-spectrally-protected-localized-qubits-open) · [Track B roadmap](bright-spectral-splitting-roadmap.md) · [Historical L9 roadmap](multi-qubit-roadmap-history.md)
 
 # L9 — Independently controllable spectrally protected localized qubits
 
-**Current status:** the optimal gap-free leakage proof program is complete. The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; final documentation review precedes submission. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [the bounded plateau result](../README.md#16-an-isolated-double-eigenvalue-without-global-confinement), [the compact-mode recurrence result](../README.md#17-exact-spatial-replication-of-compact-localized-eigenstates) and [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
+**Track B — active research direction on the bounded plateau.** The optimal gap-free leakage proof program is complete; the next theorem has not yet been designated. The [tenth candidate](natural-optimal-leakage-palomar.md) passed independent comparison; final documentation review precedes submission. Investigate how far the unchanged canonical plateau can support independently addressable localized two-state systems without additional static remote wells. Collective spectral protection and robustness are open; an individual gap from equal-energy replicas is impossible. The proved architecture is a direct sum of orthogonal subspaces of a single-particle space, not a tensor product. See [the bounded plateau result](../README.md#16-an-isolated-double-eigenvalue-without-global-confinement), [the compact-mode recurrence result](../README.md#17-exact-spatial-replication-of-compact-localized-eigenstates) and [the natural remote architecture and subsequent results](../README.md#18-exact-local-completeness-and-infinite-global-multiplicity-of-compact-eigenstates) for completed results. The original Track A, L6 and L8b–L8e objectives remain paused or deferred.
 
 <a id="priority-research-question--optimal-gap-free-leakage"></a>
 
@@ -56,7 +56,8 @@ Exact simultaneous finite-family preparation is proved with the natural rest dri
 Ideal free evolution and bounded finite-time perturbation estimates are proved. The sharp gap-free bounds and their nonlocal saturation are established in the scientific chapter. The remaining complementary questions concern practical mathematical storage strategies and stronger robustness.
 
 - [ ] Study known-phase tracking, refocusing or other storage strategies if needed. Compare the uniform-zero-potential model with the canonical plateau, retaining the central defect distinction.
-- [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger or long-time bounds hold.
+- [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger local or distance-dependent bounds, target-state fidelity estimates or long-time bounds hold.
+- [ ] Extend the gap-free leakage analysis to arbitrary complex self-adjoint perturbations, distinguishing this extension from the verified real symmetric class.
 - [ ] Identify concrete obstructions, and only then consider the smallest additional static local intervention that resolves them. A plateau or a tuned well is not assumed necessary for remote control.
 
 <a id="l98--arbitrary-finite-natural-architecture-and-decision-point"></a>
@@ -66,7 +67,7 @@ Ideal free evolution and bounded finite-time perturbation estimates are proved. 
 Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
 
 - [ ] Compare the natural nondegenerate architecture against the alternative engineered architecture below, based on proved results rather than assumed requirements. If an essential objective fails, investigate minimal modifications before pursuing distinct degenerate rest energies.
-- [ ] Examine related literature and assess the [ninth registered result](natural-finite-preparation-palomar.md) without claiming priority or hardware feasibility.
+- [ ] Examine related literature and assess the [ninth registered result](natural-finite-preparation-palomar.md) and [tenth independently compared result](natural-optimal-leakage-palomar.md), including precedents for subspace speed limits and the specific infinite-graph realization, without claiming priority or hardware feasibility. See the common assessment obligations in [§5.9](research-roadmap.md#59-independent-statement-verification-and-research-interest-assessment).
 
 ## Alternative architecture — engineered degenerate rest energies (deferred)
 

@@ -2,7 +2,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents) · [General roadmap](research-roadmap.md) · [Active L9 roadmap](multi-qubit-roadmap.md) · [Historical control roadmap](bright-spectral-splitting-roadmap-history.md)
 
-**Deferred research.** L9 is the current Track B program; its optimal gap-free leakage proof is complete. See the [L9 roadmap](multi-qubit-roadmap.md) for remaining objectives. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [the signed spectral splitting result](../README.md#12-a-one-edge-change-splits-two-energy-levels) and [the coordinated preparation and protection results](../README.md#13-exact-leakage-free-quantum-state-preparation). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
+**Track B — deferred confined-control research (L6, L7 extensions and L8b–L8e).** L9 is the current Track B program; its optimal gap-free leakage proof is complete. See the [L9 roadmap](multi-qubit-roadmap.md) for remaining objectives. The completed L1–L5 splitting, L7 exact preparation and L8a ideal protection are recorded in [the signed spectral splitting result](../README.md#12-a-one-edge-change-splits-two-energy-levels) and [the coordinated preparation and protection results](../README.md#13-exact-leakage-free-quantum-state-preparation). This roadmap retains only unresolved refinements and the original L6 path. General full-space dynamics for the unbounded confined model are distinct from the now-proved bounded plateau evolution.
 
 <a id="6-l7--exact-two-mode-preparation-without-leakage-verified"></a>
 
@@ -13,8 +13,9 @@
 The exact plane preparation theorem is complete. The following extensions remain.
 
 - [ ] Construct the general complex Hilbert-space model and unitary
-      full-space propagators; distinguish the explicit plane trajectories
-      from evolution for arbitrary infinite-space initial data.
+      full-space propagators for the original confined Hamiltonian; distinguish
+      explicit plane trajectories from evolution for arbitrary infinite-space
+      initial data. Reuse the shared complexification in [§5.2](research-roadmap.md#52-p2--spectral-foundations-and-the-complex-resolvent-interface) where applicable; see [§5.5](research-roadmap.md#55-p4--a-confined-ammannbeenker-model-and-a-finite-intervention) for the consolidated confined-dynamics objective.
 - [ ] Optional later question: determine whether fewer than eight edges
       can realize a nontrivial exact phase control. No minimality claim
       is made yet.
@@ -46,8 +47,7 @@ The original single-edge and ring-parameter protocol is a distinct objective. Pr
 
 <a id="l8a--quantitative-spectral-protection-under-coordinated-controls-verified-refinements-open"></a>
 
-- [ ] Investigate further sharp bounds and imperfect control dynamics.
-- [ ] Develop bounds for nonuniform control errors and leakage, preparation fidelity, and robust pulse design (L8b–L8e). Distinguish sufficient static protection from dynamical robustness.
+- [ ] Develop bounds for nonuniform control errors and leakage, preparation fidelity, and robust pulse design (L8b–L8e) in the confined control model. Distinguish sufficient static protection from dynamical robustness; seek sharper bounds under additional relevant hypotheses. The completed bounded-plateau gap-free leakage theorem is not an outstanding L8 objective.
 
 ## Historical references
 
