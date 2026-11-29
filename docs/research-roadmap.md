@@ -4,13 +4,13 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Current priority:** Track B / B1–B5. The optimal gap-free leakage proof is complete and independently compared; documentation review, submission and registry review remain separate steps. The next mathematical target has not yet been designated by the author. Track A is paused; the confined-control objectives B6–B9 are deferred, not abandoned.
+**Current priority:** Track B / B1–B5. The optimal gap-free leakage proof is complete and independently compared. The next mathematical target has not yet been designated by the author. Track A is paused; the confined-control objectives B6–B9 are deferred, not abandoned.
 
 This is a roadmap of remaining work, not a catalogue of completed results. See [Chapter 1](../README.md#1-research-overview-and-main-results) and the [module catalogue](building-and-verification.md#41-canonical-lean-module-catalogue) for the scientific record. Section numbers are retained for continuity; §5.3 is reserved for a completed former objective.
 
 **Possible next steps by research track**
 
-A1–A6 and B1–B9 are the new identifiers for remaining research objectives; C1–C3 identify shared work. These are reference numbers, not an approved execution order or a promise that an objective will succeed. Section numbers identify documentation locations; the A/B/C identifiers identify research objectives. Detailed checklists below and in the specialist roadmaps use the same identifiers.
+A1–A6 and B1–B9 are the new identifiers for remaining research objectives; C1–C3 identify shared work. These are reference numbers, not an approved execution order or a promise that an objective will succeed. Section numbers identify documentation locations; the A/B/C identifiers identify research objectives. Detailed checklists below and in the specialist roadmaps use the same identifiers. Decimal sub-identifiers such as B3.1 identify more specific milestones within an existing objective.
 
 | ID | Remaining research objective | Status / detailed roadmap |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ A1–A6 and B1–B9 are the new identifiers for remaining research objectives; C
 | B1 | Collective spectral environment and possible collective gaps | [B1](multi-qubit-roadmap.md#b1--collective-spectral-environment); suggested next candidate |
 | B2 | Weak remote controls, duration and collective protection | [B2](multi-qubit-roadmap.md#b2--control-strength-and-protection-refinements) |
 | B3 | Local perturbations, distance-dependent transfer, fidelity, active storage and longer-time robustness; complex perturbation extension | [B3](multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements) |
+| B3.1 | Cell selection for reduced leakage under distributed perturbations | [B3.1](multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations); possible milestone within B3 |
 | B4 | Compact modes with larger support | [B4](multi-qubit-roadmap.md#b4--larger-compact-support-geometry); secondary |
 | B5 | Natural versus engineered architecture; distinct degenerate pairs only if needed | [B5](multi-qubit-roadmap.md#b5--architecture-decision-and-research-assessment); alternative deferred |
 | B6 | General complex dynamics of the original confined Hamiltonian | [§5.5](#55-a2-b6b7-and-c2--confined-model-certificates-dynamics-and-geometry); deferred, uses C1 |
@@ -262,6 +263,7 @@ The outstanding scalar cofactor and finite-patch certificates are mathematical w
 - [ ] **B1.** Determine whether the full eigenspaces at the two natural energies have positive collective gaps or other spectral energies accumulate there. An individual residual gap against equal-energy replicas is impossible.
 - [ ] **B2.** Investigate arbitrarily weak spatial controls, variable pulse durations and any collective protection that can actually be proved.
 - [ ] **B3.** Assess stronger bounds for local onsite or edge perturbations, distance-dependent transfer, target-state fidelity, concrete disorder, replica mixing, active storage and longer-time robustness; extend the analysis to arbitrary complex self-adjoint perturbations. The sharp bound for fixed bounded real symmetric perturbations, its nonlocal saturation, and ideal free storage are already established.
+- [ ] **B3.1.** Determine under which fixed bounded onsite or finite-range edge perturbations an appropriate choice of recurrent cell can make the effective leakage coupling arbitrarily small on the unchanged plateau. Seek graph-specific quantitative estimates for finite families, and obstructions when cell selection cannot help. See the [detailed milestone](multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations). This is a possible research objective, not an established result or a designated next theorem.
 - [ ] **B4.** Investigate larger compact-supported modes beyond the classified seventeen-site cells.
 - [ ] **B5.** Assess the natural direct-sum architecture against the deferred alternative of engineered distinct degenerate energies; do not assume tensor-product qubits or add static wells without a demonstrated need.
 

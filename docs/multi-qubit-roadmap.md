@@ -48,6 +48,17 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 - [ ] Extend the gap-free leakage analysis to arbitrary complex self-adjoint perturbations, distinguishing this extension from the verified real symmetric class.
 - [ ] Identify concrete obstructions, and only then consider the smallest additional static local intervention that resolves them. A plateau or a tuned well is not assumed necessary for remote control.
 
+### B3.1 — Cell selection under distributed perturbations
+
+**Possible milestone within B3; not yet designated as the next theorem.** Can the freedom to choose among recurrent remote cells improve protection against a fixed perturbation, without changing the canonical plateau, adding static wells or assuming a positive spectral gap?
+
+For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem gives the leakage bound in terms of ε_j; it does not establish that this quantity can be made small by choosing a cell. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
+
+- [ ] Start with bounded distributed onsite disorder and bounded symmetric finite-range edge perturbations, keeping the perturbation fixed before selecting the cell. Derive local expressions or sharp estimates for ε_j from the actual compact ring modes, their neighborhoods and boundary cancellation.
+- [ ] Identify deterministic conditions and, where appropriate, explicitly specified stochastic assumptions that permit arbitrarily small coupling, together with quantitative finite-family estimates and counterexamples where every eligible cell has coupling bounded away from zero. Distinguish selecting a cell for a fixed perturbation from uniform guarantees over a perturbation class.
+- [ ] Seek a substantive consequence of the Ammann–Beenker geometry and exact recurrence beyond generic Hilbert-space projection bounds, compact perturbations or the elementary avoidance of finite-support defects. Compare with relevant literature under C3 before asserting novelty.
+- [ ] Translate any established coupling estimates into finite-time leakage and retention guarantees using the tenth theorem. Keep leakage distinct from internal phase errors and target-state fidelity; do not infer physical qubit implementation or long-time protection.
+
 ## B4 — Larger compact-support geometry
 
 **B4 — Larger-support geometry.** The seventeen-site classification is complete. The remaining geometry task concerns larger supports.
@@ -150,4 +161,4 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 ## Working order and boundaries
 
-After the documentation review, and subject to a separate research-priority decision, consider B1, then B2–B3; pursue B4 as a secondary question. B5 is an architecture decision rather than a default construction program. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
+Subject to a separate research-priority decision, consider B1, then B2–B3; B3.1 is a possible specific milestone within B3. Pursue B4 as a secondary question. B5 is an architecture decision rather than a default construction program. Revisit the engineered route only if a necessary requirement fails on the natural plateau. Do not transfer compact-resolvent hypotheses from the confined model to the bounded model, or equate direct-sum systems with tensor-product qubits.
