@@ -215,17 +215,61 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-**Palomar / independent statement verification.** The active root [Challenge](../Challenge.lean), [Solution](../Solution.lean) and [formalization metadata](../formalization.yaml) describe **Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph** (§§2.4.119–2.4.123). The [tenth candidate package](../palomar/natural-optimal-leakage/) preserves matching snapshots and its [Comparator](../palomar/natural-optimal-leakage/comparator.json). It selects 31 propositions; the Mathlib-only Challenge has 815 lines and 37,470 UTF-8 bytes. Full substantive Lean verification and all 31 independent comparisons passed using the Lean default, NanoDa and con-ron kernels. Registry review and registration remain outstanding. See [the tenth selected statements](natural-optimal-leakage-palomar.md).
+This section records independent statement selections and registration status in the same order as the ten results in Chapter 1. Chapter 2 gives the mathematical definitions, proofs and scope; registration and packaging details are indexed here. The first seven selections are documented below, with links to their mathematical statements and archived packages where available. The last three have extended statement-by-statement records in separate files. These are verification records, not additional mathematical milestones. Nine results are registered; the tenth is a verified candidate awaiting registry review and registration.
 
-The [ninth registered package](../palomar/natural-finite-preparation/) preserves its registered snapshots and its own [Comparator](../palomar/natural-finite-preparation/comparator.json). Its 27 selected propositions include concrete model certificates, exact spatial controls and simultaneous finite-family preparation. The standalone Challenge imports only Mathlib and has 699 physical lines and 32,926 UTF-8 bytes; it is within the hard limits (1,000 lines and 100 KiB) but above the preferred review sizes (300 lines and 32 KiB). The 150-module library passed full Lean verification and all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. The ninth result is registered as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The official [submission guidelines](https://palomar-registry.org/how-to-submit) distinguish mandatory limits from recommended review sizes. See [the ninth registered description and selected statements](natural-finite-preparation-palomar.md).
+#### 4.3.1. Exact multiplicity of the confined crossing
 
-The [eighth registered package](../palomar/natural-plateau-local-completeness/) preserves its unchanged Challenge, Solution, metadata and [Comparator](../palomar/natural-plateau-local-completeness/comparator.json). Its 22 propositions passed independent comparison using the Lean default, NanoDa and con-ron kernels. Registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered description and artifacts remain unchanged. See [the eighth selected statements](natural-plateau-palomar.md).
+**Mathematical result:** [Chapter 2](ammann-beenker-geometry.md#2478-central-support-and-exact-multiplicity-of-the-infinite-crossing).
 
-The preserved seventh registered package describes **Exact Recurrence and Spatial Replication of Compact Localized Eigenstates on an Infinite Ammann–Beenker Graph** (§2.4.113).
-The principal theorem is `SpectralGeometry.AmmannBeenker.exact_recurrent_compact_mode_pairs`.
-The [seventh registered-result Comparator](../palomar/recurrent-compact-mode-pairs/comparator.json) selects 16 propositions.
-The standalone Mathlib-only Challenge contains 289 lines and 13,160 UTF-8 bytes.
-The substantive library is Lean-verified. All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1).
+The first registered exact-multiplicity theorem remains attached to its original immutable revision. The selected conclusions include `crossingEigenspace_finrank` and `crossing_eigenvector_representation`, registered on 6 November 2026 as [PALOMAR-2026-11-06-000012 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-06-000012&version=1). The separate numerical spectral-gap theorem of §2.4.79 is not part of that independent selection.
+
+#### 4.3.2. Signed spectral splitting under a single-edge perturbation
+
+**Mathematical result:** [Chapter 2](single-edge-control.md#2497-signed-shift-and-consolidated-infinite-operator-splitting).
+
+The second registered signed-splitting
+package, with [Comparator](../palomar/signed-bright-splitting/comparator.json),
+Challenge, Solution and metadata snapshots, is preserved in
+[`palomar/signed-bright-splitting/`](../palomar/signed-bright-splitting/).
+It retains [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
+
+#### 4.3.3. Exact leakage-free preparation by coordinated controls
+
+**Mathematical result:** [Chapter 2](coordinated-quantum-control.md#24105-exact-arbitrary-target-preparation-from-dark-without-leakage).
+
+The third registered preparation package (§2.4.105) remains preserved in
+[`palomar/exact-leakage-free-preparation/`](../palomar/exact-leakage-free-preparation/),
+with five supporting model witnesses, three locality certificates and
+`coordinatedProtocol_exact_preparation`, nine selected propositions in total.
+Its independent comparison passed, including NanoDa and con-ron.
+The third result is registered as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1).
+
+#### 4.3.4. Spectral protection during coordinated control
+
+**Mathematical result:** [Chapter 2](coordinated-quantum-control.md#24110-spectral-protection-during-coordinated-control).
+
+The fourth registered package (§2.4.110) remains preserved in
+[the spectral-protection directory](../palomar/spectral-protection-during-coordinated-control/).
+Independent comparison of its 15 selected propositions passed, including
+NanoDa and con-ron. The result was registered on 26 November 2026 as
+[PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
+
+#### 4.3.5. Exact protected preparation with arbitrarily weak controls
+
+**Mathematical result:** [Chapter 2](coordinated-quantum-control.md#24111-exact-protected-state-preparation-with-arbitrarily-weak-controls).
+
+The fifth registered package (§2.4.111) remains preserved in
+[the protected-preparation directory](../palomar/protected-exact-preparation/).
+Its 19 selected propositions passed independent comparison with the Lean
+default, NanoDa and con-ron kernels. Palomar mechanical verification and
+Challenge renderability passed, and automated editorial review identified
+no blocking problem. It was registered on 27 November 2026 as
+[PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1).
+The original 118-module proof library and registered snapshot are preserved.
+
+#### 4.3.6. Isolated double eigenvalue on the bounded plateau
+
+**Mathematical result:** [Chapter 2](plateau-spectral-isolation.md#24112-bounded-plateau-and-full-real-spectral-isolation).
 
 The sixth registered package describes **Exact Double
 Eigenvalue and Spectral Isolation on an Infinite Ammann–Beenker Graph
@@ -247,34 +291,32 @@ with the Lean default, NanoDa and con-ron kernels. Palomar mechanical verificati
 Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1).
 The registry record remains attached to the original registered revision; the archived sixth-package metadata records the subsequent registration without changing the statements or proof.
 
-The fifth registered package (§2.4.111) remains preserved in
-[the protected-preparation directory](../palomar/protected-exact-preparation/).
-Its 19 selected propositions passed independent comparison with the Lean
-default, NanoDa and con-ron kernels. Palomar mechanical verification and
-Challenge renderability passed, and automated editorial review identified
-no blocking problem. It was registered on 27 November 2026 as
-[PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1).
-The original 118-module proof library and registered snapshot are preserved.
+#### 4.3.7. Exact recurrence and replication of compact modes
 
-The fourth registered package (§2.4.110) remains preserved in
-[the spectral-protection directory](../palomar/spectral-protection-during-coordinated-control/).
-Independent comparison of its 15 selected propositions passed, including
-NanoDa and con-ron. The result was registered on 26 November 2026 as
-[PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
+**Mathematical result:** [Chapter 2](compact-patch-recurrence.md#24113-exact-finite-pattern-recurrence-and-separation).
 
-The third registered preparation package (§2.4.105) remains preserved in
-[`palomar/exact-leakage-free-preparation/`](../palomar/exact-leakage-free-preparation/),
-with five supporting model witnesses, three locality certificates and
-`coordinatedProtocol_exact_preparation`, nine selected propositions in total.
-Its independent comparison passed, including NanoDa and con-ron.
-The third result is registered as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1).
+The preserved seventh registered package describes **Exact Recurrence and Spatial Replication of Compact Localized Eigenstates on an Infinite Ammann–Beenker Graph** (§2.4.113).
+The principal theorem is `SpectralGeometry.AmmannBeenker.exact_recurrent_compact_mode_pairs`.
+The [seventh registered-result Comparator](../palomar/recurrent-compact-mode-pairs/comparator.json) selects 16 propositions.
+The standalone Mathlib-only Challenge contains 289 lines and 13,160 UTF-8 bytes.
+The substantive library is Lean-verified. All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1).
 
-The first registered exact-multiplicity theorem remains attached to
-its original immutable revision. The second registered signed-splitting
-package, with [Comparator](../palomar/signed-bright-splitting/comparator.json),
-Challenge, Solution and metadata snapshots, is preserved in
-[`palomar/signed-bright-splitting/`](../palomar/signed-bright-splitting/).
-It retains [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
+**Detailed statement selections (continued in separate documents)**
+
+[4.3.8. Local completeness and infinite spectral multiplicity](docs/natural-plateau-palomar.md#438-local-completeness-and-infinite-spectral-multiplicity)
+
+The [eighth registered package](../palomar/natural-plateau-local-completeness/) preserves its unchanged Challenge, Solution, metadata and [Comparator](../palomar/natural-plateau-local-completeness/comparator.json). Its 22 propositions passed independent comparison using the Lean default, NanoDa and con-ron kernels. Registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered description and artifacts remain unchanged. See [the eighth selected statements](natural-plateau-palomar.md).
+
+[4.3.9. Exact simultaneous leakage-free preparation](docs/natural-finite-preparation-palomar.md#439-exact-simultaneous-leakage-free-preparation)
+
+The [ninth registered package](../palomar/natural-finite-preparation/) preserves its registered snapshots and its own [Comparator](../palomar/natural-finite-preparation/comparator.json). Its 27 selected propositions include concrete model certificates, exact spatial controls and simultaneous finite-family preparation. The standalone Challenge imports only Mathlib and has 699 physical lines and 32,926 UTF-8 bytes; it is within the hard limits (1,000 lines and 100 KiB) but above the preferred review sizes (300 lines and 32 KiB). The 150-module library passed full Lean verification and all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. The ninth result is registered as [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1). The official [submission guidelines](https://palomar-registry.org/how-to-submit) distinguish mandatory limits from recommended review sizes. See [the ninth registered description and selected statements](natural-finite-preparation-palomar.md).
+
+[4.3.10. Sharp gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#4310-sharp-gap-free-leakage-and-exact-saturation)
+
+**Palomar / independent statement verification.** The active root [Challenge](../Challenge.lean), [Solution](../Solution.lean) and [formalization metadata](../formalization.yaml) describe **Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph** (§§2.4.119–2.4.123). The [tenth candidate package](../palomar/natural-optimal-leakage/) preserves matching snapshots and its [Comparator](../palomar/natural-optimal-leakage/comparator.json). It selects 31 propositions; the Mathlib-only Challenge has 815 lines and 37,470 UTF-8 bytes. Full substantive Lean verification and all 31 independent comparisons passed using the Lean default, NanoDa and con-ron kernels. Registry review and registration remain outstanding. See [the tenth selected statements](natural-optimal-leakage-palomar.md).
+
+**Archived intermediate candidate and shared packaging conventions**
+
 The unsubmitted generator-response package remains archived under
 [`palomar/dark-bright/`](../palomar/dark-bright/).
 No root `comparator.json` exists. Local packaging and verification

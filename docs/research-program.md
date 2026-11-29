@@ -16,6 +16,16 @@
 
 This chapter contains the mathematical definitions, established results and their precise scopes. Remaining research objectives are collected in [Chapter 5](research-roadmap.md#5-research-roadmap-and-open-questions).
 
+**Reading guide.** Sections 2.1–2.3 introduce the geometric model, canonical products and finite-dimensional operators. Section 2.4 develops the infinite-dimensional theory in three thematic stages, with the established theorem numbers retained for stable references:
+
+| Mathematical stage | Sections | Content |
+| --- | --- | --- |
+| General foundations and analytic spectral theory | [2.4.1–2.4.67](infinite-spectral-theory.md) | Domains, interactions, resolvents, real spectral theory, variational estimates and canonical products. |
+| Concrete confined Ammann–Beenker model | [2.4.68–2.4.79](ammann-beenker-geometry.md), [2.4.80–2.4.98](single-edge-control.md), [2.4.99–2.4.111](coordinated-quantum-control.md) | Graph geometry, compact crossing, single-edge splitting, exact coordinated preparation and spectral protection. |
+| Bounded plateau and recurrent remote states | [2.4.112](plateau-spectral-isolation.md), [2.4.113](compact-patch-recurrence.md), [2.4.114–2.4.123](natural-plateau-architecture.md) | Bounded spectral isolation, recurrence, local completeness, global multiplicity, exact spatial control, finite-time stability and optimal gap-free leakage. |
+
+The [main table of contents](../README.md#table-of-contents) subdivides these stages by topic. The ten independent statement selections and their Palomar status are organized separately in [§4.3](building-and-verification.md#43-palomar-and-independent-statement-verification). Historical verification notes in Chapter 2 retain their original context; they are not additional registered results.
+
 <a id="1-research-program-and-geometric-model"></a>
 
 <a id="2-research-program-and-geometric-model"></a>

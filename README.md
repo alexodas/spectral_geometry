@@ -50,7 +50,7 @@ Select a chapter or section to open its heading.
     - <a id="33-nonnegative-energy-from-geometry"></a>[2.3.3. Nonnegative energy from geometry](docs/finite-dimensional-operators.md#233-nonnegative-energy-from-geometry)
     - <a id="34-strictly-positive-energies-and-eigenvalues"></a>[2.3.4. Strictly positive energies and eigenvalues](docs/finite-dimensional-operators.md#234-strictly-positive-energies-and-eigenvalues)
   - <a id="4-infinite-dimensional-geometric-operators-and-spectral-theory"></a>[2.4. Infinite-dimensional operators and spectral theory](docs/infinite-spectral-theory.md#24-infinite-dimensional-operators-and-spectral-theory)
-    - **2.4.1–2.4.67 — Infinite-dimensional spectral theory**
+    - **2.4.1–2.4.15 — Operator domains, interactions and self-adjointness**
       - <a id="41-square-summable-states-and-the-natural-operator-domain"></a>[2.4.1. Square-summable states and the natural operator domain](docs/infinite-spectral-theory.md#241-square-summable-states-and-the-natural-operator-domain)
       - <a id="42-density-of-the-natural-operator-domain"></a>[2.4.2. Density of the natural operator domain](docs/infinite-spectral-theory.md#242-density-of-the-natural-operator-domain)
       - <a id="43-point-eigenvalues-and-positivity"></a>[2.4.3. Point eigenvalues and positivity](docs/infinite-spectral-theory.md#243-point-eigenvalues-and-positivity)
@@ -66,6 +66,7 @@ Select a chapter or section to open its heading.
       - <a id="413-graph-norm-control-for-infinite-local-operators"></a>[2.4.13. Graph-norm control for infinite local operators](docs/infinite-spectral-theory.md#2413-graph-norm-control-for-infinite-local-operators)
       - <a id="414-closed-graphs-of-the-onsite-and-full-infinite-local-operators"></a>[2.4.14. Closed graphs of the onsite and full infinite local operators](docs/infinite-spectral-theory.md#2414-closed-graphs-of-the-onsite-and-full-infinite-local-operators)
       - <a id="415-explicit-adjoint-characterization-and-self-adjointness-criterion"></a>[2.4.15. Explicit adjoint characterization and self-adjointness criterion](docs/infinite-spectral-theory.md#2415-explicit-adjoint-characterization-and-self-adjointness-criterion)
+    - **2.4.16–2.4.39 — Resolvents, eigenvectors and the real spectrum**
       - <a id="416-solving-a-real-shifted-onsite-resolvent-equation"></a>[2.4.16. Solving a real shifted onsite resolvent equation](docs/infinite-spectral-theory.md#2416-solving-a-real-shifted-onsite-resolvent-equation)
       - <a id="417-finite-low-energy-sectors-under-a-proper-onsite-potential"></a>[2.4.17. Finite low-energy sectors under a proper onsite potential](docs/infinite-spectral-theory.md#2417-finite-low-energy-sectors-under-a-proper-onsite-potential)
       - <a id="418-compact-resolvent-of-a-proper-onsite-potential"></a>[2.4.18. Compact resolvent of a proper onsite potential](docs/infinite-spectral-theory.md#2418-compact-resolvent-of-a-proper-onsite-potential)
@@ -90,6 +91,7 @@ Select a chapter or section to open its heading.
       - <a id="437-globally-ordered-infinite-spectrum-with-exact-geometric-multiplicities"></a>[2.4.37. Globally ordered infinite spectrum with exact geometric multiplicities](docs/infinite-spectral-theory.md#2437-globally-ordered-infinite-spectrum-with-exact-geometric-multiplicities)
       - <a id="438-divergence-to--of-the-globally-ordered-full-real-spectrum"></a>[2.4.38. Divergence to +∞ of the globally ordered full real spectrum](docs/infinite-spectral-theory.md#2438-divergence-to--of-the-globally-ordered-full-real-spectrum)
       - <a id="439-variational-comparison-and-uniform-real-spectral-gap-for-the-full-operator"></a>[2.4.39. Variational comparison and uniform real spectral gap for the full operator](docs/infinite-spectral-theory.md#2439-variational-comparison-and-uniform-real-spectral-gap-for-the-full-operator)
+    - **2.4.40–2.4.48 — Low-energy observation, variational comparison and summability**
       - <a id="440-low-energy-coordinate-injection-and-eigenspace-multiplicity-counting"></a>[2.4.40. Low-energy coordinate injection and eigenspace multiplicity counting](docs/infinite-spectral-theory.md#2440-low-energy-coordinate-injection-and-eigenspace-multiplicity-counting)
       - <a id="441-simultaneous-spectral-subspaces-on-the-natural-domain"></a>[2.4.41. Simultaneous spectral subspaces on the natural domain](docs/infinite-spectral-theory.md#2441-simultaneous-spectral-subspaces-on-the-natural-domain)
       - <a id="442-quantitative-finite-sector-observation-and-closedness"></a>[2.4.42. Quantitative finite-sector observation and closedness](docs/infinite-spectral-theory.md#2442-quantitative-finite-sector-observation-and-closedness)
@@ -99,6 +101,7 @@ Select a chapter or section to open its heading.
       - <a id="62-p2--quantitative-observation-and-control-of-low-energy-levels"></a><a id="446-ordered-onsite-comparison-and-finite-sector-response"></a>[2.4.46. Ordered onsite comparison and finite-sector response](docs/infinite-spectral-theory.md#2446-ordered-onsite-comparison-and-finite-sector-response)
       - <a id="447-existence-and-operator-hypotheses-along-the-perturbation"></a>[2.4.47. Existence and operator hypotheses along the perturbation](docs/infinite-spectral-theory.md#2447-existence-and-operator-hypotheses-along-the-perturbation)
       - <a id="448-full-spectrum-summability-and-a-controlled-positive-family"></a>[2.4.48. Full-spectrum summability and a controlled positive family](docs/infinite-spectral-theory.md#2448-full-spectrum-summability-and-a-controlled-positive-family)
+    - **2.4.49–2.4.67 — Canonical spectral products, zero counts and certified approximation**
       - <a id="449-full-spectral-products-with-exact-geometric-zero-multiplicities"></a>[2.4.49. Full spectral products with exact geometric zero multiplicities](docs/infinite-spectral-theory.md#2449-full-spectral-products-with-exact-geometric-zero-multiplicities)
       - <a id="450-algebraic-identities-for-indexed-spectral-points"></a>[2.4.50. Algebraic identities for indexed spectral points](docs/infinite-spectral-theory.md#2450-algebraic-identities-for-indexed-spectral-points)
       - <a id="451-matching-the-variational-levels-to-exact-geometric-zero-orders"></a>[2.4.51. Matching the variational levels to exact geometric zero orders](docs/infinite-spectral-theory.md#2451-matching-the-variational-levels-to-exact-geometric-zero-orders)
@@ -118,20 +121,21 @@ Select a chapter or section to open its heading.
       - <a id="465-exact-approximation-counts-at-full-spectral-zeros"></a>[2.4.65. Exact approximation counts at full spectral zeros](docs/infinite-spectral-theory.md#2465-exact-approximation-counts-at-full-spectral-zeros)
       - <a id="466-numerical-tail-rates-and-finite-factor-lower-certificates"></a>[2.4.66. Numerical tail rates and finite-factor lower certificates](docs/infinite-spectral-theory.md#2466-numerical-tail-rates-and-finite-factor-lower-certificates)
       - <a id="467-a-numerical-certificate-for-the-complete-linear-onsite-spectrum"></a>[2.4.67. A numerical certificate for the complete linear onsite spectrum](docs/infinite-spectral-theory.md#2467-a-numerical-certificate-for-the-complete-linear-onsite-spectrum)
-    - **2.4.68–2.4.79 — Ammann–Beenker geometry and the compact crossing**
+    - **2.4.68–2.4.73 — Ammann–Beenker graph geometry and geometric spectral products**
       - <a id="468-an-explicit-octagonal-cut-and-project-vertex-set"></a>[2.4.68. An explicit octagonal cut-and-project vertex set](docs/ammann-beenker-geometry.md#2468-an-explicit-octagonal-cut-and-project-vertex-set)
       - <a id="469-exact-neighbors-parity-matchings-and-the-concrete-laplacian"></a>[2.4.69. Exact neighbors, parity matchings and the concrete Laplacian](docs/ammann-beenker-geometry.md#2469-exact-neighbors-parity-matchings-and-the-concrete-laplacian)
       - <a id="470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph"></a>[2.4.70. A nonempty nine-level spectral response on the vertex graph](docs/ammann-beenker-geometry.md#2470-a-nonempty-nine-level-spectral-response-on-the-vertex-graph)
       - <a id="471-planar-vertex-counting-and-geometric-inverse-square-summability"></a>[2.4.71. Planar vertex counting and geometric inverse-square summability](docs/ammann-beenker-geometry.md#2471-planar-vertex-counting-and-geometric-inverse-square-summability)
       - <a id="472-exact-geometric-full-products-and-nine-level-zero-response"></a>[2.4.72. Exact geometric full products and nine-level zero response](docs/ammann-beenker-geometry.md#2472-exact-geometric-full-products-and-nine-level-zero-response)
       - <a id="473-a-radial-gap-and-a-stronger-nine-level-response"></a>[2.4.73. A radial gap and a stronger nine-level response](docs/ammann-beenker-geometry.md#2473-a-radial-gap-and-a-stronger-nine-level-response)
+    - **2.4.74–2.4.79 — Compact crossing modes, multiplicity and spectral isolation**
       - <a id="474-compact-eigenvectors-on-the-infinite-natural-domain"></a>[2.4.74. Compact eigenvectors on the infinite natural domain](docs/ammann-beenker-geometry.md#2474-compact-eigenvectors-on-the-infinite-natural-domain)
       - <a id="475-a-ring-crossing-and-a-single-edge-change"></a>[2.4.75. A ring crossing and a single-edge change](docs/ammann-beenker-geometry.md#2475-a-ring-crossing-and-a-single-edge-change)
       - <a id="476-the-exact-central-sector-and-its-boundary"></a>[2.4.76. The exact central sector and its boundary](docs/ammann-beenker-geometry.md#2476-the-exact-central-sector-and-its-boundary)
       - <a id="477-the-central-crossing-kernel-and-centrally-supported-eigenvectors"></a>[2.4.77. The central crossing kernel and centrally supported eigenvectors](docs/ammann-beenker-geometry.md#2477-the-central-crossing-kernel-and-centrally-supported-eigenvectors)
       - <a id="478-central-support-and-exact-multiplicity-of-the-infinite-crossing"></a>[2.4.78. Central support and exact multiplicity of the infinite crossing](docs/ammann-beenker-geometry.md#2478-central-support-and-exact-multiplicity-of-the-infinite-crossing)
       - <a id="479-a-conservative-quantitative-real-spectral-gap-at-the-crossing"></a>[2.4.79. A conservative quantitative real spectral gap at the crossing](docs/ammann-beenker-geometry.md#2479-a-conservative-quantitative-real-spectral-gap-at-the-crossing)
-    - **2.4.80–2.4.98 — Single-edge control and spectral splitting**
+    - **2.4.80–2.4.92 — Single-edge response and conditional dynamical estimates**
       - <a id="480-first-exact-algebraic-results-for-controlling-the-two-compact-modes"></a>[2.4.80. First exact algebraic results for controlling the two compact modes](docs/single-edge-control.md#2480-first-exact-algebraic-results-for-controlling-the-two-compact-modes)
       - <a id="481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse"></a>[2.4.81. Exact qubit/leakage bookkeeping after a temporary pulse](docs/single-edge-control.md#2481-exact-qubitleakage-bookkeeping-after-a-temporary-pulse)
       - <a id="482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane"></a>[2.4.82. Uniform leakage estimate conditional on a nearby invariant spectral plane](docs/single-edge-control.md#2482-uniform-leakage-estimate-conditional-on-a-nearby-invariant-spectral-plane)
@@ -145,13 +149,14 @@ Select a chapter or section to open its heading.
       - <a id="490-consolidated-verified-control-checkpoint-and-outstanding-dynamics"></a>[2.4.90. Consolidated verified control checkpoint and outstanding dynamics](docs/single-edge-control.md#2490-consolidated-verified-control-checkpoint-and-outstanding-dynamics)
       - <a id="491-verified-bright-amplitude-generator-identity-with-explicit-leakage-forcing"></a>[2.4.91. Verified bright-amplitude generator identity with explicit leakage forcing](docs/single-edge-control.md#2491-verified-bright-amplitude-generator-identity-with-explicit-leakage-forcing)
       - <a id="492-one-new-palomar-candidate-exact-dark-protection-and-bright-feedback"></a><a id="492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback"></a>[2.4.92. Earlier, unsubmitted Palomar candidate: exact dark protection and bright feedback](docs/single-edge-control.md#2492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
+    - **2.4.93–2.4.98 — Quantitative single-edge spectral splitting**
       - <a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a>[2.4.93. Verified dark simplicity and a distinct perturbed spectral level](docs/single-edge-control.md#2493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level)
       - <a id="494-two-simple-eigenvalues-in-a-certified-perturbed-window"></a>[2.4.94. Two simple eigenvalues in a certified perturbed window](docs/single-edge-control.md#2494-two-simple-eigenvalues-in-a-certified-perturbed-window)
       - <a id="495-bright-amplitude-and-quantitative-exterior-leakage"></a>[2.4.95. Bright amplitude and quantitative exterior leakage](docs/single-edge-control.md#2495-bright-amplitude-and-quantitative-exterior-leakage)
       - <a id="496-a-sharp-quadratic-law-for-the-actual-moving-level"></a>[2.4.96. A sharp quadratic law for the actual moving level](docs/single-edge-control.md#2496-a-sharp-quadratic-law-for-the-actual-moving-level)
       - <a id="497-signed-shift-and-consolidated-infinite-operator-splitting"></a>[2.4.97. Signed shift and consolidated infinite-operator splitting](docs/single-edge-control.md#2497-signed-shift-and-consolidated-infinite-operator-splitting)
       - <a id="498-palomar-candidate-signed-bright-splitting"></a><a id="498-palomar-registration-signed-bright-splitting"></a>[2.4.98. Palomar registration: signed bright splitting](docs/single-edge-control.md#2498-palomar-registration-signed-bright-splitting)
-    - **2.4.99–2.4.111 — Coordinated quantum control and spectral protection**
+    - **2.4.99–2.4.105 — Exact coordinated quantum-state preparation**
       - <a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a>[2.4.99. Coordinated eight-edge matching and exact dark cancellation](docs/coordinated-quantum-control.md#2499-coordinated-eight-edge-matching-and-exact-dark-cancellation)
       - <a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a><a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a>[2.4.100. Exact invariant-plane control and Pauli generator algebra](docs/coordinated-quantum-control.md#24100-exact-invariant-plane-control-and-pauli-generator-algebra)
       - <a id="4101-full-lie-generation-and-constructive-two-state-rotations"></a>[2.4.101. Full Lie generation and constructive two-state rotations](docs/coordinated-quantum-control.md#24101-full-lie-generation-and-constructive-two-state-rotations)
@@ -159,30 +164,28 @@ Select a chapter or section to open its heading.
       - <a id="4103-exact-identification-of-physical-pulses-with-pauli-rotations"></a>[2.4.103. Exact identification of physical pulses with Pauli rotations](docs/coordinated-quantum-control.md#24103-exact-identification-of-physical-pulses-with-pauli-rotations)
       - <a id="4104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a>[2.4.104. Continuous three-pulse protocol with exact zero leakage](docs/coordinated-quantum-control.md#24104-continuous-three-pulse-protocol-with-exact-zero-leakage)
       - <a id="4105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a>[2.4.105. Exact arbitrary target preparation from dark without leakage](docs/coordinated-quantum-control.md#24105-exact-arbitrary-target-preparation-from-dark-without-leakage)
+    - **2.4.106–2.4.111 — Spectral protection and weak coordinated controls**
       - <a id="4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a>[2.4.106. Sharp coordinated-control norms and exact bounded perturbation](docs/coordinated-quantum-control.md#24106-sharp-coordinated-control-norms-and-exact-bounded-perturbation)
       - <a id="4107-exact-controlled-plane-energies-and-natural-domain-reduction"></a>[2.4.107. Exact controlled plane energies and natural-domain reduction](docs/coordinated-quantum-control.md#24107-exact-controlled-plane-energies-and-natural-domain-reduction)
       - <a id="4108-quantitative-exclusion-of-exterior-real-spectral-levels"></a>[2.4.108. Quantitative exclusion of exterior real spectral levels](docs/coordinated-quantum-control.md#24108-quantitative-exclusion-of-exterior-real-spectral-levels)
       - <a id="4109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a>[2.4.109. Consolidated quantitative isolation of the controlled cluster](docs/coordinated-quantum-control.md#24109-consolidated-quantitative-isolation-of-the-controlled-cluster)
       - <a id="4110-spectral-protection-during-coordinated-control"></a>[2.4.110. Spectral protection during coordinated control](docs/coordinated-quantum-control.md#24110-spectral-protection-during-coordinated-control)
       - <a id="4111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>[2.4.111. Exact protected state preparation with arbitrarily weak controls](docs/coordinated-quantum-control.md#24111-exact-protected-state-preparation-with-arbitrarily-weak-controls)
-    - **2.4.112–2.4.113 — Bounded plateau and compact-mode recurrence**
+    - **2.4.112–2.4.113 — Bounded plateau and exact spatial recurrence**
       - <a id="4112-bounded-plateau-and-full-real-spectral-isolation"></a>[2.4.112. Bounded plateau and full real spectral isolation](docs/plateau-spectral-isolation.md#24112-bounded-plateau-and-full-real-spectral-isolation)
       - <a id="4113-exact-finite-pattern-recurrence-and-separation"></a>[2.4.113. Exact finite-pattern recurrence and separation](docs/compact-patch-recurrence.md#24113-exact-finite-pattern-recurrence-and-separation)
-    - **2.4.114–2.4.123 — Natural remote pairs, stability and optimal leakage**
+    - **2.4.114–2.4.118 — Natural remote modes, spatial control and finite-time stability**
       - <a id="4114-exact-energies-and-local-completeness-l93"></a>[2.4.114. Exact energies and local completeness (L9.3)](docs/natural-plateau-architecture.md#24114-exact-energies-and-local-completeness-l93)
       - <a id="4115-infinite-multiplicity-and-limits-of-spectral-isolation-l94"></a>[2.4.115. Infinite multiplicity and limits of spectral isolation (L9.4)](docs/natural-plateau-architecture.md#24115-infinite-multiplicity-and-limits-of-spectral-isolation-l94)
       - <a id="4116-spatially-selective-controls-and-exact-preparation-l95l96"></a>[2.4.116. Spatially selective controls and exact preparation (L9.5–L9.6)](docs/natural-plateau-architecture.md#24116-spatially-selective-controls-and-exact-preparation-l95l96)
       - <a id="4117-free-storage-and-finite-time-stability-l97"></a>[2.4.117. Free storage and finite-time stability (L9.7)](docs/natural-plateau-architecture.md#24117-free-storage-and-finite-time-stability-l97)
       - <a id="4118-arbitrary-finite-architecture-and-remaining-questions-l98"></a>[2.4.118. Arbitrary finite architecture and remaining questions (L9.8)](docs/natural-plateau-architecture.md#24118-arbitrary-finite-architecture-and-remaining-questions-l98)
+    - **2.4.119–2.4.123 — Optimal gap-free leakage and exact saturation**
       - [2.4.119. Orthogonal projection and family stability](docs/natural-plateau-architecture.md#24119-orthogonal-projection-and-family-stability)
       - [2.4.120. Piecewise perturbed evolution](docs/natural-plateau-architecture.md#24120-piecewise-perturbed-evolution)
       - [2.4.121. Effective leakage coupling and differential inequality](docs/natural-plateau-architecture.md#24121-effective-leakage-coupling-and-differential-inequality)
       - [2.4.122. Angular comparison and optimal leakage bound](docs/natural-plateau-architecture.md#24122-angular-comparison-and-optimal-leakage-bound)
       - [2.4.123. Exact saturation on the infinite graph](docs/natural-plateau-architecture.md#24123-exact-saturation-on-the-infinite-graph)
-    - **2.4.124–2.4.126 — Independent statement verification and Palomar packages**
-      - [2.4.124. Local completeness and infinite spectral multiplicity](docs/natural-plateau-palomar.md#24124-local-completeness-and-infinite-spectral-multiplicity)
-      - [2.4.125. Exact simultaneous leakage-free preparation](docs/natural-finite-preparation-palomar.md#24125-exact-simultaneous-leakage-free-preparation)
-      - [2.4.126. Sharp gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#24126-sharp-gap-free-leakage-and-exact-saturation)
 - <a id="scientific-audience-and-possible-relevance"></a>[3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
   - [3.1. Spectral theory and discrete Schrödinger operators](docs/scientific-audience.md#31-spectral-theory-and-discrete-schrödinger-operators)
   - [3.2. Quasicrystals and compact localized states](docs/scientific-audience.md#32-quasicrystals-and-compact-localized-states)
@@ -194,6 +197,16 @@ Select a chapter or section to open its heading.
   - [4.1. Canonical Lean module catalogue](docs/building-and-verification.md#41-canonical-lean-module-catalogue)
   - [4.2. Lean toolchain and build commands](docs/building-and-verification.md#42-lean-toolchain-and-build-commands)
   - [4.3. Palomar and independent statement verification](docs/building-and-verification.md#43-palomar-and-independent-statement-verification)
+    - [4.3.1. Exact multiplicity of the confined crossing](docs/building-and-verification.md#431-exact-multiplicity-of-the-confined-crossing)
+    - [4.3.2. Signed spectral splitting under a single-edge perturbation](docs/building-and-verification.md#432-signed-spectral-splitting-under-a-single-edge-perturbation)
+    - [4.3.3. Exact leakage-free preparation by coordinated controls](docs/building-and-verification.md#433-exact-leakage-free-preparation-by-coordinated-controls)
+    - [4.3.4. Spectral protection during coordinated control](docs/building-and-verification.md#434-spectral-protection-during-coordinated-control)
+    - [4.3.5. Exact protected preparation with arbitrarily weak controls](docs/building-and-verification.md#435-exact-protected-preparation-with-arbitrarily-weak-controls)
+    - [4.3.6. Isolated double eigenvalue on the bounded plateau](docs/building-and-verification.md#436-isolated-double-eigenvalue-on-the-bounded-plateau)
+    - [4.3.7. Exact recurrence and replication of compact modes](docs/building-and-verification.md#437-exact-recurrence-and-replication-of-compact-modes)
+    - [4.3.8. Local completeness and infinite spectral multiplicity](docs/natural-plateau-palomar.md#438-local-completeness-and-infinite-spectral-multiplicity)
+    - [4.3.9. Exact simultaneous leakage-free preparation](docs/natural-finite-preparation-palomar.md#439-exact-simultaneous-leakage-free-preparation)
+    - [4.3.10. Sharp gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#4310-sharp-gap-free-leakage-and-exact-saturation)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - <a id="6-roadmap-proof-status-and-next-steps"></a>[5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)

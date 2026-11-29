@@ -4,7 +4,9 @@
 
 <a id="24126-sharp-gap-free-leakage-and-exact-saturation-tenth-palomar-candidate"></a>
 
-# 2.4.126. Sharp gap-free leakage and exact saturation
+<a id="24126-sharp-gap-free-leakage-and-exact-saturation"></a>
+
+# 4.3.10. Sharp gap-free leakage and exact saturation
 
 How fast can a perturbation destroy the localization of a quantum state on an infinite Ammann–Beenker graph? Can that speed actually be reached? For the class of perturbations studied here, both questions now have exact answers.
 
