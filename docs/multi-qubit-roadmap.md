@@ -52,10 +52,9 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 
 ###### B3.1.1 — Exact protection against localized defects
 
-**Foundation.** For a fixed bounded real symmetric perturbation supported on finitely many vertices or edges, use the established exact recurrence and spatial separation to seek arbitrarily many cells whose two-state supports avoid the defect region (including both endpoints of perturbed edges).
+**Foundation established for finite spatial support.** The [acquired results in §2.2](work-in-progress.md#22-intermediate-steps) prove exact defect avoidance, annihilation on arbitrarily large separated recurrent families, zero leakage and equality of the perturbed and ideal controlled trajectories for the stated finite-support class. These results remain in Chapter 2 pending authorized consolidation; no novelty or registry claim is made.
 
-- [ ] Prove that the perturbation annihilates each selected plane and their finite direct sum; derive exact invariance and zero leakage for all times under the corresponding ideal dynamics with this fixed perturbation. No smallness assumption or positive spectral gap should be required. Distinguish this exact annihilation case from perturbations that merely preserve the plane but change its internal evolution.
-- [ ] Establish the precise locality and separation assumptions. Investigate the extension to compact perturbations or perturbations decaying away from a finite region, distinguishing exact from approximate protection. These are useful baseline results, not by themselves a claim of scientific novelty.
+- [ ] Investigate extensions to compact perturbations or perturbations decaying away from a finite region, distinguishing exact from approximate protection. These remain complementary open questions and are not needed for the established finite-support conclusion.
 
 ###### B3.1.2 — Quantitative availability of protected cells
 
