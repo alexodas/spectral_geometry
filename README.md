@@ -86,7 +86,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not yet registered. The original scientific descriptions of the registered results are preserved to document their scope. In particular, the scientific descriptions in §§1.8–1.9 are reproduced from before registration; the notes following their figures record their subsequent registration.
+The following sections present the nine results registered with Palomar, followed by the tenth result on optimal gap-free leakage, verified in Lean and independently compared but not registered with Palomar. The original scientific descriptions of the registered results are preserved to document their scope. In particular, the scientific descriptions in §§1.8–1.9 are reproduced from before registration; the notes following their figures record their subsequent registration.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -279,7 +279,7 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 
 *Figure — The central reference patch and arbitrarily many separated remote copies have the same compact Laplacian modes at 3/16 and 1/4. Locations are schematic. This theorem concerns L alone, not the plateau Hamiltonian, and establishes no remote degeneracy or control.*
 
-**Subsequent developments:** The seventh theorem description above is preserved verbatim from its registered package, including its historical research goals. The eighth result (§1.8) establishes local completeness, infinite multiplicity and the obstruction to individual spectral isolation on the natural plateau. The ninth (§1.9) establishes ideal spatially selective finite-family preparation without engineered degeneracy; the tenth candidate (§1.10) establishes sharp gap-free leakage bounds and exact nonlocal saturation. Distinct engineered degenerate rest energies remain a deferred alternative, not a prerequisite for the natural architecture.
+**Subsequent developments:** The seventh theorem description above is preserved verbatim from its registered package, including its historical research goals. The eighth result (§1.8) establishes local completeness, infinite multiplicity and the obstruction to individual spectral isolation on the natural plateau. The ninth (§1.9) establishes ideal spatially selective finite-family preparation without engineered degeneracy; the tenth result (§1.10) establishes sharp gap-free leakage bounds and exact nonlocal saturation. Distinct engineered degenerate rest energies remain a deferred alternative, not a prerequisite for the natural architecture.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -361,7 +361,7 @@ Starting from a, the actual infinite-space evolution under this exchange and the
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
-All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. Palomar registry review and registration, independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
+All 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered with Palomar. Independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.
 
 #### 1.10.1. Visual summary of the tenth theorem
 
