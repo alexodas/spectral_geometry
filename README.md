@@ -261,11 +261,11 @@ This means that we can make the external part of the moving wave as small as des
 
 What happens if the edge change is temporary? Separate theorems, already proved in Lean, study an edge change applied for a period of time and then switched off. They give a bound on the wave's component outside the original two-state space: no more than 512 times the absolute size of the edge change, multiplied by the initial wave's size. This bound is independent of the duration of the pulse and of the time elapsed after switching it off.
 
-These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator has not yet been constructed in this formalization.
+These temporal conclusions are conditional: they assume that the supplied evolution preserves norms, preserves the operator's mathematical domain, and commutes with the relevant Hamiltonian during each stage. A general physical quantum propagator for this unbounded confined Hamiltonian has not yet been constructed. The later bounded plateau model has its own constructed full-space evolution (see [§§2.4.117–2.4.123](docs/natural-plateau-architecture.md)); that construction does not discharge the confined-model obligation.
 
 The results fit together in a natural way. Changing the first-ring parameter offers an exact way to adjust the relative energies of the two original patterns without changing their shapes. Changing the connecting edge produces a genuine energy separation involving a bright-derived state, while the associated spreading into the infinite network can be kept small. The temporal results complement these spectral findings by showing that, under suitable evolution assumptions, the wave remains close to the original two-state space during and after a temporary edge change.
 
-The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements in the seven registered selections.
+The exact signed spectral-splitting theorem is the second registered result; the baseline gap and conditional pulse bounds are not independently selected as standalone statements in the nine registered selections or the tenth candidate.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -410,6 +410,8 @@ Repetitivity of cut-and-project sets and compact localized states are establishe
 ![Schematic of arbitrarily many separated copies of two compact localized waves, with exact Laplacian eigenvalues and orthogonal supports](docs/figures/recurrent-compact-mode-pairs.svg)
 
 *Figure — Arbitrarily many certified disjoint recurring cells on one infinite graph. The exact ring geometry and signs are retained; positions are schematic. The two shared energies are those of the graph Laplacian alone, not of the plateau Hamiltonian. All 2N modes are mutually orthogonal; no degeneracy, isolation or control is claimed here.*
+
+**Subsequent developments:** The seventh theorem description above is preserved verbatim from its registered package, including its historical research goals. The eighth result (§1.8) establishes local completeness, infinite multiplicity and the obstruction to individual spectral isolation on the natural plateau. The ninth (§1.9) establishes ideal spatially selective finite-family preparation without engineered degeneracy; the tenth candidate (§1.10) establishes sharp gap-free leakage bounds and exact nonlocal saturation. Distinct engineered degenerate rest energies remain a deferred alternative, not a prerequisite for the natural architecture.
 
 [↑ Back to table of contents](#table-of-contents)
 
