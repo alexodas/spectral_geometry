@@ -219,7 +219,7 @@ The ten results are listed in the same order as in Chapter 1. The first nine are
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
-[Original Palomar files (historical repository revision)](https://github.com/alexodas/spectral_geometry/tree/675d05a2a1c7b74a4febe3bec09c0257e17c1bbd) — no separate package directory.
+[Palomar package](../palomar/compact-crossing-multiplicity/).
 
 #### 4.3.2. Signed spectral splitting under a single-edge perturbation
 

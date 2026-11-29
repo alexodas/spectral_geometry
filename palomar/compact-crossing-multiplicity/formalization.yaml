@@ -1,0 +1,151 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Spectral Geometry — exact multiplicity of a compact crossing on an infinite octagonal graph",
+    "description": "On the real square-summable states of the infinite centered octagonal cut-and-project vertex graph, take the graph Laplacian with edge weight 1/16, onsite potential V(x)=1+|p(x)|² and natural domain D(V). Add t times the coordinate projection onto the eight neighbors of the origin. At t*=17/16+√2 the two alternating ring modes meet at E*=13/4+√2. The full eigenspace at E* has real dimension exactly two. Every solution of the eigenvector equation is its amplitude at the lift (1,0,0,0) times the first compact state plus its amplitude at (1,1,0,0) times the second. No support restriction is assumed. Locality, symmetry and a strictly positive exterior energy force the exterior part to vanish; the complete central kernel supplies the two ring patterns.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "classification": {
+    "arxiv": [
+      "math.SP",
+      "math.FA"
+    ],
+    "msc2020": [
+      "47A10"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact multiplicity of the compact-state crossing",
+      "authors": [
+        "Alessandro Odasso"
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/jules/blob/c178e4c0048d9c2a349ae64dcae38d9460a15a20/SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean",
+      "note": "Source of the two precise statements and their proofs in the AI-assisted Jules development. The original-proof classification identifies this presentation, not mathematical priority."
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Section IV describes the type-A and type-B patterns for the vertex tight-binding model. We use these known patterns; our theorem asks whether they exhaust a level of the graph Laplacian with quadratic confinement and a first-ring intervention."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on producing and tuning compact states by local symmetries; a construction of localized states alone does not determine the full eigenspace in this confined model."
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric background. Polygonal coverage and aperiodicity are not conclusions of the selected graph theorem."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    }
+  ],
+  "status": {
+    "scope": "Main theorem: crossingEigenspace_finrank. Companion: crossing_eigenvector_representation. They determine the geometric multiplicity and all crossing eigenvectors on the infinite natural domain. Three additional proposition witnesses are compared: admitted_zero, mate_involutive and centralLift_admitted. All five are proved in the source; only Challenge uses a statement placeholder for each. No definitions are holed. The zero proof-hole counts refer to the substantive library, whose root imports all 92 mathematical modules.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "The assistant helped develop the Lean proofs and repository documentation throughout the GitHub project.",
+        "prompting_notes": "Alessandro Odasso supplied the original informal research idea and directed the work. The prompt history and individual proof contributions remain unaudited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This account of the workflow comes from the maintainer, who describes himself as a non-mathematician interested in how language models can assist scientific research."
+  },
+  "fidelity": {
+    "divergences": "The open octagonal window excludes its boundary. The Hilbert space and eigenspace are real. The perturbation is a coordinate projection onto the first ring A, not onto the entire 17-vertex sector S used in the support proof. The result is for the specified centered vertex graph, potential, edge weight and crossing parameter; it makes no assertion for every tiling in the hull, every Hamiltonian or every energy. A numerical separation from other levels, quantitative one-edge splitting and new conclusions about product zeros are not part of this Comparator selection. Separately, the full source development proves real spectral exclusion within closed radius 1/128 about the crossing (README §4.79); that theorem is not among the selected Comparator statements."
+  },
+  "review": {
+    "status": "AI-assisted formalization; mathematical originality unconfirmed; no human mathematical peer review",
+    "reviewers": [],
+    "notes": "Potentially of interest to researchers studying localized states and spectral multiplicities in quasicrystals, including theoretical condensed-matter physicists: two known local patterns exhaust one exact eigenspace of a concrete infinite confined operator. This distinction between observing compact modes and excluding every additional state at the same energy matters for the characterization of localized degeneracies in the specified model. The central/exterior energy comparison excludes any further eigenvector, including one extending beyond the central patch; it is not a finite-patch dimension count. This exact classification may be new for the stated model. The cited works establish relevant antecedents; priority and independent expert assessment remain open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README §4.78; PALOMAR.md, mathematical statement",
+        "lean": "SpectralGeometry.AmmannBeenker.crossingEigenspace_finrank",
+        "module": "SpectralGeometry.AmmannBeenkerCrossingMultiplicity",
+        "status": "Proved in the substantive Lean source.",
+        "note": "Principal conclusion: the actual kernel inside D(V) has real dimension two at t*, E*."
+      },
+      {
+        "source": "README §§4.74, 4.77–4.78; PALOMAR.md, mathematical statement",
+        "lean": "SpectralGeometry.AmmannBeenker.crossing_eigenvector_representation",
+        "module": "SpectralGeometry.AmmannBeenkerCrossingMultiplicity",
+        "status": "Proved in the substantive Lean source.",
+        "note": "Companion conclusion: every natural-domain crossing vector is determined by the two seed amplitudes, with no support hypothesis."
+      },
+      {
+        "source": "README §4.68",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in the substantive Lean source.",
+        "note": "Model witness: the zero lift is inside the open window and defines the origin."
+      },
+      {
+        "source": "README §4.69",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "status": "Proved in the substantive Lean source.",
+        "note": "Model witness: each matching map is involutive and defines an equivalence."
+      },
+      {
+        "source": "README §4.76",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in the substantive Lean source.",
+        "note": "Model witness: each of the 17 listed lifts is admitted, so the seed evaluations are at actual vertices."
+      }
+    ]
+  },
+  "acknowledgements": "The project uses Lean and Mathlib for formalization and PalomarTemplate for the verification workflow. The maintainer is responsible for the submission."
+}

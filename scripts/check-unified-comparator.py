@@ -32,6 +32,7 @@ if (root / "comparator.json").exists():
 per_theorem_configs = sorted(path.relative_to(root).as_posix()
     for path in (root / "palomar").glob("*/comparator.json"))
 if per_theorem_configs != [
+    "palomar/compact-crossing-multiplicity/comparator.json",
     "palomar/dark-bright/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
     "palomar/natural-finite-preparation/comparator.json",
@@ -43,7 +44,7 @@ if per_theorem_configs != [
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected nine preserved predecessor Comparators and the active optimal-leakage Comparator")
+    errors.append("Expected ten preserved predecessor Comparators and the active optimal-leakage Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -57,6 +58,26 @@ try:
         errors.append("Historical dark-bright Solution snapshot is missing")
 except (OSError, UnicodeError, ValueError) as error:
     errors.append(f"Cannot inspect historical Comparator archive: {error}")
+
+# Preserve the exact first registered crossing-multiplicity package.
+first = root / "palomar/compact-crossing-multiplicity"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (first / filename).is_file():
+        errors.append(f"Registered first snapshot missing: {filename}")
+try:
+    first_cfg = json.loads((first / "comparator.json").read_text(encoding="utf-8"))
+    if first_cfg.get("theorem_names", []) != [
+        "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "SpectralGeometry.AmmannBeenker.crossing_eigenvector_representation",
+        "SpectralGeometry.AmmannBeenker.crossingEigenspace_finrank",
+    ]:
+        errors.append("Registered first theorem selection must be preserved")
+    if first_cfg.get("challenge_module") != "Challenge" or first_cfg.get("solution_module") != "Solution":
+        errors.append("Registered first Comparator module names changed")
+except (OSError, UnicodeError, ValueError) as error:
+    errors.append(f"Cannot inspect registered first Comparator: {error}")
 
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
