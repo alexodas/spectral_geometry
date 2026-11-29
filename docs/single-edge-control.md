@@ -1085,7 +1085,7 @@ that earlier independently explicit model required 531 physical
 lines, well below Palomar's hard 1,000-line/100-KiB limit.
 Its [historical per-theorem Comparator](../palomar/dark-bright/comparator.json)
 and root-file snapshots are preserved unchanged. The stronger final spectral theorem was registered separately in §2.4.98.
-The seventh registered selection, exact compact-mode replication (§2.4.113), is preserved. The active Comparator selects the independently verified ninth candidate, [simultaneous finite-family preparation](natural-finite-preparation-palomar.md); all eight registered results and the unsubmitted generator-response candidate remain preserved. The fifth registered result remains the exact protected preparation theorem (§2.4.111).
+The seventh registered selection, exact compact-mode replication (§2.4.113), is preserved. The active Comparator selects the ninth registered result, [simultaneous finite-family preparation](natural-finite-preparation-palomar.md); all nine registered results and the unsubmitted generator-response candidate remain preserved. The fifth registered result remains the exact protected preparation theorem (§2.4.111).
 
 <a id="493-verified-dark-simplicity-and-a-distinct-perturbed-spectral-level"></a>
 

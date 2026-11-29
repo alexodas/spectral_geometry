@@ -109,7 +109,7 @@ and lower-bound assumptions, §§2.4.41–2.4.43 now prove quantitative observat
 the whole low-energy spectral subspace and a total count with multiplicities.
 The variational bridge of §§2.4.44–2.4.46 turns that form inequality into
 $\kappa\tau\le\lambda_n(H+\tau P_{F_R})-\lambda_n(H)\le\tau$
-for the levels and parameter interval specified in §5.3, including repeated
+for the levels and parameter interval specified in [§2.4.46](infinite-spectral-theory.md#2446-ordered-onsite-comparison-and-finite-sector-response) and [§2.4.47](infinite-spectral-theory.md#2447-existence-and-operator-hypotheses-along-the-perturbation), including repeated
 levels. Section 2.4.48 transfers onsite summability to the positive full spectrum
 and preserves it along this intervention. Section 2.4.49 now turns the exact
 full spectral enumeration into an entire product whose zeros have precisely

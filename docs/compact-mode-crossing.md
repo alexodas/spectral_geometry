@@ -1,5 +1,7 @@
 # Compact-mode crossing: proved results and next steps
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 The first registered Palomar selection is the exact multiplicity-two crossing and the
 representation of every crossing eigenvector by two site amplitudes.
 The result is for the infinite operator on its natural domain. The
@@ -53,9 +55,9 @@ does not determine the motion of a second eigenvalue.
   two real coordinates, and proves that its dimension is exactly two.
   The historically registered declarations are `crossingEigenspace_finrank`
   and `crossing_eigenvector_representation`; see
-  [README §4.78](ammann-beenker-geometry.md#478-central-support-and-exact-multiplicity-of-the-infinite-crossing)
-  for their statements and the original registration reference. The later dark/bright generator candidate is archived; the active independent Challenge now targets compact-mode replication (§4.113).
-- An explicit isolation interval and quantitative estimate for the moving level were subsequently verified (§4.79 and §§4.93–4.98). Transferring such estimates to product
+  [§2.4.78](ammann-beenker-geometry.md#478-central-support-and-exact-multiplicity-of-the-infinite-crossing)
+  for their statements and the original registration reference. The later dark/bright generator candidate is archived; the seventh registered selection concerns compact-mode replication (§2.4.113); the active independent Challenge concerns the ninth registered result (§§2.4.116 and 2.4.118).
+- An explicit isolation interval and quantitative estimate for the moving level were subsequently verified (§2.4.79 and §§2.4.93–2.4.98). Transferring such estimates to product
   zeros would require checking the exact-divisor hypotheses for this ring
   intervention.
 
@@ -90,7 +92,7 @@ One route is a finite central-block estimate on the orthogonal complement
 of the two compact states, combined with a bound on coupling to the exterior.
 The patch classification and boundary-edge count are now proved. Turning
 the sixteen edges, each of weight 1/16, into a coupling-norm estimate and
-proving the finite algebraic certificate were subsequently completed (§4.79), yielding the certified gap 1/128. Numerical finite-patch
+proving the finite algebraic certificate were subsequently completed (§2.4.79), yielding the certified gap 1/128. Numerical finite-patch
 eigenvalues do not supply those proofs.
 
 ## Provenance
@@ -109,4 +111,4 @@ https://arxiv.org/abs/1709.07806 .
 The contribution to assess is the exhaustion of the full crossing eigenspace
 by these two known modes. This may be new for the specified confined model
 and of interest to researchers studying quasicrystal localization. Priority
-is unconfirmed. The isolation interval and quantitative splitting after an edge change were subsequently established (§4.79 and §§4.93–4.98).
+is unconfirmed. The isolation interval and quantitative splitting after an edge change were subsequently established (§2.4.79 and §§2.4.93–2.4.98).

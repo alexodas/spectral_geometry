@@ -1,11 +1,13 @@
 # Single-edge control of the compact crossing: preserved L6 research note
 
+[↑ Back to table of contents](../README.md#table-of-contents)
+
 **Place in the research program:** this is the original, still open
 L6 direction: single-edge approximate preparation with explicit leakage
 and pulse-error bounds. It is deferred, not discarded. The alternative
 coordinated eight-edge route has since established exact preparation from
-dark (§4.105), centered spectral protection (§4.110), and exact preparation
-with arbitrarily weak controls and a prescribed spectral gap (§4.111).
+dark (§2.4.105), centered spectral protection (§2.4.110), and exact preparation
+with arbitrarily weak controls and a prescribed spectral gap (§2.4.111).
 See the [localized-mode roadmap](bright-spectral-splitting-roadmap.md) and
 [research tracks](research-tracks.md#research-tracks-and-current-priority).
 
@@ -16,9 +18,9 @@ the explicit nonzero fixed dark eigenpair, are separately verified.
 No arbitrary-target preparation theorem for this single-edge L6 route
 or general full-space complex unitary propagator is claimed.
 
-The first registration is the exact crossing result (§4.78). The earlier
-generator-response candidate (§4.92) is archived, not registered.
-The strengthened L5 signed-splitting theorem (§4.98) was registered as
+The first registration is the exact crossing result (§2.4.78). The earlier
+generator-response candidate (§2.4.92) is archived, not registered.
+The strengthened L5 signed-splitting theorem (§2.4.98) was registered as
 [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
 The coordinated-control results have separate scopes.
 
@@ -303,7 +305,7 @@ projector `P_ε`, an operator norm bound
 There is now a route to small leakage that **does not require
 constructing the perturbed two-dimensional spectral projector**.
 It uses the full crossing reduced-gap inequality already proved
-in Lean in §4.84:
+in Lean in §2.4.84:
 
 ```text
 (1/128) ‖(I-P)y‖ ≤ ‖(K_* - E_*)y‖ .
@@ -415,7 +417,7 @@ unitary group and its domain invariance are not constructed.
 An arbitrary real-linear isometry is not automatically the
 physical quantum evolution, and this theorem does not
 certify any A/B rotation or universal qubit control.
-This intertwining module and the underlying §4.85
+This intertwining module and the underlying §2.4.85
 conserved-residual theorem have passed Lean CI.
 
 ## The real pulse Hamiltonian is itself self-adjoint
@@ -641,13 +643,15 @@ using conservation of the dark occupation.
 This remains an **open, deferred L6 candidate** for approximate
 two-control preparation and edge-only impossibility, and is distinct from the verified coordinated-control route. It has not been proved as an arbitrary
 target-state quantum theorem. The narrower generator-response
-candidate of [README §4.92](single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
+candidate of [§2.4.92](single-edge-control.md#492-earlier-unsubmitted-palomar-candidate-exact-dark-protection-and-bright-feedback)
 concerned only static dark protection and bright forcing and was
 archived when the stronger **L5 spectral splitting** result
-was selected for separate registration (§4.98). The original
+was selected for separate registration (§2.4.98). The original
 2026 Palomar registration remains intact.
 
-## Verified bright-amplitude generator identity (§4.91) and archived earlier Palomar candidate (§4.92)
+<a id="verified-bright-amplitude-generator-identity-491-and-archived-earlier-palomar-candidate-492"></a>
+
+## Verified bright-amplitude generator identity (§2.4.91) and archived earlier Palomar candidate (§2.4.92)
 
 **Historical verification checkpoint (retained).** The original
 fourteen results in
@@ -656,7 +660,7 @@ passed full Lean verification. The old combined generator-response
 candidate was later archived as `palomar/dark-bright/`.
 The independently checked and subsequently editorially revised
 L5 package now lives under `palomar/signed-bright-splitting/`
-(see README §4.98 and the
+(see §2.4.98 and the
 [L5 roadmap](bright-spectral-splitting-roadmap.md#5-l5-palomar-candidate-editorial-feedback-and-correction)).
 These static assertions do **not** construct a time-dependent propagator.
 
