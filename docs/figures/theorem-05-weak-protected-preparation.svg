@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc"><title id="title">Protected preparation with arbitrarily weak controls</title><desc id="desc">Longer pulses with inversely reduced amplitudes retain the same target preparation while meeting any positive strength budget and preserving the prescribed fraction of the certified gap. Pulse heights are illustrative and may be signed or zero.</desc><defs><marker id="A" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526579"/></marker><marker id="M" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ad257e"/></marker></defs><rect x="1" y="1" width="1198" height="718" rx="14" fill="white" stroke="#b6c6d6"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="34" font-size="17" fill="#087e77" font-weight="700" text-anchor="start">THEOREM 05</text>
+<text x="28" y="73" font-size="31" fill="#172b42" font-weight="700" text-anchor="start">Protected preparation with arbitrarily weak controls</text>
+<text x="28" y="99" font-size="18" fill="#526579" font-weight="400" text-anchor="start">Infinite confined graph · same rotations with weaker, longer pulses</text>
+<rect x="22" y="115" width="720" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="41" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Time–strength trade-off (schematic signed pulses)</text>
+<text x="51" y="183" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Shorter duration, larger strengths</text>
+<line x1="70" y1="283" x2="380" y2="283" stroke="#526579" stroke-width="2" stroke-linecap="round" />
+<line x1="70" y1="213" x2="70" y2="353" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="173.33333333333331" y1="213" x2="173.33333333333331" y2="353" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="276.66666666666663" y1="213" x2="276.66666666666663" y2="353" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="380" y1="213" x2="380" y2="353" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M70 283V223H173.33333333333331V283H276.66666666666663V331H380V283" fill="none" stroke="#ad257e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 283H173.33333333333331V325H276.66666666666663V283H380" fill="none" stroke="#1756a9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="225" y="373" font-size="18" fill="#526579" font-weight="400" text-anchor="middle">τ + τ + τ</text>
+<text x="51" y="423" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Longer duration, smaller strengths</text>
+<line x1="70" y1="510" x2="690" y2="510" stroke="#526579" stroke-width="2" stroke-linecap="round" />
+<line x1="70" y1="470" x2="70" y2="550" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="276.66666666666663" y1="470" x2="276.66666666666663" y2="550" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="483.3333333333333" y1="470" x2="483.3333333333333" y2="550" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="690" y1="470" x2="690" y2="550" stroke="#b6c6d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M70 510V480H276.66666666666663V510H483.3333333333333V534H690V510" fill="none" stroke="#ad257e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 510H276.66666666666663V531H483.3333333333333V510H690" fill="none" stroke="#1756a9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="380" y="570" font-size="18" fill="#526579" font-weight="400" text-anchor="middle">kτ + kτ + kτ</text>
+<text x="51" y="612" font-size="18" fill="#172b42" font-weight="400" text-anchor="start">Magenta: edge η · Blue: onsite δ · k &gt; 1</text>
+<rect x="758" y="115" width="420" height="520" rx="10" fill="#f5f8fb" stroke="#b6c6d6" />
+<text x="777" y="146" font-size="22" fill="#172b42" font-weight="700" text-anchor="start">Guaranteed result</text>
+<line x1="968" y1="255" x2="1017" y2="255" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1017" y1="255" x2="1051.65" y2="289.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1017" y1="255" x2="1051.65" y2="220.35" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="1002.65" y2="220.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1002.65" y1="220.35" x2="1051.65" y2="220.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1002.65" y1="220.35" x2="1002.65" y2="171.35" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="968" y2="206" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="968" y1="206" x2="1002.65" y2="171.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="968" y1="206" x2="933.35" y2="171.35" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="933.35" y2="220.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="933.35" y1="220.35" x2="933.35" y2="171.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="933.35" y1="220.35" x2="884.35" y2="220.35" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="919" y2="255" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="919" y1="255" x2="884.35" y2="220.35" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="919" y1="255" x2="884.35" y2="289.65" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="933.35" y2="289.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="933.35" y1="289.65" x2="884.35" y2="289.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="933.35" y1="289.65" x2="933.35" y2="338.65" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="968" y2="304" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="968" y1="304" x2="933.35" y2="338.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="968" y1="304" x2="1002.65" y2="338.65" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<line x1="968" y1="255" x2="1002.65" y2="289.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1002.65" y1="289.65" x2="1002.65" y2="338.65" stroke="#b6c6d6" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1002.65" y1="289.65" x2="1051.65" y2="289.65" stroke="#ad257e" stroke-width="4" stroke-linecap="round" />
+<circle cx="968" cy="255" r="3" fill="#526579" stroke="#526579" stroke-width="0"/>
+<circle cx="1017" cy="255" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="1017" y="257.8028" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="1051.65" cy="220.35" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="1051.65" y="223.15279999999998" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="1002.65" cy="220.35" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="1002.65" y="223.15279999999998" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="1002.65" cy="171.35" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="1002.65" y="174.15279999999998" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="968" cy="206" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="968" y="208.8028" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="933.35" cy="171.35" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="933.35" y="174.15279999999998" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="933.35" cy="220.35" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="933.35" y="223.15279999999998" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="884.35" cy="220.35" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="884.35" y="223.15279999999998" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="919" cy="255" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="919" y="257.8028" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="884.35" cy="289.65" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="884.35" y="292.45279999999997" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="933.35" cy="289.65" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="933.35" y="292.45279999999997" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="933.35" cy="338.65" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="933.35" y="341.45279999999997" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<circle cx="968" cy="304" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="968" y="306.8028" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">+</text>
+<circle cx="1002.65" cy="338.65" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="1002.65" y="341.45279999999997" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">+</text>
+<circle cx="1002.65" cy="289.65" r="6.37" fill="#e4efff" stroke="#1756a9" stroke-width="2.6"/>
+<text x="1002.65" y="292.45279999999997" font-size="8.5995" fill="#1756a9" font-weight="700" text-anchor="middle">−</text>
+<circle cx="1051.65" cy="289.65" r="6.37" fill="#fff0d9" stroke="#b65a12" stroke-width="1.4"/>
+<text x="1051.65" y="292.45279999999997" font-size="8.5995" fill="#b65a12" font-weight="700" text-anchor="middle">−</text>
+<text x="968" y="375" font-size="25" fill="#172b42" font-weight="700" text-anchor="middle">|δ| + 2|η| ≤ ε</text>
+<text x="968" y="410" font-size="20" fill="#526579" font-weight="400" text-anchor="middle">any ε &gt; 0</text>
+<text x="968" y="460" font-size="24" fill="#087e77" font-weight="700" text-anchor="middle">Exterior gap ≥ f/128</text>
+<text x="968" y="493" font-size="20" fill="#172b42" font-weight="400" text-anchor="middle">0 &lt; f &lt; 1</text>
+<text x="968" y="548" font-size="22" fill="#172b42" font-weight="700" text-anchor="middle">Exact target up to phase</text>
+<text x="968" y="585" font-size="21" fill="#172b42" font-weight="400" text-anchor="middle">Zero leakage throughout</text>
+<rect x="22" y="654" width="1156" height="46" rx="10" fill="#e3f5ef" stroke="#a6d6cb" />
+<text x="600" y="683" font-size="20" fill="#087e77" font-weight="700" text-anchor="middle">Arbitrarily small positive control budget · longer finite pulses</text>
+</g></svg>

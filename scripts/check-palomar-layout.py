@@ -15,6 +15,8 @@ for f in sorted(root.rglob("*.lean")):
         errors.append(str(f.relative_to(root))+": exceeds 10,000 lines")
 for name in (
     "formalization.yaml",
+    "palomar/compact-crossing-multiplicity/comparator.json",
+    "palomar/compact-crossing-multiplicity/formalization.yaml",
     "palomar/dark-bright/comparator.json",
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
@@ -32,6 +34,8 @@ for name in (
     "palomar/natural-plateau-local-completeness/formalization.yaml",
     "palomar/natural-finite-preparation/comparator.json",
     "palomar/natural-finite-preparation/formalization.yaml",
+    "palomar/natural-optimal-leakage/comparator.json",
+    "palomar/natural-optimal-leakage/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))

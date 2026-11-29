@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 challenge = root / "Challenge.lean"
 solution = root / "Solution.lean"
-config_path = root / "palomar/natural-finite-preparation/comparator.json"
+config_path = root / "palomar/natural-optimal-leakage/comparator.json"
 archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
@@ -32,9 +32,11 @@ if (root / "comparator.json").exists():
 per_theorem_configs = sorted(path.relative_to(root).as_posix()
     for path in (root / "palomar").glob("*/comparator.json"))
 if per_theorem_configs != [
+    "palomar/compact-crossing-multiplicity/comparator.json",
     "palomar/dark-bright/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
     "palomar/natural-finite-preparation/comparator.json",
+    "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
@@ -42,7 +44,7 @@ if per_theorem_configs != [
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected eight preserved predecessor Comparators and the active finite-preparation Comparator")
+    errors.append("Expected ten preserved predecessor Comparators and the active optimal-leakage Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -57,10 +59,30 @@ try:
 except (OSError, UnicodeError, ValueError) as error:
     errors.append(f"Cannot inspect historical Comparator archive: {error}")
 
+# Preserve the exact first registered crossing-multiplicity package.
+first = root / "palomar/compact-crossing-multiplicity"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (first / filename).is_file():
+        errors.append(f"Registered first snapshot missing: {filename}")
+try:
+    first_cfg = json.loads((first / "comparator.json").read_text(encoding="utf-8"))
+    if first_cfg.get("theorem_names", []) != [
+        "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "SpectralGeometry.AmmannBeenker.crossing_eigenvector_representation",
+        "SpectralGeometry.AmmannBeenker.crossingEigenspace_finrank",
+    ]:
+        errors.append("Registered first theorem selection must be preserved")
+    if first_cfg.get("challenge_module") != "Challenge" or first_cfg.get("solution_module") != "Solution":
+        errors.append("Registered first Comparator module names changed")
+except (OSError, UnicodeError, ValueError) as error:
+    errors.append(f"Cannot inspect registered first Comparator: {error}")
+
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
 namespace = "SpectralGeometry.AmmannBeenker"
-proof_module = "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation"
+proof_module = "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation"
 # Preserve the previous spectral certificates and select the new preparation statements.
 previous_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
@@ -141,7 +163,7 @@ eighth_sources = {
     "SpectralGeometry.AmmannBeenker.canonicalPlateau_collectiveResidualBound_le": "SpectralGeometry.AmmannBeenkerNaturalCollectiveSpectrum",
     "SpectralGeometry.AmmannBeenker.canonicalPlateau_eigenspace_bound_outside_bulk": "SpectralGeometry.AmmannBeenkerNaturalDefectComparison",
 }
-expected_sources = {
+ninth_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
@@ -170,6 +192,39 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.naturalFinite_weight": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
     "SpectralGeometry.AmmannBeenker.naturalFinite_exact_preparation": "SpectralGeometry.AmmannBeenkerNaturalFinitePreparation",
 }
+expected_sources = {
+    "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.translatedCompactA_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.translatedCompactB_eigenvector": "SpectralGeometry.AmmannBeenkerTranslatedModes",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_isSelfAdjoint": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_symmetric": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_solvesAt": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalBoundedEvolution_weight": "SpectralGeometry.AmmannBeenkerNaturalBoundedEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_continuous": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_solvesAt": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_weight": "SpectralGeometry.AmmannBeenkerNaturalPiecewiseEvolution",
+    "SpectralGeometry.AmmannBeenker.naturalLeakageCoupling_norm_le": "SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_leakage_deriv_bound": "SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_zero_coupling": "SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_angle_increment": "SpectralGeometry.AmmannBeenkerNaturalSharpLeakage",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_sharp_leakage_and_retention": "SpectralGeometry.AmmannBeenkerNaturalSharpLeakage",
+    "SpectralGeometry.AmmannBeenker.naturalLeakageExchange_range_iff": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
+    "SpectralGeometry.AmmannBeenker.naturalExchange_singleton_projection": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
+    "SpectralGeometry.AmmannBeenker.naturalExchange_recurrent_partner": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
+    "SpectralGeometry.AmmannBeenker.naturalExchangeTrajectory_eq_evolution": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
+    "SpectralGeometry.AmmannBeenker.naturalExchange_exact_saturation": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation"
+}
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
         errors.append(f"Active root {filename} differs from its candidate snapshot")
@@ -195,14 +250,14 @@ protection_cfg = json.loads((protection / "comparator.json").read_text())
 if protection_cfg.get("theorem_names", []) != list(previous_sources)[:-4]:
     errors.append("Registered spectral-protection theorem selection must be preserved")
 readme = (root / "README.md").read_text(encoding="utf-8")
-previous_summary = readme.split("### Spectral protection during coordinated control\n\n", 1)[1].split("\n\nThe research direction was conceived", 1)[0]
+previous_summary = readme.split("### 1.4. Spectral protection during coordinated control\n\n", 1)[1].split("\n\nThe research direction was conceived", 1)[0]
 if previous_summary != json.loads((protection / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered spectral-protection description must be preserved")
 fifth = root / "palomar/protected-exact-preparation"
 fifth_cfg = json.loads((fifth / "comparator.json").read_text())
 if fifth_cfg.get("theorem_names", []) != list(previous_sources):
     errors.append("Registered fifth theorem selection must be preserved")
-fifth_summary = readme.split("### Exact protected state preparation with arbitrarily weak controls\n\n", 1)[1].split("\n\n#### Visual summary of the fifth theorem", 1)[0]
+fifth_summary = readme.split("### 1.5. Exact protected state preparation with arbitrarily weak controls\n\n", 1)[1].split("\n\n#### 1.5.1. Visual summary of the fifth theorem", 1)[0]
 if fifth_summary != json.loads((fifth / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered fifth description must be preserved")
 sixth = root / "palomar/plateau-isolated-double-eigenvalue"
@@ -212,7 +267,7 @@ for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "compa
 sixth_cfg = json.loads((sixth / "comparator.json").read_text())
 if sixth_cfg.get("theorem_names", []) != list(sixth_sources):
     errors.append("Registered sixth theorem selection must be preserved")
-sixth_summary = readme.split("### An isolated double eigenvalue without global confinement\n\n", 1)[1].split("\n\n#### Visual summary of the sixth theorem", 1)[0]
+sixth_summary = readme.split("### 1.6. An isolated double eigenvalue without global confinement\n\n", 1)[1].split("\n\n#### 1.6.1. Visual summary of the sixth theorem", 1)[0]
 if sixth_summary != json.loads((sixth / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered sixth description must be preserved")
 seventh = root / "palomar/recurrent-compact-mode-pairs"
@@ -222,9 +277,30 @@ for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "compa
 seventh_cfg = json.loads((seventh / "comparator.json").read_text())
 if seventh_cfg.get("theorem_names", []) != list(seventh_sources):
     errors.append("Registered seventh theorem selection must be preserved")
-seventh_summary = readme.split("### Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### Visual summary of the seventh theorem", 1)[0]
+seventh_summary = readme.split("### 1.7. Exact spatial replication of compact localized eigenstates\n\n", 1)[1].split("\n\n#### 1.7.1. Visual summary of the seventh theorem", 1)[0]
 if seventh_summary != json.loads((seventh / "formalization.yaml").read_text())["project"]["description"]:
     errors.append("Registered seventh description must be preserved")
+def extract_registered_description(page, titles, label):
+    """Extract the verbatim deposited description, not editorial status notes."""
+    markers = [f"# {title}\n\n" for title in titles]
+    matches = [marker for marker in markers if marker in page]
+    if len(matches) != 1 or page.count(matches[0]) != 1:
+        errors.append(f"{label}: expected exactly one scientific description heading")
+        return None
+    body = page.split(matches[0], 1)[1]
+    end = "\n\n## Selected statements"
+    if body.count(end) != 1:
+        errors.append(f"{label}: missing or ambiguous Selected statements boundary")
+        return None
+    description = body.split(end, 1)[0]
+    if description.startswith("**Registration status:**"):
+        _, separator, description = description.partition("\n\n")
+        if not separator or not description:
+            errors.append(f"{label}: missing description after registration note")
+            return None
+    return description
+
+
 eighth = root / "palomar/natural-plateau-local-completeness"
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
     if not (eighth / filename).is_file():
@@ -234,32 +310,60 @@ eighth_metadata = json.loads((eighth / "formalization.yaml").read_text())
 if eighth_cfg.get("theorem_names", []) != list(eighth_sources):
     errors.append("Registered eighth theorem selection must be preserved")
 eighth_page = (root / "docs/natural-plateau-palomar.md").read_text(encoding="utf-8")
-summary = eighth_page.split("# Eighth Palomar candidate — local completeness and global multiplicity\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+summary = extract_registered_description(
+    eighth_page,
+    ("4.3.8. Local completeness and infinite spectral multiplicity",
+     "Eighth Palomar candidate — local completeness and global multiplicity"),
+    "Registered eighth document",
+)
 if summary != eighth_metadata["project"]["description"]:
     errors.append("Registered eighth document description must be preserved")
-summary_header = "### Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
-summary_end = "\n\n#### Visual summary of the eighth theorem"
+summary_header = "### 1.8. Exact local completeness and infinite global multiplicity of compact eigenstates\n\n"
+summary_end = "\n\n#### 1.8.1. Visual summary of the eighth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Eighth executive summary or figure heading missing")
 else:
     executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
     if executive_summary != eighth_metadata["project"]["description"]:
         errors.append("Registered eighth executive summary must be preserved")
+ninth = root / "palomar/natural-finite-preparation"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (ninth / filename).is_file():
+        errors.append(f"Registered ninth snapshot missing: {filename}")
+ninth_cfg = json.loads((ninth / "comparator.json").read_text())
+ninth_metadata = json.loads((ninth / "formalization.yaml").read_text())
+if ninth_cfg.get("theorem_names", []) != list(ninth_sources):
+    errors.append("Registered ninth theorem selection must be preserved")
 candidate = (root / "docs/natural-finite-preparation-palomar.md").read_text(encoding="utf-8")
-summary = candidate.split("# Ninth Palomar candidate — simultaneous finite-family preparation\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-if summary != metadata.get("project", {}).get("description"):
-    errors.append("Ninth candidate description and formalization description differ")
-summary_header = "### Exact simultaneous leakage-free preparation of localized states\n\n"
-summary_end = "\n\n#### Visual summary of the ninth theorem"
+summary = extract_registered_description(
+    candidate,
+    ("4.3.9. Exact simultaneous leakage-free preparation",
+     "Ninth Palomar candidate — simultaneous finite-family preparation"),
+    "Registered ninth document",
+)
+if summary != ninth_metadata.get("project", {}).get("description"):
+    errors.append("Registered ninth description must be preserved")
+summary_header = "### 1.9. Exact simultaneous leakage-free preparation of localized states\n\n"
+summary_end = "\n\n#### 1.9.1. Visual summary of the ninth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Ninth executive summary or figure heading missing")
 else:
     executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
-    if executive_summary != metadata.get("project", {}).get("description"):
+    if executive_summary != ninth_metadata.get("project", {}).get("description"):
         errors.append("Ninth executive summary and formalization description differ")
+tenth_page = (root / "docs/natural-optimal-leakage-palomar.md").read_text(encoding="utf-8")
+summary = extract_registered_description(tenth_page, ("4.3.10. Sharp gap-free leakage and exact saturation",), "Tenth document")
+if summary != metadata["project"]["description"]:
+    errors.append("Tenth document and metadata description differ")
+summary_header = "### 1.10. Sharp gap-free leakage bounds and exact saturation on an infinite Ammann–Beenker graph\n\n"
+summary_end = "\n\n#### 1.10.1. Visual summary of the tenth theorem"
+if summary_header not in readme or summary_end not in readme:
+    errors.append("Tenth executive summary or figure heading missing")
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+    errors.append("Tenth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
-    errors.append("Select the exact simultaneous finite-family preparation, spatial control and concrete model certificates")
+    errors.append("Select the sharp gap-free leakage bound, exact saturation and supporting concrete model certificates")
 aligned = metadata.get("alignment", {}).get("statements", [])
 if (len(aligned) != len(expected_sources) or
         {s.get("lean"): s.get("module") for s in aligned} != expected_sources):

@@ -1,30 +1,40 @@
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
-# 4. Infinite-dimensional geometric operators and spectral theory — §§4.99–4.111
+<a id="4-infinite-dimensional-geometric-operators-and-spectral-theory--4994111"></a>
 
-**Chapter 4 navigation:** [4.1–4.67. Infinite-dimensional spectral theory](infinite-spectral-theory.md) · [4.68–4.79. Ammann–Beenker geometry and the compact crossing](ammann-beenker-geometry.md) · [4.80–4.98. Single-edge control and spectral splitting](single-edge-control.md) · **4.99–4.111. Coordinated quantum control and spectral protection**
+<a id="6-infinite-dimensional-geometric-operators-and-spectral-theory--6996111"></a>
+
+# 2.4. Infinite-dimensional operators and spectral theory — §§2.4.99–2.4.111
+
+**Chapter 2.4 navigation:** [2.4.1–2.4.67. Infinite-dimensional spectral theory](infinite-spectral-theory.md) · [2.4.68–2.4.79. Ammann–Beenker geometry and the compact crossing](ammann-beenker-geometry.md) · [2.4.80–2.4.98. Single-edge control and spectral splitting](single-edge-control.md) · **2.4.99–2.4.111. Coordinated quantum control and spectral protection**
 
 <details>
 <summary>Contents of this document</summary>
 
-- [4.100. Exact invariant-plane control and Pauli generator algebra](#4100-exact-invariant-plane-control-and-pauli-generator-algebra)
-- [4.101. Full Lie generation and constructive two-state rotations](#4101-full-lie-generation-and-constructive-two-state-rotations)
-- [4.102. Exact natural-domain Schrödinger trajectories for both control axes](#4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes)
-- [4.103. Exact identification of physical pulses with Pauli rotations](#4103-exact-identification-of-physical-pulses-with-pauli-rotations)
-- [4.104. Continuous three-pulse protocol with exact zero leakage](#4104-continuous-three-pulse-protocol-with-exact-zero-leakage)
-- [4.105. Exact arbitrary target preparation from dark without leakage](#4105-exact-arbitrary-target-preparation-from-dark-without-leakage)
-- [4.106. Sharp coordinated-control norms and exact bounded perturbation](#4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation)
-- [4.107. Exact controlled plane energies and natural-domain reduction](#4107-exact-controlled-plane-energies-and-natural-domain-reduction)
-- [4.108. Quantitative exclusion of exterior real spectral levels](#4108-quantitative-exclusion-of-exterior-real-spectral-levels)
-- [4.109. Consolidated quantitative isolation of the controlled cluster](#4109-consolidated-quantitative-isolation-of-the-controlled-cluster)
-- [4.110. Spectral protection during coordinated control](#4110-spectral-protection-during-coordinated-control)
-- [4.111. Exact protected state preparation with arbitrarily weak controls](#4111-exact-protected-state-preparation-with-arbitrarily-weak-controls)
+- [2.4.100. Exact invariant-plane control and Pauli generator algebra](#4100-exact-invariant-plane-control-and-pauli-generator-algebra)
+- [2.4.101. Full Lie generation and constructive two-state rotations](#4101-full-lie-generation-and-constructive-two-state-rotations)
+- [2.4.102. Exact natural-domain Schrödinger trajectories for both control axes](#4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes)
+- [2.4.103. Exact identification of physical pulses with Pauli rotations](#4103-exact-identification-of-physical-pulses-with-pauli-rotations)
+- [2.4.104. Continuous three-pulse protocol with exact zero leakage](#4104-continuous-three-pulse-protocol-with-exact-zero-leakage)
+- [2.4.105. Exact arbitrary target preparation from dark without leakage](#4105-exact-arbitrary-target-preparation-from-dark-without-leakage)
+- [2.4.106. Sharp coordinated-control norms and exact bounded perturbation](#4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation)
+- [2.4.107. Exact controlled plane energies and natural-domain reduction](#4107-exact-controlled-plane-energies-and-natural-domain-reduction)
+- [2.4.108. Quantitative exclusion of exterior real spectral levels](#4108-quantitative-exclusion-of-exterior-real-spectral-levels)
+- [2.4.109. Consolidated quantitative isolation of the controlled cluster](#4109-consolidated-quantitative-isolation-of-the-controlled-cluster)
+- [2.4.110. Spectral protection during coordinated control](#4110-spectral-protection-during-coordinated-control)
+- [2.4.111. Exact protected state preparation with arbitrarily weak controls](#4111-exact-protected-state-preparation-with-arbitrarily-weak-controls)
 
 </details>
 
-### 4.99. Coordinated eight-edge matching and exact dark cancellation
+<a id="499-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a>
 
-[`AmmannBeenkerCoordinatedRingControl.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRingControl.lean)
+<a id="699-coordinated-eight-edge-matching-and-exact-dark-cancellation"></a>
+
+### 2.4.99. Coordinated eight-edge matching and exact dark cancellation
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
+
+[`AmmannBeenkerCoordinatedRingControl.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedRingControl.lean)
 starts L7a on the complete infinite real Ammann–Beenker Hilbert space.
 It retains the existing graph, compact modes and single-edge results;
 the coordinated perturbation is a different finite local intervention.
@@ -75,14 +85,20 @@ two-mode plane.
 
 **Verification and subsequent result.** All eleven theorems and three
 definitions are Lean-verified. Dark cancellation alone does not prove
-invariance of the two-mode plane; the subsequent §4.100 establishes
+invariance of the two-mode plane; the subsequent §2.4.100 establishes
 that stronger result. The single-edge approximate-control route remains
 a distinct research direction. Neither new module was selected in the historical L5 Comparator.
 The third registered package includes the local-edge certificates from this module.
 
 <a id="4100-proposed-invariant-plane-and-pauli-algebra-proofs-ci-pending"></a>
 
-### 4.100. Exact invariant-plane control and Pauli generator algebra
+<a id="4100-exact-invariant-plane-control-and-pauli-generator-algebra"></a>
+
+<a id="6100-exact-invariant-plane-control-and-pauli-generator-algebra"></a>
+
+### 2.4.100. Exact invariant-plane control and Pauli generator algebra
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** A change to one connecting edge generally
 pushes part of the bright wave into the rest of the infinite network.
@@ -97,7 +113,7 @@ The statement holds for arbitrary real control strengths, not merely
 small perturbations, and uses the full infinite operator.
 
 **L7a — exact full-space invariance.** The module
-[`AmmannBeenkerCoordinatedInvariantPlane.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean)
+[`AmmannBeenkerCoordinatedInvariantPlane.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean)
 proves the following identities for the already defined unnormalized
 compact modes `a,b`, normalized modes `D=(a+b)/4`, `F=(a-b)/4`,
 and orthogonal components `P,Q=I-P`:
@@ -142,7 +158,7 @@ The scalar multiple of the identity affects only a common phase in
 the corresponding Schrödinger model. The detuning and coordinated-edge
 controls act along two different Pauli directions, so their order
 matters. The module
-[`AmmannBeenkerCoordinatedLieAlgebra.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieAlgebra.lean)
+[`AmmannBeenkerCoordinatedLieAlgebra.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedLieAlgebra.lean)
 defines the complex matrices `X=iσ_x`, `Y=iσ_y`, `Z=iσ_z`
 and proves, with `[A,B]=AB-BA`,
 
@@ -153,9 +169,9 @@ and proves, with `[A,B]=AB-BA`,
 It also proves noncommutation and the explicit real-coordinate
 parametrization of the three generator directions. These are the
 algebraic ingredients of the standard two-state rotation algebra.
-The subsequent §4.101 establishes equality of the generated Lie algebra
+The subsequent §2.4.101 establishes equality of the generated Lie algebra
 with all of `su(2)` and constructive reachability by a three-rotation
-matrix product. The subsequent §§4.102–4.105 realize these rotations
+matrix product. The subsequent §§2.4.102–2.4.105 realize these rotations
 by actual infinite-system pulses, culminating in exact arbitrary
 normalized target preparation from dark up to global phase.
 
@@ -175,17 +191,23 @@ normalized target preparation from dark up to global phase.
 **Status and limits.** All fifteen public theorems, five private
 coordinate-evaluation lemmas and four new definitions are Lean-verified.
 L7a is complete; this section supplies the matrix and generator-algebra
-foundation of L7b, completed at the algebraic level in §4.101.
-The subsequent §4.102 establishes exact single-axis Schrödinger trajectories
-with zero leakage at every time. Section 4.103 identifies their rotation
-matrices including the common phase; §4.104 proves their continuous
-three-pulse composition with exact zero leakage throughout. Section 4.105
+foundation of L7b, completed at the algebraic level in §2.4.101.
+The subsequent §2.4.102 establishes exact single-axis Schrödinger trajectories
+with zero leakage at every time. Section 2.4.103 identifies their rotation
+matrices including the common phase; §2.4.104 proves their continuous
+three-pulse composition with exact zero leakage throughout. Section 2.4.105
 proves arbitrary normalized target preparation from dark up to global phase.
-The registered L7 package selects the final preparation theorem and supporting locality certificates (§4.105).
+The registered L7 package selects the final preparation theorem and supporting locality certificates (§2.4.105).
 The original single-edge L1–L6 route and Track A remain distinct.
 
 
-### 4.101. Full Lie generation and constructive two-state rotations
+<a id="4101-full-lie-generation-and-constructive-two-state-rotations"></a>
+
+<a id="6101-full-lie-generation-and-constructive-two-state-rotations"></a>
+
+### 2.4.101. Full Lie generation and constructive two-state rotations
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** The two available controls are enough to
 generate every infinitesimal rotation of a two-state quantum system,
@@ -194,14 +216,14 @@ choose three rotation angles that transform the dark coordinate into
 any normalized pair of complex amplitudes. This is a theorem about
 exact matrices; this section alone does not construct the time evolution
 of the infinite Ammann–Beenker graph. That construction is provided by
-§§4.102–4.105.
+§§2.4.102–2.4.105.
 
 **Full Lie generation.** In
-[§4.100](#4100-exact-invariant-plane-control-and-pauli-generator-algebra)
+[§2.4.100](#4100-exact-invariant-plane-control-and-pauli-generator-algebra)
 the two independent traceless generator directions were identified
 as X = iσ_x and Z = iσ_z, with [X,Z] = 2Y and Y = iσ_y.
 The new module
-[`AmmannBeenkerCoordinatedLieGeneration.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieGeneration.lean)
+[`AmmannBeenkerCoordinatedLieGeneration.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedLieGeneration.lean)
 defines the real vector space
 
 ```math
@@ -226,7 +248,7 @@ a concrete, two-sided Lie-generation theorem rather than just a
 calculation of three commutators.
 
 **Constructive Euler state reachability.** In
-[`AmmannBeenkerCoordinatedEuler.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedEuler.lean)
+[`AmmannBeenkerCoordinatedEuler.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedEuler.lean)
 the two matrix rotations are defined by
 
 ```math
@@ -275,8 +297,8 @@ real control strengths. No nonnegativity restriction on the physical
 edge weights or bounded-strength hardware constraint is imposed by
 this theorem. The equality between these rotations and the actual single-axis
 natural-domain trajectories, including the common phase, is proved in
-§4.103. The continuous switched protocol is proved in §4.104;
-its arbitrary-target endpoint theorem is proved in §4.105. A general
+§2.4.103. The continuous switched protocol is proved in §2.4.104;
+its arbitrary-target endpoint theorem is proved in §2.4.105. A general
 complex full-space propagator remains separate.
 
 | Lean theorem | Meaning |
@@ -296,18 +318,24 @@ are Lean-verified. L7b is complete at the algebraic level. The formal
 result is state reachability from the dark coordinate in a
 two-by-two matrix model; it does not assert a full SU(2) group
 factorization theorem or arbitrary initial-state dynamics.
-Section 4.102 constructs the exact single-axis full-graph Schrödinger
+Section 2.4.102 constructs the exact single-axis full-graph Schrödinger
 trajectories in real and imaginary components, with zero exterior component
-throughout each segment. Section 4.103 proves the exact phase-weighted
-rotation identification, and §4.104 proves continuous pulse composition
-with zero leakage at every time. Section 4.105 proves the final arbitrary
+throughout each segment. Section 2.4.103 proves the exact phase-weighted
+rotation identification, and §2.4.104 proves continuous pulse composition
+with zero leakage at every time. Section 2.4.105 proves the final arbitrary
 target preparation theorem from dark. A general complex full-space propagator
 remains open. The third registered package selects supporting locality statements and the final
 preparation theorem; it does not independently select the Lie-algebra results. The original single-edge L6 goal and the
 analytic spectral-geometry program remain separate.
 
 
-### 4.102. Exact natural-domain Schrödinger trajectories for both control axes
+<a id="4102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes"></a>
+
+<a id="6102-exact-natural-domain-schrödinger-trajectories-for-both-control-axes"></a>
+
+### 2.4.102. Exact natural-domain Schrödinger trajectories for both control axes
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** The coordinated controls preserve the two
 localized waves not only when the Hamiltonian acts on them, but also
@@ -320,7 +348,7 @@ graph, not a calculation on a truncated graph or an assumption about
 a supplied propagator.
 
 **General two-eigenmode construction.** The module
-[`AmmannBeenkerCoordinatedPairDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPairDynamics.lean)
+[`AmmannBeenkerCoordinatedPairDynamics.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedPairDynamics.lean)
 takes any two real eigenvectors x,y on the original natural onsite
 domain, with respective real eigenvalues E,F for the same
 onsite-plus-bounded operator H. For arbitrary complex coefficients a,b
@@ -360,7 +388,7 @@ components have zero leakage at every time. This follows from
 linearity and is independent of the pulse strength or duration.
 
 **Application to the two actual controls.** The module
-[`AmmannBeenkerCoordinatedAxisDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
+[`AmmannBeenkerCoordinatedAxisDynamics.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
 uses the following exact eigenpairs, without a spectral truncation.
 Write a_0=compactA, b_0=compactB and D,F for the normalized dark
 and bright modes.
@@ -410,16 +438,22 @@ supporting lemmas and seven definitions are Lean-verified.
 L7c.1 is complete. These solutions use a real/imaginary representation
 on the full graph with initial data in the compact plane. They are
 not a general complex-Hilbert-space propagator for arbitrary initial
-data. Section 4.103 (L7c.2) identifies the exact coefficient action
-with the rotations of §4.101, including the scalar phases. Section 4.104
+data. Section 2.4.103 (L7c.2) identifies the exact coefficient action
+with the rotations of §2.4.101, including the scalar phases. Section 2.4.104
 (L7c.3) joins the segments with matching initial and final states and
-zero leakage throughout. Section 4.105 (L7c.4) proves arbitrary normalized
+zero leakage throughout. Section 2.4.105 (L7c.4) proves arbitrary normalized
 target preparation from dark up to global phase with zero leakage throughout. A general
 complex unitary group remains a separate outstanding objective.
-The final L7 preparation theorem is selected for the independently verified registered package (§4.105); the intermediate trajectory results are not separate submissions. The separate L6 and Track A goals are preserved.
+The final L7 preparation theorem is selected for the independently verified registered package (§2.4.105); the intermediate trajectory results are not separate submissions. The separate L6 and Track A goals are preserved.
 
 
-### 4.103. Exact identification of physical pulses with Pauli rotations
+<a id="4103-exact-identification-of-physical-pulses-with-pauli-rotations"></a>
+
+<a id="6103-exact-identification-of-physical-pulses-with-pauli-rotations"></a>
+
+### 2.4.103. Exact identification of physical pulses with Pauli rotations
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** The rotations used to select a desired mixture
 of the dark and bright waves are now proved to be the actual coefficient
@@ -430,7 +464,7 @@ holds for every complex initial coefficient pair and every real
 control strength and time.
 
 The module
-[`AmmannBeenkerCoordinatedRotationDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRotationDynamics.lean)
+[`AmmannBeenkerCoordinatedRotationDynamics.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedRotationDynamics.lean)
 defines the action of a two-by-two complex matrix on a pair of
 coefficients, and the embeddings of their real and imaginary parts
 into the full real graph Hilbert space:
@@ -463,7 +497,7 @@ U_Z(\eta,\tau)=
 =e^{-i(E_*+\eta)\tau}R_Z(\eta\tau).
 ```
 
-The rotation conventions are those of §4.101:
+The rotation conventions are those of §2.4.101:
 R_X(t)=cos(t)I+i sin(t)σ_x, and
 R_Z(t)=diag(exp(it),exp(-it)).
 The scalar phase in each identity has modulus one, and the
@@ -474,7 +508,7 @@ For input aD+bF the compact A/B coefficients are (a+b)/4 and
 (a-b)/4, because D=(compactA+compactB)/4 and
 F=(compactA-compactB)/4. Lean proves the coefficient conversion
 and the full Hilbert-space identities for both components:
-the detuning trajectory of §4.102 equals the real and imaginary
+the detuning trajectory of §2.4.102 equals the real and imaginary
 embeddings of U_X(a,b), and the coordinated-edge trajectory equals
 those of U_Z(a,b). The same identities hold with the phase-weighted
 rotation expressions substituted for the matrices. This connects
@@ -488,7 +522,7 @@ also establishes compatibility of the matrix action with
 matrix multiplication, scalar multiplication of matrices and
 common scaling of the input coefficients, and identifies
 the first column as the action on the initial dark pair (1,0).
-These facts are used in the exact composition of the three pulses in §4.104.
+These facts are used in the exact composition of the three pulses in §2.4.104.
 
 | Lean theorem | Meaning |
 | --- | --- |
@@ -508,16 +542,22 @@ is complete. For unit-duration pulses the X parameter t requires
 δ=-2t and the Z parameter p requires η=p. The Z–X–Z protocol
 uses independently tunable signed real strengths. Its composition
 with matched endpoints and piecewise Schrödinger equations is
-proved in §4.104 (L7c.3); its arbitrary-target theorem is proved in §4.105 (L7c.4).
+proved in §2.4.104 (L7c.3); its arbitrary-target theorem is proved in §2.4.105 (L7c.4).
 A general unitary propagator on the full complex infinite Hilbert
 space is not constructed by these results. The third registered package selects the final preparation theorem and supporting
 locality statements; other intermediate results are not separate submissions. The original L6 approximate
 control problem and Track A remain separate.
 
 
-### 4.104. Continuous three-pulse protocol with exact zero leakage
+<a id="4104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a>
 
-**Plain-English result.** The separate pulses of §4.103 can now be
+<a id="6104-continuous-three-pulse-protocol-with-exact-zero-leakage"></a>
+
+### 2.4.104. Continuous three-pulse protocol with exact zero leakage
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
+
+**Plain-English result.** The separate pulses of §2.4.103 can now be
 joined into a single continuous trajectory on the actual infinite
 Ammann–Beenker graph. No amplitude or phase is reset at a switch.
 Each pulse starts exactly where the preceding pulse ends. The
@@ -528,9 +568,9 @@ the full natural-domain Schrödinger equations during each open
 pulse interval.
 
 The module
-[`AmmannBeenkerCoordinatedPulseComposition.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPulseComposition.lean)
+[`AmmannBeenkerCoordinatedPulseComposition.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedPulseComposition.lean)
 uses the exact physical coefficient matrices U_X and U_Z of
-§4.103, including their common scalar phases. Let w=(a,b) be
+§2.4.103, including their common scalar phases. Let w=(a,b) be
 any initial complex dark/bright coefficient pair. For arbitrary
 real parameters p,t,q, use the following unit-duration controls:
 
@@ -572,7 +612,7 @@ gives continuity of W for every real time. The real and imaginary
 full-space embeddings are continuous as well.
 
 **Full-domain dynamics and conservation.** Write
-u(τ)=E_Re(W(τ)), v(τ)=E_Im(W(τ)) with the embeddings of §4.103.
+u(τ)=E_Re(W(τ)), v(τ)=E_Im(W(τ)) with the embeddings of §2.4.103.
 The module provides their explicit lifts to the original natural
 onsite domain for every τ. On the open intervals (0,1), (1,2)
 and (2,3) respectively, Lean proves
@@ -627,8 +667,8 @@ works for arbitrary initial coefficient pairs in the compact
 plane and arbitrary real p,t,q. It supplies an actual continuous
 piecewise differentiable full-graph trajectory in the real/imaginary
 representation, not just a product of endpoint matrices.
-Section 4.105 (L7c.4) combines the final coefficient product with the
-constructive Euler reachability theorem of §4.101 to choose the
+Section 2.4.105 (L7c.4) combines the final coefficient product with the
+constructive Euler reachability theorem of §2.4.101 to choose the
 parameters for every normalized target from dark, retaining the
 common scalar phase. The general complex Hilbert-space unitary
 propagator for arbitrary infinite-space initial data remains a
@@ -638,7 +678,13 @@ statements; the intermediate composition results are not separate submissions. L
 remain preserved.
 
 
-### 4.105. Exact arbitrary target preparation from dark without leakage
+<a id="4105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a>
+
+<a id="6105-exact-arbitrary-target-preparation-from-dark-without-leakage"></a>
+
+### 2.4.105. Exact arbitrary target preparation from dark without leakage
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** Any normalized mixture of the two original
 localized waves can be prepared from the dark wave by three consecutive
@@ -652,9 +698,9 @@ the central L7 preparation objective without assuming a general
 propagator or making a small-perturbation approximation.
 
 The module
-[`AmmannBeenkerCoordinatedExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedExactPreparation.lean)
-combines the constructive matrix reachability of §4.101 with the
-actual phase-retaining trajectories of §§4.102–4.104.
+[`AmmannBeenkerCoordinatedExactPreparation.lean`](../../SpectralGeometry/AmmannBeenkerCoordinatedExactPreparation.lean)
+combines the constructive matrix reachability of §2.4.101 with the
+actual phase-retaining trajectories of §§2.4.102–2.4.104.
 
 **Exact final phase.** Let E_* be the crossing energy and D,F the
 normalized dark and bright modes. The three unit-duration controls
@@ -734,20 +780,26 @@ control as a separately formalized result, exact phase-sensitive
 preparation without quotienting by global phase, constraints on
 physical edge strengths, experimental feasibility, and minimal
 control resources are not claimed. The two independently tunable
-controls are those defined in §§4.99–4.100; this is not the original
+controls are those defined in §§2.4.99–2.4.100; this is not the original
 single-edge L6 preparation theorem. L7 has passed independent comparison and was registered separately on 25 November 2026 as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1). The earlier registrations
 and all Track A objectives remain unchanged.
 
-**Independent preparation package.** The [Mathlib-only Challenge](../palomar/exact-leakage-free-preparation/Challenge.lean)
+**Independent preparation package.** The [Mathlib-only Challenge](../../palomar/exact-leakage-free-preparation/Challenge.lean)
 contains 687 lines, five model witnesses, three local-edge certificates
 and the single scientific preparation theorem. All definitions are concrete.
-The [Solution](../palomar/exact-leakage-free-preparation/Solution.lean) imports the verified source, and the
-[Comparator](../palomar/exact-leakage-free-preparation/comparator.json) is kept
+The [Solution](../../palomar/exact-leakage-free-preparation/Solution.lean) imports the verified source, and the
+[Comparator](../../palomar/exact-leakage-free-preparation/comparator.json) is kept
 in the third registered package directory. Full Lean verification and independent
 statement comparison with NanoDa and con-ron have passed. Palomar's mechanical and renderability checks passed, and its automated editorial review identified no blocking problem.
 
 
-### 4.106. Sharp coordinated-control norms and exact bounded perturbation
+<a id="4106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a>
+
+<a id="6106-sharp-coordinated-control-norms-and-exact-bounded-perturbation"></a>
+
+### 2.4.106. Sharp coordinated-control norms and exact bounded perturbation
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result (L8a.1).** Changing all eight matched inter-ring
 edges by the same amount changes the infinite Hamiltonian by a bounded
@@ -758,10 +810,10 @@ control has exact norm one per unit detuning. These estimates concern
 every square-summable state on the complete infinite graph, including
 states outside the compact two-mode plane.
 
-Let $H_0$ be the crossing Hamiltonian of §4.79 on the natural onsite
+Let $H_0$ be the crossing Hamiltonian of §2.4.79 on the natural onsite
 domain $D(V)$, $R$ the coordinate projection onto the eight first-ring
 vertices, and $M$ the sum of the eight genuine matched-edge Laplacians
-of §4.99. For arbitrary signed real detuning $\delta$ and edge strength
+of §2.4.99. For arbitrary signed real detuning $\delta$ and edge strength
 $\eta$, the existing ideal coordinated Hamiltonian is denoted by
 $H(\delta,\eta)$.
 
@@ -785,7 +837,7 @@ this gives
 
 The zero-output case is included, and the inequality yields
 $\|M\|\le 2$. Equality follows from the normalized nonzero bright
-vector $F$, which satisfies $MF=2F$ (§4.100). Likewise $R$ is a
+vector $F$, which satisfies $MF=2F$ (§2.4.100). Likewise $R$ is a
 coordinate contraction, and the nonzero compact mode A satisfies
 $R\,\mathrm{compactA}=\mathrm{compactA}$. Hence the actual operator
 norms are
@@ -818,7 +870,7 @@ identities and estimates. The norm bound for the combined perturbation
 is an upper bound, not an asserted exact formula for its norm.
 
 **Lean declarations.** The existing
-[AmmannBeenkerCoordinatedInvariantPlane.lean](../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean)
+[AmmannBeenkerCoordinatedInvariantPlane.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean)
 now contains the following definition and seven theorems:
 
 - `coordinatedRingControl_sq_apply`: exact quadratic identity for every full-space vector.
@@ -837,22 +889,28 @@ statements. They establish L8a.1, not the complete L8a cluster
 isolation theorem. Exact geometric invariance and the L7 preparation
 theorem remain valid at arbitrary ideal control strengths.
 The controlled eigenvalues and reducing complement are now verified in
-§4.107 (L8a.2), and exterior spectral exclusion is verified in §4.108
-(L8a.3). Consolidated cluster isolation is verified in §4.109 (L8a.4). No protection against nonuniform errors or experimental claim is asserted.
-The fourth registration selects the centered protection theorem and its supporting statements (§4.110).
+§2.4.107 (L8a.2), and exterior spectral exclusion is verified in §2.4.108
+(L8a.3). Consolidated cluster isolation is verified in §2.4.109 (L8a.4). No protection against nonuniform errors or experimental claim is asserted.
+The fourth registration selects the centered protection theorem and its supporting statements (§2.4.110).
 
-### 4.107. Exact controlled plane energies and natural-domain reduction
+<a id="4107-exact-controlled-plane-energies-and-natural-domain-reduction"></a>
+
+<a id="6107-exact-controlled-plane-energies-and-natural-domain-reduction"></a>
+
+### 2.4.107. Exact controlled plane energies and natural-domain reduction
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result (L8a.2).** Both energies of the ideal controlled
 two-state plane are known exactly, even when the controls are not small.
 The full infinite operator respects both the original localized plane
 and its orthogonal complement on its natural domain. Invariance alone
 does not exclude coincidence between an exterior energy and a plane
-energy. The quantitative exclusion and isolation results of §§4.108–4.110
+energy. The quantitative exclusion and isolation results of §§2.4.108–2.4.110
 supply this additional protection under explicit control bounds.
 
 **Exact eigenvalue characterization.** In the compact A/B coordinates,
-the Hamiltonian action of §4.100 is given by the matrix
+the Hamiltonian action of §2.4.100 is given by the matrix
 
 ```math
 \begin{pmatrix}
@@ -886,7 +944,7 @@ equation factors into $z=a$ or $z=-a$ and a coordinate vector supplies
 the solution. The compact coefficient extraction identities certify
 nonvanishing in the actual Hilbert space. The nonnegative radius $s$
 is zero exactly when $\delta=\eta=0$; the baseline multiplicity-two
-theorem of §4.78 remains unchanged.
+theorem of §2.4.78 remains unchanged.
 
 **Natural-domain reduction.** For any $x\in D(V)$, the explicit domain
 lifts $p_x$ and $q_x=x-p_x$ have Hilbert-space values $Px$ and $Qx$,
@@ -905,7 +963,7 @@ for all real control strengths; neither an assumed spectral gap nor
 a finite truncation is used.
 
 **Lean declarations.** The existing
-[AmmannBeenkerCoordinatedAxisDynamics.lean](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
+[AmmannBeenkerCoordinatedAxisDynamics.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
 now contains four definitions, nine public theorems and one private
 scalar algebra lemma:
 
@@ -926,11 +984,17 @@ L7 Comparator passed. L8a.2 is Lean-verified, not a new independently
 selected Palomar result. The equivalence concerns eigenvectors in the
 compact plane only; it does not assert global simplicity or isolation
 for nonzero controls. L8a.3 now quantitatively excludes exterior
-energies in §4.108; L8a.4 consolidates cluster isolation in §4.109,
+energies in §2.4.108; L8a.4 consolidates cluster isolation in §2.4.109,
 including degeneracy at zero controls. L6, Track A and the earlier registrations
 retain their scope.
 
-### 4.108. Quantitative exclusion of exterior real spectral levels
+<a id="4108-quantitative-exclusion-of-exterior-real-spectral-levels"></a>
+
+<a id="6108-quantitative-exclusion-of-exterior-real-spectral-levels"></a>
+
+### 2.4.108. Quantitative exclusion of exterior real spectral levels
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result (L8a.3).** The original certified energy gap can
 be used to exclude all exterior eigenvectors from an explicit open
@@ -950,7 +1014,7 @@ compact modes and every real $e$, Lean proves
 
 Indeed, the baseline reduced-gap residual estimate gives
 $g\|x\|\le\|(H_0-E_*)x\|$ for such $x$. The exact decomposition
-from §4.106 gives
+from §2.4.106 gives
 $(H_0-E_*)x=(H-e)x+(e-E_*)x-Bx$.
 The triangle inequality and $\|Bx\|\le\rho\|x\|$ yield the stated
 bound, even when its left-hand coefficient is nonpositive.
@@ -964,7 +1028,7 @@ g\le\rho+|e-E_*|.
 
 The same conclusion holds for any full eigenvector with a nonzero
 leakage component, because its natural-domain $Q$-projection is a
-nonzero eigenvector at the same energy by §4.107. Thus in the open
+nonzero eigenvector at the same energy by §2.4.107. Thus in the open
 window $\rho+|e-E_*|<g$, every full eigenvector lies in the original
 compact plane. The strict inequality is essential to this argument.
 
@@ -976,7 +1040,7 @@ eigenvector. Properness and the lower bound of the concrete onsite
 potential provide the compact shift; the existing full real resolvent
 characterization applies with zero additional matching edges and
 the entire coordinated bounded correction. There is no finite-volume
-or extra spectral assumption. Combining this equivalence with §4.107
+or extra spectral assumption. Combining this equivalence with §2.4.107
 and exterior exclusion gives
 
 ```math
@@ -989,10 +1053,10 @@ This is a conditional characterization at each energy in the
 explicit open window. The inclusion of both controlled levels in
 the window throughout a sufficient control range, and the uniform
 positive separation from every exterior energy, are now consolidated
-in §4.109 (L8a.4).
+in §2.4.109 (L8a.4).
 
 **Lean declarations.** The seven public theorems in
-[AmmannBeenkerCoordinatedAxisDynamics.lean](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
+[AmmannBeenkerCoordinatedAxisDynamics.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
 are:
 
 - `coordinatedControlPerturbation_apply_norm_le`: full-space vector norm bound;
@@ -1009,7 +1073,13 @@ not a new independently selected Palomar result. No spectral gap for
 arbitrary strengths or robustness to imperfect controls is asserted.
 The baseline gap and all earlier results retain their original scope.
 
-### 4.109. Consolidated quantitative isolation of the controlled cluster
+<a id="4109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a>
+
+<a id="6109-consolidated-quantitative-isolation-of-the-controlled-cluster"></a>
+
+### 2.4.109. Consolidated quantitative isolation of the controlled cluster
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result (L8a.4).** The two controlled localized energies
 are now guaranteed to stay away from every other real spectral energy
@@ -1020,7 +1090,7 @@ have a component outside the original localized plane at either
 controlled energy.
 
 Write $\rho=|\delta|+2|\eta|$ and $g=1/128$. The exact levels are
-$\lambda_\pm$ of §4.107. The consolidated theorem assumes only
+$\lambda_\pm$ of §2.4.107. The consolidated theorem assumes only
 
 ```math
 \rho<1/256.
@@ -1046,20 +1116,20 @@ natural-domain infinite operator:
   energy differs from the two plane levels.
 
 At zero controls the set of plane energies is a singleton; its
-multiplicity is exactly two by §4.78. At nonzero controls the two
-energies are distinct by §4.107. No general complex-spectrum theorem
+multiplicity is exactly two by §2.4.78. At nonzero controls the two
+energies are distinct by §2.4.107. No general complex-spectrum theorem
 or arbitrary-strength energetic isolation is asserted.
 
 **Proof.** For a nonzero compact-plane eigenvector $x$ at energy
 $\lambda$, the original Hamiltonian satisfies $H_0x=E_*x$.
 The exact bounded decomposition gives
-$Bx=(\lambda-E_*)x$, so the operator bound in §4.106 implies
+$Bx=(\lambda-E_*)x$, so the operator bound in §2.4.106 implies
 $|\lambda-E_*|\le\rho$. Consequently
 $\rho+|\lambda-E_*|\le2\rho<g$.
-The open-window characterization of §4.108 proves that both levels
+The open-window characterization of §2.4.108 proves that both levels
 are protected and that the closed radius-$\rho$ window contains
 no other real spectral energies. For any eigenvector with nonzero
-leakage, §4.108 gives $g\le\rho+|e-E_*|$. The triangle inequality
+leakage, §2.4.108 gives $g\le\rho+|e-E_*|$. The triangle inequality
 and the plane displacement bound give $g\le2\rho+|e-\lambda|$.
 The full real-spectrum characterization likewise excludes any
 other spectral point closer than $g-2\rho$ to a plane level.
@@ -1067,7 +1137,7 @@ The exterior residual at either plane energy is also at least
 $(g-2\rho)\|x\|$ for every exterior domain vector.
 
 **Lean declarations.** In the existing
-[AmmannBeenkerCoordinatedAxisDynamics.lean](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean):
+[AmmannBeenkerCoordinatedAxisDynamics.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean):
 
 - `CoordinatedPlaneLevel`: membership in the exact two-level set;
 - `coordinatedPlaneLevel_shift_le`: displacement bound for both levels;
@@ -1081,21 +1151,27 @@ $(g-2\rho)\|x\|$ for every exterior domain vector.
 **Verification and scope.** Full Lean/Mathlib and the existing
 independent L7 Comparator passed. The central L8a static spectral
 protection objective is complete. This conservative theorem is
-Lean-verified; the stronger centered estimate of §4.110 is the separately
+Lean-verified; the stronger centered estimate of §2.4.110 is the separately
 selected scientific conclusion of the independently compared
 spectral-protection candidate. The sufficient range here is conservative.
 Further refinements remain a research opportunity. The ideal-control static gap is not a bound on
 leakage under imperfect time-dependent controls. All previous results,
 including the distinct L6 and Track A objectives, retain their scope.
 
-### 4.110. Spectral protection during coordinated control
+<a id="4110-spectral-protection-during-coordinated-control"></a>
+
+<a id="6110-spectral-protection-during-coordinated-control"></a>
+
+### 2.4.110. Spectral protection during coordinated control
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 **Plain-English result.** Centering the energy scale at the exact
 midpoint of the two controlled levels yields a stronger verified
 guarantee of energetic isolation. The new sufficient control region
 contains the entire open diamond $\rho<1/128$, which doubles the
 previous guaranteed pure-axis ranges. The conservative theorem of
-§4.109 is retained unchanged.
+§2.4.109 is retained unchanged.
 
 Let $R$ be the first-ring onsite projection, $M$ the coordinated
 matching operator, $B=\delta R+\eta M$, $g=1/128$,
@@ -1127,7 +1203,7 @@ compact modes, the baseline residual estimate implies
 ```
 
 The reducing complement and complete real-spectrum characterization
-of §§4.107–4.108 transfer this to full spectral exclusion:
+of §§2.4.107–2.4.108 transfer this to full spectral exclusion:
 every eigenvector with nonzero leakage satisfies
 $g\le\rho/2+|e-c|$, and inside the open window
 $\rho/2+|e-c|<g$ the complete real spectrum is exactly characterized
@@ -1157,7 +1233,7 @@ $|\delta|<1/128$; on the pure edge axis $|\eta|<1/256$.
 These are sufficient ranges, not maximal thresholds.
 
 **Lean declarations.** The eleven public theorems in
-[AmmannBeenkerCoordinatedAxisDynamics.lean](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
+[AmmannBeenkerCoordinatedAxisDynamics.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
 are:
 
 - `coordinatedOnsite_centered_norm` and `coordinatedRing_centered_norm`: exact centered norms;
@@ -1170,23 +1246,29 @@ are:
 
 Full Lean/Mathlib verification and the previous registered preparation
 Comparator passed for the strengthened substantive proof. The new
-[Mathlib-only Challenge](../palomar/spectral-protection-during-coordinated-control/Challenge.lean),
-[Solution](../palomar/spectral-protection-during-coordinated-control/Solution.lean),
-[Comparator](../palomar/spectral-protection-during-coordinated-control/comparator.json)
-and [metadata](../palomar/spectral-protection-during-coordinated-control/formalization.yaml)
+[Mathlib-only Challenge](../../palomar/spectral-protection-during-coordinated-control/Challenge.lean),
+[Solution](../../palomar/spectral-protection-during-coordinated-control/Solution.lean),
+[Comparator](../../palomar/spectral-protection-during-coordinated-control/comparator.json)
+and [metadata](../../palomar/spectral-protection-during-coordinated-control/formalization.yaml)
 have passed full Lean verification and independent comparison of all
 15 selected propositions, including NanoDa and con-ron. The result
 was registered on 26 November 2026 as [PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1). No
 independent human review is asserted. The theorem concerns
 static protection for ideal controls on the specified infinite graph;
 imperfect controls remain a distinct research question. The later exact
-variable-duration result is established in §4.111.
+variable-duration result is established in §2.4.111.
 
-### 4.111. Exact protected state preparation with arbitrarily weak controls
+<a id="4111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>
+
+<a id="6111-exact-protected-state-preparation-with-arbitrarily-weak-controls"></a>
+
+### 2.4.111. Exact protected state preparation with arbitrarily weak controls
+
+[↑ Back to table of contents](../../README.md#table-of-contents)
 
 The previous results establish exact preparation using three unit-duration
-pulses (§4.105) and centered spectral isolation for sufficiently weak ideal
-controls (§4.110). Neither alone guarantees that the target can be reached
+pulses (§2.4.105) and centered spectral isolation for sufficiently weak ideal
+controls (§2.4.110). Neither alone guarantees that the target can be reached
 with an arbitrarily small control budget while retaining a prescribed gap.
 The following theorem supplies that guarantee.
 
@@ -1209,7 +1291,7 @@ The coupled full-graph Schrödinger equations hold on the three open
 pulse intervals; no derivative at a switch is claimed.
 
 In each setting `ρ = |δ| + 2|η| ≤ m ≤ ε` and `ρ ≤ (1−f)g < g`.
-By §4.110 the two controlled levels exhaust the real spectrum in their
+By §2.4.110 the two controlled levels exhaust the real spectrum in their
 closed interval, every eigenvector there is in the localized plane,
 and their distance from every other real spectral energy (and from
 energies of eigenvectors with nonzero leakage) is at least
@@ -1218,14 +1300,14 @@ The separation is a sufficient bound for each active Hamiltonian, not
 a dynamical noise estimate.
 
 **Lean statements.** The variable-duration trajectory is developed in
-[AmmannBeenkerCoordinatedVariableDuration.lean](../SpectralGeometry/AmmannBeenkerCoordinatedVariableDuration.lean).
+[AmmannBeenkerCoordinatedVariableDuration.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedVariableDuration.lean).
 The main result in
-[AmmannBeenkerCoordinatedProtectedPreparation.lean](../SpectralGeometry/AmmannBeenkerCoordinatedProtectedPreparation.lean)
+[AmmannBeenkerCoordinatedProtectedPreparation.lean](../../SpectralGeometry/AmmannBeenkerCoordinatedProtectedPreparation.lean)
 is `coordinatedProtocol_protected_exact_preparation`, supported by
 `coordinatedDurationAngle_scaled`, `coordinatedProtocolStretch_bounds`
 and `coordinatedProtectedSetting_of_budget`.
 
-The substantive proof and the standalone [registered package](../palomar/protected-exact-preparation/) passed full Lean/Mathlib verification and independent statement comparison of all 19 selected propositions, including the Lean default, NanoDa and con-ron kernels. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1). The four preceding registrations are preserved. Automated editorial review is not independent human peer review.
+The substantive proof and the standalone [registered package](../../palomar/protected-exact-preparation) passed full Lean/Mathlib verification and independent statement comparison of all 19 selected propositions, including the Lean default, NanoDa and con-ron kernels. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1). The four preceding registrations are preserved. Automated editorial review is not independent human peer review.
 The result does not assert a general complex propagator, optimal durations,
 preparation at zero control strength for arbitrary targets, retention of
 the entire certified gap, or resilience to imperfect controls.

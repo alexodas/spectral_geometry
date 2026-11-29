@@ -1,7 +1,8 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerNaturalFinitePreparation
+public import SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
 
 /-!
-Independent substantive proofs of spatial selectivity, exact local dynamics and simultaneous finite-family preparation.
+Independent substantive proofs of the sharp gap-free leakage estimate and its exact
+saturation on the infinite Ammann–Beenker graph.
 -/

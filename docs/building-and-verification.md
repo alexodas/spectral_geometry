@@ -1,10 +1,10 @@
-[← Main README and table of contents](../README.md)
+## 4. Building and verification
 
-## 5. Building and verification
+### 4.1. Canonical Lean module catalogue
 
-<a id="lean-module-catalogue"></a>
+[↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **150 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and thirty-five infinite geometry/operator/spectral modules (including domain-generic interfaces). The original 118-module library and all seven L9 plateau modules are Lean-verified; all 13 selected propositions of the sixth registered result passed independent statement comparison. The L9.2 recurrence module is Lean-verified, including finite families of disjoint lift patterns (§4.113); the concrete candidate-neighborhood module is also Lean-verified (§4.113). The translated-mode module is Lean-verified, including full-graph eigenvector transfer. The replicated-pair module and the bundled L9.2 theorem are Lean-verified (§4.113). All 16 selected propositions of the seventh registered result passed independent statement comparison ([PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1)). The L9.3 natural plateau transfer module has passed full Lean verification; the 130-module library passed the build and all 16 previously selected Comparator propositions. The local completeness module is Lean-verified (131 modules); the reverse translation and remote plateau classification module passed full Lean verification (132 modules). The global multiplicity module passed full Lean verification (133 modules). The individual isolation obstruction module passed full Lean verification (134 modules). The uniform spectrum shift and collective residual bound module passed full Lean verification (135 modules). The finite-defect eigenspace comparison module passed full Lean verification (136 modules). The remote onsite and matched-edge controls module passed full Lean verification (137 modules). The spatial selectivity and family reduction module passed full Lean verification (138 modules). The sharp remote control norms and compensated drift module passed full Lean verification (139 modules). The bounded natural pair dynamics module passed full Lean verification (140 modules). The continuous compensated remote pulse composition module passed full Lean verification (141 modules). The arbitrary normalized remote target preparation module passed full Lean verification (142 modules). The common family Hamiltonian dynamics module passed full Lean verification (143 modules). The simultaneous weighted two-cell preparation module passed full Lean verification (144 modules). The finite-family simultaneous preparation module passed full Lean verification (145 modules). The preparation-to-free-storage continuation and exact relative-period return module passed full Lean verification (146 modules). The gap-independent finite-time dynamical stability module passed full Lean verification (147 modules). The quadratic finite-time error estimate module passed full Lean verification (148 modules). The remote orthogonal leakage and retained-weight bound module and the full bounded evolution module are Lean-verified. All 150 modules passed full Lean checking and the existing 16 selected Comparator propositions passed. All 22 propositions selected for the eighth registered result (L9.3–L9.4) passed independent comparison using the Lean default, NanoDa and con-ron kernels. The L9.5–L9.8 control and stability results are Lean-verified but are outside that selection; the ninth candidate separately selects the control and finite-family preparation results, and all 27 selected propositions passed independent comparison; see [§§4.114–4.118](natural-plateau-architecture.md). The registered 129-module baseline remains unchanged. The original fourteen bright generator lemmas and the fifteenth bundled theorem are distinct from the later spectral-level results in §4.93.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **156 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-one infinite geometry/operator/spectral modules.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -93,7 +93,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`FullSpectralZeroCounts.lean`](../SpectralGeometry/FullSpectralZeroCounts.lean)
   - [`LinearOnsiteZeroCertificate.lean`](../SpectralGeometry/LinearOnsiteZeroCertificate.lean)
 
-- **Explicit octagonal geometry, operator and spectral products (51):**
+- **Explicit octagonal geometry, operators, spectral products and control (78):**
   - [`AmmannBeenkerCutProject.lean`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
   - [`AmmannBeenkerGraph.lean`](../SpectralGeometry/AmmannBeenkerGraph.lean)
   - [`AmmannBeenkerOperator.lean`](../SpectralGeometry/AmmannBeenkerOperator.lean)
@@ -114,52 +114,58 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerPulseSelfAdjoint.lean`](../SpectralGeometry/AmmannBeenkerPulseSelfAdjoint.lean)
   - [`AmmannBeenkerPostpulseSwitchOff.lean`](../SpectralGeometry/AmmannBeenkerPostpulseSwitchOff.lean)
   - [`AmmannBeenkerDarkSchrodinger.lean`](../SpectralGeometry/AmmannBeenkerDarkSchrodinger.lean)
-  - [`AmmannBeenkerBrightAmplitude.lean`](../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean) *(14 original generator theorems and one combined Palomar-candidate theorem)*
-  - [`AmmannBeenkerBrightSpectralSplitting.lean`](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean) *(Lean-verified L1–L5, including the signed splitting, simple pair and quantitative exterior/energy bounds; §§4.93–4.98)*
-  - [`AmmannBeenkerCoordinatedRingControl.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRingControl.lean) *(eleven L7a theorems: matched edges, exact dark cancellation and full-space symmetry; §4.99)*
-  - [`AmmannBeenkerCoordinatedInvariantPlane.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean) *(verified L7a completion and exact dark/bright action; §4.100; verified L8a.1 exact control norms and bounded decomposition; §4.106)*
-  - [`AmmannBeenkerCoordinatedLieAlgebra.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieAlgebra.lean) *(verified L7b Pauli decomposition and commutators; §4.100)*
-  - [`AmmannBeenkerCoordinatedLieGeneration.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieGeneration.lean) *(full real su(2) generation; §4.101)*
-  - [`AmmannBeenkerCoordinatedEuler.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedEuler.lean) *(constructive normalized-pair Euler rotations and independent signed generator coefficients; §4.101)*
-  - [`AmmannBeenkerCoordinatedPairDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPairDynamics.lean) *(exact natural-domain complex-component eigenpair trajectories; §4.102)*
-  - [`AmmannBeenkerCoordinatedAxisDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean) *(single-axis Schrödinger equations, norm conservation, zero leakage and full real self-adjointness; §4.102; verified L8a.2 exact controlled plane levels and natural-domain reduction; §4.107; verified L8a.3 full real spectral exclusion; §4.108; verified L8a.4 consolidated positive cluster isolation; §4.109; verified centered spectral protection; §4.110)*
-  - [`AmmannBeenkerCoordinatedRotationDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRotationDynamics.lean) *(exact phase-weighted rotation action and embedding into full natural-domain trajectories; §4.103)*
-  - [`AmmannBeenkerCoordinatedPulseComposition.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPulseComposition.lean) *(continuous three-pulse trajectory, switch matching, full-domain equations, conserved norm and zero leakage; §4.104)*
-  - [`AmmannBeenkerCoordinatedExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedExactPreparation.lean) *(exact arbitrary normalized target preparation from dark up to global phase with continuous full-domain zero-leakage dynamics; §4.105)*
-  - [`AmmannBeenkerCoordinatedVariableDuration.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedVariableDuration.lean) *(exact variable-duration three-pulse dynamics, phase and full-domain equations; §4.111)*
-  - [`AmmannBeenkerCoordinatedProtectedPreparation.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedProtectedPreparation.lean) *(arbitrarily weak exact preparation with prescribed real spectral gap; §4.111)*
-  - [`AmmannBeenkerPlateauOperator.lean`](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean) *(L9.1 bounded plateau construction, whole natural domain and self-adjointness; Lean-verified)*
-  - [`AmmannBeenkerPlateauCrossing.lean`](../SpectralGeometry/AmmannBeenkerPlateauCrossing.lean) *(L9.1 preservation of the original compact crossing; Lean-verified)*
-  - [`AmmannBeenkerPlateauResidual.lean`](../SpectralGeometry/AmmannBeenkerPlateauResidual.lean) *(L9.1 quantitative residual estimate on the old dense domain; Lean-verified)*
-  - [`AmmannBeenkerPlateauMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerPlateauMultiplicity.lean) *(L9.1 full-space residual bound and exact geometric multiplicity two; Lean-verified)*
-  - [`BoundedSelfAdjointInverse.lean`](../SpectralGeometry/BoundedSelfAdjointInverse.lean) *(bounded invertibility from a uniform lower norm bound; Lean-verified)*
-  - [`AmmannBeenkerPlateauSpectrum.lean`](../SpectralGeometry/AmmannBeenkerPlateauSpectrum.lean) *(L9.1 real bounded-operator spectral separation; Lean-verified)*
-  - [`AmmannBeenkerPlateauBulk.lean`](../SpectralGeometry/AmmannBeenkerPlateauBulk.lean) *(L9.1 uniform bulk enclosure, finite-rank defect and bundled isolated double eigenvalue; Lean-verified)*
-  - [`AmmannBeenkerPatchRecurrence.lean`](../SpectralGeometry/AmmannBeenkerPatchRecurrence.lean) *(L9.2 exact boundary avoidance, finite-pattern recurrence and disjoint finite families; Lean-verified; §4.113)*
-  - [`AmmannBeenkerPatchNeighborhood.lean`](../SpectralGeometry/AmmannBeenkerPatchNeighborhood.lean) *(L9.2 complete candidate neighborhoods and translated neighbor correspondence; Lean-verified; §4.113)*
-  - [`AmmannBeenkerTranslatedModes.lean`](../SpectralGeometry/AmmannBeenkerTranslatedModes.lean) *(L9.2 finite state translation and full-graph Laplacian transfer; Lean-verified; §4.113)*
-  - [`AmmannBeenkerReplicatedPairs.lean`](../SpectralGeometry/AmmannBeenkerReplicatedPairs.lean) *(L9.2 translated inner products and bundled recurrent compact-mode pairs; Lean-verified; §4.113)*
-  - [`AmmannBeenkerNaturalPlateauPairs.lean`](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean) *(L9.3 exterior support, canonical plateau energy shift and recurrent pairs; Lean-verified)*
-  - [`AmmannBeenkerNaturalCellCompleteness.lean`](../SpectralGeometry/AmmannBeenkerNaturalCellCompleteness.lean) *(L9.3 third-ring exterior cancellation and exact central supported Laplacian classification; Lean-verified)*
-  - [`AmmannBeenkerNaturalRemoteCompleteness.lean`](../SpectralGeometry/AmmannBeenkerNaturalRemoteCompleteness.lean) *(L9.3 reverse translation and complete remote plateau classification; Lean-verified)*
-  - [`AmmannBeenkerNaturalMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerNaturalMultiplicity.lean) *(L9.4 infinite global eigenspace multiplicity on canonical plateau and uniform bulk; Lean-verified)*
-  - [`AmmannBeenkerNaturalIsolationObstruction.lean`](../SpectralGeometry/AmmannBeenkerNaturalIsolationObstruction.lean) *(L9.4 disjoint orthogonal partners and impossibility of individual positive residual gaps; Lean-verified)*
-  - [`AmmannBeenkerNaturalCollectiveSpectrum.lean`](../SpectralGeometry/AmmannBeenkerNaturalCollectiveSpectrum.lean) *(L9.4 exact uniform spectrum translation and collective residual upper bound; Lean-verified)*
-  - [`AmmannBeenkerNaturalDefectComparison.lean`](../SpectralGeometry/AmmannBeenkerNaturalDefectComparison.lean) *(L9.4 finite-defect eigenspace dimension bound outside the bulk spectrum; Lean-verified)*
-  - [`AmmannBeenkerNaturalRemoteControls.lean`](../SpectralGeometry/AmmannBeenkerNaturalRemoteControls.lean) *(L9.5 translated onsite and matched-edge controls and exact driven action; Lean-verified)*
-  - [`AmmannBeenkerNaturalControlSelectivity.lean`](../SpectralGeometry/AmmannBeenkerNaturalControlSelectivity.lean) *(L9.5 spatial selectivity, simultaneous finite-family actions and reducing complements; Lean-verified)*
-  - [`AmmannBeenkerNaturalControlNorms.lean`](../SpectralGeometry/AmmannBeenkerNaturalControlNorms.lean) *(L9.5 sharp remote operator norms and exact drift compensation; Lean-verified)*
-  - [`AmmannBeenkerNaturalPairDynamics.lean`](../SpectralGeometry/AmmannBeenkerNaturalPairDynamics.lean) *(L9.6 full-space free and controlled eigenpair dynamics; Lean-verified)*
-  - [`AmmannBeenkerNaturalPulseComposition.lean`](../SpectralGeometry/AmmannBeenkerNaturalPulseComposition.lean) *(L9.6 compensated three-pulse composition, norm, support and actual differential equations; Lean-verified)*
-  - [`AmmannBeenkerNaturalExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalExactPreparation.lean) *(L9.6 arbitrary normalized remote preparation from dark, with explicit scalar phase; Lean-verified)*
-  - [`AmmannBeenkerNaturalFamilyDynamics.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyDynamics.lean) *(L9.6 actual common-Hamiltonian equations for independent local trajectories and spectators; Lean-verified)*
-  - [`AmmannBeenkerNaturalTwoCellPreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalTwoCellPreparation.lean) *(L9.6 simultaneous normalized weighted direct-sum preparation of two targets; Lean-verified)*
-  - [`AmmannBeenkerNaturalFinitePreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalFinitePreparation.lean) *(L9.6 simultaneous weighted direct-sum preparation of any finite family; Lean-verified)*
-  - [`AmmannBeenkerNaturalStorage.lean`](../SpectralGeometry/AmmannBeenkerNaturalStorage.lean) *(L9.7 continuous preparation-to-storage continuation and exact free relative-period return; Lean-verified)*
-  - [`AmmannBeenkerNaturalDynamicalStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalDynamicalStability.lean) *(L9.7 conditional gap-independent finite-time squared state-distance bound; Lean-verified)*
-  - [`AmmannBeenkerNaturalQuadraticStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalQuadraticStability.lean) *(L9.7 quadratic squared state-distance bound via regularized scalar comparison; Lean-verified)*
-  - [`AmmannBeenkerNaturalLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakage.lean) *(L9.7 orthogonal remote-plane decomposition and conditional quadratic leakage bound; Lean-verified)*
-  - [`AmmannBeenkerNaturalBoundedEvolution.lean`](../SpectralGeometry/AmmannBeenkerNaturalBoundedEvolution.lean) *(L9.7 full bounded evolution by a Banach-algebra exponential and constructed-solution leakage bound; Lean-verified)*
+  - [`AmmannBeenkerBrightAmplitude.lean`](../SpectralGeometry/AmmannBeenkerBrightAmplitude.lean)
+  - [`AmmannBeenkerBrightSpectralSplitting.lean`](../SpectralGeometry/AmmannBeenkerBrightSpectralSplitting.lean)
+  - [`AmmannBeenkerCoordinatedRingControl.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRingControl.lean)
+  - [`AmmannBeenkerCoordinatedInvariantPlane.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedInvariantPlane.lean)
+  - [`AmmannBeenkerCoordinatedLieAlgebra.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieAlgebra.lean)
+  - [`AmmannBeenkerCoordinatedLieGeneration.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedLieGeneration.lean)
+  - [`AmmannBeenkerCoordinatedEuler.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedEuler.lean)
+  - [`AmmannBeenkerCoordinatedPairDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPairDynamics.lean)
+  - [`AmmannBeenkerCoordinatedAxisDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedAxisDynamics.lean)
+  - [`AmmannBeenkerCoordinatedRotationDynamics.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedRotationDynamics.lean)
+  - [`AmmannBeenkerCoordinatedPulseComposition.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedPulseComposition.lean)
+  - [`AmmannBeenkerCoordinatedExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedExactPreparation.lean)
+  - [`AmmannBeenkerCoordinatedVariableDuration.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedVariableDuration.lean)
+  - [`AmmannBeenkerCoordinatedProtectedPreparation.lean`](../SpectralGeometry/AmmannBeenkerCoordinatedProtectedPreparation.lean)
+  - [`AmmannBeenkerPlateauOperator.lean`](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean)
+  - [`AmmannBeenkerPlateauCrossing.lean`](../SpectralGeometry/AmmannBeenkerPlateauCrossing.lean)
+  - [`AmmannBeenkerPlateauResidual.lean`](../SpectralGeometry/AmmannBeenkerPlateauResidual.lean)
+  - [`AmmannBeenkerPlateauMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerPlateauMultiplicity.lean)
+  - [`BoundedSelfAdjointInverse.lean`](../SpectralGeometry/BoundedSelfAdjointInverse.lean)
+  - [`AmmannBeenkerPlateauSpectrum.lean`](../SpectralGeometry/AmmannBeenkerPlateauSpectrum.lean)
+  - [`AmmannBeenkerPlateauBulk.lean`](../SpectralGeometry/AmmannBeenkerPlateauBulk.lean)
+  - [`AmmannBeenkerPatchRecurrence.lean`](../SpectralGeometry/AmmannBeenkerPatchRecurrence.lean)
+  - [`AmmannBeenkerPatchNeighborhood.lean`](../SpectralGeometry/AmmannBeenkerPatchNeighborhood.lean)
+  - [`AmmannBeenkerTranslatedModes.lean`](../SpectralGeometry/AmmannBeenkerTranslatedModes.lean)
+  - [`AmmannBeenkerReplicatedPairs.lean`](../SpectralGeometry/AmmannBeenkerReplicatedPairs.lean)
+  - [`AmmannBeenkerNaturalPlateauPairs.lean`](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean)
+  - [`AmmannBeenkerNaturalCellCompleteness.lean`](../SpectralGeometry/AmmannBeenkerNaturalCellCompleteness.lean)
+  - [`AmmannBeenkerNaturalRemoteCompleteness.lean`](../SpectralGeometry/AmmannBeenkerNaturalRemoteCompleteness.lean)
+  - [`AmmannBeenkerNaturalMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerNaturalMultiplicity.lean)
+  - [`AmmannBeenkerNaturalIsolationObstruction.lean`](../SpectralGeometry/AmmannBeenkerNaturalIsolationObstruction.lean)
+  - [`AmmannBeenkerNaturalCollectiveSpectrum.lean`](../SpectralGeometry/AmmannBeenkerNaturalCollectiveSpectrum.lean)
+  - [`AmmannBeenkerNaturalDefectComparison.lean`](../SpectralGeometry/AmmannBeenkerNaturalDefectComparison.lean)
+  - [`AmmannBeenkerNaturalRemoteControls.lean`](../SpectralGeometry/AmmannBeenkerNaturalRemoteControls.lean)
+  - [`AmmannBeenkerNaturalControlSelectivity.lean`](../SpectralGeometry/AmmannBeenkerNaturalControlSelectivity.lean)
+  - [`AmmannBeenkerNaturalControlNorms.lean`](../SpectralGeometry/AmmannBeenkerNaturalControlNorms.lean)
+  - [`AmmannBeenkerNaturalPairDynamics.lean`](../SpectralGeometry/AmmannBeenkerNaturalPairDynamics.lean)
+  - [`AmmannBeenkerNaturalPulseComposition.lean`](../SpectralGeometry/AmmannBeenkerNaturalPulseComposition.lean)
+  - [`AmmannBeenkerNaturalExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalExactPreparation.lean)
+  - [`AmmannBeenkerNaturalFamilyDynamics.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyDynamics.lean)
+  - [`AmmannBeenkerNaturalTwoCellPreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalTwoCellPreparation.lean)
+  - [`AmmannBeenkerNaturalFinitePreparation.lean`](../SpectralGeometry/AmmannBeenkerNaturalFinitePreparation.lean)
+  - [`AmmannBeenkerNaturalStorage.lean`](../SpectralGeometry/AmmannBeenkerNaturalStorage.lean)
+  - [`AmmannBeenkerNaturalDynamicalStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalDynamicalStability.lean)
+  - [`AmmannBeenkerNaturalQuadraticStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalQuadraticStability.lean)
+  - [`AmmannBeenkerNaturalLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakage.lean)
+  - [`AmmannBeenkerNaturalBoundedEvolution.lean`](../SpectralGeometry/AmmannBeenkerNaturalBoundedEvolution.lean)
+  - [`AmmannBeenkerNaturalFamilyProjection.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean)
+  - [`AmmannBeenkerNaturalFamilyStability.lean`](../SpectralGeometry/AmmannBeenkerNaturalFamilyStability.lean)
+  - [`AmmannBeenkerNaturalPiecewiseEvolution.lean`](../SpectralGeometry/AmmannBeenkerNaturalPiecewiseEvolution.lean)
+  - [`AmmannBeenkerNaturalLeakageCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageCoupling.lean)
+  - [`AmmannBeenkerNaturalSharpLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalSharpLeakage.lean)
+  - [`AmmannBeenkerNaturalLeakageSaturation.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageSaturation.lean)
   - [`AmmannBeenkerCentralPatch.lean`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
   - [`AmmannBeenkerCentralKernel.lean`](../SpectralGeometry/AmmannBeenkerCentralKernel.lean)
   - [`AmmannBeenkerCrossingMultiplicity.lean`](../SpectralGeometry/AmmannBeenkerCrossingMultiplicity.lean)
@@ -171,7 +177,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 
-<a id="lean-build-commands"></a>
+### 4.2. Lean toolchain and build commands
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every module listed above is imported by the root entry point.
 
@@ -187,76 +195,55 @@ contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
 
-<a id="palomar-independent-verification"></a>
+### 4.3. Palomar and independent statement verification
 
-**Palomar / independent statement verification.** The active root [Challenge](../Challenge.lean), [Solution](../Solution.lean) and [formalization metadata](../formalization.yaml) describe **Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph** (§§4.116 and 4.118). The [ninth candidate package](../palomar/natural-finite-preparation/) has matching snapshots and its own [Comparator](../palomar/natural-finite-preparation/comparator.json). Its 27 selected propositions include concrete model certificates, exact spatial controls and simultaneous finite-family preparation. The standalone Challenge imports only Mathlib and has 699 physical lines and 32,926 UTF-8 bytes; it is within the hard limits (1,000 lines and 100 KiB) but above the preferred review sizes (300 lines and 32 KiB). The 150-module library passed full Lean verification and all 27 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels. Registry review remains pending. The official [submission guidelines](https://palomar-registry.org/how-to-submit) distinguish mandatory limits from recommended review sizes. See [the ninth candidate description and selected statements](natural-finite-preparation-palomar.md).
+[↑ Back to table of contents](../README.md#table-of-contents)
 
-The [eighth registered package](../palomar/natural-plateau-local-completeness/) preserves its unchanged Challenge, Solution, metadata and [Comparator](../palomar/natural-plateau-local-completeness/comparator.json). Its 22 propositions passed independent comparison using the Lean default, NanoDa and con-ron kernels. Registered on 28 November 2026 as [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1). The registered description and artifacts remain unchanged. See [the eighth selected statements](natural-plateau-palomar.md).
+The ten results are listed in the same order as in Chapter 1. The first nine are registered with Palomar; the tenth has passed independent comparison and awaits registry review and registration.
 
-The preserved seventh registered package describes **Exact Recurrence and Spatial Replication of Compact Localized Eigenstates on an Infinite Ammann–Beenker Graph** (§4.113).
-The principal theorem is `SpectralGeometry.AmmannBeenker.exact_recurrent_compact_mode_pairs`.
-The [seventh registered-result Comparator](../palomar/recurrent-compact-mode-pairs/comparator.json) selects 16 propositions.
-The standalone Mathlib-only Challenge contains 289 lines and 13,160 UTF-8 bytes.
-The substantive library is Lean-verified. All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1).
+#### 4.3.1. Exact multiplicity of the confined crossing
 
-The sixth registered package describes **Exact Double
-Eigenvalue and Spectral Isolation on an Infinite Ammann–Beenker Graph
-with a Bounded Plateau Potential** (§4.112).
-The principal theorem is
-`SpectralGeometry.AmmannBeenker.canonicalPlateau_isolated_double_eigenvalue`.
-The [Comparator](../palomar/plateau-isolated-double-eigenvalue/comparator.json)
-selects 13 propositions, including concrete model certificates,
-orthogonality, the uniform full-real-spectrum gap estimate, locality of
-the canonical defect, and the bundled isolated-double-eigenvalue theorem.
-The Mathlib-only Challenge contains 281 lines and 12,547 UTF-8 bytes
-(12.25 KiB), within Palomar's recommended 300 lines and 32 KiB.
-All definitions are concrete; only selected propositions have proof
-placeholders. Solution publicly imports the substantive proof, not
-Challenge. Matching snapshots are in [the sixth registered package](../palomar/plateau-isolated-double-eigenvalue/).
-The registered 125-module substantive library is Lean-verified with no
-proof holes. All 13 selected propositions passed independent comparison
-with the Lean default, NanoDa and con-ron kernels. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem.
-Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1).
-The registry record remains attached to the original registered revision; the archived sixth-package metadata records the subsequent registration without changing the statements or proof.
+[Palomar package](../palomar/compact-crossing-multiplicity/) · [PALOMAR-2026-11-06-000012 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-06-000012&version=1).
 
-The fifth registered package (§4.111) remains preserved in
-[the protected-preparation directory](../palomar/protected-exact-preparation/).
-Its 19 selected propositions passed independent comparison with the Lean
-default, NanoDa and con-ron kernels. Palomar mechanical verification and
-Challenge renderability passed, and automated editorial review identified
-no blocking problem. It was registered on 27 November 2026 as
-[PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1).
-The original 118-module proof library and registered snapshot are preserved.
+#### 4.3.2. Signed spectral splitting under a single-edge perturbation
 
-The fourth registered package (§4.110) remains preserved in
-[the spectral-protection directory](../palomar/spectral-protection-during-coordinated-control/).
-Independent comparison of its 15 selected propositions passed, including
-NanoDa and con-ron. The result was registered on 26 November 2026 as
-[PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
+[Palomar package](../palomar/signed-bright-splitting/) · [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
 
-The third registered preparation package (§4.105) remains preserved in
-[`palomar/exact-leakage-free-preparation/`](../palomar/exact-leakage-free-preparation/),
-with five supporting model witnesses, three locality certificates and
-`coordinatedProtocol_exact_preparation`, nine selected propositions in total.
-Its independent comparison passed, including NanoDa and con-ron.
-The third result is registered as [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1).
+#### 4.3.3. Exact leakage-free preparation by coordinated controls
 
-The first registered exact-multiplicity theorem remains attached to
-its original immutable revision. The second registered signed-splitting
-package, with [Comparator](../palomar/signed-bright-splitting/comparator.json),
-Challenge, Solution and metadata snapshots, is preserved in
-[`palomar/signed-bright-splitting/`](../palomar/signed-bright-splitting/).
-It retains [PALOMAR-2026-11-23-000017 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000017&version=1).
-The unsubmitted generator-response package remains archived under
-[`palomar/dark-bright/`](../palomar/dark-bright/).
-No root `comparator.json` exists. Local packaging and verification
-checks select the natural finite-family preparation Comparator explicitly. All previous Comparator configurations and matching snapshots remain unchanged.
+[Palomar package](../palomar/exact-leakage-free-preparation/) · [PALOMAR-2026-11-25-000001 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-25-000001&version=1).
 
-Challenge mirrors the source module boundaries when generating auxiliary
-proof names: only Lean's module-local auxiliary-proof cache is reset between
-blocks. Kernel declarations and the full definition comparison are unchanged.
+#### 4.3.4. Spectral protection during coordinated control
 
-<a id="human-direction-and-ai-mathematics"></a>
+[Palomar package](../palomar/spectral-protection-during-coordinated-control/) · [PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1).
+
+#### 4.3.5. Exact protected preparation with arbitrarily weak controls
+
+[Palomar package](../palomar/protected-exact-preparation/) · [PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1).
+
+#### 4.3.6. Isolated double eigenvalue on the bounded plateau
+
+[Palomar package](../palomar/plateau-isolated-double-eigenvalue/) · [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1).
+
+#### 4.3.7. Exact recurrence and replication of compact modes
+
+[Palomar package](../palomar/recurrent-compact-mode-pairs/) · [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1).
+
+#### 4.3.8. Local completeness and infinite spectral multiplicity
+
+[Palomar package](../palomar/natural-plateau-local-completeness/) · [PALOMAR-2026-11-28-000052 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000052&version=1).
+
+#### 4.3.9. Exact simultaneous leakage-free preparation
+
+[Palomar package](../palomar/natural-finite-preparation/) · [PALOMAR-2026-11-28-000078 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078&version=1).
+
+#### 4.3.10. Sharp gap-free leakage and exact saturation
+
+[Palomar package](../palomar/natural-optimal-leakage/) — awaiting registry review and registration.
+
+### 4.4. Human direction and AI-generated mathematics
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Human direction and AI-generated mathematics:** Alessandro Odasso
 conceived and directs the project. He is **not a mathematician**; his
@@ -269,11 +256,11 @@ independently authored the formal mathematics, or that AI-generated claims
 were accepted without checking: substantive Lean proofs are verified by
 the Lean kernel, and the independently specified Palomar selection requires
 its own Comparator verification. Formal correctness does not by itself
-establish mathematical novelty or scientific importance. See §4.92 and
-[formalization.yaml](../formalization.yaml) for the mathematical scope, research
-provenance, and intended audiences.
+establish mathematical novelty or scientific importance.
 
-<a id="running-independent-verification"></a>
+### 4.5. Running independent verification
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 To run the independent statement comparison on a supported Linux runner
 with Bubblewrap configured, execute:

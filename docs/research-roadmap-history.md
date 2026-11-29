@@ -1,6 +1,6 @@
-> **Historical record — not an active roadmap.** This preserves the earlier cumulative document, including completed checklists and the historical wording of research goals. For current objectives, see [the active roadmap](research-roadmap.md) and [verified milestones](verified-milestones.md).
+> **Historical record — not an active roadmap.** Chapter and section numbers in this archive use the original numbering; links to current scientific chapters retain compatible anchors. This preserves the earlier cumulative document, including completed checklists and the historical wording of research goals. For current objectives, see [the active roadmap](research-roadmap.md).
 
-[← Main README and table of contents](../README.md)
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 <details>
 <summary>Contents of this document</summary>
@@ -66,7 +66,7 @@ retain their separate scope. The centered spectral-protection result
 (§4.110) passed independent comparison and was registered on
 26 November 2026 as [PALOMAR-2026-11-26-000015 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000015&version=1). The subsequent variable-duration preparation theorem with prescribed energetic protection is Lean-verified (§4.111); all 19 selected propositions passed independent comparison (§6.9). Registered on 27 November 2026 as [PALOMAR-2026-11-27-000003 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000003&version=1). Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem.
 
-The bounded plateau isolation theorem (L9.1, §4.112) is the sixth registered result. The finite recurrence and orthogonal compact-mode replication theorem (L9.2, §4.113) is Lean-verified and independently compared (16 selected propositions); it is the seventh registered result ([PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1)). L9.3 exact energies and local completeness of natural nondegenerate pairs on the existing plateau are Lean-verified for the seventeen-site recurrent cells. L9.4 global multiplicity and the obstruction to individual spectral isolation are Lean-verified, as are selective controls, finite simultaneous preparation and bounded finite-time stability. The remaining spectral environment and robustness questions are open; see [§§4.114–4.118](natural-plateau-architecture.md).
+The bounded plateau isolation theorem (L9.1, §4.112) is the sixth registered result. The finite recurrence and orthogonal compact-mode replication theorem (L9.2, §4.113) is Lean-verified and independently compared (16 selected propositions); it is the seventh registered result ([PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1)). L9.3 exact energies and local completeness of natural nondegenerate pairs on the existing plateau are Lean-verified for the seventeen-site recurrent cells. L9.4 global multiplicity and the obstruction to individual spectral isolation are Lean-verified, as are selective controls, finite simultaneous preparation and bounded finite-time stability. The remaining spectral environment and robustness questions are open; see [§§4.114–4.118](chapter2_old/natural-plateau-architecture.md).
 
 A checked item below denotes an actual substantive Lean result
 under its stated hypotheses; an unchecked item is an open task.
@@ -110,6 +110,8 @@ catalogue are retained.
   Finite and empty models continue to use the separate existing interfaces.
 
 ### 6.2. P2 — Quantitative observation and control of low-energy levels
+
+[↑ Back to table of contents](../README.md#table-of-contents)
 
 **Formalized inputs**
 
@@ -440,7 +442,7 @@ static, algebraic and switched dynamical results are Lean-verified in §§4.99�
 
 Static invariance and Lie generation alone would not suffice for a
 preparation theorem; the explicit natural-domain trajectories and endpoint
-proof now supply it. See the [verified L7 and preserved L6 roadmap](bright-spectral-splitting-roadmap.md#6-l7--exact-two-mode-preparation-without-leakage-verified).
+proof now supply it. See the [verified L7 and preserved L6 roadmap](bright-spectral-splitting-roadmap-history.md#6-l7--exact-two-mode-preparation-without-leakage-verified).
 
 **Deferred original research direction: L6 — single-edge approximate control (PRESERVED, OPEN)**
 
@@ -770,7 +772,7 @@ evolution. The coordinated preparation and static isolation theorems
 are independent conclusions; their combination into arbitrary-target
 preparation with a prescribed fraction of the baseline gap throughout
 variable-duration pulses is Lean-verified and registered (§4.111; §6.9).
-The [scientific-audience overview](scientific-audience.md#scientific-audience-and-possible-relevance)
+The [scientific-audience overview](scientific-audience.md#3-scientific-audience-and-possible-relevance)
 explains these connections and their limitations.
 
 These possible readerships, the novelty and the significance of the
@@ -892,7 +894,7 @@ two-state system of §4.111 to a finite family of independently
 addressable localized two-state subspaces on the same infinite graph.
 The first priority is the existing bounded plateau without new remote onsite corrections. The central isolated double eigenvalue remains unchanged; remote A/B modes have distinct energies C+3/16 and C+1/4, common across all certified remote recurrent cells, as now proved in Lean. Exact local completeness and ideal selective control are verified; collective spectral protection remains an independent open question. The previous tuned degenerate-pair architecture is retained as an alternative.
 
-The [dedicated L9 roadmap](multi-qubit-roadmap.md) defines eight proof stages. L9.1 is verified for the real bounded plateau model: exact multiplicity two, gap at least 1/122, uniform bulk spectral enclosure and defect rank at most 17. All 13 selected propositions of the sixth result passed independent Comparator verification. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1). L9.2 now has Lean-verified exact finite-pattern recurrence and arbitrary finite disjoint translated lift sets (§4.113); the concrete two-step neighborhood and complete translated neighbor correspondence are also Lean-verified. The full-graph translated compact eigenvector equations at 3/16 and 1/4 are now Lean-verified; preservation of inner products and the bundled finite family theorem are also Lean-verified (§4.113). All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1). L9.3's core exact local completeness on the natural plateau is Lean-verified. L9.4 establishes infinite multiplicity and rules out individual residual gaps. L9.5–L9.8 establish spatially selective reducing controls, nondegenerate simultaneous preparation of arbitrary finite certified families, ideal storage and full bounded evolution with quadratic finite-time leakage and retention bounds. See [§§4.114–4.118](natural-plateau-architecture.md). Open directions include collective spectral gaps, weak-control refinements, concrete disorder and replica mixing, and the architecture decision. Individual spectral separation from equal-energy replicas is impossible; collective gaps require proof. The earlier engineered distinct-degenerate-energy route is retained as a deferred alternative. The original confined model and all seven registered results
+The [dedicated L9 roadmap](multi-qubit-roadmap.md) defines eight proof stages. L9.1 is verified for the real bounded plateau model: exact multiplicity two, gap at least 1/122, uniform bulk spectral enclosure and defect rank at most 17. All 13 selected propositions of the sixth result passed independent Comparator verification. Palomar mechanical verification and Challenge renderability passed, and the automated editorial review identified no blocking problem. Registered on 27 November 2026 as [PALOMAR-2026-11-27-000042 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000042&version=1). L9.2 now has Lean-verified exact finite-pattern recurrence and arbitrary finite disjoint translated lift sets (§4.113); the concrete two-step neighborhood and complete translated neighbor correspondence are also Lean-verified. The full-graph translated compact eigenvector equations at 3/16 and 1/4 are now Lean-verified; preservation of inner products and the bundled finite family theorem are also Lean-verified (§4.113). All 16 selected propositions passed independent comparison with the Lean default, NanoDa and con-ron kernels; the seventh result is registered as [PALOMAR-2026-11-27-000067 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000067&version=1). L9.3's core exact local completeness on the natural plateau is Lean-verified. L9.4 establishes infinite multiplicity and rules out individual residual gaps. L9.5–L9.8 establish spatially selective reducing controls, nondegenerate simultaneous preparation of arbitrary finite certified families, ideal storage and full bounded evolution with quadratic finite-time leakage and retention bounds. See [§§4.114–4.118](chapter2_old/natural-plateau-architecture.md). Open directions include collective spectral gaps, weak-control refinements, concrete disorder and replica mixing, and the architecture decision. Individual spectral separation from equal-energy replicas is impossible; collective gaps require proof. The earlier engineered distinct-degenerate-energy route is retained as a deferred alternative. The original confined model and all seven registered results
 remain unchanged. Track A is paused, and L6 and L8b–L8e are deferred.
 
-See [Chapter 7 — Research methodology and maintenance rules](maintenance-rules.md#7-research-methodology-and-maintenance-rules) for the repository's documentation and verification policy.
+See [Chapter 7 — Research methodology and maintenance rules](maintenance-rules.md#6-research-methodology-and-maintenance-rules) for the repository's documentation and verification policy.
