@@ -181,6 +181,7 @@ Select a chapter or section to open its heading.
       - [2.4.123. Exact saturation on the infinite graph](docs/natural-plateau-architecture.md#24123-exact-saturation-on-the-infinite-graph)
       - [Eighth registered result — selected statements](docs/natural-plateau-palomar.md#eighth-registered-result--selected-statements)
       - [Ninth registered result — simultaneous finite-family preparation](docs/natural-finite-preparation-palomar.md#ninth-registered-result--simultaneous-finite-family-preparation)
+      - [Tenth Palomar candidate — optimal gap-free leakage and exact saturation](docs/natural-optimal-leakage-palomar.md#tenth-palomar-candidate--optimal-gap-free-leakage-and-exact-saturation)
 - <a id="scientific-audience-and-possible-relevance"></a>[3. Scientific audience and possible relevance](docs/scientific-audience.md#3-scientific-audience-and-possible-relevance)
   - [3.1. Spectral theory and discrete Schrödinger operators](docs/scientific-audience.md#31-spectral-theory-and-discrete-schrödinger-operators)
   - [3.2. Quasicrystals and compact localized states](docs/scientific-audience.md#32-quasicrystals-and-compact-localized-states)
