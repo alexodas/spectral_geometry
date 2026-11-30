@@ -1,19 +1,117 @@
 name: Palomar preparation checks
 on:
   push:
-    branches: [main]
+    branches: [main, 'research/**']
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'formalization.yaml'
+      - '**/comparator.json'
+      - '**/formalization.yaml'
+      - 'scripts/**'
+      - '.github/workflows/lean.yml'
+      - '.github/workflows/palomar.yml'
   pull_request:
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'formalization.yaml'
+      - '**/comparator.json'
+      - '**/formalization.yaml'
+      - 'scripts/**'
+      - '.github/workflows/lean.yml'
+      - '.github/workflows/palomar.yml'
   workflow_dispatch:
+    inputs:
+      run_comparator:
+        description: 'Also run independent Comparator verification'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
+  changes:
+    name: Determine whether Comparator inputs changed
+    # Push already checks these same-repository branches. Keep PR verification
+    # for forks and other branches without duplicating research-branch builds.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || (github.head_ref != 'main' && !startsWith(github.head_ref, 'research/'))
+    runs-on: ubuntu-latest
+    outputs:
+      comparator: ${{ steps.paths.outputs.comparator }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check changed paths
+        id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.event.after || github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          MANUAL_COMPARATOR: ${{ inputs.run_comparator }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          event = os.environ["EVENT"]
+          if event == "workflow_dispatch":
+              changed = os.environ["MANUAL_COMPARATOR"].lower() == "true"
+          else:
+              head = os.environ["HEAD_SHA"]
+              if event == "pull_request":
+                  base = git("merge-base", os.environ["BASE_SHA"], head).decode().strip()
+              else:
+                  base = os.environ["BEFORE"]
+                  if not base or base == "0" * 40:
+                      base = git("merge-base", "origin/" + os.environ["DEFAULT_BRANCH"], head).decode().strip()
+                  elif subprocess.run(["git", "cat-file", "-e", base + "^{commit}"],
+                                      stdout=subprocess.DEVNULL,
+                                      stderr=subprocess.DEVNULL).returncode:
+                      git("fetch", "--no-tags", "origin", base)
+              paths = git("diff", "--name-only", "--no-renames", "-z", base, head).decode().split(chr(0))
+              # A substantive library edit alone must not trigger Comparator.
+              # Changes to its selected statements, package or verification
+              # scripts are changes to the Comparator inputs.
+              package_names = {"Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"}
+              verification_scripts = {
+                  "scripts/check-unified-comparator.py",
+                  "scripts/check-palomar-layout.py",
+                  "scripts/validate-formalization.rb",
+                  "scripts/verify-comparator.sh",
+                  "scripts/diagnose-comparator.py",
+              }
+              changed = any(
+                  p in package_names or p in verification_scripts
+                  or (p.startswith("palomar/") and p.rsplit("/", 1)[-1] in package_names)
+                  for p in paths
+              )
+          print("Comparator requested:", changed)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("comparator=" + str(changed).lower(), file=out)
+          PY
+
   lean:
+    needs: changes
     # Run the original proof job itself: Palomar cannot pass if Lean fails.
     name: Full Lean 4 / Mathlib proof check
     uses: ./.github/workflows/lean.yml
 
   lean-and-comparator:
     # Only run the Comparator-specific checks after every original Lean step succeeds.
-    needs: lean
+    needs: [lean, changes]
+    if: needs.changes.outputs.comparator == 'true'
     # Match the PalomarTemplate disposable-runner environment.
     runs-on: ubuntu-24.04
     timeout-minutes: 75
