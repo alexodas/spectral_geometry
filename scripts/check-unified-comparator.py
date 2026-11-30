@@ -290,6 +290,18 @@ twelfth_sources = {
     "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
 }
 expected_sources = {
+    "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.naturalOnsite_normalized_bound": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalOuterLift_admitted": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
+    "SpectralGeometry.AmmannBeenker.naturalEdgeColorWeight_bound": "SpectralGeometry.AmmannBeenkerNaturalWeightedEdges",
+    "SpectralGeometry.AmmannBeenker.naturalCenterSum_add": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+    "SpectralGeometry.AmmannBeenker.naturalCenterSum_smul": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeBound_pos": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeWeights_edge_bound": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
     "SpectralGeometry.AmmannBeenker.naturalRemoteUnitAB_orthonormal": "SpectralGeometry.AmmannBeenkerNaturalRingProjection",
     "SpectralGeometry.AmmannBeenker.naturalRemoteLeakageCoupling_gram": "SpectralGeometry.AmmannBeenkerNaturalGramCoupling",
     "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_coupling": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",

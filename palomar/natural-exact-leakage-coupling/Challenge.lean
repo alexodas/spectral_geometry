@@ -277,10 +277,34 @@ open scoped Classical
   patchTranslateVertex t (secondRingVertex i)
 
 end
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedEuler
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedPhase (t : ℝ) : ℂ :=
+  Complex.exp ((t : ℂ) * Complex.I)
+end
+
+-- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPairDynamics
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
+end
+
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalPairDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
 
 @[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
@@ -297,6 +321,10 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   InnerProductSpace.rankOne ℝ (naturalRemoteDark t) (naturalRemoteDark t) +
     InnerProductSpace.rankOne ℝ (naturalRemoteBright t) (naturalRemoteBright t)
+
+@[expose] def naturalFamilyProjection (S : Finset Vertex) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ∑ v ∈ S, naturalRemoteProjection v.val
 
 @[expose] def naturalProjectionComplement
     (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) :
@@ -319,6 +347,10 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+
 @[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
 

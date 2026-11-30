@@ -20,6 +20,23 @@ The result concerns leakage from one selected plane, not fidelity, phase preserv
 
 ## Selected statements
 
+The selection includes the following supporting certificates, so that the concrete definitions can be compared without accepting unverified auxiliary proof terms.
+
+- [`admitted_zero`](../SpectralGeometry/AmmannBeenkerCutProject.lean) — The origin is an admitted vertex of the concrete graph.
+- [`finite_norm_sublevel`](../SpectralGeometry/AmmannBeenkerCutProject.lean) — The bounded physical-radius vertex sets are finite.
+- [`mate_involutive`](../SpectralGeometry/AmmannBeenkerGraph.lean) — The matching for each graph color is an involution.
+- [`centralLift_admitted`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) — Each of the seventeen central lifts is admitted.
+- [`centralPatch_card`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) — The central patch contains seventeen distinct vertices.
+- [`naturalOnsite_normalized_bound`](../SpectralGeometry/AmmannBeenkerNaturalOnsiteCoupling.lean) — The normalized onsite multiplier satisfies the contraction bound.
+- [`naturalOuterLift_admitted`](../SpectralGeometry/AmmannBeenkerNaturalRingNeighborhood.lean) — Each of the eight exterior lifts is admitted.
+- [`naturalEdgeColorWeight_bound`](../SpectralGeometry/AmmannBeenkerNaturalWeightedEdges.lean) — The color weights obey the global bound, including missing partners.
+- [`naturalCenterSum_add`](../SpectralGeometry/AmmannBeenkerNaturalEdgeCancellationAlgebra.lean) — The alternating center sum is additive.
+- [`naturalCenterSum_smul`](../SpectralGeometry/AmmannBeenkerNaturalEdgeCancellationAlgebra.lean) — The alternating center sum is homogeneous.
+- [`naturalRealizedEdgeBound_pos`](../SpectralGeometry/AmmannBeenkerNaturalEdgeRealization.lean) — The realization bound is strictly positive.
+- [`naturalRealizedEdgeWeights_edge_bound`](../SpectralGeometry/AmmannBeenkerNaturalEdgeRealization.lean) — The realized edge function satisfies the prescribed bound on actual edges.
+
+The main statements are:
+
 - [`naturalRemoteUnitAB_orthonormal`](../SpectralGeometry/AmmannBeenkerNaturalRingProjection.lean) — The two normalized compact modes are orthonormal.
 - [`naturalRemoteLeakageCoupling_gram`](../SpectralGeometry/AmmannBeenkerNaturalGramCoupling.lean) — Exact full-space norm squared from the Gram matrix of the two residual waves.
 - [`naturalRemoteBoundedOnsite_coupling`](../SpectralGeometry/AmmannBeenkerNaturalOnsiteCoupling.lean) — Exact maximum population standard deviation for bounded real onsite multiplication.
