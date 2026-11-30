@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection",
+    "SpectralGeometry.AmmannBeenker.physical_internal_lattice_approximation",
+    "SpectralGeometry.AmmannBeenker.quantitative_lattice_approximation",
+    "SpectralGeometry.AmmannBeenker.finite_pattern_uniform_recurrence_of_margin",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_internal_margin",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_uniform_radius_68",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_physical_bound",
+    "SpectralGeometry.AmmannBeenker.natural_recurrent_packing_square",
+    "SpectralGeometry.AmmannBeenker.natural_protected_packing_square",
+    "SpectralGeometry.AmmannBeenker.natural_protected_capacity_local",
+    "SpectralGeometry.AmmannBeenker.natural_protected_capacity_sqrt_radius",
+    "SpectralGeometry.AmmannBeenker.natural_protected_quadratic_count",
+    "SpectralGeometry.AmmannBeenker.natural_protected_positive_lower_density",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCell_no_cross_edge",
+    "SpectralGeometry.AmmannBeenker.natural_protected_edge_packing_square",
+    "SpectralGeometry.AmmannBeenker.natural_protected_mixed_disk_floor_count",
+    "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 challenge = root / "Challenge.lean"
 solution = root / "Solution.lean"
-config_path = root / "palomar/natural-local-defect-protection/comparator.json"
+config_path = root / "palomar/natural-quantitative-protected-cells/comparator.json"
 archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
@@ -39,13 +39,14 @@ if per_theorem_configs != [
     "palomar/natural-local-defect-protection/comparator.json",
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
+    "palomar/natural-quantitative-protected-cells/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
     "palomar/recurrent-compact-mode-pairs/comparator.json",
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected eleven preserved predecessor Comparators and the active local-defect-protection Comparator")
+    errors.append("Expected preserved predecessor Comparators and the active quantitative-protection Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -83,7 +84,7 @@ except (OSError, UnicodeError, ValueError) as error:
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
 namespace = "SpectralGeometry.AmmannBeenker"
-proof_module = "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection"
+proof_module = "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking"
 # Preserve the previous spectral certificates and select the new preparation statements.
 previous_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
@@ -226,7 +227,7 @@ tenth_sources = {
     "SpectralGeometry.AmmannBeenker.naturalExchangeTrajectory_eq_evolution": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation",
     "SpectralGeometry.AmmannBeenker.naturalExchange_exact_saturation": "SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation"
 }
-expected_sources = {
+eleventh_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
@@ -257,6 +258,35 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.naturalLeakageCoupling_eq_zero_of_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
     "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_eq_ideal_of_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
     "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+}
+expected_sources = {
+    "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
+    "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card": "SpectralGeometry.AmmannBeenkerCentralPatch",
+    "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+    "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+    "SpectralGeometry.AmmannBeenker.physical_internal_lattice_approximation": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+    "SpectralGeometry.AmmannBeenker.quantitative_lattice_approximation": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+    "SpectralGeometry.AmmannBeenker.finite_pattern_uniform_recurrence_of_margin": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_internal_margin": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_uniform_radius_68": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+    "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_physical_bound": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+    "SpectralGeometry.AmmannBeenker.natural_recurrent_packing_square": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+    "SpectralGeometry.AmmannBeenker.natural_protected_packing_square": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+    "SpectralGeometry.AmmannBeenker.natural_protected_capacity_local": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+    "SpectralGeometry.AmmannBeenker.natural_protected_capacity_sqrt_radius": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+    "SpectralGeometry.AmmannBeenker.natural_protected_quadratic_count": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+    "SpectralGeometry.AmmannBeenker.natural_protected_positive_lower_density": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCell_no_cross_edge": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+    "SpectralGeometry.AmmannBeenker.natural_protected_edge_packing_square": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+    "SpectralGeometry.AmmannBeenker.natural_protected_mixed_disk_floor_count": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+    "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
 }
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
@@ -402,19 +432,37 @@ if summary_header not in readme or summary_end not in readme:
     errors.append("Tenth executive summary or figure heading missing")
 elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != tenth_metadata["project"]["description"]:
     errors.append("Tenth executive summary and metadata description differ")
+eleventh = root / "palomar/natural-local-defect-protection"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (eleventh / filename).is_file():
+        errors.append(f"Eleventh snapshot missing: {filename}")
+eleventh_cfg = json.loads((eleventh / "comparator.json").read_text())
+eleventh_metadata = json.loads((eleventh / "formalization.yaml").read_text())
+if eleventh_cfg.get("theorem_names", []) != list(eleventh_sources):
+    errors.append("Eleventh theorem selection must be preserved")
 eleventh_page = (root / "docs/natural-local-defect-protection.md").read_text(encoding="utf-8")
 summary = extract_registered_description(eleventh_page, ("4.3.11. Exact protection against localized defects",), "Eleventh document")
-if summary != metadata["project"]["description"]:
+if summary != eleventh_metadata["project"]["description"]:
     errors.append("Eleventh document and metadata description differ")
 summary_header = "### 1.11. Exact protection against localized defects on an infinite Ammann–Beenker graph\n\n"
 summary_end = "\n\n#### 1.11.1. Visual summary of the eleventh theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Eleventh executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != eleventh_metadata["project"]["description"]:
     errors.append("Eleventh executive summary and metadata description differ")
+twelfth_page = (root / "docs/natural-quantitative-protected-cells.md").read_text(encoding="utf-8")
+summary = extract_registered_description(twelfth_page, ("4.3.12. Quantitative availability of protected cells",), "Twelfth document")
+if summary != metadata["project"]["description"]:
+    errors.append("Twelfth document and metadata description differ")
+summary_header = "### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph\n\n"
+summary_end = "\n\n#### 1.12.1. Visual summary of the twelfth theorem"
+if summary_header not in readme or summary_end not in readme:
+    errors.append("Twelfth executive summary or figure heading missing")
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+    errors.append("Twelfth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
-    errors.append("Select exact local defect protection and supporting concrete model certificates")
+    errors.append("Select quantitative cell capacity and supporting concrete model certificates")
 aligned = metadata.get("alignment", {}).get("statements", [])
 if (len(aligned) != len(expected_sources) or
         {s.get("lean"): s.get("module") for s in aligned} != expected_sources):

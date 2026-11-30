@@ -206,7 +206,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The eleven results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but are not registered in the Palomar Registry.
+The twelve results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but not registered. The twelfth is formally proved; independent statement comparison is pending.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -251,6 +251,10 @@ The eleven results are listed in the same order as in Chapter 1. The first nine 
 #### 4.3.11. Exact protection against localized defects
 
 [Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry.
+
+#### 4.3.12. Quantitative availability of protected cells
+
+[Palomar candidate package](../palomar/natural-quantitative-protected-cells/) · [Selected statements and proof details](natural-quantitative-protected-cells.md#selected-statements) — formally proved; independent statement comparison pending; not registered.
 
 ### 4.4. Human direction and AI-generated mathematics
 

@@ -1,6 +1,70 @@
 [↑ Back to theorem 12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph) · [↑ Back to table of contents](../README.md#table-of-contents)
 
-# Quantitative availability of protected cells — proof details
+# 4.3.12. Quantitative availability of protected cells
+
+The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?
+
+The same graph, bounded plateau Hamiltonian and ideal controls are used. Each certified remote seventeen-vertex cell carries two compact localized modes. To select cells safely, we need more than disjoint mode supports: we require their complete two-step candidate neighborhoods to be disjoint. These include the lattice sites whose admission or exclusion certifies the local geometry.
+
+**Why the geometry matters.** The graph is quasiperiodic, so ordinary periodic translations cannot be used to replicate a cell. The proof works with the four-dimensional lattice from which the graph is projected. A small displacement in the internal projection preserves the complete local pattern, including the excluded sites. We certify a displacement margin of 3/50 by checking the actual octagonal window inequalities. Four applications of the inflation map then yield a uniform physical recurrence radius of 68, in units of the graph edge length. In other words, every point in the plane lies within distance 68 of a certified recurring center. A separated square grid of target points can therefore be used to select many cells without assuming that their centers themselves form a periodic grid.
+
+**The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying
+
+$
+|T|\geq\max\left(0,\left\lfloor\frac{R-145}{2(145+D)}\right\rfloor^2-m(R)-e(R)\right).
+$
+
+Every complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.
+
+For a finite support of m vertices, a sufficient search radius for N protected cells is at most
+
+$
+145+2(145+D)(\sqrt{N+m}+1).
+$
+
+For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
+
+**Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.
+
+**Why this is interesting.** A qualitative existence result becomes an explicit resource guarantee in a finite region of an aperiodic graph. The result connects the actual acceptance-window arithmetic to the number of independently selectable localized two-state spaces that can be controlled despite known spatial defects. General linear repetitivity and localized states in octagonal quasicrystals have established precedents; the particular certified constants and their connection to exact controlled dynamics are the focus here. This is not a claim of optimal packing, protection of a cell hit by a defect, arbitrary infinite-support noise immunity, or physical qubit feasibility.
+
+The six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. The new statements have not undergone independent Comparator verification or Palomar Registry registration. Scientific priority and independent human peer review are not claimed.
+
+## Selected statements
+
+The active Mathlib-only Challenge contains 806 physical lines and 34281 UTF-8 bytes, and selects 27 propositions. Independent comparison is pending. The substantive proof modules have passed Lean/Mathlib checking.
+
+| Lean declaration | Substantive module | Meaning |
+| --- | --- | --- |
+| `admitted_zero` | [AmmannBeenkerCutProject](../SpectralGeometry/AmmannBeenkerCutProject.lean) | The origin is admitted by the explicit octagonal acceptance window. |
+| `finite_norm_sublevel` | [AmmannBeenkerCutProject](../SpectralGeometry/AmmannBeenkerCutProject.lean) | Every bounded physical-radius region contains only finitely many admitted vertices, so the central sector is finite. |
+| `mate_involutive` | [AmmannBeenkerGraph](../SpectralGeometry/AmmannBeenkerGraph.lean) | Each signed parity matching is an involution, defining the concrete weighted graph Laplacian. |
+| `canonicalPlateauHeight_ge_five` | [AmmannBeenkerPlateauOperator](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean) | The canonical plateau height is at least five, in particular positive. |
+| `plateauPotential_normalized_norm_le` | [AmmannBeenkerPlateauOperator](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean) | For any height at least one, the normalized clipped onsite potential has absolute value at most one, giving a bounded onsite operator. |
+| `centralLift_admitted` | [AmmannBeenkerCentralPatch](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) | All seventeen specified central lattice lifts are admitted vertices. |
+| `centralPatch_card` | [AmmannBeenkerCentralPatch](../SpectralGeometry/AmmannBeenkerCentralPatch.lean) | The original central patch contains exactly seventeen distinct vertices. |
+| `naturalPlateauPair_eigenvectors` | [AmmannBeenkerNaturalPlateauPairs](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean) | On each recurrent remote cell with center norm greater than four, both translated compact waves are actual plateau eigenvectors at C+3/16 and C+1/4. |
+| `naturalFamilyProjection_idempotent` | [AmmannBeenkerNaturalFamilyProjection](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) | Disjoint recurrent cell planes give an idempotent projection. |
+| `naturalFamilyProjection_commute` | [AmmannBeenkerNaturalFamilyProjection](../SpectralGeometry/AmmannBeenkerNaturalFamilyProjection.lean) | The actual spatially controlled ideal Hamiltonians commute with the family projection. |
+| `naturalPiecewiseFamily_local_defect_protection` | [AmmannBeenkerNaturalLocalDefectProtection](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean) | For the actual canonical plateau and finite-family local controls, perturbed and ideal trajectories coincide and leakage vanishes throughout the finite protocol. |
+| `physical_internal_lattice_approximation` | [AmmannBeenkerQuantitativeRecurrence](../SpectralGeometry/AmmannBeenkerQuantitativeRecurrence.lean) | Simultaneous physical and internal rounding error at most two. |
+| `quantitative_lattice_approximation` | [AmmannBeenkerQuantitativeRecurrence](../SpectralGeometry/AmmannBeenkerQuantitativeRecurrence.lean) | Explicit inflation-scale physical/internal approximation tradeoff. |
+| `finite_pattern_uniform_recurrence_of_margin` | [AmmannBeenkerQuantitativeRecurrence](../SpectralGeometry/AmmannBeenkerQuantitativeRecurrence.lean) | Uniform recurrence for a supplied internal stability margin. |
+| `centralRecurrenceLifts_internal_margin` | [AmmannBeenkerExplicitRecurrenceRadius](../SpectralGeometry/AmmannBeenkerExplicitRecurrenceRadius.lean) | Complete concrete pattern stability margin 3/50. |
+| `centralRecurrenceLifts_uniform_radius_68` | [AmmannBeenkerExplicitRecurrenceRadius](../SpectralGeometry/AmmannBeenkerExplicitRecurrenceRadius.lean) | Certified recurring center within 68 of every physical point. |
+| `centralRecurrenceLifts_physical_bound` | [AmmannBeenkerNaturalProtectedCellPacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellPacking.lean) | Complete candidate neighborhood radius at most four. |
+| `natural_recurrent_packing_square` | [AmmannBeenkerNaturalProtectedCellPacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellPacking.lean) | Exactly k² disjoint certified cells inside the explicit disk. |
+| `natural_protected_packing_square` | [AmmannBeenkerNaturalProtectedCellPacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellPacking.lean) | Local vertex-defect count reduces the square capacity. |
+| `natural_protected_capacity_local` | [AmmannBeenkerNaturalProtectedCellDensity](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellDensity.lean) | At least N cells given a local vertex budget m at the stated radius. |
+| `natural_protected_capacity_sqrt_radius` | [AmmannBeenkerNaturalProtectedCellDensity](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellDensity.lean) | Sufficient square-root search radius for finite vertex support. |
+| `natural_protected_quadratic_count` | [AmmannBeenkerNaturalProtectedCellDensity](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellDensity.lean) | Quadratic capacity lower count at sufficiently large real radii. |
+| `natural_protected_positive_lower_density` | [AmmannBeenkerNaturalProtectedCellDensity](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellDensity.lean) | Positive lower density under an explicit adversarial vertex budget. |
+| `naturalRemoteCell_no_cross_edge` | [AmmannBeenkerNaturalProtectedEdgePacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedEdgePacking.lean) | No actual graph edge joins two cells with disjoint candidate neighborhoods. |
+| `natural_protected_edge_packing_square` | [AmmannBeenkerNaturalProtectedEdgePacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedEdgePacking.lean) | At most one cell lost per defective edge incident to the disk. |
+| `natural_protected_mixed_disk_floor_count` | [AmmannBeenkerNaturalProtectedEdgePacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedEdgePacking.lean) | Unified floor-count bound for onsite and edge defects. |
+| `naturalProtectedFamilyInDisk_piecewise` | [AmmannBeenkerNaturalProtectedEdgePacking](../SpectralGeometry/AmmannBeenkerNaturalProtectedEdgePacking.lean) | Exact trajectory equality and zero leakage for every certified family. |
+
+## Research development record
 
 The deterministic part of B3.1.2 was consolidated as [the twelfth theorem](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph) after the [successful full workflow](https://github.com/alexodas/spectral_geometry/actions/runs/46330485945). The 163-module build passed; the Comparator job checks the previously selected theorem-11 statements, not the new theorem-12 statements. This record preserves the original research question, intermediate proofs, and verification history. The statistical extension remains an open objective.
 

@@ -1,8 +1,8 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
+public import SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
 
 /-!
-Independent substantive proofs of exact finite spatial defect protection
-and unchanged controlled evolution on the infinite Ammann–Beenker graph.
+Substantive proofs of quantitative recurrence, finite-region packing,
+local vertex and edge defect capacity, and exact controlled dynamics.
 -/
