@@ -219,8 +219,14 @@ theorem natural_protected_mixed_packing_square
           (centralLifts_mem_recurrence ((mem_centralPatch a).mp ha))
       exact (hT v hv).2.2 u (Finset.mem_filter.mpr ⟨hu, hb⟩) hmem
     · exact (hp.1 v (hsub hv)).2.2.2 u hu
-  change S.card - naturalLocalDefectCount F R ≤ T.card at hcount
-  refine ⟨T, by omega, ?_, ?_, ?_⟩
+  change S.card - naturalLocalDefectCount F (naturalProtectedPackingRadius D k) ≤
+    T.card at hcount
+  have hsum : S.card ≤ T.card + naturalLocalDefectCount F (naturalProtectedPackingRadius D k) := by
+    omega
+  have htotal : k * k ≤ T.card + naturalLocalDefectCount F (naturalProtectedPackingRadius D k) +
+      naturalLocalEdgeDefectCount E (naturalProtectedPackingRadius D k) :=
+    hc.trans (Nat.add_le_add_right hsum _)
+  refine ⟨T, htotal, ?_, ?_, ?_⟩
   · intro v hv
     exact ⟨(hT v hv).1, (hT v hv).2.1,
       (hp.1 v (hsub hv)).2.2.1, havoid v hv⟩
