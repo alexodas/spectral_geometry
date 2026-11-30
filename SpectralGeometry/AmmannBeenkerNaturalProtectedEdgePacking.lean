@@ -184,6 +184,102 @@ theorem natural_protected_edge_packing_square
     exact naturalLocalizedDefect_family_annihilation (naturalEdgeDefectVertices E) T P hP
       (fun v hv => (hp v (hsub hv)).2.1) havoid x
 
+set_option maxRecDepth 4096 in
+/-- Mixed onsite and edge defects: charge at most one selected cell
+per onsite defect or actual defective graph edge incident to the disk.
+The full support is the union of the onsite set and the edge endpoints. -/
+theorem natural_protected_mixed_packing_square
+    (F : Finset Vertex) (E : Finset (Vertex × Vertex))
+    (hE : ∀ e ∈ E, Adjacent e.1 e.2)
+    (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
+    ∃ T : Finset Vertex,
+      k * k ≤ T.card + naturalLocalDefectCount F (naturalProtectedPackingRadius D k) +
+        naturalLocalEdgeDefectCount E (naturalProtectedPackingRadius D k) ∧
+      naturalProtectedFamilyInDisk (F ∪ naturalEdgeDefectVertices E) T D
+        (naturalProtectedPackingRadius D k) := by
+  classical
+  let R := naturalProtectedPackingRadius D k
+  obtain ⟨S, hc, hp⟩ := natural_protected_edge_packing_square E hE D hD k
+  let G := F.filter (fun w => ‖position w‖ ≤ R)
+  obtain ⟨T, hsub, hcount, hT, _, _⟩ :=
+    naturalDefectFreeFamily_quantitative_protection G S
+      (fun v hv => ⟨(hp.1 v hv).1, (hp.1 v hv).2.1⟩)
+      (fun v hv w hw hne => (hp.2.1 v hv w hw hne).2)
+  have havoid (v : Vertex) (hv : v ∈ T) (u : Vertex)
+      (hu : u ∈ F ∪ naturalEdgeDefectVertices E) :
+      u ∉ naturalRemoteCell v.val := by
+    rcases Finset.mem_union.mp hu with hu | hu
+    · intro hmem
+      obtain ⟨a, ha, he⟩ :=
+        (naturalRemoteCell_mem_iff v.val (hT v hv).2.1 u).mp hmem
+      have hb : ‖position u‖ ≤ R := by
+        change ‖physical u.val‖ ≤ R
+        rw [he]
+        exact (hp.1 v (hsub hv)).2.2.1 a.val
+          (centralLifts_mem_recurrence ((mem_centralPatch a).mp ha))
+      exact (hT v hv).2.2 u (Finset.mem_filter.mpr ⟨hu, hb⟩) hmem
+    · exact (hp.1 v (hsub hv)).2.2.2 u hu
+  change S.card - naturalLocalDefectCount F R ≤ T.card at hcount
+  refine ⟨T, by omega, ?_, ?_, ?_⟩
+  · intro v hv
+    exact ⟨(hT v hv).1, (hT v hv).2.1,
+      (hp.1 v (hsub hv)).2.2.1, havoid v hv⟩
+  · intro v hv w hw hne
+    exact hp.2.1 v (hsub hv) w (hsub hw) hne
+  · intro P hP x
+    exact naturalLocalizedDefect_family_annihilation
+      (F ∪ naturalEdgeDefectVertices E) T P hP
+      (fun v hv => (hT v hv).2.1) havoid x
+
+theorem naturalLocalEdgeDefectCount_mono (E : Finset (Vertex × Vertex))
+    {r R : ℝ} (h : r ≤ R) :
+    naturalLocalEdgeDefectCount E r ≤ naturalLocalEdgeDefectCount E R := by
+  unfold naturalLocalEdgeDefectCount
+  apply Finset.card_le_card
+  intro e he
+  obtain ⟨heE, heR⟩ := Finset.mem_filter.mp he
+  exact Finset.mem_filter.mpr ⟨heE, heR.elim
+    (fun h' => Or.inl (h'.trans h)) (fun h' => Or.inr (h'.trans h))⟩
+
+set_option maxRecDepth 4096 in
+/-- The mixed count in any closed disk containing the square packing. -/
+theorem natural_protected_mixed_packing_in_larger_disk
+    (F : Finset Vertex) (E : Finset (Vertex × Vertex))
+    (hE : ∀ e ∈ E, Adjacent e.1 e.2)
+    (D : ℝ) (hD : 0 ≤ D) (k : ℕ) (R : ℝ)
+    (hR : naturalProtectedPackingRadius D k ≤ R) :
+    ∃ T : Finset Vertex,
+      k * k ≤ T.card + naturalLocalDefectCount F R + naturalLocalEdgeDefectCount E R ∧
+      naturalProtectedFamilyInDisk (F ∪ naturalEdgeDefectVertices E) T D R := by
+  obtain ⟨T, hc, hp⟩ := natural_protected_mixed_packing_square F E hE D hD k
+  have hm := naturalLocalDefectCount_mono F hR
+  have he := naturalLocalEdgeDefectCount_mono E hR
+  refine ⟨T, by omega, ?_, hp.2.1, hp.2.2⟩
+  intro v hv
+  obtain ⟨hr, hrec, hb, ha⟩ := hp.1 v hv
+  exact ⟨hr, hrec, fun n hn => (hb n hn).trans hR, ha⟩
+
+/-- Explicit integer lower capacity bound at every radius, for mixed defects. -/
+theorem natural_protected_mixed_disk_floor_count
+    (F : Finset Vertex) (E : Finset (Vertex × Vertex))
+    (hE : ∀ e ∈ E, Adjacent e.1 e.2)
+    (D : ℝ) (hD : 0 ≤ D) (R : ℝ) (hR : 145 ≤ R) :
+    let k := ⌊(R - 145) / (2 * (145 + D))⌋₊
+    ∃ T : Finset Vertex,
+      k * k ≤ T.card + naturalLocalDefectCount F R + naturalLocalEdgeDefectCount E R ∧
+      naturalProtectedFamilyInDisk (F ∪ naturalEdgeDefectVertices E) T D R := by
+  let L : ℝ := 2 * (145 + D)
+  let k : ℕ := ⌊(R - 145) / L⌋₊
+  have hL : 0 < L := by dsimp [L]; linarith
+  have hq : 0 ≤ (R - 145) / L := div_nonneg (by linarith) hL.le
+  have hk : (k : ℝ) ≤ (R - 145) / L := Nat.floor_le hq
+  have hk' := (le_div_iff₀ hL).mp hk
+  have hradius : naturalProtectedPackingRadius D k ≤ R := by
+    unfold naturalProtectedPackingRadius
+    change 145 + L * (k : ℝ) ≤ R
+    linarith
+  exact natural_protected_mixed_packing_in_larger_disk F E hE D hD k R hradius
+
 /-- The quantitative certificate directly implies equality of all
 allowed controlled trajectories and zero leakage on the selected plane. -/
 theorem naturalProtectedFamilyInDisk_piecewise
