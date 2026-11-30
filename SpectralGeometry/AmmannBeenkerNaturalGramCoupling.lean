@@ -55,8 +55,7 @@ theorem naturalGramTop_quadratic_le (U V W c d : ℝ) :
         rw [hzero, zero_mul] at hab
         nlinarith only [hab]
       rw [hzero, hw]
-      simp only [zero_mul, sub_zero, zero_add]
-      exact mul_nonneg hb (sq_nonneg d)
+      simpa only [zero_mul, mul_zero, sub_zero, zero_add] using mul_nonneg hb (sq_nonneg d)
     · have hap : 0 < A := lt_of_le_of_ne ha (Ne.symm hzero)
       have he : A * (A * c ^ 2 - 2 * W * c * d + B * d ^ 2) =
           (A * c - W * d) ^ 2 := by
@@ -149,9 +148,11 @@ theorem naturalRankTwo_norm_sq
   have hbb : inner ℝ b b = 1 := by rw [real_inner_self_eq_norm_sq, hb, one_pow]
   have hba : inner ℝ b a = 0 := by rw [real_inner_comm, hab]
   have hax : inner ℝ a x = c := by
-    simp [x, inner_add_right, real_inner_smul_right, haa, hab]
+    simp only [x, inner_add_right, real_inner_smul_right, haa, hab, mul_one,
+      mul_zero, add_zero]
   have hbx : inner ℝ b x = d := by
-    simp [x, inner_add_right, real_inner_smul_right, hba, hbb]
+    simp only [x, inner_add_right, real_inner_smul_right, hba, hbb, mul_zero,
+      mul_one, zero_add]
   have hx : ‖x‖ ^ 2 = c ^ 2 + d ^ 2 :=
     naturalExchange_pair_norm_sq a b ha hb hab c d
   have hTx : ‖T x‖ ^ 2 = L * (c ^ 2 + d ^ 2) := by
@@ -204,8 +205,9 @@ theorem naturalRemoteLeakageCoupling_zero_iff (v : Vertex)
     exact ⟨norm_eq_zero.mp (by nlinarith only [ha]), norm_eq_zero.mp (by nlinarith only [hb])⟩
   · rintro ⟨ha, hb⟩
     have hmap : naturalLeakageCoupling (naturalRemoteProjection v.val) P = 0 := by
-      ext x
-      rw [naturalLeakageCoupling_unitAB]
+      apply ContinuousLinearMap.ext
+      intro x
+      rw [naturalRemoteLeakageCoupling_unitAB, ContinuousLinearMap.zero_apply]
       change inner ℝ (naturalExchangeUnitA v) x • naturalRemoteResidualA v P +
         inner ℝ (naturalRemoteUnitB v) x • naturalRemoteResidualB v P = 0
       rw [ha, hb, smul_zero, smul_zero, add_zero]
