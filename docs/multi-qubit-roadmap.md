@@ -59,7 +59,7 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 
 ###### B3.1.3 — Exact characterization of leakage coupling
 
-**Current author-designated target.** See [Chapter 2](work-in-progress.md#21-current-target-theorem) for the proposed precise statements, dependencies and proof plan. The general local coupling characterization is a prerequisite for B3.1.5; no new proof is claimed yet.
+**Current author-designated target.** See [Chapter 2](work-in-progress.md#21-current-target-theorem) for the proposed statements and [the mathematical derivations](work-in-progress.md#22-intermediate-steps) now recorded for all five planned checkpoints. The derivations include explicit nearest-neighbor residuals and cancellation constraints; formalization and verification remain open. The general local coupling characterization is a prerequisite for B3.1.5, which is not the current target.
 
 **Local structure.** Exploit the two disjoint eight-vertex rings A_j and B_j, whose normalized compact modes have constant absolute amplitude 1/√8. For a real onsite multiplication perturbation p, the proposed identity is
 
