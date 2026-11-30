@@ -431,6 +431,8 @@ The result does not cover distributed defects, guarantee a supply of protected c
 
 ### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph
 
+**Registration status:** Registered in the Palomar Registry on 30 November 2026 — [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+
 The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?
 
 The same graph, bounded plateau Hamiltonian and ideal controls are used. Each certified remote seventeen-vertex cell carries two compact localized modes. To select cells safely, we need more than disjoint mode supports: we require their complete two-step candidate neighborhoods to be disjoint. These include the lattice sites whose admission or exclusion certifies the local geometry.

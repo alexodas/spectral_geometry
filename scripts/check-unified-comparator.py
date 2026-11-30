@@ -458,8 +458,14 @@ summary_header = "### 1.12. Quantitative availability of protected cells on an i
 summary_end = "\n\n#### 1.12.1. Visual summary of the twelfth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Twelfth executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
-    errors.append("Twelfth executive summary and metadata description differ")
+else:
+    executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
+    if executive_summary.startswith("**Registration status:**"):
+        _, separator, executive_summary = executive_summary.partition("\n\n")
+        if not separator or not executive_summary:
+            errors.append("Twelfth executive summary missing after registration note")
+    if executive_summary != metadata["project"]["description"]:
+        errors.append("Twelfth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
     errors.append("Select quantitative cell capacity and supporting concrete model certificates")
