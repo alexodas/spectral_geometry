@@ -188,6 +188,13 @@ open scoped Classical
     + latticeSingle ![0, 0, -1, -1]
     - latticeSingle ![1, 0, 0, -1]
 end
+-- Source module: SpectralGeometry.AmmannBeenkerCompactStates
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
+@[expose] def latticeVertex (n : Lattice) (hn : Admitted n) : Vertex := ⟨n, hn⟩
+end
+
 -- Source module: SpectralGeometry.AmmannBeenkerCentralPatch
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -421,6 +428,9 @@ theorem naturalOuterLift_admitted (i : Fin 8) : Admitted (naturalOuterLift i) :=
 
 @[expose] def naturalRingNeighborhood : Finset Vertex :=
   centralPatch ∪ Finset.univ.image naturalOuterVertex
+
+@[expose] def naturalRemoteOuterVertex (t : Lattice) (i : Fin 8) : Vertex :=
+  patchTranslateVertex t (naturalOuterVertex i)
 
 @[expose] def naturalRemoteRingNeighborhood (t : Lattice) : Finset Vertex :=
   naturalRingNeighborhood.image (patchTranslateVertex t)
