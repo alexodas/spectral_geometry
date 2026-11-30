@@ -1,8 +1,8 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
+public import SpectralGeometry.AmmannBeenkerNaturalJointCoupling
 
 /-!
-Substantive proofs of quantitative recurrence, finite-region packing,
-local vertex and edge defect capacity, and exact controlled dynamics.
+Substantive proofs of exact leakage coupling, bounded weighted operators,
+local cancellation and realization on the infinite Ammann–Beenker graph.
 -/

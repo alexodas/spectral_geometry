@@ -4,7 +4,7 @@
 
 **Status: active (B1–B5); B6–B9 deferred.** Can compact localized states of the same infinite graph be prepared, addressed and protected? The natural architecture uses recurrent two-state planes on the unchanged bounded plateau; the central isolated double eigenvalue remains unchanged. These planes form a direct sum in a single-particle space, not a tensor product. Do not add remote static wells unless a necessary objective fails on the natural architecture.
 
-The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph). The statistical extension remains unresolved. The author has designated [B3.1.3 — Exact characterization of leakage coupling](work-in-progress.md#21-current-target-theorem) as the current research target. B3.1.5 is a prospective subsequent geometry-induced protection theorem, not yet designated for proof. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
+The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph). The statistical extension remains unresolved. The local leakage characterization is consolidated in [§1.13](../README.md#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph). No next target has been designated. B3.1.5 is a prospective subsequent geometry-induced protection theorem, not yet designated for proof. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
 
 **B1–B5 — Natural bounded-plateau architecture**
 
@@ -49,28 +49,13 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem bounds leakage in terms of ε_j. The eleventh theorem establishes ε_j = 0 through cell selection for finite spatial support, but not for general distributed perturbations. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
 
-**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is consolidated in Chapter 1; its statistical extension and B3.1.3–B3.1.7 remain prospective. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
+**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is consolidated in Chapter 1; its statistical extension and B3.1.4–B3.1.7 remain prospective. The exact local coupling characterization is consolidated in Chapter 1. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
 
 ###### B3.1.2 — Quantitative availability of protected cells
 
 **Deterministic part consolidated.** See [the twelfth theorem](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph) and its [proof record](natural-quantitative-protected-cells.md).
 
 - [ ] Statistical extension: specify a finite-region random-defect model and investigate a precise probabilistic or expectation guarantee for the number of surviving disjoint selectable cells. Distinguish the deterministic adversarial bound from probabilistic assumptions. The elementary independent onsite-defect observation in the proof record is not a formal stochastic theorem. This residual objective has not been separately designated for formalization.
-
-###### B3.1.3 — Exact characterization of leakage coupling
-
-**Current author-designated target.** See [Chapter 2](work-in-progress.md#21-current-target-theorem) for the proposed statements and [the mathematical derivations](work-in-progress.md#22-intermediate-steps) now recorded for all five planned checkpoints. The derivations include explicit nearest-neighbor residuals and cancellation constraints; formalization and verification remain open. The general local coupling characterization is a prerequisite for B3.1.5, which is not the current target.
-
-**Local structure.** Exploit the two disjoint eight-vertex rings A_j and B_j, whose normalized compact modes have constant absolute amplitude 1/√8. For a real onsite multiplication perturbation p, the proposed identity is
-
-```math
-\varepsilon_j=\max\left\{\sqrt{\frac18\sum_{v\in A_j}(p(v)-\bar p_{A_j})^2},\sqrt{\frac18\sum_{v\in B_j}(p(v)-\bar p_{B_j})^2}\right\},
-\qquad \bar p_S=\frac18\sum_{v\in S}p(v).
-```
-
-- [ ] Derive and formally verify this identity using the exact normalized modes and orthogonal projections. Characterize zero leakage coupling by constancy of p separately on each ring, allowing different constants on the two rings and arbitrary values outside their supports. Keep internal relative-phase errors distinct from leakage.
-- [ ] For bounded symmetric finite-range edge perturbations, derive the two residual vectors Q_j P a_j and Q_j P b_j for the normalized modes a_j, b_j, using the actual edges, exterior neighborhoods and cancellation identities. Investigate the exact coupling through the largest eigenvalue of their two-by-two Gram matrix and characterize the local linear constraints for zero coupling.
-- [ ] Seek sharp local estimates for combined onsite and edge perturbations. Identify which features follow from generic projection algebra and which require the particular graph geometry.
 
 ###### B3.1.4 — Obstructions and limits of cell selection
 
@@ -82,7 +67,7 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 
 ###### B3.1.5 — Geometry-induced protection under quasiperiodic perturbations
 
-**Prospective theorem — Sharp geometry-induced protection against distributed quasiperiodic perturbations.** Unlike the finite-support avoidance in the eleventh and twelfth results, the aim is to select cells on which a fixed bounded perturbation acts directly, without adding wells or assuming a positive spectral gap. Use the unchanged canonical plateau, the actual cut-and-project graph and the leakage coupling from B3.1.3. This is a proposed future theorem, not the current proof target.
+**Prospective theorem — Sharp geometry-induced protection against distributed quasiperiodic perturbations.** Unlike the finite-support avoidance in the eleventh and twelfth results, the aim is to select cells on which a fixed bounded perturbation acts directly, without adding wells or assuming a positive spectral gap. Use the unchanged canonical plateau, the actual cut-and-project graph and the [exact leakage coupling](../README.md#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph). This is a proposed future theorem, not the current proof target.
 
 **Concrete quadratic internal-space model.** Let v_perp be the internal projection of a vertex, u_j the internal projection of a certified remote cell center, and a a fixed nonzero real coefficient. Consider the onsite multiplication p(v) = a‖v_perp‖² on the bounded acceptance window. The perturbation need not decay at large physical distances. The working conjecture is the exact local identity
 
@@ -90,7 +75,7 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 \varepsilon_j=\sqrt{2}|a|\,\|u_j\|.
 ```
 
-- [ ] Verify equal internal offset lengths within each eight-vertex ring, vanishing first moments and isotropic second moments using the actual central lifts. The preliminary candidate squared radii are 1 and 2−√2; derive both variances via B3.1.3 and justify which gives the maximum. Establish boundedness and nondecay of the fixed perturbation and distinguish leakage from the generally nonzero compressed action and phase error.
+- [ ] Verify equal internal offset lengths within each eight-vertex ring, vanishing first moments and isotropic second moments using the actual central lifts. The preliminary candidate squared radii are 1 and 2−√2; derive both variances via the thirteenth theorem and justify which gives the maximum. Establish boundedness and nondecay of the fixed perturbation and distinguish leakage from the generally nonzero compressed action and phase error.
 - [ ] Define eligible centers precisely: admitted vertices with physical norm greater than 4, preserving admission and exclusion throughout centralRecurrenceLifts. Reuse the verified internal stability margin 3/50 near zero from theorem 12. Establish eligibility of the inflation sequence before taking minima; no assertion that all internal parameters are eligible.
 
 **Sharp finite-radius law (candidate).** Let ε_min(R) be the minimum over eligible remote centers in the closed origin-centered physical disk of radius R, provided this finite set is nonempty. Investigate the two-sided estimate

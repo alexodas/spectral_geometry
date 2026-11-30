@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 challenge = root / "Challenge.lean"
 solution = root / "Solution.lean"
-config_path = root / "palomar/natural-quantitative-protected-cells/comparator.json"
+config_path = root / "palomar/natural-exact-leakage-coupling/comparator.json"
 archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
@@ -35,6 +35,7 @@ if per_theorem_configs != [
     "palomar/compact-crossing-multiplicity/comparator.json",
     "palomar/dark-bright/comparator.json",
     "palomar/exact-leakage-free-preparation/comparator.json",
+    "palomar/natural-exact-leakage-coupling/comparator.json",
     "palomar/natural-finite-preparation/comparator.json",
     "palomar/natural-local-defect-protection/comparator.json",
     "palomar/natural-optimal-leakage/comparator.json",
@@ -46,7 +47,7 @@ if per_theorem_configs != [
     "palomar/signed-bright-splitting/comparator.json",
     "palomar/spectral-protection-during-coordinated-control/comparator.json",
 ]:
-    errors.append("Expected preserved predecessor Comparators and the active quantitative-protection Comparator")
+    errors.append("Expected preserved predecessor Comparators and the active exact-leakage Comparator")
 try:
     archived_config = json.loads(archived_config_path.read_text(encoding="utf-8"))
     old_target = "SpectralGeometry.AmmannBeenker.crossingOneEdgeDarkBrightResponse"
@@ -84,7 +85,7 @@ except (OSError, UnicodeError, ValueError) as error:
 if config.get("challenge_module") != "Challenge" or config.get("solution_module") != "Solution":
     errors.append("Comparator must use root Challenge and Solution modules")
 namespace = "SpectralGeometry.AmmannBeenker"
-proof_module = "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking"
+proof_module = "SpectralGeometry.AmmannBeenkerNaturalJointCoupling"
 # Preserve the previous spectral certificates and select the new preparation statements.
 previous_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
@@ -259,7 +260,7 @@ eleventh_sources = {
     "SpectralGeometry.AmmannBeenker.naturalPiecewiseTrajectory_eq_ideal_of_annihilation": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
     "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
 }
-expected_sources = {
+twelfth_sources = {
     "SpectralGeometry.AmmannBeenker.admitted_zero": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel": "SpectralGeometry.AmmannBeenkerCutProject",
     "SpectralGeometry.AmmannBeenker.mate_involutive": "SpectralGeometry.AmmannBeenkerGraph",
@@ -287,6 +288,27 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.natural_protected_edge_packing_square": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
     "SpectralGeometry.AmmannBeenker.natural_protected_mixed_disk_floor_count": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
     "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+}
+expected_sources = {
+    "SpectralGeometry.AmmannBeenker.naturalRemoteUnitAB_orthonormal": "SpectralGeometry.AmmannBeenkerNaturalRingProjection",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteLeakageCoupling_gram": "SpectralGeometry.AmmannBeenkerNaturalGramCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_coupling": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_zero_iff": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRingNeighborhood_card": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteIncidentEdges_card": "SpectralGeometry.AmmannBeenkerNaturalEdgeResiduals",
+    "SpectralGeometry.AmmannBeenker.naturalIncidentWeights_finrank": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+    "SpectralGeometry.AmmannBeenker.naturalAdjacencyCancellation_finrank": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+    "SpectralGeometry.AmmannBeenker.naturalLaplacianCancellation_finrank": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteWeighted_cancellation_iff": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePureAdjacency_cancellation_iff": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePureLaplacian_cancellation_iff": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+    "SpectralGeometry.AmmannBeenker.naturalReadIncidentWeights_surjective": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedAdjacency_zero_iff": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedLaplacian_zero_iff": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedAdjacency_coupling_sq": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedLaplacian_coupling_sq": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_bounds": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_triangle": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
 }
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
@@ -450,9 +472,17 @@ if summary_header not in readme or summary_end not in readme:
     errors.append("Eleventh executive summary or figure heading missing")
 elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != eleventh_metadata["project"]["description"]:
     errors.append("Eleventh executive summary and metadata description differ")
+twelfth = root / "palomar/natural-quantitative-protected-cells"
+for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+    if not (twelfth / filename).is_file():
+        errors.append(f"Twelfth snapshot missing: {filename}")
+twelfth_cfg = json.loads((twelfth / "comparator.json").read_text())
+twelfth_metadata = json.loads((twelfth / "formalization.yaml").read_text())
+if twelfth_cfg.get("theorem_names", []) != list(twelfth_sources):
+    errors.append("Twelfth theorem selection must be preserved")
 twelfth_page = (root / "docs/natural-quantitative-protected-cells.md").read_text(encoding="utf-8")
 summary = extract_registered_description(twelfth_page, ("4.3.12. Quantitative availability of protected cells",), "Twelfth document")
-if summary != metadata["project"]["description"]:
+if summary != twelfth_metadata["project"]["description"]:
     errors.append("Twelfth document and metadata description differ")
 summary_header = "### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph\n\n"
 summary_end = "\n\n#### 1.12.1. Visual summary of the twelfth theorem"
@@ -464,11 +494,21 @@ else:
         _, separator, executive_summary = executive_summary.partition("\n\n")
         if not separator or not executive_summary:
             errors.append("Twelfth executive summary missing after registration note")
-    if executive_summary != metadata["project"]["description"]:
+    if executive_summary != twelfth_metadata["project"]["description"]:
         errors.append("Twelfth executive summary and metadata description differ")
+thirteenth_page = (root / "docs/natural-exact-leakage-coupling.md").read_text(encoding="utf-8")
+summary = extract_registered_description(thirteenth_page, ("4.3.13. Exact leakage coupling and local cancellation",), "Thirteenth document")
+if summary != metadata["project"]["description"]:
+    errors.append("Thirteenth document and metadata description differ")
+summary_header = "### 1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph\n\n"
+summary_end = "\n\n#### 1.13.1. Visual summary of the thirteenth theorem"
+if summary_header not in readme or summary_end not in readme:
+    errors.append("Thirteenth executive summary or figure heading missing")
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
+    errors.append("Thirteenth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
-    errors.append("Select quantitative cell capacity and supporting concrete model certificates")
+    errors.append("Select exact leakage coupling and supporting concrete cancellation certificates")
 aligned = metadata.get("alignment", {}).get("statements", [])
 if (len(aligned) != len(expected_sources) or
         {s.get("lean"): s.get("module") for s in aligned} != expected_sources):
