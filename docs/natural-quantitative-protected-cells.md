@@ -28,11 +28,11 @@ For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/6
 
 **Why this is interesting.** A qualitative existence result becomes an explicit resource guarantee in a finite region of an aperiodic graph. The result connects the actual acceptance-window arithmetic to the number of independently selectable localized two-state spaces that can be controlled despite known spatial defects. General linear repetitivity and localized states in octagonal quasicrystals have established precedents; the particular certified constants and their connection to exact controlled dynamics are the focus here. This is not a claim of optimal packing, protection of a cell hit by a defect, arbitrary infinite-support noise immunity, or physical qubit feasibility.
 
-The six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. The new statements have not undergone independent Comparator verification or Palomar Registry registration. Scientific priority and independent human peer review are not claimed.
+The six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry. Scientific priority and independent human peer review are not claimed.
 
 ## Selected statements
 
-The active Mathlib-only Challenge contains 811 physical lines and 34436 UTF-8 bytes, and selects 27 propositions. Independent comparison is pending. The substantive proof modules have passed Lean/Mathlib checking.
+The active Mathlib-only Challenge contains 811 physical lines and 34436 UTF-8 bytes, and selects 27 propositions. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels in [workflow run 46332542102](https://github.com/alexodas/spectral_geometry/actions/runs/46332542102). The substantive proof modules have passed Lean/Mathlib checking.
 
 | Lean declaration | Substantive module | Meaning |
 | --- | --- | --- |
