@@ -32,7 +32,7 @@ The six new substantive modules and the complete 163-module build passed Lean/Ma
 
 ## Selected statements
 
-The active Mathlib-only Challenge contains 806 physical lines and 34281 UTF-8 bytes, and selects 27 propositions. Independent comparison is pending. The substantive proof modules have passed Lean/Mathlib checking.
+The active Mathlib-only Challenge contains 811 physical lines and 34436 UTF-8 bytes, and selects 27 propositions. Independent comparison is pending. The substantive proof modules have passed Lean/Mathlib checking.
 
 | Lean declaration | Substantive module | Meaning |
 | --- | --- | --- |

@@ -624,12 +624,14 @@ run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _
 section
 open Set
 open scoped Classical
+set_option maxRecDepth 4096 in
 theorem centralRecurrenceLifts_internal_margin
     (t : Lattice) (ht : ‖internal t‖ < 3 / 50)
     (n : Lattice) (hn : n ∈ centralRecurrenceLifts) :
     Admitted (n + t) ↔ Admitted n := by
   sorry
 
+set_option maxRecDepth 4096 in
 theorem centralRecurrenceLifts_uniform_radius_68 (z : ℂ) :
     ∃ v : Vertex, ‖position v - z‖ ≤ 68 ∧
       ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n := by
@@ -646,10 +648,12 @@ open scoped Classical
 @[expose] def naturalProtectedPackingRadius (D : ℝ) (k : ℕ) : ℝ :=
   145 + 2 * (145 + D) * k
 
+set_option maxRecDepth 4096 in
 theorem centralRecurrenceLifts_physical_bound (n : Lattice)
     (hn : n ∈ centralRecurrenceLifts) : ‖physical n‖ ≤ 4 := by
   sorry
 
+set_option maxRecDepth 4096 in
 theorem natural_recurrent_packing_square (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
     ∃ S : Finset Vertex, S.card = k * k ∧
       (∀ v ∈ S, 4 < ‖position v‖ ∧
@@ -662,6 +666,7 @@ theorem natural_recurrent_packing_square (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
           n + v.val ≠ m + w.val) := by
   sorry
 
+set_option maxRecDepth 4096 in
 theorem natural_protected_packing_square
     (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
     ∃ T : Finset Vertex,
