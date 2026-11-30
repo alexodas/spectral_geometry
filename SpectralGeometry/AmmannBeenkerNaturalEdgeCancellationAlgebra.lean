@@ -474,10 +474,26 @@ set_option maxHeartbeats 3000000 in
     change naturalLaplacianParam (naturalLaplacianRead e.val) = e.val
     have he : naturalLaplacianCancellation e.val := e.property
     obtain ⟨hu, hv, hw, hx, hf⟩ := he
+    have hx2 := hx (2 : Fin 8)
+    have hx3 := hx (3 : Fin 8)
+    have hx4 := hx (4 : Fin 8)
+    have hx5 := hx (5 : Fin 8)
+    have hx6 := hx (6 : Fin 8)
+    have hx7 := hx (7 : Fin 8)
+    norm_num at hx2 hx3 hx4 hx5 hx6 hx7
     funext k i
     fin_cases k <;> fin_cases i <;>
       norm_num [naturalLaplacianParam, naturalLaplacianRead, ← hf]
-    all_goals first | exact (hu _).symm | exact (hv _).symm | exact (hw _).symm | exact (hx _).symm
+    all_goals first
+      | exact (hu _).symm
+      | exact (hv _).symm
+      | exact (hw _).symm
+      | exact hx2.symm
+      | exact hx3.symm
+      | exact hx4.symm
+      | exact hx5.symm
+      | exact hx6.symm
+      | exact hx7.symm
   map_add' := by
     intro p q
     apply Subtype.ext
@@ -502,12 +518,12 @@ theorem naturalIncidentWeights_finrank :
 theorem naturalAdjacencyCancellation_finrank :
     Module.finrank ℝ naturalAdjacencyCancellationSpace = 17 := by
   rw [← naturalAdjacencyCancellationEquiv.finrank_eq]
-  simp [Module.finrank_pi]
+  simp
 
 theorem naturalLaplacianCancellation_finrank :
     Module.finrank ℝ naturalLaplacianCancellationSpace = 5 := by
   rw [← naturalLaplacianCancellationEquiv.finrank_eq]
-  simp [Module.finrank_pi]
+  simp
 
 end
 end SpectralGeometry.AmmannBeenker
