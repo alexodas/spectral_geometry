@@ -4,7 +4,7 @@
 
 **Status: active (B1–B5); B6–B9 deferred.** Can compact localized states of the same infinite graph be prepared, addressed and protected? The natural architecture uses recurrent two-state planes on the unchanged bounded plateau; the central isolated double eigenvalue remains unchanged. These planes form a direct sum in a single-particle space, not a tensor product. Do not add remote static wells unless a necessary objective fails on the natural architecture.
 
-The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph). The statistical extension remains unresolved; no new proof target has been designated. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
+The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph). The statistical extension remains unresolved. The author has designated [B3.1.3 — Exact characterization of leakage coupling](work-in-progress.md#21-current-target-theorem) as the current research target. B3.1.5 is a prospective subsequent geometry-induced protection theorem, not yet designated for proof. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
 
 **B1–B5 — Natural bounded-plateau architecture**
 
@@ -59,6 +59,8 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 
 ###### B3.1.3 — Exact characterization of leakage coupling
 
+**Current author-designated target.** See [Chapter 2](work-in-progress.md#21-current-target-theorem) for the proposed precise statements, dependencies and proof plan. The general local coupling characterization is a prerequisite for B3.1.5; no new proof is claimed yet.
+
 **Local structure.** Exploit the two disjoint eight-vertex rings A_j and B_j, whose normalized compact modes have constant absolute amplitude 1/√8. For a real onsite multiplication perturbation p, the proposed identity is
 
 ```math
@@ -80,11 +82,29 @@ For a certified cell j, let Π_j project onto its two-state plane and Q_j = I �
 
 ###### B3.1.5 — Geometry-induced protection under quasiperiodic perturbations
 
-**Promising geometric direction.** Consider fixed nondecaying distributed onsite perturbations defined by p(v) = f(v_perp), where v_perp is the internal projection in the four-dimensional cut-and-project construction. Specify boundedness on the acceptance window, the allowed functions f, and the internal parameters for which the complete certified cell neighborhood recurs.
+**Prospective theorem — Sharp geometry-induced protection against distributed quasiperiodic perturbations.** Unlike the finite-support avoidance in the eleventh and twelfth results, the aim is to select cells on which a fixed bounded perturbation acts directly, without adding wells or assuming a positive spectral gap. Use the unchanged canonical plateau, the actual cut-and-project graph and the leakage coupling from B3.1.3. This is a proposed future theorem, not the current proof target.
 
-- [ ] Derive the dependence of the local coupling on the internal coordinate of the cell center using B3.1.3. Characterize internal parameters that yield zero or small coupling and prove that they can be approached by admissible recurrent cells. Establish the relevant patch acceptance region, rather than assuming every internal parameter is eligible.
-- [ ] As a concrete candidate, investigate f(u) = a‖u − w‖² on the bounded internal window. Check whether each ring's internal offsets have equal lengths and suitable moment identities, and whether the necessary symmetry point lies in the admissible patch region. If so, derive the exact dependence of ε_j on the displacement from that point; otherwise identify the obstruction or a better justified perturbation class.
-- [ ] Seek results stable under a meaningful class of perturbations, not merely a specially tuned example. Where possible extend to correlated onsite and edge perturbations respecting the cut-and-project structure. Compare with periodic lattices and other recurrent geometries to identify the actual mathematical distinction.
+**Concrete quadratic internal-space model.** Let v_perp be the internal projection of a vertex, u_j the internal projection of a certified remote cell center, and a a fixed nonzero real coefficient. Consider the onsite multiplication p(v) = a‖v_perp‖² on the bounded acceptance window. The perturbation need not decay at large physical distances. The working conjecture is the exact local identity
+
+```math
+\varepsilon_j=\sqrt{2}|a|\,\|u_j\|.
+```
+
+- [ ] Verify equal internal offset lengths within each eight-vertex ring, vanishing first moments and isotropic second moments using the actual central lifts. The preliminary candidate squared radii are 1 and 2−√2; derive both variances via B3.1.3 and justify which gives the maximum. Establish boundedness and nondecay of the fixed perturbation and distinguish leakage from the generally nonzero compressed action and phase error.
+- [ ] Define eligible centers precisely: admitted vertices with physical norm greater than 4, preserving admission and exclusion throughout centralRecurrenceLifts. Reuse the verified internal stability margin 3/50 near zero from theorem 12. Establish eligibility of the inflation sequence before taking minima; no assertion that all internal parameters are eligible.
+
+**Sharp finite-radius law (candidate).** Let ε_min(R) be the minimum over eligible remote centers in the closed origin-centered physical disk of radius R, provided this finite set is nonempty. Investigate the two-sided estimate
+
+```math
+\frac{\sqrt{2}|a|}{R}\leq\varepsilon_{\min}(R)\leq\frac{(2+\sqrt{2})|a|}{R}.
+```
+
+- [ ] Establish a precise sufficient threshold for R. Prove the arithmetic lower bound ‖physical n‖‖internal n‖ ≥ 1 for nonzero lattice lifts n using the algebraic norm of the conjugate squared norms, rather than assuming a Diophantine estimate.
+- [ ] Investigate the upper bound using the verified inflation map on a unit basis lift, with physical expansion λ = 1+√2 and internal contraction λ⁻¹. The candidate sequence has physical radius λ^k and internal norm λ⁻ᵏ; test k ≥ 4 against remoteness and the certified margin. If verified, the lower bound is attained at those radii, and choosing λ^k ≤ R < λ^(k+1) gives the proposed upper constant. Do not claim the upper constant is optimal without a proof.
+- [ ] Derive finite-time leakage guarantees from theorem 10 for the actual distributed perturbation and ideal cell controls, respecting the time range of the sharp sine-squared bound. Separate exterior leakage, phase shifts, and fidelity with an unperturbed target. No arbitrary-time or exact immunity claim follows from a small nonzero coupling.
+- [ ] Investigate shifted quadratic models p(v)=a‖v_perp−w‖² only under explicit acceptance-region and inhomogeneous approximation hypotheses; do not transfer the homogeneous arithmetic lower bound automatically. Retain the wider question p(v)=f(v_perp), stability under meaningful perturbation classes, and correlated edge perturbations as later refinements.
+
+**Scientific assessment.** [Oktel (2021)](https://doi.org/10.1103/PhysRevB.104.014204) classifies localized states and their frequencies in the vertex tight-binding model through perpendicular-space images; [Koivusalo and Walton (2022)](https://doi.org/10.1090/tran/8633) establish general cut-and-project repetitivity results. Neither patch recurrence nor the generic projection identity is itself a novelty claim. The prospective contribution is the explicit coupling law and matching finite-radius scaling for a directly acting nondecaying perturbation of this concrete graph. A specialist priority assessment remains open. Link finite-radius estimates to B3.1.6, obstruction analysis to B3.1.4, and later simultaneous family protection to B3.1.7.
 
 ###### B3.1.6 — Geometric abundance of protected cells
 
