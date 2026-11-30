@@ -156,6 +156,7 @@ theorem naturalRemoteIncidentEdges_no_reverse (t : Lattice)
   subst d
   exact naturalCentralIncidentEdges_no_reverse a b hab hcd
 
+set_option maxRecDepth 4096 in
 /-- Complete incident edge coverage under the certified local translation. -/
 theorem naturalRemoteIncidentEdges_covers (t : Lattice)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
@@ -317,8 +318,10 @@ theorem naturalRemoteWeighted_residual_apply (v : Vertex)
   let B := naturalRemoteSecondRing v.val
   let a := naturalExchangeUnitA v
   let b := naturalRemoteUnitB v
-  have ha := naturalRemoteUnitA_amplitude v hrec
-  have hb := naturalRemoteUnitB_amplitude v hrec
+  have ha : ∀ z, a z = (1 / Real.sqrt 8) * naturalRingAmplitude A z :=
+    naturalRemoteUnitA_amplitude v hrec
+  have hb : ∀ z, b z = (1 / Real.sqrt 8) * naturalRingAmplitude B z :=
+    naturalRemoteUnitB_amplitude v hrec
   have hPa := naturalRingResponse_apply k q h P hP A a ha
   have hPb := naturalRingResponse_apply k q h P hP B b hb
   have hAA := naturalRingResponse_inner A (naturalRemoteFirstRing_injective v hrec)
