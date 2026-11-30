@@ -19,7 +19,7 @@ noncomputable section
 
 open scoped Classical
 
-private theorem naturalOnsite_normalized_bound (p : Vertex → ℝ)
+theorem naturalOnsite_normalized_bound (p : Vertex → ℝ)
     (M : ℝ) (hM : 0 < M) (hp : ∀ w, ‖p w‖ ≤ M) (w : Vertex) :
     ‖p w / M‖ ≤ 1 := by
   rw [norm_div, Real.norm_of_nonneg hM.le]
