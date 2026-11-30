@@ -24,15 +24,29 @@ private def liftSize (n : Lattice) : ℤ :=
 
 private theorem liftSize_add_basis (n : Lattice) (i : Fin 4) :
     liftSize (n + basis i) ≤ liftSize n + 1 := by
-  fin_cases i <;> simp [liftSize, basis, Pi.add_apply, Pi.single_apply] <;>
-    linarith [abs_add_le (n 0) 1, abs_add_le (n 1) 1,
-      abs_add_le (n 2) 1, abs_add_le (n 3) 1]
+  have h0 : |n 0 + 1| ≤ |n 0| + 1 := by
+    simpa using (abs_add_le (n 0) (1 : ℤ))
+  have h1 : |n 1 + 1| ≤ |n 1| + 1 := by
+    simpa using (abs_add_le (n 1) (1 : ℤ))
+  have h2 : |n 2 + 1| ≤ |n 2| + 1 := by
+    simpa using (abs_add_le (n 2) (1 : ℤ))
+  have h3 : |n 3 + 1| ≤ |n 3| + 1 := by
+    simpa using (abs_add_le (n 3) (1 : ℤ))
+  fin_cases i <;> simp [liftSize, basis, Pi.add_apply] <;>
+    linarith
 
 private theorem liftSize_sub_basis (n : Lattice) (i : Fin 4) :
     liftSize (n - basis i) ≤ liftSize n + 1 := by
-  fin_cases i <;> simp [liftSize, basis, Pi.sub_apply, Pi.single_apply] <;>
-    linarith [abs_sub (n 0) 1, abs_sub (n 1) 1,
-      abs_sub (n 2) 1, abs_sub (n 3) 1]
+  have h0 : |n 0 - 1| ≤ |n 0| + 1 := by
+    simpa using (abs_sub (n 0) (1 : ℤ))
+  have h1 : |n 1 - 1| ≤ |n 1| + 1 := by
+    simpa using (abs_sub (n 1) (1 : ℤ))
+  have h2 : |n 2 - 1| ≤ |n 2| + 1 := by
+    simpa using (abs_sub (n 2) (1 : ℤ))
+  have h3 : |n 3 - 1| ≤ |n 3| + 1 := by
+    simpa using (abs_sub (n 3) (1 : ℤ))
+  fin_cases i <;> simp [liftSize, basis, Pi.sub_apply] <;>
+    linarith
 
 private theorem neighborhood_size_bound (F : Finset Lattice) (M : ℤ)
     (hF : ∀ n ∈ F, liftSize n ≤ M) (n : Lattice)
@@ -81,6 +95,11 @@ private theorem axis_margin (a b : ℤ) (h : |a| + |b| ≤ 4) :
   all_goals norm_num
   all_goals
     first
+    | linarith
+    | apply lt_of_lt_of_le _ (le_abs_self _)
+      linarith
+    | apply lt_of_lt_of_le _ (neg_le_abs _)
+      linarith
     | apply lt_of_lt_of_le _ (le_abs_self _)
       rw [abs_of_nonneg (by linarith)]
       linarith
@@ -108,6 +127,11 @@ private theorem diagonal_margin (a b : ℤ) (h : |a| + |b| ≤ 4) :
   all_goals norm_num
   all_goals
     first
+    | linarith
+    | apply lt_of_lt_of_le _ (le_abs_self _)
+      linarith
+    | apply lt_of_lt_of_le _ (neg_le_abs _)
+      linarith
     | apply lt_of_lt_of_le _ (le_abs_self _)
       rw [abs_of_nonneg (by linarith)]
       linarith
