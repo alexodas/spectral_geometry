@@ -35,7 +35,11 @@ theorem naturalWeightedDegree_ringA (t : Lattice)
   rw [naturalWeightedDegree, naturalRemoteFirstRing_neighbors t hrec]
   rw [Finset.sum_insert (by simp [naturalRemoteOrigin_ne_B t hrec]),
     Finset.sum_insert (by simpa using hn), Finset.sum_singleton, h4, h1]
-  rfl
+  change naturalReadIncidentWeights t q 0 i +
+    (naturalReadIncidentWeights t q 1 i + naturalReadIncidentWeights t q 2 (i+7)) =
+    naturalLaplacianDiagonalA (naturalReadIncidentWeights t q) i
+  unfold naturalLaplacianDiagonalA
+  ring
 
 theorem naturalWeightedDegree_ringB (t : Lattice)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
@@ -202,7 +206,8 @@ theorem naturalRealizedEdgeWeights_symmetric (t : Lattice) (e : NaturalIncidentW
   unfold naturalRealizedEdgeWeights
   apply Finset.sum_congr rfl
   intro p _
-  rw [or_comm]
+  by_cases hu : (u,w) = naturalIncidentPair t p <;>
+    by_cases hw : (w,u) = naturalIncidentPair t p <;> simp [hu,hw]
 
 theorem naturalRealizedEdgeWeights_off (t : Lattice) (e : NaturalIncidentWeights)
     (u w : Vertex)
