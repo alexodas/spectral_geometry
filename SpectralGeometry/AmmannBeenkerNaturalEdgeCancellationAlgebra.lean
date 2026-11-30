@@ -110,7 +110,15 @@ theorem naturalIndexConstant_of_prev (f : Fin 8 → ℝ)
   have h6 : f 6 = f 5 := hf 6
   have h7 : f 7 = f 6 := hf 7
   intro i
-  fin_cases i <;> first | rfl | linarith
+  fin_cases i
+  · rfl
+  · exact h1
+  · exact h2.trans h1
+  · exact h3.trans (h2.trans h1)
+  · exact h4.trans (h3.trans (h2.trans h1))
+  · exact h5.trans (h4.trans (h3.trans (h2.trans h1)))
+  · exact h6.trans (h5.trans (h4.trans (h3.trans (h2.trans h1))))
+  · exact h7.trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans h1)))))
 
 theorem naturalCrossConstant_iff (e : NaturalIncidentWeights) :
     ((∀ i, naturalCrossD e i - naturalIndexMean (naturalCrossD e) = 0) ∧
@@ -123,9 +131,9 @@ theorem naturalCrossConstant_iff (e : NaturalIncidentWeights) :
       intro i
       have hdi := hd i
       have hei := he i
-      unfold naturalCrossD at hdi
-      unfold naturalCrossE at hei
-      linarith
+      change e 1 i - e 2 i - naturalIndexMean (naturalCrossD e) = 0 at hdi
+      change e 1 i - e 2 (i + 7) - naturalIndexMean (naturalCrossD e) = 0 at hei
+      linarith only [hdi, hei]
     refine ⟨?_, hw⟩
     intro i
     have hdi := hd i
@@ -434,7 +442,8 @@ of independent examples or a numerical rank calculation. -/
         e.val 0 4 - e.val 0 5 + e.val 0 6 := by linarith
     funext k i
     fin_cases k <;> fin_cases i <;>
-      norm_num [naturalAdjacencyParam, naturalAdjacencyRead, hv, hw, ← hf, hlast]
+      norm_num [naturalAdjacencyParam, naturalAdjacencyRead, ← hf, hlast]
+    all_goals first | exact (hv _).symm | exact (hw _).symm
   map_add' := by
     intro p q
     apply Subtype.ext
@@ -467,7 +476,8 @@ set_option maxHeartbeats 3000000 in
     obtain ⟨hu, hv, hw, hx, hf⟩ := he
     funext k i
     fin_cases k <;> fin_cases i <;>
-      norm_num [naturalLaplacianParam, naturalLaplacianRead, hu, hv, hw, hx, ← hf]
+      norm_num [naturalLaplacianParam, naturalLaplacianRead, ← hf]
+    all_goals first | exact (hu _).symm | exact (hv _).symm | exact (hw _).symm | exact (hx _).symm
   map_add' := by
     intro p q
     apply Subtype.ext
@@ -485,7 +495,9 @@ set_option maxHeartbeats 3000000 in
 
 theorem naturalIncidentWeights_finrank :
     Module.finrank ℝ NaturalIncidentWeights = 40 := by
-  simp [NaturalIncidentWeights, Module.finrank_pi]
+  change Module.finrank ℝ (Fin 5 → Fin 8 → ℝ) = 40
+  rw [Module.finrank_pi_fintype]
+  simp
 
 theorem naturalAdjacencyCancellation_finrank :
     Module.finrank ℝ naturalAdjacencyCancellationSpace = 17 := by
