@@ -107,11 +107,11 @@ theorem natural_protected_edge_packing_square
   let T := S.filter (fun v => ∀ e ∈ G, e ∉ hits v)
   have hc : S.card - G.card ≤ T.card := by
     have hcount := disjoint_family_defect_free_card_lower S G hits hsep
-    have hT : T = S.filter (fun v => ∀ e ∈ G, e ∉ hits v) := by
-      ext v
-      simp only [T, Finset.mem_filter]
-    rw [hT]
-    exact hcount
+    refine hcount.trans (Finset.card_le_card ?_)
+    intro v hv
+    have hm := Finset.mem_filter.mp hv
+    change v ∈ S.filter (fun w => ∀ e ∈ G, e ∉ hits w)
+    exact Finset.mem_filter.mpr ⟨hm.1, hm.2⟩
   have hsub : T ⊆ S := Finset.filter_subset _ _
   have havoid (v : Vertex) (hv : v ∈ T)
       (u : Vertex) (hu : u ∈ naturalEdgeDefectVertices E) :
