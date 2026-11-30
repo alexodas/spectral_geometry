@@ -4,7 +4,7 @@
 
 **Status: active (B1–B5); B6–B9 deferred.** Can compact localized states of the same infinite graph be prepared, addressed and protected? The natural architecture uses recurrent two-state planes on the unchanged bounded plateau; the central isolated double eigenvalue remains unchanged. These planes form a direct sum in a single-particle space, not a tensor product. Do not add remote static wells unless a necessary objective fails on the natural architecture.
 
-The next theorem has not been designated by the author. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
+The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph). The statistical extension remains unresolved; no new proof target has been designated. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
 
 **B1–B5 — Natural bounded-plateau architecture**
 
@@ -40,6 +40,7 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 - [ ] If needed, develop active refocusing, phase compensation or other storage protocols beyond the known free evolution. Compare the uniform-zero-potential model with the canonical plateau for the proposed storage protocol, retaining the central defect distinction.
 - [ ] Investigate concrete onsite disorder, edge perturbations, imperfect addressing and mixing among equal-energy replicas; determine whether stronger local or distance-dependent bounds, target-state fidelity estimates or long-time bounds hold.
 - [ ] Extend the gap-free leakage analysis to arbitrary complex self-adjoint perturbations, distinguishing this extension from the verified real symmetric class.
+- [ ] Investigate extensions of the [eleventh theorem](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph) to compact or spatially decaying perturbations, distinguishing exact from approximate protection. This is a separate open refinement, not part of the consolidated deterministic B3.1.2 result.
 - [ ] Identify concrete obstructions, and only then consider the smallest additional static local intervention that resolves them. A plateau or a tuned well is not assumed necessary for remote control.
 
 ##### B3.1 — Cell selection under distributed perturbations
@@ -48,21 +49,13 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem bounds leakage in terms of ε_j. The eleventh theorem establishes ε_j = 0 through cell selection for finite spatial support, but not for general distributed perturbations. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
 
-**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. No next target has been designated. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
-
-###### B3.1.1 — Exact protection against localized defects
-
-**Foundation established for finite spatial support.** [The eleventh theorem (§1.11)](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph) proves exact protection and equality of the ideal and perturbed trajectories for the finite spatial support class.
-
-- [ ] Investigate extensions to compact perturbations or perturbations decaying away from a finite region, distinguishing exact from approximate protection. These remain complementary open questions and are not needed for the established finite-support conclusion.
+**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is consolidated in Chapter 1; its statistical extension and B3.1.3–B3.1.7 remain prospective. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
 
 ###### B3.1.2 — Quantitative availability of protected cells
 
-**From existence to spatial availability.** Let N(R) count a specified family of certified cells with pairwise disjoint supports in a physical disk of radius R (with a stated boundary convention). Investigate how many of them can remain protected after local defects are introduced.
+**Deterministic part consolidated.** See [the twelfth theorem](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph) and its [proof record](natural-quantitative-protected-cells.md).
 
-- [ ] For onsite defects at m vertices, prove the elementary lower bound max(0, N(R) − m) on the number of unaffected cells. For edge defects, count the relevant endpoints or derive sharper bounds from the actual incidence geometry.
-- [ ] Establish quantitative recurrence or packing estimates for the certified cells within a finite region; do not infer positive density or a recurrence rate from the existing arbitrary-distance replication theorem alone.
-- [ ] Investigate conditions on the number, density and spatial distribution of defects under which a positive density of unaffected cells survives. Distinguish adversarial placement from statistical assumptions and individual-cell counts from disjoint selectable families.
+- [ ] Statistical extension: specify a finite-region random-defect model and investigate a precise probabilistic or expectation guarantee for the number of surviving disjoint selectable cells. Distinguish the deterministic adversarial bound from probabilistic assumptions. The elementary independent onsite-defect observation in the proof record is not a formal stochastic theorem. This residual objective has not been separately designated for formalization.
 
 ###### B3.1.3 — Exact characterization of leakage coupling
 

@@ -2,14 +2,12 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-This is a temporary chapter in which we accumulate the intermediate mathematical steps needed to reach the theorem currently designated by the author as the research target. Follow the [research workflow in §6.6](maintenance-rules.md#66-research-workflow). Each step should explain its purpose, assumptions, precise conclusion, dependencies and verification status. Distinguish conjectures and incomplete arguments from Lean-verified results.
-
-When the target theorem has been established and verified, retain the acquired results here until the author explicitly requests that they be summarized in Chapter 1. Preserve the mathematical results and their references.
+This chapter records the current author-designated research target and its intermediate mathematical results, following [§6.6](maintenance-rules.md#66-research-workflow).
 
 ### 2.1. Current target theorem
 
-No new target theorem has been designated in this chapter yet.
+No new target has been designated. The deterministic B3.1.2 result is consolidated in [§1.12](../README.md#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph); its [proof record](natural-quantitative-protected-cells.md) preserves all seven development steps. The remaining statistical question stays in the roadmap, without a new proof program being initiated.
 
 ### 2.2. Intermediate steps
 
-No steps recorded yet.
+None for a new target. The previous research cycle is preserved in the linked proof record.

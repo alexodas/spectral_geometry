@@ -34,6 +34,8 @@ Select a chapter or section to open its heading.
     - [1.10.1. Visual summary of the tenth theorem](#1101-visual-summary-of-the-tenth-theorem)
   - [1.11. Exact protection against localized defects on an infinite Ammann–Beenker graph](#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph)
     - [1.11.1. Visual summary of the eleventh theorem](#1111-visual-summary-of-the-eleventh-theorem)
+  - [1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph](#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph)
+    - [1.12.1. Visual summary of the twelfth theorem](#1121-visual-summary-of-the-twelfth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -59,6 +61,7 @@ Select a chapter or section to open its heading.
     - [4.3.9. Exact simultaneous leakage-free preparation](docs/building-and-verification.md#439-exact-simultaneous-leakage-free-preparation)
     - [4.3.10. Sharp gap-free leakage and exact saturation](docs/building-and-verification.md#4310-sharp-gap-free-leakage-and-exact-saturation)
     - [4.3.11. Exact protection against localized defects](docs/building-and-verification.md#4311-exact-protection-against-localized-defects)
+    - [4.3.12. Quantitative availability of protected cells](docs/building-and-verification.md#4312-quantitative-availability-of-protected-cells)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -74,7 +77,6 @@ Select a chapter or section to open its heading.
     - [B2 — Control strength and protection refinements](docs/multi-qubit-roadmap.md#b2--control-strength-and-protection-refinements)
     - [B3 — Storage and perturbation refinements](docs/multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements)
       - [B3.1 — Cell selection under distributed perturbations](docs/multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations)
-        - [B3.1.1 — Exact protection against localized defects](docs/multi-qubit-roadmap.md#b311--exact-protection-against-localized-defects)
         - [B3.1.2 — Quantitative availability of protected cells](docs/multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells)
         - [B3.1.3 — Exact characterization of leakage coupling](docs/multi-qubit-roadmap.md#b313--exact-characterization-of-leakage-coupling)
         - [B3.1.4 — Obstructions and limits of cell selection](docs/multi-qubit-roadmap.md#b314--obstructions-and-limits-of-cell-selection)
@@ -427,6 +429,46 @@ The result does not cover distributed defects, guarantee a supply of protected c
 
 [↑ Back to table of contents](#table-of-contents)
 
+### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph
+
+The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?
+
+The same graph, bounded plateau Hamiltonian and ideal controls are used. Each certified remote seventeen-vertex cell carries two compact localized modes. To select cells safely, we need more than disjoint mode supports: we require their complete two-step candidate neighborhoods to be disjoint. These include the lattice sites whose admission or exclusion certifies the local geometry.
+
+**Why the geometry matters.** The graph is quasiperiodic, so ordinary periodic translations cannot be used to replicate a cell. The proof works with the four-dimensional lattice from which the graph is projected. A small displacement in the internal projection preserves the complete local pattern, including the excluded sites. We certify a displacement margin of 3/50 by checking the actual octagonal window inequalities. Four applications of the inflation map then yield a uniform physical recurrence radius of 68, in units of the graph edge length. In other words, every point in the plane lies within distance 68 of a certified recurring center. A separated square grid of target points can therefore be used to select many cells without assuming that their centers themselves form a periodic grid.
+
+**The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying
+
+$
+|T|\geq\max\left(0,\left\lfloor\frac{R-145}{2(145+D)}\right\rfloor^2-m(R)-e(R)\right).
+$
+
+Every complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.
+
+For a finite support of m vertices, a sufficient search radius for N protected cells is at most
+
+$
+145+2(145+D)(\sqrt{N+m}+1).
+$
+
+For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
+
+**Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.
+
+**Why this is interesting.** A qualitative existence result becomes an explicit resource guarantee in a finite region of an aperiodic graph. The result connects the actual acceptance-window arithmetic to the number of independently selectable localized two-state spaces that can be controlled despite known spatial defects. General linear repetitivity and localized states in octagonal quasicrystals have established precedents; the particular certified constants and their connection to exact controlled dynamics are the focus here. This is not a claim of optimal packing, protection of a cell hit by a defect, arbitrary infinite-support noise immunity, or physical qubit feasibility.
+
+The six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry. Scientific priority and independent human peer review are not claimed.
+
+#### 1.12.1. Visual summary of the twelfth theorem
+
+[↑ Back to table of contents](#table-of-contents) · [Proof details and Lean declarations](docs/natural-quantitative-protected-cells.md)
+
+![Quantitative availability of protected cells](docs/figures/theorem-12-quantitative-protected-cells.svg)
+
+*Figure — A schematic of uniform recurrence, separated packing, and removal of cells meeting finite defects. The grid represents sampling targets, not periodicity of the Ammann–Beenker graph. Locations and sizes are illustrative, not a numerical tiling or an optimal packing.*
+
+[↑ Back to table of contents](#table-of-contents)
+
 ## 7. References
 
 [↑ Back to table of contents](#table-of-contents)
@@ -435,6 +477,7 @@ These references provide scientific and formalization context.
 
 - M. Ö. Oktel. [Strictly localized states in the octagonal Ammann–Beenker quasicrystal](https://doi.org/10.1103/PhysRevB.104.014204). DOI: `10.1103/PhysRevB.104.014204`.
 - M. Röntgen, C. V. Morfonios, P. Schmelcher. [Compact localized states and flat bands from local symmetry partitioning](https://doi.org/10.1103/PhysRevB.97.035161). DOI: `10.1103/PhysRevB.97.035161`.
+- H. Koivusalo, J. Walton. [Cut and project sets with polytopal window II: Linear repetitivity](https://doi.org/10.1090/tran/8633). DOI: `10.1090/tran/8633`.
 - James J. Walton. [A characterisation of linear repetitivity for cut and project sets with general polytopal windows](https://doi.org/10.1016/j.indag.2024.03.003). DOI: `10.1016/j.indag.2024.03.003`.
 - F. P. M. Beenker. [Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus](https://pure.tue.nl/ws/files/4269555/253166.pdf).
 - S. Albeverio, A. K. Motovilov. [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778). arXiv:2011.02778.

@@ -2,9 +2,10 @@ module
 public import Mathlib
 public section
 /-!
-# Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph
-The concrete graph, plateau, compact modes, local controls and trajectories are defined explicitly.
-The selected statements establish finite spatial defect avoidance, annihilation of a selected family and exact equality of perturbed and ideal controlled trajectories. Only theorem statements have proof placeholders.
+# Quantitative Availability of Protected Cells on an Infinite Ammann–Beenker Graph
+Concrete Mathlib-only statements for the full admitted/excluded candidate
+pattern, uniform recurrence, finite-region packing, local defect budgets,
+and exact controlled trajectories. Constants are sufficient, not optimal.
 -/
 namespace SpectralGeometry
 noncomputable section
@@ -318,24 +319,12 @@ open scoped Classical
   translateFiniteState centralPatch t compactA
 @[expose] def translatedCompactB (t : Lattice) : TileHilbert Vertex :=
   translateFiniteState centralPatch t compactB
-theorem translatedCompactA_eigenvector (t : Lattice)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
-    interaction (translatedCompactA t) = (3 / 16 : ℝ) • translatedCompactA t := by
-  sorry
-theorem translatedCompactB_eigenvector (t : Lattice)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
-    interaction (translatedCompactB t) = (1 / 4 : ℝ) • translatedCompactB t := by
-  sorry
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalPlateauPairs
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-theorem canonicalPlateau_eq_bulk_of_exterior_support
-    (x : TileHilbert Vertex) (hx : ∀ v ∈ sector, x v = 0) :
-    canonicalPlateauHamiltonian x = plateauBulk canonicalPlateauHeight x := by
-  sorry
 theorem naturalPlateauPair_eigenvectors (v : Vertex)
     (hr : 4 < ‖position v‖)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
@@ -343,26 +332,6 @@ theorem naturalPlateauPair_eigenvectors (v : Vertex)
       (canonicalPlateauHeight + 3 / 16) • translatedCompactA v.val ∧
     canonicalPlateauHamiltonian (translatedCompactB v.val) =
       (canonicalPlateauHeight + 1 / 4) • translatedCompactB v.val := by
-  sorry
-theorem exact_recurrent_natural_plateau_pairs (R D : ℝ) (hD : 0 ≤ D) (N : ℕ) :
-    ∃ S : Finset Vertex, S.card = N ∧
-      (∀ v ∈ S, R < ‖position v‖ ∧ 4 < ‖position v‖ ∧
-        (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
-        canonicalPlateauHamiltonian (translatedCompactA v.val) =
-          (canonicalPlateauHeight + 3 / 16) • translatedCompactA v.val ∧
-        canonicalPlateauHamiltonian (translatedCompactB v.val) =
-          (canonicalPlateauHeight + 1 / 4) • translatedCompactB v.val ∧
-        inner ℝ (translatedCompactA v.val) (translatedCompactA v.val) = 8 ∧
-        inner ℝ (translatedCompactB v.val) (translatedCompactB v.val) = 8 ∧
-        inner ℝ (translatedCompactA v.val) (translatedCompactB v.val) = 0) ∧
-      (∀ v ∈ S, ∀ w ∈ S, v ≠ w →
-        D < dist (position v) (position w) ∧
-        (∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
-          n + v.val ≠ m + w.val) ∧
-        inner ℝ (translatedCompactA v.val) (translatedCompactA w.val) = 0 ∧
-        inner ℝ (translatedCompactA v.val) (translatedCompactB w.val) = 0 ∧
-        inner ℝ (translatedCompactB v.val) (translatedCompactA w.val) = 0 ∧
-        inner ℝ (translatedCompactB v.val) (translatedCompactB w.val) = 0) := by
   sorry
 end
 
@@ -413,9 +382,6 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val (δ v) (η v)
 
-theorem naturalFamilyHamiltonian_isSelfAdjoint (S : Finset Vertex)
-    (δ η : Vertex → ℝ) : IsSelfAdjoint (naturalFamilyHamiltonian S δ η) := by
-  sorry
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerCoordinatedEuler
@@ -485,10 +451,6 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   ContinuousLinearMap.id ℝ (TileHilbert Vertex) - proj
 
-theorem naturalFamilyProjection_symmetric (S : Finset Vertex) (x y : TileHilbert Vertex) :
-    inner ℝ (naturalFamilyProjection S x) y =
-      inner ℝ x (naturalFamilyProjection S y) := by
-  sorry
 
 theorem naturalFamilyProjection_idempotent (S : Finset Vertex)
     (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
@@ -527,18 +489,7 @@ open scoped Classical
     TileHilbert Vertex × TileHilbert Vertex :=
   NormedSpace.exp (τ • naturalEvolutionGenerator H) x
 
-theorem naturalBoundedEvolution_solvesAt (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (x : TileHilbert Vertex × TileHilbert Vertex) (τ : ℝ) :
-    naturalFullSolvesAt H (fun s => (naturalBoundedEvolution H x s).1)
-      (fun s => (naturalBoundedEvolution H x s).2) τ := by
-  sorry
 
-theorem naturalBoundedEvolution_weight (H : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hs : ∀ x y, inner ℝ (H x) y = inner ℝ x (H y))
-    (x : TileHilbert Vertex × TileHilbert Vertex) (τ : ℝ) (hτ : 0 ≤ τ) :
-    ‖(naturalBoundedEvolution H x τ).1‖ ^ 2 + ‖(naturalBoundedEvolution H x τ).2‖ ^ 2 =
-      ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 := by
-  sorry
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalFamilyStability
@@ -587,36 +538,8 @@ open scoped Topology
       (naturalPiecewiseTrajectory K P d x n t)
       (max 0 (min (d n) (t - naturalPiecewiseTime d n)))
 
-theorem naturalPiecewiseTrajectory_continuous
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex) (m : ℕ) :
-    Continuous (naturalPiecewiseTrajectory K P d x m) := by
-  sorry
 
-theorem naturalPiecewiseTrajectory_solvesAt
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hd : ∀ j, 0 ≤ d j) (m n : ℕ) (hn : n < m) (t : ℝ)
-    (hlo : naturalPiecewiseTime d n < t)
-    (hhi : t < naturalPiecewiseTime d (n + 1)) :
-    naturalFullSolvesAt (K n + P)
-      (fun s => (naturalPiecewiseTrajectory K P d x m s).1)
-      (fun s => (naturalPiecewiseTrajectory K P d x m s).2) t := by
-  sorry
 
-theorem naturalPiecewiseTrajectory_weight
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hd : ∀ j, 0 ≤ d j)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (m : ℕ) (t : ℝ) (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
-    let z := naturalPiecewiseTrajectory K P d x m t
-    ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 := by
-  sorry
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalLeakageCoupling
@@ -628,21 +551,6 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   (naturalProjectionComplement proj).comp (P.comp proj)
 
-theorem naturalPiecewiseTrajectory_zero_coupling
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
-    (hproj : ∀ a, proj (proj a) = proj a)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (hc : ∀ n a, proj (K n a) = K n (proj a))
-    (hzero : ‖naturalLeakageCoupling proj P‖ = 0)
-    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
-    (m : ℕ) (t : ℝ) :
-    naturalProjectionLeakageWeight proj (naturalPiecewiseTrajectory K P d x m t) = 0 := by
-  sorry
 end
 
 -- Source module: SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection
@@ -654,77 +562,12 @@ open scoped Classical
     (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex) : Prop :=
   ∀ x, P x = finiteSectorProjection F (P (finiteSectorProjection F x))
 
-theorem naturalLocalizedDefect_zero_of_vanish
-    (F : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hP : naturalLocalizedDefect F P)
-    (x : TileHilbert Vertex) (hx : ∀ w ∈ F, x w = 0) :
-    P x = 0 := by
-  sorry
 
-theorem naturalRemoteCell_avoids_defect_of_far
-    (F : Finset Vertex) (v : Vertex) (R : ℝ)
-    (hF : ∀ w ∈ F, ‖position w‖ ≤ R)
-    (hr : R + 2 < ‖position v‖)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
-    (w : Vertex) (hw : w ∈ F) : w ∉ naturalRemoteCell v.val := by
-  sorry
 
-theorem naturalLocalizedDefect_zero_of_cell_avoids
-    (F : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hP : naturalLocalizedDefect F P) (t : Lattice)
-    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
-    (havoid : ∀ w ∈ F, w ∉ naturalRemoteCell t)
-    (x : TileHilbert Vertex) :
-    P (translateFiniteState centralPatch t x) = 0 := by
-  sorry
 
-theorem naturalLocalizedDefect_family_annihilation
-    (F S : Finset Vertex) (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hP : naturalLocalizedDefect F P)
-    (hrec : ∀ v ∈ S, ∀ n ∈ centralRecurrenceLifts,
-      Admitted (n + v.val) ↔ Admitted n)
-    (havoid : ∀ v ∈ S, ∀ w ∈ F, w ∉ naturalRemoteCell v.val)
-    (x : TileHilbert Vertex) :
-    P (naturalFamilyProjection S x) = 0 := by
-  sorry
 
-theorem exact_recurrent_natural_defect_free_families
-    (F : Finset Vertex) (R D : ℝ) (hD : 0 ≤ D) (N : ℕ) :
-    ∃ S : Finset Vertex, S.card = N ∧
-      (∀ v ∈ S, R < ‖position v‖ ∧ 4 < ‖position v‖ ∧
-        (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
-        (∀ w ∈ F, w ∉ naturalRemoteCell v.val)) ∧
-      (∀ v ∈ S, ∀ w ∈ S, v ≠ w →
-        D < dist (position v) (position w) ∧
-        ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
-          n + v.val ≠ m + w.val) ∧
-      (∀ P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex,
-        naturalLocalizedDefect F P → ∀ x, P (naturalFamilyProjection S x) = 0) := by
-  sorry
 
-theorem naturalLeakageCoupling_eq_zero_of_annihilation
-    (proj P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (hP : ∀ x, P (proj x) = 0) :
-    naturalLeakageCoupling proj P = 0 := by
-  sorry
 
-theorem naturalPiecewiseTrajectory_eq_ideal_of_annihilation
-    (proj : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (K : ℕ → TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
-    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
-    (hs : ∀ a b, inner ℝ (proj a) b = inner ℝ a (proj b))
-    (hproj : ∀ a, proj (proj a) = proj a)
-    (hK : ∀ n a b, inner ℝ (K n a) b = inner ℝ a (K n b))
-    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
-    (hc : ∀ n a, proj (K n a) = K n (proj a))
-    (hann : ∀ a, P (proj a) = 0)
-    (hr : proj x.1 = x.1) (hi : proj x.2 = x.2)
-    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
-    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
-    naturalPiecewiseTrajectory K P d x m t =
-      naturalPiecewiseTrajectory K 0 d x m t := by
-  sorry
 
 theorem naturalPiecewiseFamily_local_defect_protection
     (F S : Finset Vertex)
@@ -749,6 +592,220 @@ theorem naturalPiecewiseFamily_local_defect_protection
         (naturalPiecewiseTrajectory K P d x m t) = 0 := by
   sorry
 end
+
+-- Source module: SpectralGeometry.AmmannBeenkerQuantitativeRecurrence
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open Set
+open scoped Classical
+theorem physical_internal_lattice_approximation (z : ℂ) :
+    ∃ n : Lattice, ‖physical n - z‖ ≤ 2 ∧ ‖internal n‖ ≤ 2 := by
+  sorry
+
+theorem quantitative_lattice_approximation (k : ℕ) (z : ℂ) :
+    ∃ n : Lattice, ‖physical n - z‖ ≤ 2 * (1 + 2 * alpha) ^ k ∧
+      ‖internal n‖ ≤ 2 * |(1 - 2 * alpha) ^ k| := by
+  sorry
+
+theorem finite_pattern_uniform_recurrence_of_margin
+    (F : Finset Lattice) (h0 : 0 ∈ F) (r : ℝ)
+    (hstable : ∀ t : Lattice, ‖internal t‖ < r →
+      ∀ n ∈ F, Admitted (n + t) ↔ Admitted n)
+    (k : ℕ) (hk : 2 * |(1 - 2 * alpha) ^ k| < r) (z : ℂ) :
+    ∃ v : Vertex, ‖position v - z‖ ≤ 2 * (1 + 2 * alpha) ^ k ∧
+      ∀ n ∈ F, Admitted (n + v.val) ↔ Admitted n := by
+  sorry
+
+end
+
+
+-- Source module: SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open Set
+open scoped Classical
+set_option maxRecDepth 4096 in
+theorem centralRecurrenceLifts_internal_margin
+    (t : Lattice) (ht : ‖internal t‖ < 3 / 50)
+    (n : Lattice) (hn : n ∈ centralRecurrenceLifts) :
+    Admitted (n + t) ↔ Admitted n := by
+  sorry
+
+set_option maxRecDepth 4096 in
+theorem centralRecurrenceLifts_uniform_radius_68 (z : ℂ) :
+    ∃ v : Vertex, ‖position v - z‖ ≤ 68 ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n := by
+  sorry
+
+end
+
+
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open Set
+open scoped Classical
+@[expose] def naturalProtectedPackingRadius (D : ℝ) (k : ℕ) : ℝ :=
+  145 + 2 * (145 + D) * k
+
+set_option maxRecDepth 4096 in
+theorem centralRecurrenceLifts_physical_bound (n : Lattice)
+    (hn : n ∈ centralRecurrenceLifts) : ‖physical n‖ ≤ 4 := by
+  sorry
+
+set_option maxRecDepth 4096 in
+theorem natural_recurrent_packing_square (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
+    ∃ S : Finset Vertex, S.card = k * k ∧
+      (∀ v ∈ S, 4 < ‖position v‖ ∧
+        (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
+        (∀ n ∈ centralRecurrenceLifts,
+          ‖physical (n + v.val)‖ ≤ naturalProtectedPackingRadius D k)) ∧
+      (∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+        D < dist (position v) (position w) ∧
+        ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+          n + v.val ≠ m + w.val) := by
+  sorry
+
+set_option maxRecDepth 4096 in
+theorem natural_protected_packing_square
+    (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
+    ∃ T : Finset Vertex,
+      k * k - (F.filter (fun w =>
+        ‖position w‖ ≤ naturalProtectedPackingRadius D k)).card ≤ T.card ∧
+      (∀ v ∈ T, 4 < ‖position v‖ ∧
+        (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
+        (∀ n ∈ centralRecurrenceLifts,
+          ‖physical (n + v.val)‖ ≤ naturalProtectedPackingRadius D k) ∧
+        (∀ w ∈ F, w ∉ naturalRemoteCell v.val)) ∧
+      (∀ v ∈ T, ∀ w ∈ T, v ≠ w →
+        D < dist (position v) (position w) ∧
+        ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+          n + v.val ≠ m + w.val) ∧
+      (∀ P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex,
+        naturalLocalizedDefect F P → ∀ x, P (naturalFamilyProjection T x) = 0) := by
+  sorry
+
+end
+
+
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open Set
+open scoped Classical
+@[expose] def naturalLocalDefectCount (F : Finset Vertex) (R : ℝ) : ℕ :=
+  (F.filter (fun w => ‖position w‖ ≤ R)).card
+
+@[expose] def naturalProtectedFamilyInDisk
+    (F T : Finset Vertex) (D R : ℝ) : Prop :=
+  (∀ v ∈ T, 4 < ‖position v‖ ∧
+    (∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) ∧
+    (∀ n ∈ centralRecurrenceLifts, ‖physical (n + v.val)‖ ≤ R) ∧
+    (∀ w ∈ F, w ∉ naturalRemoteCell v.val)) ∧
+  (∀ v ∈ T, ∀ w ∈ T, v ≠ w →
+    D < dist (position v) (position w) ∧
+    ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      n + v.val ≠ m + w.val) ∧
+  (∀ P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex,
+    naturalLocalizedDefect F P → ∀ x, P (naturalFamilyProjection T x) = 0)
+
+theorem natural_protected_capacity_local
+    (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (N m : ℕ)
+    (hm : naturalLocalDefectCount F
+      (naturalProtectedPackingRadius D ⌈Real.sqrt ((N + m : ℕ) : ℝ)⌉₊) ≤ m) :
+    ∃ T : Finset Vertex, N ≤ T.card ∧
+      naturalProtectedFamilyInDisk F T D
+        (naturalProtectedPackingRadius D ⌈Real.sqrt ((N + m : ℕ) : ℝ)⌉₊) := by
+  sorry
+
+theorem natural_protected_capacity_sqrt_radius
+    (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (N : ℕ) :
+    ∃ R : ℝ, R ≤ 145 + 2 * (145 + D) *
+        (Real.sqrt ((N + F.card : ℕ) : ℝ) + 1) ∧
+      ∃ T : Finset Vertex, N ≤ T.card ∧ naturalProtectedFamilyInDisk F T D R := by
+  sorry
+
+theorem natural_protected_quadratic_count
+    (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (R : ℝ)
+    (hR : 2 * (145 + 2 * (145 + D)) ≤ R) :
+    ∃ T : Finset Vertex,
+      R ^ 2 ≤ 4 * (2 * (145 + D)) ^ 2 *
+        ((T.card : ℝ) + (naturalLocalDefectCount F R : ℝ)) ∧
+      naturalProtectedFamilyInDisk F T D R := by
+  sorry
+
+theorem natural_protected_positive_lower_density
+    (F : Finset Vertex) (D : ℝ) (hD : 0 ≤ D) (R : ℝ)
+    (hR : 2 * (145 + 2 * (145 + D)) ≤ R)
+    (hm : 8 * (2 * (145 + D)) ^ 2 * (naturalLocalDefectCount F R : ℝ) ≤ R ^ 2) :
+    ∃ T : Finset Vertex,
+      R ^ 2 ≤ 8 * (2 * (145 + D)) ^ 2 * (T.card : ℝ) ∧
+      naturalProtectedFamilyInDisk F T D R := by
+  sorry
+
+end
+
+
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open Set
+open scoped Classical
+@[expose] def naturalEdgeDefectVertices (E : Finset (Vertex × Vertex)) : Finset Vertex :=
+  E.biUnion (fun e => {e.1, e.2})
+
+@[expose] def naturalLocalEdgeDefectCount (E : Finset (Vertex × Vertex)) (R : ℝ) : ℕ :=
+  (E.filter (fun e => ‖position e.1‖ ≤ R ∨ ‖position e.2‖ ≤ R)).card
+
+theorem naturalRemoteCell_no_cross_edge
+    (v w : Vertex)
+    (hv : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (hw : ∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n)
+    (hdis : ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      n + v.val ≠ m + w.val)
+    (p q : Vertex) (hp : p ∈ naturalRemoteCell v.val)
+    (hq : q ∈ naturalRemoteCell w.val) : ¬ Adjacent p q := by
+  sorry
+
+theorem natural_protected_edge_packing_square
+    (E : Finset (Vertex × Vertex)) (hE : ∀ e ∈ E, Adjacent e.1 e.2)
+    (D : ℝ) (hD : 0 ≤ D) (k : ℕ) :
+    ∃ T : Finset Vertex,
+      k * k ≤ T.card + naturalLocalEdgeDefectCount E (naturalProtectedPackingRadius D k) ∧
+      naturalProtectedFamilyInDisk (naturalEdgeDefectVertices E) T D
+        (naturalProtectedPackingRadius D k) := by
+  sorry
+
+theorem natural_protected_mixed_disk_floor_count
+    (F : Finset Vertex) (E : Finset (Vertex × Vertex))
+    (hE : ∀ e ∈ E, Adjacent e.1 e.2)
+    (D : ℝ) (hD : 0 ≤ D) (R : ℝ) (hR : 145 ≤ R) :
+    let k := ⌊(R - 145) / (2 * (145 + D))⌋₊
+    ∃ T : Finset Vertex,
+      k * k ≤ T.card + naturalLocalDefectCount F R + naturalLocalEdgeDefectCount E R ∧
+      naturalProtectedFamilyInDisk (F ∪ naturalEdgeDefectVertices E) T D R := by
+  sorry
+
+theorem naturalProtectedFamilyInDisk_piecewise
+    (F T : Finset Vertex) (D R : ℝ)
+    (hfamily : naturalProtectedFamilyInDisk F T D R)
+    (P : TileHilbert Vertex →L[ℝ] TileHilbert Vertex)
+    (hlocal : naturalLocalizedDefect F P)
+    (hP : ∀ a b, inner ℝ (P a) b = inner ℝ a (P b))
+    (δ η : ℕ → Vertex → ℝ)
+    (d : ℕ → ℝ) (x : TileHilbert Vertex × TileHilbert Vertex)
+    (hr : naturalFamilyProjection T x.1 = x.1)
+    (hi : naturalFamilyProjection T x.2 = x.2)
+    (hd : ∀ j, 0 ≤ d j) (m : ℕ) (t : ℝ)
+    (ht : t ∈ Icc 0 (naturalPiecewiseTime d m)) :
+    let K := fun n => naturalFamilyHamiltonian T (δ n) (η n)
+    naturalPiecewiseTrajectory K P d x m t = naturalPiecewiseTrajectory K 0 d x m t ∧
+      naturalProjectionLeakageWeight (naturalFamilyProjection T)
+        (naturalPiecewiseTrajectory K P d x m t) = 0 := by
+  sorry
+
+end
+
 end AmmannBeenker
 end
 end SpectralGeometry

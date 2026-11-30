@@ -1,0 +1,376 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Quantitative Availability of Protected Cells on an Infinite Ammann–Beenker Graph",
+    "description": "The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?\n\nThe same graph, bounded plateau Hamiltonian and ideal controls are used. Each certified remote seventeen-vertex cell carries two compact localized modes. To select cells safely, we need more than disjoint mode supports: we require their complete two-step candidate neighborhoods to be disjoint. These include the lattice sites whose admission or exclusion certifies the local geometry.\n\n**Why the geometry matters.** The graph is quasiperiodic, so ordinary periodic translations cannot be used to replicate a cell. The proof works with the four-dimensional lattice from which the graph is projected. A small displacement in the internal projection preserves the complete local pattern, including the excluded sites. We certify a displacement margin of 3/50 by checking the actual octagonal window inequalities. Four applications of the inflation map then yield a uniform physical recurrence radius of 68, in units of the graph edge length. In other words, every point in the plane lies within distance 68 of a certified recurring center. A separated square grid of target points can therefore be used to select many cells without assuming that their centers themselves form a periodic grid.\n\n**The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying\n\n$\n|T|\\geq\\max\\left(0,\\left\\lfloor\\frac{R-145}{2(145+D)}\\right\\rfloor^2-m(R)-e(R)\\right).\n$\n\nEvery complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.\n\nFor a finite support of m vertices, a sufficient search radius for N protected cells is at most\n\n$\n145+2(145+D)(\\sqrt{N+m}+1).\n$\n\nFor example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.\n\n**Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.\n\n**Why this is interesting.** A qualitative existence result becomes an explicit resource guarantee in a finite region of an aperiodic graph. The result connects the actual acceptance-window arithmetic to the number of independently selectable localized two-state spaces that can be controlled despite known spatial defects. General linear repetitivity and localized states in octagonal quasicrystals have established precedents; the particular certified constants and their connection to exact controlled dynamics are the focus here. This is not a claim of optimal packing, protection of a cell hit by a defect, arbitrary infinite-support noise immunity, or physical qubit feasibility.\n\nThe six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry. Scientific priority and independent human peer review are not claimed.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.SP",
+      "cond-mat.mes-hall"
+    ],
+    "msc2020": [
+      "52C23",
+      "05C50",
+      "05C63",
+      "47A75"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Quantitative Availability of Protected Cells on an Infinite Ammann–Beenker Graph",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated substantive proofs under the maintainer's direction: explicit internal margin and recurrence radius, disjoint finite-region capacity, local adversarial vertex and edge budgets, and exact controlled dynamics. No priority claim.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "A characterisation of linear repetitivity for cut and project sets with general polytopal windows",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1016/j.indag.2024.03.003",
+      "note": "General repetitivity background. The present proof does not assert linear repetitivity.",
+      "authors": [
+        "James J. Walton"
+      ]
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    },
+    {
+      "title": "Cut and project sets with polytopal window II: Linear repetitivity",
+      "authors": [
+        "Henna Koivusalo",
+        "James J. Walton"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1090/tran/8633",
+      "note": "General linear repetitivity is known, including classical Ammann–Beenker. The present proof certifies explicit bounds for a particular complete candidate pattern and relates them to finite-support protection."
+    }
+  ],
+  "status": {
+    "scope": "One specified Ammann–Beenker graph; explicit recurrence radius 68 and internal margin 3/50; disjoint finite-region capacity with local finite vertex and adjacency-edge budgets; square-root sufficient radius and positive adversarial lower count for finite vertex support; exact finite switched trajectories for bounded real symmetric perturbations on the selected support.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "Sufficient nonoptimal constants; closed origin-centered disks; finite spatial support and known defect locations; actual adjacent graph edges, counted if at least one endpoint lies in the disk. No protection for defects meeting a selected cell, optimal packing, statistical theorem, arbitrary infinite support, or experimental qubit feasibility."
+  },
+  "review": {
+    "status": "Full substantive Lean/Mathlib verification passed for all 163 modules. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Not registered in the Palomar Registry; no independent human peer review claimed.",
+    "reviewers": [],
+    "notes": "General linear repetitivity and localized states are established background. The selected statements certify concrete window arithmetic, explicit spatial capacity and exact dynamics; independent scientific significance and priority assessment remain open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The origin is admitted by the explicit octagonal acceptance window."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Every bounded physical-radius region contains only finitely many admitted vertices, so the central sector is finite."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Each signed parity matching is an involution, defining the concrete weighted graph Laplacian."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The canonical plateau height is at least five, in particular positive."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "For any height at least one, the normalized clipped onsite potential has absolute value at most one, giving a bounded onsite operator."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "All seventeen specified central lattice lifts are admitted vertices."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralPatch_card",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The original central patch contains exactly seventeen distinct vertices."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "On each recurrent remote cell with center norm greater than four, both translated compact waves are actual plateau eigenvectors at C+3/16 and C+1/4."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Disjoint recurrent cell planes give an idempotent projection."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The actual spatially controlled ideal Hamiltonians commute with the family projection."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "For the actual canonical plateau and finite-family local controls, perturbed and ideal trajectories coincide and leakage vanishes throughout the finite protocol."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.physical_internal_lattice_approximation",
+        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Simultaneous physical and internal rounding error at most two."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.quantitative_lattice_approximation",
+        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Explicit inflation-scale physical/internal approximation tradeoff."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finite_pattern_uniform_recurrence_of_margin",
+        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Uniform recurrence for a supplied internal stability margin."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_internal_margin",
+        "module": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Complete concrete pattern stability margin 3/50."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_uniform_radius_68",
+        "module": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Certified recurring center within 68 of every physical point."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_physical_bound",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Complete candidate neighborhood radius at most four."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_recurrent_packing_square",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Exactly k² disjoint certified cells inside the explicit disk."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_packing_square",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Local vertex-defect count reduces the square capacity."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_capacity_local",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "At least N cells given a local vertex budget m at the stated radius."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_capacity_sqrt_radius",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Sufficient square-root search radius for finite vertex support."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_quadratic_count",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Quadratic capacity lower count at sufficiently large real radii."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_positive_lower_density",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Positive lower density under an explicit adversarial vertex budget."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCell_no_cross_edge",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "No actual graph edge joins two cells with disjoint candidate neighborhoods."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_edge_packing_square",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "At most one cell lost per defective edge incident to the disk."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_mixed_disk_floor_count",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Unified floor-count bound for onsite and edge defects."
+      },
+      {
+        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Exact trajectory equality and zero leakage for every certified family."
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.",
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "builds-on",
+      "note": "Version 1: exact crossing multiplicity on the specified infinite graph; historical foundation for the central model."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "builds-on",
+      "note": "Version 1: signed single-edge splitting, explicit energy and leakage bounds; historical local-control foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "builds-on",
+      "note": "Version 1: exact three-pulse coordinated preparation from dark up to global phase; historical control foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "builds-on",
+      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the present protection does not require a positive gap."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "builds-on",
+      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair; no arbitrarily weak remote-control claim is made here."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: canonical bounded plateau and isolated central pair; the present theorem uses the same plateau."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact recurrent orthogonal compact-mode replication for the graph Laplacian, supplying the spatial selection mechanism."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: local completeness and infinite global multiplicity of remote plateau eigenstates and obstruction to individual isolation; supplies the compact plateau planes."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau; the present theorem proves unchanged controlled trajectories in the presence of finite spatial defects."
+    }
+  ]
+}
