@@ -10,7 +10,7 @@ The deterministic part of B3.1.2 is consolidated in [§1.12](../README.md#112-qu
 
 #### B1 — Collective spectral environment
 
-**B1 — Collective spectral environment.** The same two natural energies have infinite multiplicity. Individual residual gaps are ruled out, and any collective residual bound is at most 1/16. No positive collective gap has been proved.
+The same two natural energies have infinite multiplicity. Individual residual gaps are ruled out, and any collective residual bound is at most 1/16. No positive collective gap has been proved.
 
 The exact internal splitting 1/16 is already established and is not a spectral gap.
 
@@ -23,7 +23,7 @@ Exact local reducing planes already give ideal invariance without an individual 
 
 #### B2 — Control strength and protection refinements
 
-**B2 — Control strength and protection.** Ideal independent spatial addressing and finite-family reduction are proved. Energy selectivity is not required for those ideal protocols; what remains is quantitative refinement under spectral or nonideal constraints.
+Ideal independent spatial addressing and finite-family reduction are proved. Energy selectivity is not required for those ideal protocols; what remains is quantitative refinement under spectral or nonideal constraints.
 
 - [ ] Assess control strengths and any attainable protection against rigorously certified spectral bounds; analyze departures from ideal spatial selectivity.
 
@@ -33,7 +33,7 @@ Exact local reducing planes already give ideal invariance without an individual 
 
 #### B3 — Storage and perturbation refinements
 
-**B3 — Storage and robustness.** Ideal free evolution and bounded finite-time perturbation estimates are proved. The [tenth result](../README.md#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph) establishes sharp gap-free bounds and exact nonlocal saturation. The remaining mathematical questions concern practical storage strategies, physically restricted onsite and edge perturbations, distance-dependent transfer, target-state fidelity and long-time robustness. Extending the formalization from real symmetric maps acting on both components to arbitrary complex self-adjoint perturbations also remains open.
+Ideal free evolution and bounded finite-time perturbation estimates are proved. The [tenth result](../README.md#110-sharp-gap-free-leakage-bounds-and-exact-saturation-on-an-infinite-ammannbeenker-graph) establishes sharp gap-free bounds and exact nonlocal saturation. The remaining mathematical questions concern practical storage strategies, physically restricted onsite and edge perturbations, distance-dependent transfer, target-state fidelity and long-time robustness. Extending the formalization from real symmetric maps acting on both components to arbitrary complex self-adjoint perturbations also remains open.
 
 Ideal free storage already preserves the plane and norm, with known relative phase rotation at frequency 1/16 and ray return after 32π. Reuse these exact results.
 
@@ -45,11 +45,11 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 ##### B3.1 — Cell selection under distributed perturbations
 
-**Open research program.** The exact finite-support case is established in [§1.11](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph); the remaining questions are prospective objectives. Can the freedom to choose among recurrent remote cells improve protection against a fixed perturbation, without changing the canonical plateau, adding static wells or assuming a positive spectral gap?
+The exact finite-support case is established in [§1.11](../README.md#111-exact-protection-against-localized-defects-on-an-infinite-ammannbeenker-graph); the remaining questions are prospective objectives. Can the freedom to choose among recurrent remote cells improve protection against a fixed perturbation, without changing the canonical plateau, adding static wells or assuming a positive spectral gap?
 
 For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem bounds leakage in terms of ε_j. The eleventh theorem establishes ε_j = 0 through cell selection for finite spatial support, but not for general distributed perturbations. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
 
-**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is consolidated in Chapter 1; its statistical extension and B3.1.4–B3.1.7 remain prospective. The exact local coupling characterization is consolidated in Chapter 1. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
+The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is consolidated in Chapter 1; its statistical extension and B3.1.4–B3.1.7 remain prospective. The exact local coupling characterization is consolidated in Chapter 1. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
 
 ###### B3.1.2 — Quantitative availability of protected cells
 
@@ -116,20 +116,20 @@ exists and how ρ(δ) behaves as δ decreases to zero.
 
 #### B4 — Larger compact-support geometry
 
-**B4 — Larger-support geometry.** The seventeen-site classification is complete. The remaining geometry task concerns larger supports.
+The seventeen-site classification is complete. The remaining geometry task concerns larger supports.
 
 - [ ] As a secondary geometry question, enumerate the next graph-distance shells and their full degrees, then test for other compact modes with exact boundary cancellation. A uniform degree alone does not establish an eigenvector. Treat exploratory calculations as unverified until proved.
 
 #### B5 — Architecture decision and research assessment
 
-**B5 — Architecture decision.** Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
+Arbitrary finite direct-sum preparation is registered as the ninth result. Scientific assessment remains separate from proof verification.
 
 - [ ] Compare the natural nondegenerate architecture against the alternative engineered architecture below, based on proved results rather than assumed requirements. If an essential objective fails, investigate minimal modifications before pursuing distinct degenerate rest energies.
 See [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment) for shared scientific assessment.
 
 **Alternative engineered degenerate rest energies (deferred)**
 
-**B5 — Deferred conditional branch, not an active sequence.** The alternative engineered construction remains an unresolved conditional branch. Its individual spectral isolation and stationary-ray storage targets are stronger and different from exact local addressing in the natural plateau. Pursue this route if the natural architecture proves insufficient for the chosen application, not by default.
+**Deferred conditional branch, not an active sequence.** The alternative engineered construction remains an unresolved conditional branch. Its individual spectral isolation and stationary-ray storage targets are stronger and different from exact local addressing in the natural plateau. Pursue this route if the natural architecture proves insufficient for the chosen application, not by default.
 
 ![Conceptual energy diagram of two individually protected localized qubits below the bulk spectral enclosure](figures/alternative-protected-pairs.svg)
 

@@ -12,7 +12,7 @@ The exact plane preparation theorem is complete. The following extensions remain
 
 #### B7 — Single-edge approximate control (deferred)
 
-**B7 — Single-edge reachability.** The original single-edge and ring-parameter protocol is a distinct objective. The static common dark eigenvector identity is established; the conditional complex conservation argument is known, but has not been formalized for the actual time-dependent evolution. Formalize the dynamical dark-occupation constraint for the actual evolution and certify controlled bright mixing; conditional leakage estimates are not a propagator theorem.
+The original single-edge and ring-parameter protocol is a distinct objective. The static common dark eigenvector identity is established; the conditional complex conservation argument is known, but has not been formalized for the actual time-dependent evolution. Formalize the dynamical dark-occupation constraint for the actual evolution and certify controlled bright mixing; conditional leakage estimates are not a propagator theorem.
 
 - [ ] Use B6 to construct the actual one-edge switch-on/off sequences and formalize dark occupation conservation under admissible edge-only time dependence.
 - [ ] Apply the proved conditional leakage estimates to the constructed evolution. Starting from one compact mode, test a weak edge pulse followed by restoration of the edge and ring-parameter detuning. Certify nontrivial bright mixing, target amplitudes, relative phase, preparation error and leakage; determine reachability and resource limitations.
