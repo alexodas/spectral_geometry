@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.centralPatch_card",
+    "SpectralGeometry.AmmannBeenker.naturalOnsite_normalized_bound",
+    "SpectralGeometry.AmmannBeenker.naturalOuterLift_admitted",
+    "SpectralGeometry.AmmannBeenker.naturalEdgeColorWeight_bound",
+    "SpectralGeometry.AmmannBeenker.naturalCenterSum_add",
+    "SpectralGeometry.AmmannBeenker.naturalCenterSum_smul",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeBound_pos",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeWeights_edge_bound",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteUnitAB_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteLeakageCoupling_gram",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_coupling",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_zero_iff",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteRingNeighborhood_card",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteIncidentEdges_card",
+    "SpectralGeometry.AmmannBeenker.naturalIncidentWeights_finrank",
+    "SpectralGeometry.AmmannBeenker.naturalAdjacencyCancellation_finrank",
+    "SpectralGeometry.AmmannBeenker.naturalLaplacianCancellation_finrank",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteWeighted_cancellation_iff",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePureAdjacency_cancellation_iff",
+    "SpectralGeometry.AmmannBeenker.naturalRemotePureLaplacian_cancellation_iff",
+    "SpectralGeometry.AmmannBeenker.naturalReadIncidentWeights_surjective",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedAdjacency_zero_iff",
+    "SpectralGeometry.AmmannBeenker.naturalRealizedLaplacian_zero_iff",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedAdjacency_coupling_sq",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedLaplacian_coupling_sq",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_bounds",
+    "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_triangle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

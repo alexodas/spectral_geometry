@@ -1,7 +1,7 @@
 name: Lean 4 / Mathlib proof check
 
 on:
-  # Reused by Palomar on pull requests and pushes; independently available on demand.
+  # Reused by the path-filtered verification workflow; independently available on demand.
   workflow_call:
   workflow_dispatch:
 
@@ -11,6 +11,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Audit source coverage and absence of proof holes
+        run: |
+          python3 scripts/check-lean-sources.py
+          python3 scripts/check-full-proof-coverage.py
+          python3 scripts/check-no-proof-holes.py
       - name: Install elan and Lean 4
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y

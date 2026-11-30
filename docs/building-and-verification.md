@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **163 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-eight infinite geometry/operator/spectral modules.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **173 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and fifty-eight infinite geometry/operator/spectral modules.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -93,7 +93,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`FullSpectralZeroCounts.lean`](../SpectralGeometry/FullSpectralZeroCounts.lean)
   - [`LinearOnsiteZeroCertificate.lean`](../SpectralGeometry/LinearOnsiteZeroCertificate.lean)
 
-- **Explicit octagonal geometry, operators, spectral products and control (85):**
+- **Explicit octagonal geometry, operators, spectral products and control (95):**
   - [`AmmannBeenkerCutProject.lean`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
   - [`AmmannBeenkerGraph.lean`](../SpectralGeometry/AmmannBeenkerGraph.lean)
   - [`AmmannBeenkerOperator.lean`](../SpectralGeometry/AmmannBeenkerOperator.lean)
@@ -168,6 +168,16 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerNaturalLeakageCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageCoupling.lean)
   - [`AmmannBeenkerNaturalSharpLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalSharpLeakage.lean)
   - [`AmmannBeenkerNaturalLeakageSaturation.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageSaturation.lean)
+  - [`AmmannBeenkerNaturalRingProjection.lean`](../SpectralGeometry/AmmannBeenkerNaturalRingProjection.lean)
+  - [`AmmannBeenkerNaturalGramCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalGramCoupling.lean)
+  - [`AmmannBeenkerNaturalOnsiteCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalOnsiteCoupling.lean)
+  - [`AmmannBeenkerNaturalRingNeighborhood.lean`](../SpectralGeometry/AmmannBeenkerNaturalRingNeighborhood.lean)
+  - [`AmmannBeenkerNaturalWeightedEdges.lean`](../SpectralGeometry/AmmannBeenkerNaturalWeightedEdges.lean)
+  - [`AmmannBeenkerNaturalEdgeResiduals.lean`](../SpectralGeometry/AmmannBeenkerNaturalEdgeResiduals.lean)
+  - [`AmmannBeenkerNaturalEdgeCancellationAlgebra.lean`](../SpectralGeometry/AmmannBeenkerNaturalEdgeCancellationAlgebra.lean)
+  - [`AmmannBeenkerNaturalEdgeTable.lean`](../SpectralGeometry/AmmannBeenkerNaturalEdgeTable.lean)
+  - [`AmmannBeenkerNaturalEdgeRealization.lean`](../SpectralGeometry/AmmannBeenkerNaturalEdgeRealization.lean)
+  - [`AmmannBeenkerNaturalJointCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalJointCoupling.lean)
   - [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean)
   - [`AmmannBeenkerNaturalProtectedCellCount.lean`](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellCount.lean)
   - [`AmmannBeenkerNaturalProtectedCellPacking.lean`](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellPacking.lean)
@@ -206,7 +216,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The twelve results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but not registered. The twelfth is formally proved, independently compared and registered in the Palomar Registry. Ten of the twelve results are registered.
+The thirteen results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but not registered. The twelfth is formally proved, independently compared and registered in the Palomar Registry. The thirteenth is formally proved and independently compared but not registered. Ten of the thirteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -255,6 +265,10 @@ The twelve results are listed in the same order as in Chapter 1. The first nine 
 #### 4.3.12. Quantitative availability of protected cells
 
 [Palomar package](../palomar/natural-quantitative-protected-cells/) · [Selected statements and proof details](natural-quantitative-protected-cells.md#selected-statements) · [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1) — formally proved, independently compared and registered.
+
+#### 4.3.13. Exact leakage coupling and local cancellation
+
+[Palomar candidate package](../palomar/natural-exact-leakage-coupling/) · [Selected statements and proof details](natural-exact-leakage-coupling.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry.
 
 ### 4.4. Human direction and AI-generated mathematics
 

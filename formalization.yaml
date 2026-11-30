@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Quantitative Availability of Protected Cells on an Infinite Ammann–Beenker Graph",
-    "description": "The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?\n\nThe same graph, bounded plateau Hamiltonian and ideal controls are used. Each certified remote seventeen-vertex cell carries two compact localized modes. To select cells safely, we need more than disjoint mode supports: we require their complete two-step candidate neighborhoods to be disjoint. These include the lattice sites whose admission or exclusion certifies the local geometry.\n\n**Why the geometry matters.** The graph is quasiperiodic, so ordinary periodic translations cannot be used to replicate a cell. The proof works with the four-dimensional lattice from which the graph is projected. A small displacement in the internal projection preserves the complete local pattern, including the excluded sites. We certify a displacement margin of 3/50 by checking the actual octagonal window inequalities. Four applications of the inflation map then yield a uniform physical recurrence radius of 68, in units of the graph edge length. In other words, every point in the plane lies within distance 68 of a certified recurring center. A separated square grid of target points can therefore be used to select many cells without assuming that their centers themselves form a periodic grid.\n\n**The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying\n\n$\n|T|\\geq\\max\\left(0,\\left\\lfloor\\frac{R-145}{2(145+D)}\\right\\rfloor^2-m(R)-e(R)\\right).\n$\n\nEvery complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.\n\nFor a finite support of m vertices, a sufficient search radius for N protected cells is at most\n\n$\n145+2(145+D)(\\sqrt{N+m}+1).\n$\n\nFor example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.\n\n**Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.\n\n**Why this is interesting.** A qualitative existence result becomes an explicit resource guarantee in a finite region of an aperiodic graph. The result connects the actual acceptance-window arithmetic to the number of independently selectable localized two-state spaces that can be controlled despite known spatial defects. General linear repetitivity and localized states in octagonal quasicrystals have established precedents; the particular certified constants and their connection to exact controlled dynamics are the focus here. This is not a claim of optimal packing, protection of a cell hit by a defect, arbitrary infinite-support noise immunity, or physical qubit feasibility.\n\nThe six new substantive modules and the complete 163-module build passed Lean/Mathlib checking. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry. Scientific priority and independent human peer review are not claimed.",
+    "name": "Exact Leakage Coupling and Local Cancellation in an Infinite Ammann–Beenker Graph",
+    "description": "What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.\n\nWe use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then\n\n    ε² = (U + V + √((U − V)² + 4W²))/2.\n\nThis identity holds for any bounded real linear map P. For real symmetric perturbations it supplies the effective coupling in the tenth theorem's gap-free dynamical bound.\n\nFirst consider a bounded onsite change p, which changes the energy assigned to each vertex. The coupling is exactly the larger of the two population standard deviations of p on the rings. It vanishes precisely when p is constant on each ring separately; the constants may differ, and p may take arbitrary bounded values elsewhere. Even a perturbation that acts throughout the infinite graph can therefore have zero coupling on a particular cell.\n\nNext consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign s_i = (−1)^i. Write u_i for the center-to-A edge; v_i and w_i for the edges from B_i to A_i and A_(i+1); and x_i and y_i for the edges from the exterior vertex X_i to B_i and B_(i+1). For pure hopping, zero coupling requires the alternating sum of the u_i to vanish, the v_i to be constant, the w_i to be constant independently, and x_i = y_i for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The u_i must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.\n\nFor simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √max(U,V) and √(U+V); a further bound separates the diagonal standard deviations from the hopping residual norms.\n\n**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.\n\n**Intended scientific audience.** Researchers in spectral graph theory and discrete Schrödinger operators can use the explicit local kernel classification to study invariant compact subspaces. Researchers on quasicrystals and compact localized states can compare cancellation under hopping disorder with cancellation under weighted Laplacian changes. Mathematical physicists studying subspace leakage and coherent control can use the exact coupling as an input to finite-time bounds, rather than a global perturbation norm. These are plausible research uses, not evidence of experimental feasibility or independent scientific endorsement.\n\nThe result concerns leakage from one selected plane, not fidelity, phase preservation, collective protection for arbitrary cell families, general complex perturbations or experimental feasibility. All 173 substantive Lean modules have passed the full Lean/Mathlib proof check. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry; no independent human peer review or scientific priority claim is made.",
     "authors": [
       "Alessandro Odasso"
     ],
@@ -17,19 +17,20 @@
       "cond-mat.mes-hall"
     ],
     "msc2020": [
-      "52C23",
       "05C50",
       "05C63",
-      "47A75"
+      "47A75",
+      "47B36",
+      "52C23"
     ]
   },
   "sources": [
     {
-      "title": "Quantitative Availability of Protected Cells on an Infinite Ammann–Beenker Graph",
+      "title": "Exact Leakage Coupling and Local Cancellation in an Infinite Ammann–Beenker Graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
-      "note": "AI-generated substantive proofs under the maintainer's direction: explicit internal margin and recurrence radius, disjoint finite-region capacity, local adversarial vertex and edge budgets, and exact controlled dynamics. No priority claim.",
+      "note": "AI-generated substantive proofs under the maintainer's direction. General rank-two Gram and variance identities are standard; the contribution presented is the exact recurrent-cell geometry and local cancellation classification. No priority claim.",
       "contributors": [
         {
           "name": "Alessandro Odasso",
@@ -60,16 +61,6 @@
       "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
     },
     {
-      "title": "A characterisation of linear repetitivity for cut and project sets with general polytopal windows",
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1016/j.indag.2024.03.003",
-      "note": "General repetitivity background. The present proof does not assert linear repetitivity.",
-      "authors": [
-        "James J. Walton"
-      ]
-    },
-    {
       "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
       "authors": [
         "F. P. M. Beenker"
@@ -87,19 +78,19 @@
       "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
     },
     {
-      "title": "Cut and project sets with polytopal window II: Linear repetitivity",
+      "title": "Optimal bounds on the speed of subspace evolution",
       "authors": [
-        "Henna Koivusalo",
-        "James J. Walton"
+        "S. Albeverio",
+        "A. K. Motovilov"
       ],
       "type": "paper",
       "relationship": "background",
-      "id": "https://doi.org/10.1090/tran/8633",
-      "note": "General linear repetitivity is known, including classical Ammann–Beenker. The present proof certifies explicit bounds for a particular complete candidate pattern and relates them to finite-support protection."
+      "id": "https://arxiv.org/abs/2111.05677",
+      "note": "General subspace evolution bounds are background, not the claimed novel part of the local classification."
     }
   ],
   "status": {
-    "scope": "One specified Ammann–Beenker graph; explicit recurrence radius 68 and internal margin 3/50; disjoint finite-region capacity with local finite vertex and adjacency-edge budgets; square-root sufficient radius and positive adversarial lower count for finite vertex support; exact finite switched trajectories for bounded real symmetric perturbations on the selected support.",
+    "scope": "One specified infinite Ammann–Beenker admitted-vertex graph; certified recurrent cells; bounded real linear maps for the abstract Gram identity; bounded real symmetric nearest-neighbor weights and bounded real onsite multipliers for the concrete formulas; 25 sites and 40 incident edges, exact local cancellation spaces of real dimensions 17 and 5; no spectral gap assumed.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -113,7 +104,7 @@
       {
         "method": "agent",
         "models": [
-          "OpenAI ChatGPT GPT-6"
+          "OpenAI ChatGPT GPT-6.2"
         ],
         "framework": "ChatGPT",
         "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
@@ -124,204 +115,232 @@
     "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
   },
   "fidelity": {
-    "divergences": "Sufficient nonoptimal constants; closed origin-centered disks; finite spatial support and known defect locations; actual adjacent graph edges, counted if at least one endpoint lies in the disk. No protection for defects meeting a selected cell, optimal packing, statistical theorem, arbitrary infinite support, or experimental qubit feasibility."
+    "divergences": "Single selected plane; real signed bounded maps acting on both components for dynamical interpretation; nearest-neighbor classification only; signed edge changes need not preserve positivity. The auxiliary single-edge examples are mathematical corollaries rather than separate compared declarations. No experimental feasibility, fidelity, general complex self-adjoint perturbation, collective gap or scientific priority claim."
   },
   "review": {
-    "status": "Full substantive Lean/Mathlib verification passed for all 163 modules. All 27 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Not registered in the Palomar Registry; no independent human peer review claimed.",
+    "status": "Full substantive Lean/Mathlib verification passed for all 173 modules. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Not registered in the Palomar Registry; no independent human peer review claimed.",
     "reviewers": [],
-    "notes": "General linear repetitivity and localized states are established background. The selected statements certify concrete window arithmetic, explicit spatial capacity and exact dynamics; independent scientific significance and priority assessment remain open."
+    "notes": "The rank-two Gram identity and onsite variance calculation are general mathematics. The exact graph-dependent residual table, realization and dimension classification are the concrete contribution. Independent literature-priority and scientific significance assessment remain open. The intended audience and potential mathematical uses are identified in the project description; no independent expert endorsement is claimed."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
     "statements": [
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
         "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The origin is admitted by the explicit octagonal acceptance window."
+        "note": "The origin is an admitted vertex of the concrete graph."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
         "lean": "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Every bounded physical-radius region contains only finitely many admitted vertices, so the central sector is finite."
+        "note": "The bounded physical-radius vertex sets are finite."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
         "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
         "module": "SpectralGeometry.AmmannBeenkerGraph",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Each signed parity matching is an involution, defining the concrete weighted graph Laplacian."
+        "note": "The matching for each graph color is an involution."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
-        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The canonical plateau height is at least five, in particular positive."
-      },
-      {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
-        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "For any height at least one, the normalized clipped onsite potential has absolute value at most one, giving a bounded onsite operator."
-      },
-      {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "All seventeen specified central lattice lifts are admitted vertices."
+        "note": "Each of the seventeen central lifts is admitted."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralPatch_card",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The original central patch contains exactly seventeen distinct vertices."
+        "note": "The central patch contains seventeen distinct vertices."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalOnsite_normalized_bound",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "On each recurrent remote cell with center norm greater than four, both translated compact waves are actual plateau eigenvectors at C+3/16 and C+1/4."
+        "note": "The normalized onsite multiplier satisfies the contraction bound."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_idempotent",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalOuterLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Disjoint recurrent cell planes give an idempotent projection."
+        "note": "Each of the eight exterior lifts is admitted."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyProjection_commute",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalFamilyProjection",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalEdgeColorWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalWeightedEdges",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The actual spatially controlled ideal Hamiltonians commute with the family projection."
+        "note": "The color weights obey the global bound, including missing partners."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalPiecewiseFamily_local_defect_protection",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalLocalDefectProtection",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalCenterSum_add",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "For the actual canonical plateau and finite-family local controls, perturbed and ideal trajectories coincide and leakage vanishes throughout the finite protocol."
+        "note": "The alternating center sum is additive."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.physical_internal_lattice_approximation",
-        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalCenterSum_smul",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Simultaneous physical and internal rounding error at most two."
+        "note": "The alternating center sum is homogeneous."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.quantitative_lattice_approximation",
-        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeBound_pos",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Explicit inflation-scale physical/internal approximation tradeoff."
+        "note": "The realization bound is strictly positive."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.finite_pattern_uniform_recurrence_of_margin",
-        "module": "SpectralGeometry.AmmannBeenkerQuantitativeRecurrence",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeWeights_edge_bound",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Uniform recurrence for a supplied internal stability margin."
+        "note": "The realized edge function satisfies the prescribed bound on actual edges."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_internal_margin",
-        "module": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteUnitAB_orthonormal",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRingProjection",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Complete concrete pattern stability margin 3/50."
+        "note": "The two normalized compact modes are orthonormal."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_uniform_radius_68",
-        "module": "SpectralGeometry.AmmannBeenkerExplicitRecurrenceRadius",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteLeakageCoupling_gram",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalGramCoupling",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Certified recurring center within 68 of every physical point."
+        "note": "Exact full-space norm squared from the Gram matrix of the two residual waves."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.centralRecurrenceLifts_physical_bound",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_coupling",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Complete candidate neighborhood radius at most four."
+        "note": "Exact maximum population standard deviation for bounded real onsite multiplication."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_recurrent_packing_square",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_zero_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Exactly k² disjoint certified cells inside the explicit disk."
+        "note": "Separate ring constancy is necessary and sufficient for zero onsite coupling."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_packing_square",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteRingNeighborhood_card",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Local vertex-defect count reduces the square capacity."
+        "note": "The relevant actual translated neighborhood has 25 distinct vertices."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_capacity_local",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteIncidentEdges_card",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeResiduals",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "At least N cells given a local vertex budget m at the stated radius."
+        "note": "Exactly 40 incident edges in the certified oriented enumeration."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_capacity_sqrt_radius",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalIncidentWeights_finrank",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Sufficient square-root search radius for finite vertex support."
+        "note": "The full incident-weight array has real dimension 40."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_quadratic_count",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalAdjacencyCancellation_finrank",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Quadratic capacity lower count at sufficiently large real radii."
+        "note": "The local adjacency cancellation space has real dimension 17."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_positive_lower_density",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalLaplacianCancellation_finrank",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Positive lower density under an explicit adversarial vertex budget."
+        "note": "The local Laplacian cancellation space has real dimension 5."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCell_no_cross_edge",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteWeighted_cancellation_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "No actual graph edge joins two cells with disjoint candidate neighborhoods."
+        "note": "General symmetric signed diagonal-hopping law: zero coupling iff both effective diagonals are constant and the independent hopping constraints hold."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_edge_packing_square",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemotePureAdjacency_cancellation_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "At most one cell lost per defective edge incident to the disk."
+        "note": "Complete zero test for bounded symmetric weighted adjacency."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.natural_protected_mixed_disk_floor_count",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemotePureLaplacian_cancellation_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Unified floor-count bound for onsite and edge defects."
+        "note": "Complete zero test for bounded symmetric weighted Laplacian."
       },
       {
-        "source": "README §1.12; docs/natural-quantitative-protected-cells.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalProtectedFamilyInDisk_piecewise",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking",
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalReadIncidentWeights_surjective",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Exact trajectory equality and zero leakage for every certified family."
+        "note": "Any arbitrary forty-coordinate array is realized by a globally bounded symmetric function on actual edges."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedAdjacency_zero_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The adjacency cancellation submodule is exactly the zero-coupling locus of concrete realized edge weights."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedLaplacian_zero_iff",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The Laplacian cancellation submodule is exactly the zero-coupling locus of concrete realized edge weights."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedAdjacency_coupling_sq",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Explicit joint Gram formula for bounded onsite addition and symmetric weighted adjacency."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedLaplacian_coupling_sq",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Explicit joint Gram formula for bounded onsite addition and symmetric weighted Laplacian."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_bounds",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "The largest Gram diagonal and Gram trace bound the exact squared coupling."
+      },
+      {
+        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_triangle",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Local diagonal standard-deviation and independent hopping budgets bound the exact coupling for either signed hopping convention."
       }
     ]
   },
@@ -329,28 +348,28 @@
   "related_formalizations": [
     {
       "id": "PALOMAR-2026-11-06-000012",
-      "relationship": "builds-on",
-      "note": "Version 1: exact crossing multiplicity on the specified infinite graph; historical foundation for the central model."
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing has exactly two independent localized eigenstates; historical foundation of the compact-mode geometry, not a remote spectral-gap hypothesis."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
-      "relationship": "builds-on",
-      "note": "Version 1: signed single-edge splitting, explicit energy and leakage bounds; historical local-control foundation."
+      "relationship": "other",
+      "note": "Version 1: signed bright-level splitting under one changed edge in the confined model; a related perturbation problem, distinct from the present complete local coupling classification on the bounded plateau."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
-      "relationship": "builds-on",
-      "note": "Version 1: exact three-pulse coordinated preparation from dark up to global phase; historical control foundation."
+      "relationship": "other",
+      "note": "Version 1: exact preparation by coordinated controls preserving the compact plane in the confined model; a predecessor of the invariant-plane control setting, not a claim that arbitrary edge perturbations preserve it."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
-      "relationship": "builds-on",
-      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the present protection does not require a positive gap."
+      "relationship": "other",
+      "note": "Version 1: spectral protection under sufficiently weak coordinated controls in the confined model; a contrasting mechanism based on a certified gap, which is not assumed by the present theorem."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
-      "relationship": "builds-on",
-      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair; no arbitrarily weak remote-control claim is made here."
+      "relationship": "other",
+      "note": "Version 1: exact protected preparation with arbitrarily weak controls in the confined model; related ideal-control result, not a guarantee of weak-control preparation on the natural remote plateau."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
@@ -370,7 +389,12 @@
     {
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
-      "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau; the present theorem proves unchanged controlled trajectories in the presence of finite spatial defects."
+      "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau. The present single-cell coupling supplies a local perturbation measure for the ideal invariant-plane protocols; it does not establish a collective-family leakage bound."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "builds-on",
+      "note": "Version 1: quantitative availability under finite defects; the new local criterion treats perturbations that act on the cell."
     }
   ]
 }

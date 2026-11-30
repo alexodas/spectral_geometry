@@ -36,6 +36,8 @@ Select a chapter or section to open its heading.
     - [1.11.1. Visual summary of the eleventh theorem](#1111-visual-summary-of-the-eleventh-theorem)
   - [1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph](#112-quantitative-availability-of-protected-cells-on-an-infinite-ammannbeenker-graph)
     - [1.12.1. Visual summary of the twelfth theorem](#1121-visual-summary-of-the-twelfth-theorem)
+  - [1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph](#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph)
+    - [1.13.1. Visual summary of the thirteenth theorem](#1131-visual-summary-of-the-thirteenth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -62,6 +64,7 @@ Select a chapter or section to open its heading.
     - [4.3.10. Sharp gap-free leakage and exact saturation](docs/building-and-verification.md#4310-sharp-gap-free-leakage-and-exact-saturation)
     - [4.3.11. Exact protection against localized defects](docs/building-and-verification.md#4311-exact-protection-against-localized-defects)
     - [4.3.12. Quantitative availability of protected cells](docs/building-and-verification.md#4312-quantitative-availability-of-protected-cells)
+    - [4.3.13. Exact leakage coupling and local cancellation](docs/building-and-verification.md#4313-exact-leakage-coupling-and-local-cancellation)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -78,7 +81,6 @@ Select a chapter or section to open its heading.
     - [B3 — Storage and perturbation refinements](docs/multi-qubit-roadmap.md#b3--storage-and-perturbation-refinements)
       - [B3.1 — Cell selection under distributed perturbations](docs/multi-qubit-roadmap.md#b31--cell-selection-under-distributed-perturbations)
         - [B3.1.2 — Quantitative availability of protected cells](docs/multi-qubit-roadmap.md#b312--quantitative-availability-of-protected-cells)
-        - [B3.1.3 — Exact characterization of leakage coupling](docs/multi-qubit-roadmap.md#b313--exact-characterization-of-leakage-coupling)
         - [B3.1.4 — Obstructions and limits of cell selection](docs/multi-qubit-roadmap.md#b314--obstructions-and-limits-of-cell-selection)
         - [B3.1.5 — Geometry-induced protection under quasiperiodic perturbations](docs/multi-qubit-roadmap.md#b315--geometry-induced-protection-under-quasiperiodic-perturbations)
         - [B3.1.6 — Geometric abundance of protected cells](docs/multi-qubit-roadmap.md#b316--geometric-abundance-of-protected-cells)
@@ -468,6 +470,38 @@ The six new substantive modules and the complete 163-module build passed Lean/Ma
 ![Quantitative availability of protected cells](docs/figures/theorem-12-quantitative-protected-cells.svg)
 
 *Figure — A schematic of uniform recurrence, separated packing, and removal of cells meeting finite defects. The grid represents sampling targets, not periodicity of the Ammann–Beenker graph. Locations and sizes are illustrative, not a numerical tiling or an optimal packing.*
+
+[↑ Back to table of contents](#table-of-contents)
+
+### 1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph
+
+What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.
+
+We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then
+
+    ε² = (U + V + √((U − V)² + 4W²))/2.
+
+This identity holds for any bounded real linear map P. For real symmetric perturbations it supplies the effective coupling in the tenth theorem's gap-free dynamical bound.
+
+First consider a bounded onsite change p, which changes the energy assigned to each vertex. The coupling is exactly the larger of the two population standard deviations of p on the rings. It vanishes precisely when p is constant on each ring separately; the constants may differ, and p may take arbitrary bounded values elsewhere. Even a perturbation that acts throughout the infinite graph can therefore have zero coupling on a particular cell.
+
+Next consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign s_i = (−1)^i. Write u_i for the center-to-A edge; v_i and w_i for the edges from B_i to A_i and A_(i+1); and x_i and y_i for the edges from the exterior vertex X_i to B_i and B_(i+1). For pure hopping, zero coupling requires the alternating sum of the u_i to vanish, the v_i to be constant, the w_i to be constant independently, and x_i = y_i for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The u_i must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.
+
+For simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √max(U,V) and √(U+V); a further bound separates the diagonal standard deviations from the hopping residual norms.
+
+**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.
+
+**Intended scientific audience.** Researchers in spectral graph theory and discrete Schrödinger operators can use the explicit local kernel classification to study invariant compact subspaces. Researchers on quasicrystals and compact localized states can compare cancellation under hopping disorder with cancellation under weighted Laplacian changes. Mathematical physicists studying subspace leakage and coherent control can use the exact coupling as an input to finite-time bounds, rather than a global perturbation norm. These are plausible research uses, not evidence of experimental feasibility or independent scientific endorsement.
+
+The result concerns leakage from one selected plane, not fidelity, phase preservation, collective protection for arbitrary cell families, general complex perturbations or experimental feasibility. All 173 substantive Lean modules have passed the full Lean/Mathlib proof check. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry; no independent human peer review or scientific priority claim is made.
+
+#### 1.13.1. Visual summary of the thirteenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact 25-site neighborhood and cancellation conditions](docs/figures/theorem-13-exact-leakage-coupling.svg)
+
+*Figure — The actual projected geometry of the two compact rings and their eight exterior neighbors. The five edge families account for all 40 incident edges. The alternating amplitudes permit exact cancellation; the residual table and the effective diagonal determine the full-space coupling. See [the complete mathematical account and selected statements](docs/natural-exact-leakage-coupling.md).*
 
 [↑ Back to table of contents](#table-of-contents)
 
