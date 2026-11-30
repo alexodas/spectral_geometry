@@ -42,9 +42,14 @@ private theorem neighborhood_physical_bound (F : Finset Lattice) (r : ℝ)
 set_option maxRecDepth 4096 in
 theorem centralRecurrenceLifts_physical_bound (n : Lattice)
     (hn : n ∈ centralRecurrenceLifts) : ‖physical n‖ ≤ 4 := by
-  exact neighborhood_physical_bound (patchNeighborhoodLifts centralLifts) 3
-    (fun m hm => neighborhood_physical_bound centralLifts 2
-      (fun u hu => centralLifts_radius hu) m hm) n hn
+  have hinner (m : Lattice) (hm : m ∈ patchNeighborhoodLifts centralLifts) :
+      ‖physical m‖ ≤ 3 := by
+    have h := neighborhood_physical_bound centralLifts 2
+      (fun u hu => centralLifts_radius hu) m hm
+    linarith
+  have h := neighborhood_physical_bound (patchNeighborhoodLifts centralLifts) 3
+    hinner n hn
+  linarith
 
 /-- A deliberately conservative radius that contains the whole
 candidate neighborhood of each cell selected by the square grid. -/
