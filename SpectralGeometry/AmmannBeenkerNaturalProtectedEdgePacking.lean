@@ -105,8 +105,13 @@ theorem natural_protected_edge_packing_square
     exact edge_meets_at_most_one_cell v w (hp v hv).2.1 (hp w hw).2.1
       (hdis v hv w hw hne).2 e (hE e h₁.1) h₁.2 h₂.2
   let T := S.filter (fun v => ∀ e ∈ G, e ∉ hits v)
-  have hc : S.card - G.card ≤ T.card :=
-    disjoint_family_defect_free_card_lower S G hits hsep
+  have hc : S.card - G.card ≤ T.card := by
+    have hcount := disjoint_family_defect_free_card_lower S G hits hsep
+    have hT : T = S.filter (fun v => ∀ e ∈ G, e ∉ hits v) := by
+      ext v
+      simp only [T, Finset.mem_filter]
+    rw [hT]
+    exact hcount
   have hsub : T ⊆ S := Finset.filter_subset _ _
   have havoid (v : Vertex) (hv : v ∈ T)
       (u : Vertex) (hu : u ∈ naturalEdgeDefectVertices E) :
