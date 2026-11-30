@@ -4,7 +4,7 @@
 
 **Status: active (B1–B5); B6–B9 deferred.** Can compact localized states of the same infinite graph be prepared, addressed and protected? The natural architecture uses recurrent two-state planes on the unchanged bounded plateau; the central isolated double eigenvalue remains unchanged. These planes form a direct sum in a single-particle space, not a tensor product. Do not add remote static wells unless a necessary objective fails on the natural architecture.
 
-The current designated target is [B3.1.2](work-in-progress.md#21-current-target-theorem) only: quantitative availability of protected cells. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
+The designated deterministic target [B3.1.2](work-in-progress.md#21-current-target-theorem) has been attained and awaits consolidation. The statistical extension remains unresolved; no new proof target has been designated. B1, B2 and the other B3 refinements remain open; B4 is secondary and B5 is an architecture decision. The [tenth result](natural-optimal-leakage-palomar.md) is formally proved and independently compared but not registered in the Palomar Registry. Scientific assessment belongs to [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
 
 **B1–B5 — Natural bounded-plateau architecture**
 
@@ -49,17 +49,13 @@ Ideal free storage already preserves the plane and norm, with known relative pha
 
 For a certified cell j, let Π_j project onto its two-state plane and Q_j = I − Π_j. For a fixed bounded real symmetric perturbation P, define ε_j = ‖Q_j P Π_j‖. The tenth theorem bounds leakage in terms of ε_j. The eleventh theorem establishes ε_j = 0 through cell selection for finite spatial support, but not for general distributed perturbations. Seek conditions under which, for every δ > 0, a recurrent cell j exists with ε_j < δ. For a prescribed finite separated family of N cells, investigate quantitative bounds on min_j ε_j as N increases; a fixed finite family need not permit arbitrarily small coupling.
 
-**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. B3.1.2 is the sole designated research target; B3.1.3–B3.1.7 remain prospective. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
+**Research program.** The sub-milestones below range from basic protection mechanisms and obstructions to a possible quantitative geometric protection theorem. The remaining checklist items are open research targets, not verified statements. The deterministic part of B3.1.2 is verified in Chapter 2; its statistical extension and B3.1.3–B3.1.7 remain prospective. Their numbering indicates logical organization, not a mandatory execution order. The main scientific prospect is to connect the internal geometry of recurrent cells to quantitative spatial availability and dynamical protection for fixed, distributed perturbations, particularly in B3.1.5–B3.1.6. Assess the literature before claiming a distinct contribution; a result need not be specific to this graph to be meaningful, but a new formalization alone does not establish novelty.
 
 ###### B3.1.2 — Quantitative availability of protected cells
 
-**Current designated target.** See [§2.1](work-in-progress.md#21-current-target-theorem) for the provisional theorem and research scope.
+**Deterministic target attained.** The verified local capacity, recurrence, packing, density and edge-incidence results are documented in [Chapter 2](work-in-progress.md#22-intermediate-steps) pending author-directed consolidation.
 
-**From existence to spatial availability.** Let N(R) count a specified family of certified cells with pairwise disjoint supports in a physical disk of radius R (with a stated boundary convention). Investigate how many of them can remain protected after local defects are introduced.
-
-- [ ] For onsite defects at m vertices, prove the elementary lower bound max(0, N(R) − m) on the number of unaffected cells. For edge defects, count the relevant endpoints or derive sharper bounds from the actual incidence geometry.
-- [ ] Establish quantitative recurrence or packing estimates for the certified cells within a finite region; do not infer positive density or a recurrence rate from the existing arbitrary-distance replication theorem alone.
-- [ ] Investigate conditions on the number, density and spatial distribution of defects under which a positive density of unaffected cells survives. Distinguish adversarial placement from statistical assumptions and individual-cell counts from disjoint selectable families.
+- [ ] Statistical extension: specify a finite-region random-defect model and investigate a precise probabilistic or expectation guarantee for the number of surviving disjoint selectable cells. Distinguish the deterministic adversarial bound from probabilistic assumptions. The elementary independent onsite-defect observation in Chapter 2 is not a formal stochastic theorem. This residual objective has not been separately designated for formalization.
 
 ###### B3.1.3 — Exact characterization of leakage coupling
 
