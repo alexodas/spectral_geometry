@@ -254,7 +254,6 @@ theorem naturalRemoteJoint_gram_entries (v : Vertex)
         zero_add,Finset.sum_const_zero,add_zero,naturalJoint_mixed_mul,hcross]
       unfold naturalJointGramW
       rw [Finset.sum_add_distrib,mul_add,Finset.mul_sum,Finset.mul_sum]
-      ring
 
 /-- Exact coupling for a signed nearest-neighbor and diagonal addition. -/
 theorem naturalRemoteJoint_coupling_sq (v : Vertex)
