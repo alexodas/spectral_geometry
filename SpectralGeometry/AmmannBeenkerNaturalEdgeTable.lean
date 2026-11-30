@@ -348,7 +348,7 @@ theorem naturalRingResponse_table (t : Lattice)
   have hXB := naturalRingAmplitude_off (B t) (X t i) (fun j => (naturalRemoteB_ne_X t hrec j i).symm)
   unfold naturalRingResponse
   simp only [h1,h2,h3,h4,h5,h6,h7,h8,ha,hb,hOA,hOB,hAB,hBA,hXA,hXB,mul_zero,zero_add,add_zero]
-  refine ⟨rfl,rfl,?_,?_,?_,?_,rfl,?_⟩ <;> ring
+  refine ⟨True.intro,True.intro,?_,?_,?_,?_,True.intro,?_⟩ <;> ring
 
 /-- The signed projection means on the two active rings. -/
 theorem naturalRingResponse_means (t : Lattice)
@@ -434,7 +434,7 @@ theorem naturalRingResidual_table (t : Lattice)
   have hXB := naturalRingAmplitude_off (B t) (X t i) (fun j => (naturalRemoteB_ne_X t hrec j i).symm)
   unfold naturalRingResponseResidual
   simp only [h1,h2,h3,h4,h5,h6,h7,h8,m1,m2,m3,m4,ha,hb,hOA,hOB,hAB,hBA,hXA,hXB,mul_zero,sub_zero]
-  refine ⟨rfl,rfl,?_,?_,?_,?_,rfl,rfl⟩ <;> ring
+  refine ⟨True.intro,True.intro,?_,?_,?_,?_,True.intro,rfl⟩ <;> ring
 
 /-- The actual full-space zero test is exactly the algebraic table. -/
 theorem naturalRemoteWeighted_table_zero_iff (v : Vertex)
