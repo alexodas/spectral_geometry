@@ -193,13 +193,18 @@ theorem naturalRingNeighborhood_lift_mem (w : Vertex)
   · obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp h
     exact naturalOuterVertex_mem_neighborhood i
 
+set_option maxRecDepth 4096 in
 theorem naturalRingNeighborhood_translate_val (t : Lattice)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n)
     (w : Vertex) (hw : w ∈ naturalRingNeighborhood) :
     (patchTranslateVertex t w).val = w.val + t := by
-  apply patchTranslateVertex_val
-  apply (hrec _ (mem_patchNeighborhoodLifts_self (naturalRingNeighborhood_lift_mem w hw))).mpr
-  exact w.property
+  have hn : w.val ∈ patchNeighborhoodLifts centralLifts :=
+    naturalRingNeighborhood_lift_mem w hw
+  have hr : w.val ∈ centralRecurrenceLifts := by
+    change w.val ∈ patchNeighborhoodLifts (patchNeighborhoodLifts centralLifts)
+    exact mem_patchNeighborhoodLifts_self
+      (F := patchNeighborhoodLifts centralLifts) (n := w.val) hn
+  exact patchTranslateVertex_val t w ((hrec w.val hr).mpr w.property)
 
 theorem naturalRingNeighborhood_translate_injective (t : Lattice)
     (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + t) ↔ Admitted n) :
