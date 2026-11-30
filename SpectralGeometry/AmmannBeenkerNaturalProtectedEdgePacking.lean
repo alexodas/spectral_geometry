@@ -81,6 +81,49 @@ private theorem edge_meets_at_most_one_cell
       (adjacent_symm he)
   · exact naturalRemoteCell_disjoint_of_lift_separation v w hv hw hdis _ h₁ h₂
 
+/-- Keep the filter and its cardinality proof within the same generic
+lemma; only the existential family certificate crosses module boundaries. -/
+private theorem exists_disjoint_family_defect_free
+    {I V : Type*} (S : Finset I) (F : Finset V) (cell : I → Finset V)
+    (hdis : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ w ∈ cell i, w ∉ cell j) :
+    ∃ T : Finset I, T ⊆ S ∧ S.card - F.card ≤ T.card ∧
+      (∀ i ∈ T, ∀ w ∈ F, w ∉ cell i) := by
+  classical
+  let p : I → Prop := fun i => ∀ w ∈ F, w ∉ cell i
+  let B := S.filter (fun i => ¬ p i)
+  have hhit (i : ↥B) : ∃ w ∈ F, w ∈ cell i.val := by
+    have hi : i.val ∈ S.filter (fun j => ¬ p j) := i.property
+    have hn := (Finset.mem_filter.mp hi).2
+    by_contra h
+    apply hn
+    intro w hw hc
+    exact h ⟨w, hw, hc⟩
+  let pick : ↥B → ↥F := fun i =>
+    ⟨Classical.choose (hhit i), (Classical.choose_spec (hhit i)).1⟩
+  have hpick (i : ↥B) : (pick i).val ∈ cell i.val :=
+    (Classical.choose_spec (hhit i)).2
+  have hinj : Function.Injective pick := by
+    intro i j he
+    apply Subtype.ext
+    by_contra hne
+    have hi : i.val ∈ S.filter (fun k => ¬ p k) := i.property
+    have hj : j.val ∈ S.filter (fun k => ¬ p k) := j.property
+    have hsame : (pick i).val = (pick j).val :=
+      congrArg (fun v : ↥F => v.val) he
+    have hjmem : (pick i).val ∈ cell j.val := by
+      rw [hsame]
+      exact hpick j
+    exact hdis i.val (Finset.mem_filter.mp hi).1
+      j.val (Finset.mem_filter.mp hj).1 hne (pick i).val (hpick i) hjmem
+  have hB : B.card ≤ F.card :=
+    Finset.card_le_card_of_injective (f := pick) hinj
+  have hpart : (S.filter p).card + B.card = S.card :=
+    Finset.card_filter_add_card_filter_not (s := S) p
+  refine ⟨S.filter p, Finset.filter_subset _ _, ?_, ?_⟩
+  · omega
+  · intro i hi
+    exact (Finset.mem_filter.mp hi).2
+
 set_option maxRecDepth 4096 in
 /-- Each defective edge can remove at most one selected cell. Only
 edges incident to the containing disk are counted. The resulting
@@ -104,15 +147,7 @@ theorem natural_protected_edge_packing_square
     have h₂ := Finset.mem_filter.mp he'
     exact edge_meets_at_most_one_cell v w (hp v hv).2.1 (hp w hw).2.1
       (hdis v hv w hw hne).2 e (hE e h₁.1) h₁.2 h₂.2
-  let T := S.filter (fun v => ∀ e ∈ G, e ∉ hits v)
-  have hc : S.card - G.card ≤ T.card := by
-    have hcount := disjoint_family_defect_free_card_lower S G hits hsep
-    refine hcount.trans (Finset.card_le_card ?_)
-    intro v hv
-    have hm := Finset.mem_filter.mp hv
-    change v ∈ S.filter (fun w => ∀ e ∈ G, e ∉ hits w)
-    exact Finset.mem_filter.mpr ⟨hm.1, hm.2⟩
-  have hsub : T ⊆ S := Finset.filter_subset _ _
+  obtain ⟨T, hsub, hc, hfree⟩ := exists_disjoint_family_defect_free S G hits hsep
   have havoid (v : Vertex) (hv : v ∈ T)
       (u : Vertex) (hu : u ∈ naturalEdgeDefectVertices E) :
       u ∉ naturalRemoteCell v.val := by
@@ -137,8 +172,7 @@ theorem natural_protected_edge_packing_square
       rcases heq with h | h
       · exact Or.inl (h ▸ hmem)
       · exact Or.inr (h ▸ hmem)
-    have hv' : v ∈ S.filter (fun w => ∀ e ∈ G, e ∉ hits w) := hv
-    exact (Finset.mem_filter.mp hv').2 e hG hhit
+    exact hfree v hv e hG hhit
   have hcount : k * k ≤ T.card + G.card := by omega
   refine ⟨T, hcount, ?_, ?_, ?_⟩
   · intro v hv
