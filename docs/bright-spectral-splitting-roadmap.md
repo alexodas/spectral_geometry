@@ -29,10 +29,10 @@ The original single-edge and ring-parameter protocol is a distinct objective. Th
 
 #### B8 — Minimal-control questions (optional)
 
-- [ ] **B8 (optional).** Determine whether fewer than eight edges
+- [ ] Determine whether fewer than eight edges
       can realize a nontrivial exact phase control. No minimality claim
       is made yet.
 
 #### B9 — Deferred imperfect-control robustness
 
-- [ ] **B9.** Develop bounds for nonuniform control errors and leakage, preparation fidelity, and robust pulse design in the confined control model. Distinguish sufficient static protection from dynamical robustness; seek sharper bounds under additional relevant hypotheses. The completed bounded-plateau gap-free leakage theorem is not an outstanding B9 objective.
+- [ ] Develop bounds for nonuniform control errors and leakage, preparation fidelity, and robust pulse design in the confined control model. Distinguish sufficient static protection from dynamical robustness; seek sharper bounds under additional relevant hypotheses. The completed bounded-plateau gap-free leakage theorem is not an outstanding B9 objective.
