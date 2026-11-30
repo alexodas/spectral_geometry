@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **163 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-eight infinite geometry/operator/spectral modules.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **164 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and forty-nine infinite geometry/operator/spectral modules.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -93,7 +93,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`FullSpectralZeroCounts.lean`](../SpectralGeometry/FullSpectralZeroCounts.lean)
   - [`LinearOnsiteZeroCertificate.lean`](../SpectralGeometry/LinearOnsiteZeroCertificate.lean)
 
-- **Explicit octagonal geometry, operators, spectral products and control (85):**
+- **Explicit octagonal geometry, operators, spectral products and control (86):**
   - [`AmmannBeenkerCutProject.lean`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
   - [`AmmannBeenkerGraph.lean`](../SpectralGeometry/AmmannBeenkerGraph.lean)
   - [`AmmannBeenkerOperator.lean`](../SpectralGeometry/AmmannBeenkerOperator.lean)
@@ -168,6 +168,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerNaturalLeakageCoupling.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageCoupling.lean)
   - [`AmmannBeenkerNaturalSharpLeakage.lean`](../SpectralGeometry/AmmannBeenkerNaturalSharpLeakage.lean)
   - [`AmmannBeenkerNaturalLeakageSaturation.lean`](../SpectralGeometry/AmmannBeenkerNaturalLeakageSaturation.lean)
+  - [`AmmannBeenkerNaturalRingProjection.lean`](../SpectralGeometry/AmmannBeenkerNaturalRingProjection.lean)
   - [`AmmannBeenkerNaturalLocalDefectProtection.lean`](../SpectralGeometry/AmmannBeenkerNaturalLocalDefectProtection.lean)
   - [`AmmannBeenkerNaturalProtectedCellCount.lean`](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellCount.lean)
   - [`AmmannBeenkerNaturalProtectedCellPacking.lean`](../SpectralGeometry/AmmannBeenkerNaturalProtectedCellPacking.lean)
