@@ -489,6 +489,8 @@ The six new substantive modules and the complete 163-module build passed Lean/Ma
 
 ### 1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph
 
+**Registration status:** Registered in the Palomar Registry on 3 December 2026 — [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+
 What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.
 
 We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then
