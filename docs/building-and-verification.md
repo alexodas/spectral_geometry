@@ -256,11 +256,11 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.10. Sharp gap-free leakage and exact saturation
 
-[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry.
+[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar10Challenge` and `Palomar10Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root.
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. The preparation workflow builds and compares these two independently, in order (10 then 11), before the active root selection.
 
 #### 4.3.12. Quantitative availability of protected cells
 

@@ -449,11 +449,15 @@ else:
     if executive_summary != ninth_metadata.get("project", {}).get("description"):
         errors.append("Ninth executive summary and formalization description differ")
 tenth = root / "palomar/natural-optimal-leakage"
-for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+for filename in ("Palomar10Challenge.lean", "Palomar10Solution.lean", "formalization.yaml", "comparator.json"):
     if not (tenth / filename).is_file():
         errors.append(f"Tenth snapshot missing: {filename}")
 tenth_cfg = json.loads((tenth / "comparator.json").read_text())
 tenth_metadata = json.loads((tenth / "formalization.yaml").read_text())
+if (tenth_cfg.get("challenge_module"), tenth_cfg.get("solution_module")) != ("Palomar10Challenge", "Palomar10Solution"):
+    errors.append("Tenth candidate must use its own Lake modules")
+if [s.get("lean") for s in tenth_metadata.get("alignment", {}).get("statements", [])] != tenth_cfg.get("theorem_names"):
+    errors.append("Tenth metadata must align with its Comparator selection")
 if tenth_cfg.get("theorem_names", []) != list(tenth_sources):
     errors.append("Tenth theorem selection must be preserved")
 tenth_page = (root / "docs/natural-optimal-leakage-palomar.md").read_text(encoding="utf-8")
@@ -467,11 +471,15 @@ if summary_header not in readme or summary_end not in readme:
 elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != tenth_metadata["project"]["description"]:
     errors.append("Tenth executive summary and metadata description differ")
 eleventh = root / "palomar/natural-local-defect-protection"
-for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
+for filename in ("Palomar11Challenge.lean", "Palomar11Solution.lean", "formalization.yaml", "comparator.json"):
     if not (eleventh / filename).is_file():
         errors.append(f"Eleventh snapshot missing: {filename}")
 eleventh_cfg = json.loads((eleventh / "comparator.json").read_text())
 eleventh_metadata = json.loads((eleventh / "formalization.yaml").read_text())
+if (eleventh_cfg.get("challenge_module"), eleventh_cfg.get("solution_module")) != ("Palomar11Challenge", "Palomar11Solution"):
+    errors.append("Eleventh candidate must use its own Lake modules")
+if [s.get("lean") for s in eleventh_metadata.get("alignment", {}).get("statements", [])] != eleventh_cfg.get("theorem_names"):
+    errors.append("Eleventh metadata must align with its Comparator selection")
 if eleventh_cfg.get("theorem_names", []) != list(eleventh_sources):
     errors.append("Eleventh theorem selection must be preserved")
 eleventh_page = (root / "docs/natural-local-defect-protection.md").read_text(encoding="utf-8")
@@ -516,8 +524,14 @@ summary_header = "### 1.13. Exact leakage coupling and local cancellation on an 
 summary_end = "\n\n#### 1.13.1. Visual summary of the thirteenth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Thirteenth executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != metadata["project"]["description"]:
-    errors.append("Thirteenth executive summary and metadata description differ")
+else:
+    executive_summary = readme.split(summary_header, 1)[1].split(summary_end, 1)[0]
+    if executive_summary.startswith("**Registration status:**"):
+        _, separator, executive_summary = executive_summary.partition("\n\n")
+        if not separator or not executive_summary:
+            errors.append("Thirteenth executive summary missing after registration note")
+    if executive_summary != metadata["project"]["description"]:
+        errors.append("Thirteenth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
     errors.append("Select exact leakage coupling and supporting concrete cancellation certificates")

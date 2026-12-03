@@ -32,7 +32,8 @@ done
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - palomar/natural-exact-leakage-coupling/comparator.json "$config" "$prefix" <<'PY'
+source_config=${1:-palomar/natural-exact-leakage-coupling/comparator.json}
+python3 - "$source_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib
 import sys
@@ -57,5 +58,7 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-lake exe cache get
+if ! test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean; then
+  lake exe cache get
+fi
 lake comparator --config "$config"

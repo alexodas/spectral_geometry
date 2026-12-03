@@ -94,7 +94,8 @@ jobs:
               }
               changed = any(
                   p in package_names or p in verification_scripts
-                  or (p.startswith("palomar/") and p.rsplit("/", 1)[-1] in package_names)
+                  or (p.startswith("palomar/") and (p.rsplit("/", 1)[-1] in package_names or p.endswith(".lean")))
+                  or p in {"lakefile.toml", ".github/workflows/palomar.yml"}
                   for p in paths
               )
           print("Comparator requested:", changed)
@@ -135,6 +136,8 @@ jobs:
           python3 scripts/check-unified-comparator.py
           python3 scripts/check-lean-sources.py
           ruby scripts/validate-formalization.rb
+          ruby scripts/validate-formalization.rb palomar/natural-optimal-leakage/formalization.yaml
+          ruby scripts/validate-formalization.rb palomar/natural-local-defect-protection/formalization.yaml
           python3 scripts/check-full-proof-coverage.py
           python3 scripts/check-no-proof-holes.py
       # The earlier Lean job is the sole cache writer. Restore its entire
@@ -162,13 +165,23 @@ jobs:
           fi
       - name: Build complete mathematical library and Comparator modules
         run: lake build SpectralGeometry Challenge Solution
-      - name: Compare exact leakage coupling with bundled kernels
-        id: comparator
+      - name: Prepare disposable Comparator sandbox
         run: |
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           # PalomarTemplate's AppArmor adjustment is confined to this disposable runner.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build and compare theorem 10 with bundled kernels
+        run: |
+          lake build Palomar10Challenge Palomar10Solution
+          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh palomar/natural-optimal-leakage/comparator.json
+      - name: Build and compare theorem 11 with bundled kernels
+        run: |
+          lake build Palomar11Challenge Palomar11Solution
+          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh palomar/natural-local-defect-protection/comparator.json
+      - name: Compare exact leakage coupling with bundled kernels
+        id: comparator
+        run: |
           timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh
       - name: Diagnose declaration differences after comparison failure
         if: failure() && steps.comparator.outcome == 'failure'

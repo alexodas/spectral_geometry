@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Palomar11Challenge",
+  "solution_module": "Palomar11Solution",
   "theorem_names": [
     "SpectralGeometry.AmmannBeenker.admitted_zero",
     "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",

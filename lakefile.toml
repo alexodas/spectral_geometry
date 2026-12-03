@@ -17,3 +17,23 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Palomar10Challenge"
+srcDir = "palomar/natural-optimal-leakage"
+roots = ["Palomar10Challenge"]
+
+[[lean_lib]]
+name = "Palomar10Solution"
+srcDir = "palomar/natural-optimal-leakage"
+roots = ["Palomar10Solution"]
+
+[[lean_lib]]
+name = "Palomar11Challenge"
+srcDir = "palomar/natural-local-defect-protection"
+roots = ["Palomar11Challenge"]
+
+[[lean_lib]]
+name = "Palomar11Solution"
+srcDir = "palomar/natural-local-defect-protection"
+roots = ["Palomar11Solution"]
