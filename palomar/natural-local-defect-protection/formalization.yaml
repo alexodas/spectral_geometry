@@ -1,7 +1,7 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph",
+    "name": "Exact Protection against Localized Defects on an Infinite Ammann–Beenker Graph",
     "description": "Can a local defect disturb an infinite network without affecting the preparation and storage of selected localized states? For the Ammann–Beenker graph studied here, the answer is yes.\n\nWe use the unchanged bounded plateau Hamiltonian. Each certified remote seventeen-vertex cell carries two compact waves, A and B, which vanish outside their two eight-vertex rings. The seventh and eighth theorems guarantee arbitrarily many separated copies of these cells. The ninth establishes ideal spatially selective control of finite families.\n\nNow add a fixed bounded real symmetric perturbation P, acting on both real and imaginary components, confined to a finite set F of vertices. This includes changes to onsite energies and edges with both endpoints in F. No upper bound on the strength of P is prescribed.\n\nThe new theorem proves that, for any finite number N, we can select N certified cells with disjoint complete neighborhoods, beyond any prescribed radius and with any prescribed separation, all avoiding F. If the defect vertices lie within radius R, a cell centered beyond R + 2 cannot meet them. The same selected family works for every perturbation supported on F, regardless of its coefficients.\n\nWrite Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:\n\n    ψ_P(t) = ψ_0(t),    L(t) = 0.\n\nThis holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.\n\nThe result does not cover distributed defects, guarantee a supply of protected cells within a fixed finite region, or establish physical qubit feasibility. All 157 substantive Lean modules passed Lean/Mathlib checking. All 30 selected propositions passed independent Comparator checking using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered in the Palomar Registry. Scientific novelty and independent human peer review are not claimed.",
     "authors": [
       "Alessandro Odasso"
@@ -25,7 +25,7 @@
   },
   "sources": [
     {
-      "title": "Exact Protection against Localized Defects on an Infinite Ammann-Beenker Graph",
+      "title": "Exact Protection against Localized Defects on an Infinite Ammann–Beenker Graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
@@ -140,7 +140,7 @@
   "review": {
     "status": "Full substantive Lean/Mathlib verification passed for all 157 modules. All 30 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Not registered in the Palomar Registry. Independent human peer review is not claimed.",
     "reviewers": [],
-    "notes": "The locality implication follows directly from disjoint compact supports; the concrete result combines the previous recurrence, plateau, finite-family controls and full-space uniqueness. Independent novelty and scientific significance assessment remains open."
+    "notes": "The locality implication follows directly from disjoint compact supports; the concrete result combines the previous recurrence, plateau, finite-family controls and full-space uniqueness. Independent novelty and scientific significance assessment remains open. Intended scientific audience: researchers in discrete Schrödinger operators, compact localized states and quasicrystals, and mathematical physicists studying coherent control in the presence of spatially localized defects. A potential research use is the explicit combination of recurrence, exact finite-support annihilation and full-space equality of ideal and perturbed trajectories, including phases. The general support-disjointness mechanism is elementary; the specific verified infinite-graph and finite-family control realization is the contribution presented. The perturbation is fixed, bounded and real symmetric, acting on both components and satisfying P = D_F P D_F for a finite set F. No independent endorsement is claimed."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
@@ -361,28 +361,28 @@
   "related_formalizations": [
     {
       "id": "PALOMAR-2026-11-06-000012",
-      "relationship": "builds-on",
-      "note": "Version 1: exact crossing multiplicity on the specified infinite graph; historical foundation for the central model."
+      "relationship": "other",
+      "note": "Version 1: exact crossing multiplicity in the confined central model; historical foundation of the compact-mode geometry, not an assumption of remote spectral isolation."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
-      "relationship": "builds-on",
-      "note": "Version 1: signed single-edge splitting, explicit energy and leakage bounds; historical local-control foundation."
+      "relationship": "other",
+      "note": "Version 1: signed spectral splitting under a single-edge perturbation in the confined model; related perturbation background, not the present bounded-plateau theorem."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
-      "relationship": "builds-on",
-      "note": "Version 1: exact three-pulse coordinated preparation from dark up to global phase; historical control foundation."
+      "relationship": "other",
+      "note": "Version 1: exact leakage-free three-pulse preparation in the confined central plane; historical invariant-plane control background, distinct from remote finite-family control."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
-      "relationship": "builds-on",
-      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the present protection does not require a positive gap."
+      "relationship": "other",
+      "note": "Version 1: spectral protection during sufficiently weak coordinated controls in the confined model; contrasting positive-gap mechanism, not a hypothesis of the present gap-free result."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
-      "relationship": "builds-on",
-      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair; no arbitrarily weak remote-control claim is made here."
+      "relationship": "other",
+      "note": "Version 1: exact protected preparation with arbitrarily weak controls in the confined model; related ideal-control result, not a weak-control guarantee for the remote plateau."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
@@ -403,6 +403,16 @@
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
       "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau; the present theorem proves unchanged controlled trajectories in the presence of finite spatial defects."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: a subsequent quantitative finite-region refinement of the present finite-defect avoidance result, with explicit geometric recurrence and packing estimates. The present theorem proves existence beyond arbitrary prescribed radii without a finite-region availability bound."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: a subsequent local coupling classification for perturbations that may act directly on a selected cell. It complements the present exact avoidance and trajectory equality result; zero local leakage alone does not establish unchanged phases or dynamics."
     }
   ]
 }

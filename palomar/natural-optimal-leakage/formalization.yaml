@@ -1,7 +1,7 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph",
+    "name": "Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann–Beenker Graph",
     "description": "How fast can a perturbation destroy the localization of a quantum state on an infinite Ammann–Beenker graph? Can that speed actually be reached? For the class of perturbations studied here, both questions now have exact answers.\n\nWe use the same bounded Hamiltonian as in the sixth, eighth and ninth registered results. Select any finite family of certified, separated recurrent cells on the unchanged plateau. Each cell has two compact localized modes. Together they define a subspace of the full infinite state space. Start with a normalized state entirely in that subspace. The ideal Hamiltonian may change between successive control intervals, but it preserves the selected subspace on each interval.\n\nNow add a fixed bounded real symmetric perturbation P. It acts on both real and imaginary components of the quantum state. Write Π for the orthogonal projection onto the selected subspace and Q = I − Π for the projection onto its complement. The leakage weight L(t) is the probability outside the selected subspace at elapsed time t; the retained weight is 1 − L(t). Leakage can include other wave patterns inside the same cells. It need not mean spatial escape from their vertices.\n\nOnly the part QPΠ of the perturbation couples the selected subspace to its complement. Its operator norm ε = ‖QPΠ‖ is the effective coupling strength, which is no larger than ‖P‖. By constructing the actual full-space evolution and controlling its leakage derivative on every control interval, the proof establishes\n\n    L(t) ≤ sin²(εt),    retained weight ≥ cos²(εt),    when 0 ≤ εt ≤ π/2.\n\nThese bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε²t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.\n\nThe final part establishes exact attainability on the infinite graph itself. For any certified remote cell, recurrence supplies another cell beyond any prescribed separation, with disjoint complete candidate neighborhoods. Choose their normalized first-ring modes a and b, which have exactly the same energy C + 3/16, where C = 4 + 2√2. Select only the first cell's two-state subspace. A static symmetric exchange of strength ε > 0 maps a to εb and b to εa, vanishing on their common orthogonal complement. It has rank two, and both its full operator norm and its effective leakage coupling equal ε.\n\nStarting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(εt) and retained weight exactly cos²(εt) for every t ≥ 0. At π/(2ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.\n\nThe exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.\n\nAll 156 substantive Lean modules have passed Lean/Mathlib checking. All 31 selected propositions have passed independent Comparator checking with the Lean default, NanoDa and con-ron kernels. This theorem is formally proved but is not registered in the Palomar Registry. Independent human peer review and assessment of scientific novelty are not claimed. The formalized statements and their proofs are identified in the tenth result's verification record and the corresponding Lean source modules.",
     "authors": [
       "Alessandro Odasso"
@@ -25,7 +25,7 @@
   },
   "sources": [
     {
-      "title": "Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann-Beenker Graph",
+      "title": "Sharp Gap-Free Leakage Bounds and Exact Saturation on an Infinite Ammann–Beenker Graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
@@ -140,7 +140,7 @@
   "review": {
     "status": "Full substantive Lean/Mathlib verification passed for all 156 modules. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. The tenth theorem is not registered in the Palomar Registry. Independent human peer review is not claimed.",
     "reviewers": [],
-    "notes": "General subspace speed limits have precedents in the literature. The precise concrete graph realization and exact formal certificates are the focus; independent assessment of mathematical novelty and physical relevance remains open."
+    "notes": "General subspace speed limits have precedents in the literature. The precise concrete graph realization and exact formal certificates are the focus; independent assessment of mathematical novelty and physical relevance remains open. Intended scientific audience: mathematical physicists studying subspace quantum speed limits and coherent dynamics, spectral graph theorists studying bounded operators and invariant subspaces, and quasicrystal researchers studying recurrent compact localized modes. The potential research use is an explicit infinite-graph example that realizes the known general type of subspace speed bound sharply using a nonlocal exchange. The bound concerns finite piecewise-constant ideal protocols with one fixed bounded real symmetric perturbation; it is not a theorem for arbitrary time-dependent perturbations. No independent endorsement is claimed."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
@@ -368,28 +368,28 @@
   "related_formalizations": [
     {
       "id": "PALOMAR-2026-11-06-000012",
-      "relationship": "builds-on",
-      "note": "Version 1: exact crossing multiplicity on the specified infinite graph. The quantitative baseline gap is a separate Lean-verified theorem."
+      "relationship": "other",
+      "note": "Version 1: exact crossing multiplicity in the confined central model; historical foundation of the compact-mode geometry, not an assumption of remote spectral isolation."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
-      "relationship": "builds-on",
-      "note": "Version 1: signed splitting under a single-edge change, with explicit energy and leakage bounds; the fifth theorem uses coordinated controls."
+      "relationship": "other",
+      "note": "Version 1: signed spectral splitting under a single-edge perturbation in the confined model; related perturbation background, not the present bounded-plateau theorem."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
-      "relationship": "builds-on",
-      "note": "Version 1: exact leakage-free preparation from dark up to global phase using three unit-duration coordinated pulses; the fifth theorem extends this to variable durations and prescribed spectral protection."
+      "relationship": "other",
+      "note": "Version 1: exact leakage-free three-pulse preparation in the confined central plane; historical invariant-plane control background, distinct from remote finite-family control."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
-      "relationship": "builds-on",
-      "note": "Version 1: centered full real-spectral isolation for ideal coordinated controls; the fifth theorem combines it with variable-duration exact preparation."
+      "relationship": "other",
+      "note": "Version 1: spectral protection during sufficiently weak coordinated controls in the confined model; contrasting positive-gap mechanism, not a hypothesis of the present gap-free result."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
-      "relationship": "builds-on",
-      "note": "Version 1: arbitrarily weak protected preparation of the confined central pair. The present remote protocol is different and does not assert weak-control protection."
+      "relationship": "other",
+      "note": "Version 1: exact protected preparation with arbitrarily weak controls in the confined model; related ideal-control result, not a weak-control guarantee for the remote plateau."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
@@ -410,6 +410,16 @@
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
       "note": "Version 1: exact spatially selective simultaneous finite-family preparation on the unchanged plateau; the present result addresses bounded perturbation leakage and exact saturation."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: a subsequent result on quantitative availability of protected cells under finite spatial defects. It is related to spatial selection, but is not a prerequisite of the present sharp leakage bound or its nonlocal saturation example."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: a subsequent exact local characterization of effective leakage coupling for a selected recurrent plane, including onsite and nearest-neighbor perturbations. It can supply the coupling input to the present dynamical bound under its hypotheses; it is not needed to prove that bound or the nonlocal saturation."
     }
   ]
 }
