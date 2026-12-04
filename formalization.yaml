@@ -417,6 +417,31 @@
   "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; No independent human mathematical peer review is claimed.",
   "related_formalizations": [
     {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "other",
+      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model, an earlier result on local control."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "other",
+      "note": "Version 1: coordinated exact preparation in a localized two-state plane, a predecessor of the present product-state protocol."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "other",
+      "note": "Version 1: spectral protection under weak coordinated controls in the confined model; a contrasting mechanism, since theorem 14 assumes no collective spectral gap."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "other",
+      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model; no analogous weak-control guarantee is claimed for the present remote register."
+    },
+    {
       "id": "PALOMAR-2026-11-27-000042",
       "relationship": "builds-on",
       "note": "Version 1: the canonical bounded plateau and its central correction."
@@ -434,7 +459,17 @@
     {
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
-      "note": "Version 1: the one-particle direct-sum preparation supplies the exact local trajectories and controls; the present theorem constructs a two-excitation tensor register."
+      "note": "Version 1: exact simultaneous single-particle direct-sum preparation supplies the local trajectories and controls lifted here to a genuine two-excitation register."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells under finite defects; related geometric selection results, not a proof of two-particle perturbation protection."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present theorem proves ideal noninteracting product preparation, not stability under arbitrary perturbations."
     }
   ]
 }

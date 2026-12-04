@@ -684,11 +684,23 @@ theorem naturalPairHamiltonian_bound (S : Finset Vertex) (δ η : Vertex → ℝ
     ‖naturalPairHamiltonian S δ η‖ ≤ 2 * ‖naturalFamilyHamiltonian S δ η‖ := by
   sorry
 end
--- Normalized ring modes from the previous verified leakage results.
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
+open scoped Classical
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+
 @[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
+
+end
+
+-- Source module: SpectralGeometry.AmmannBeenkerNaturalRingProjection
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical
 @[expose] def naturalRemoteUnitB (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactB v.val
 end
