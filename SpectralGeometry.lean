@@ -174,6 +174,8 @@ public import SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking
 public import SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity
 public import SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterAlgebra
+
 public section
 
 /-!
