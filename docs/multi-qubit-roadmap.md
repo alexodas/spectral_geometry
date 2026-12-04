@@ -16,8 +16,7 @@ Begin with B10, then preferably investigate B1 before B11. B12 follows if its as
 
 ##### B10.1 — Two-particle operator on the infinite graph
 
-- [ ] Define the complex square-summable state space on ordered vertex pairs, or an equivalent Hilbert tensor product, and the bounded self-adjoint operator H(t) ⊗ I + I ⊗ H(t), where H(t) is exactly the common piecewise-constant one-particle Hamiltonian of theorem 9. Justify boundedness, symmetry, normalization and the full-space dynamics on open pulse intervals and at switching times. A real-pair representation is acceptable if the complex interpretation is proved. Do not substitute an unnormalized sum of single-particle waves for a two-particle state.
-- [ ] Use the two certified disjoint remote planes K_1 and K_2 to identify the four-dimensional computational space K_1 ⊗ K_2. For indistinguishable particles, construct the normalized symmetric or antisymmetric embedding into the appropriate fixed-number sector (equivalently, one excitation in each orthogonal local mode space). Explain why this encoded tensor factorization survives indistinguishability, without assigning physical particle labels.
+Completed in the working chapter: see [Chapter 2.2](work-in-progress.md#22-mathematical-development) and the [actual register protocol](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean). The ordered and exchange-encoded four-dimensional spaces, actual common bounded self-adjoint Hamiltonian, and continuous full-space switched dynamics have been Lean/Mathlib checked. Independent Comparator verification and consolidation are separate.
 
 ##### B10.2 — Exact two-qubit preparation
 
