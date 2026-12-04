@@ -19,6 +19,10 @@ open scoped Classical InnerProductSpace
 
 universe u
 
+-- The recursive coordinate type is a definitional alias at each successor.
+-- Make that reduction available to the membership and rewriting tactics.
+attribute [local reducible] RegisterNonemptyCoordinates
+
 theorem registerProduct_zero_left {α β : Type*} (g : RegisterL2 β) :
     registerProduct (0 : RegisterL2 α) g = 0 := by
   apply lp.ext
@@ -80,7 +84,7 @@ theorem registerFinitePlane_zero {α : Type u} (e : Fin 1 → Bool → RegisterL
     · rintro ⟨b,hb⟩
       exact ⟨fun _ => b,hb⟩
   unfold registerFinitePlane
-  rw [hr]
+  rw [hr] <;> rfl
 
 theorem registerFinitePlane_succ_product_mem {α : Type u} (n : ℕ)
     (e : Fin (n + 1 + 1) → Bool → RegisterL2 α)
@@ -131,13 +135,12 @@ theorem registerFinitePlane_invariant {α : Type u}
   | zero =>
     rw [registerFinitePlane_zero] at hf ⊢
     change h f ∈ Submodule.span ℂ (Set.range (e 0))
-    induction hf using Submodule.span_induction with
-    | mem f hf =>
-      obtain ⟨b,rfl⟩ := hf
+    have hle : Submodule.span ℂ (Set.range (e 0)) ≤
+        (Submodule.span ℂ (Set.range (e 0))).comap h.toLinearMap := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨b,rfl⟩
       exact he 0 b
-    | zero => rw [map_zero]; exact Submodule.zero_mem _
-    | add x y hx hy ix iy => rw [map_add]; exact Submodule.add_mem _ ix iy
-    | smul c x hx ix => rw [map_smul]; exact Submodule.smul_mem _ c ix
+    exact hle hf
   | succ n ih =>
     have hle : registerFinitePlane (n + 1) e ≤
         (registerFinitePlane (n + 1) e).comap
@@ -156,7 +159,10 @@ theorem registerFinitePlane_invariant {α : Type u}
         (registerNonemptyHamiltonian h n g) hm hkg
       have heq := registerMixedHamiltonian_product h (registerNonemptyHamiltonian h n) (e 0 (b 0)) g
       have ht := (registerFinitePlane (n + 1) e).add_mem h1 h2
-      rw [← heq] at ht
+      change (registerLeft (β := RegisterNonemptyCoordinates α n) h +
+        registerRight (α := α) (registerNonemptyHamiltonian h n))
+        (registerProduct (e 0 (b 0)) g) ∈ registerFinitePlane (n + 1) e
+      rw [heq]
       exact ht
     exact hle hf
 
