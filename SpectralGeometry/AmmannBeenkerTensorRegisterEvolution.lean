@@ -34,7 +34,8 @@ theorem registerPropagator_zero {α : Type*}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (f : RegisterL2 α) :
     registerPropagator h 0 f = f := by
   unfold registerPropagator
-  rw [zero_smul, NormedSpace.exp_zero]
+  have hz : (0 : ℝ) • registerGenerator h = 0 := zero_smul ℝ _
+  rw [hz, NormedSpace.exp_zero]
   rfl
 
 theorem registerPropagator_deriv {α : Type*}
@@ -60,14 +61,22 @@ theorem registerGenerator_skew {α : Type*}
   have hs : star h = h := hh
   unfold registerGenerator
   rw [star_smul, hs, star_neg, Complex.star_def, Complex.conj_I]
-  simp only [neg_neg, neg_smul]
+  simp only [neg_neg]
+  simpa only [neg_neg] using
+    (neg_smul (-Complex.I) h)
 
 theorem registerPropagator_unitary {α : Type*}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (hh : IsSelfAdjoint h) (t : ℝ) :
     registerPropagator h t ∈ unitary (RegisterL2 α →L[ℂ] RegisterL2 α) := by
+  letI : NormedAlgebra ℚ (RegisterL2 α →L[ℂ] RegisterL2 α) where
+    norm_smul_le q x := by
+      rw [← smul_one_smul ℝ q x, Rat.smul_one_eq_cast, norm_smul, Rat.norm_cast_real]
   unfold registerPropagator
   apply NormedSpace.exp_mem_unitary_of_mem_skewAdjoint
-  rw [skewAdjoint.mem_iff, star_smul, star_trivial, registerGenerator_skew h hh, smul_neg]
+  rw [skewAdjoint.mem_iff]
+  change star ((t : ℂ) • registerGenerator h) = -((t : ℂ) • registerGenerator h)
+  rw [star_smul, Complex.star_def, Complex.conj_ofReal, registerGenerator_skew h hh]
+  exact smul_neg (t : ℂ) (registerGenerator h)
 
 theorem registerPropagator_norm {α : Type*}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (hh : IsSelfAdjoint h)
@@ -84,7 +93,7 @@ theorem registerPropagator_mem {α : Type*}
   let G : RegisterL2 α →L[ℂ] RegisterL2 α := t • registerGenerator h
   have hG (x : RegisterL2 α) (hx : x ∈ K) : G x ∈ K := by
     change t • ((-Complex.I) • h x) ∈ K
-    rw [← Complex.ofReal_smul]
+    change (t : ℂ) • ((-Complex.I) • h x) ∈ K
     exact K.smul_mem (t : ℂ) (K.smul_mem (-Complex.I) (hk x hx))
   have hp (n : ℕ) : (G ^ n) f ∈ K := by
     induction n with
@@ -97,7 +106,7 @@ theorem registerPropagator_mem {α : Type*}
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℂ) G
   change NormedSpace.exp G f ∈ K
   rw [NormedSpace.exp_eq_tsum ℂ]
-  change L (∑' n : ℕ, (n !⁻¹ : ℂ) • G ^ n) ∈ K
+  change L (∑' n : ℕ, ((Nat.factorial n : ℂ)⁻¹) • G ^ n) ∈ K
   rw [L.map_tsum hs]
   apply tsum_mem hc
   intro n
