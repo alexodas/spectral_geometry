@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **184 Lean modules**: the previously checked 183 modules (including the first ten B10 modules), plus one new B10 candidate module whose proof checking is pending. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **184 Lean modules**, all checked by Lean/Mathlib, including the eleven modules of the two-qubit register. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -194,7 +194,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 
-- **Tensor-register foundations (11; B10 work in progress):**
+- **Two-qubit tensor register (11; consolidated theorem 14):**
   - [`AmmannBeenkerTensorRegisterAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterHilbert.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterHamiltonian.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean) — Lean/Mathlib verified
@@ -205,7 +205,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterProtocol.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterProductDynamics.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProductDynamics.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
-  - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — verification pending
+  - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
 
 ### 4.2. Lean toolchain and build commands
 
@@ -282,6 +282,10 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 #### 4.3.13. Exact leakage coupling and local cancellation
 
 [Palomar package](../palomar/natural-exact-leakage-coupling/) · [Selected statements and proof details](natural-exact-leakage-coupling.md#selected-statements) · [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1) — formally proved, independently compared and registered.
+
+#### 4.3.14. Exact two-qubit product-state preparation
+
+[Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements). The complete substantive library has passed Lean/Mathlib checking. Independent statement comparison is pending.
 
 ### 4.4. Human direction and AI-generated mathematics
 
