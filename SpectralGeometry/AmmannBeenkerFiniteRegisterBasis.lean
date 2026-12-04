@@ -32,7 +32,8 @@ theorem registerNonemptyProduct_inner {α : Type u} (n : ℕ)
   | succ n ih =>
     change inner ℂ (registerProduct (f 0) (registerNonemptyProduct n (fun j => f j.succ)))
       (registerProduct (g 0) (registerNonemptyProduct n (fun j => g j.succ))) = _
-    rw [registerProduct_inner, ih, Fin.prod_univ_succ]
+    rw [registerProduct_inner, ih]
+    exact (Fin.prod_univ_succ (fun j : Fin (n + 1 + 1) => inner ℂ (f j) (g j))).symm
 
 theorem registerNonemptyProduct_phase {α : Type u} (n : ℕ)
     (z : Fin (n + 1) → ℂ) (f : Fin (n + 1) → RegisterL2 α) :
@@ -46,7 +47,9 @@ theorem registerNonemptyProduct_phase {α : Type u} (n : ℕ)
     change registerProduct (z 0 • f 0)
       (registerNonemptyProduct n (fun j => z j.succ • f j.succ)) =
       (∏ j, z j) • registerProduct (f 0) (registerNonemptyProduct n (fun j => f j.succ))
-    rw [ih, registerProduct_phase, Fin.prod_univ_succ]
+    rw [ih, registerProduct_phase]
+    exact congrArg (fun w : ℂ => w • registerProduct (f 0)
+      (registerNonemptyProduct n (fun j => f j.succ))) (Fin.prod_univ_succ z).symm
 
 @[expose] def registerFiniteBasis {α : Type u} (n : ℕ)
     (e : Fin (n + 1) → Bool → RegisterL2 α) (b : Fin (n + 1) → Bool) :
@@ -65,7 +68,13 @@ theorem registerFiniteBasis_orthonormal {α : Type u} (n : ℕ)
     fun j => orthonormal_iff_ite.mp (he j)
   by_cases h : b = c
   · subst c
-    simp [hi]
+    rw [if_pos rfl]
+    calc
+      _ = ∏ j : Fin (n + 1), (1 : ℂ) := by
+        apply Finset.prod_congr rfl
+        intro j _
+        exact (hi j (b j) (b j)).trans (if_pos rfl)
+      _ = 1 := Finset.prod_const_one
   · have hex : ∃ j, b j ≠ c j := by
       by_contra hn
       push_neg at hn
