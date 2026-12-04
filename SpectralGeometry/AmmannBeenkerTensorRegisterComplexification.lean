@@ -177,7 +177,7 @@ theorem registerComplexify_bound {α : Type*} (h : TileHilbert α →L[ℝ] Tile
 theorem registerJoin_inner_re {α : Type*} (r i s j : TileHilbert α) :
     (inner ℂ (registerJoin r i) (registerJoin s j)).re =
       inner ℝ r s + inner ℝ i j := by
-  rw [lp.inner_eq_tsum, Complex.re_tsum _ (lp.summable_inner (𝕜 := ℂ) _ _)]
+  rw [lp.inner_eq_tsum, Complex.re_tsum (lp.summable_inner (𝕜 := ℂ) (registerJoin r i) (registerJoin s j))]
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
   calc
     _ = ∑' x, (inner ℝ (r x) (s x) + inner ℝ (i x) (j x)) := by
@@ -192,7 +192,7 @@ theorem registerJoin_inner_re {α : Type*} (r i s j : TileHilbert α) :
 theorem registerJoin_inner_im {α : Type*} (r i s j : TileHilbert α) :
     (inner ℂ (registerJoin r i) (registerJoin s j)).im =
       inner ℝ r j - inner ℝ i s := by
-  rw [lp.inner_eq_tsum, Complex.im_tsum _ (lp.summable_inner (𝕜 := ℂ) _ _)]
+  rw [lp.inner_eq_tsum, Complex.im_tsum (lp.summable_inner (𝕜 := ℂ) (registerJoin r i) (registerJoin s j))]
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
   calc
     _ = ∑' x, (inner ℝ (r x) (j x) - inner ℝ (i x) (s x)) := by
