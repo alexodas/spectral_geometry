@@ -19,17 +19,21 @@ namespace SpectralGeometry.AmmannBeenker
 
 noncomputable section
 
-open scoped Classical InnerProductSpace
+open scoped Classical InnerProductSpace Topology
 open Filter
 
 theorem naturalPairPlane_closed (v w : Vertex) :
     IsClosed (naturalPairPlane v w : Set AmmannBeenkerTwoParticleHilbert) := by
   unfold naturalPairPlane
+  letI : FiniteDimensional ℂ (Submodule.span ℂ (Set.range (naturalPairBasis v w))) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
   exact Submodule.closed_of_finiteDimensional _
 
 theorem naturalExchangePlane_closed (fermionic : Bool) (v w : Vertex) :
     IsClosed (naturalExchangePlane fermionic v w : Set AmmannBeenkerTwoParticleHilbert) := by
   unfold naturalExchangePlane
+  letI : FiniteDimensional ℂ (Submodule.span ℂ (Set.range (naturalExchangeBasis fermionic v w))) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range _)
   exact Submodule.closed_of_finiteDimensional _
 
 theorem registerThreePulse_deriv_first {α : Type*}
@@ -59,7 +63,7 @@ theorem registerThreePulse_deriv_second {α : Type*}
     ((hasDerivAt_id t).sub_const 1)
   have hd' : HasDerivAt (fun s : ℝ => registerPropagator h₂ (s - 1) g)
       ((-Complex.I) • h₂ (registerPropagator h₂ (t - 1) g)) t := by
-    simpa only [Function.comp_def, one_smul] using hd
+    simpa only [Function.comp_def, id_eq, one_smul] using hd
   rw [he.eq_of_nhds]
   exact hd'.congr_of_eventuallyEq he
 
@@ -78,7 +82,7 @@ theorem registerThreePulse_deriv_third {α : Type*}
     ((hasDerivAt_id t).sub_const 2)
   have hd' : HasDerivAt (fun s : ℝ => registerPropagator h₃ (s - 2) g)
       ((-Complex.I) • h₃ (registerPropagator h₃ (t - 2) g)) t := by
-    simpa only [Function.comp_def, one_smul] using hd
+    simpa only [Function.comp_def, id_eq, one_smul] using hd
   rw [he.eq_of_nhds]
   exact hd'.congr_of_eventuallyEq he
 
