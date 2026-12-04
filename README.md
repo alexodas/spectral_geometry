@@ -38,6 +38,8 @@ Select a chapter or section to open its heading.
     - [1.12.1. Visual summary of the twelfth theorem](#1121-visual-summary-of-the-twelfth-theorem)
   - [1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph](#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph)
     - [1.13.1. Visual summary of the thirteenth theorem](#1131-visual-summary-of-the-thirteenth-theorem)
+  - [1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph)
+    - [1.14.1. Visual summary of the fourteenth theorem](#1141-visual-summary-of-the-fourteenth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -48,6 +50,7 @@ Select a chapter or section to open its heading.
   - [3.4. Localized spectral defects](docs/scientific-audience.md#34-localized-spectral-defects)
   - [3.5. Spectral graph theory and aperiodic order](docs/scientific-audience.md#35-spectral-graph-theory-and-aperiodic-order)
   - [3.6. Formalized mathematics](docs/scientific-audience.md#36-formalized-mathematics)
+  - [3.7. Quantum information and localized quantum registers](docs/scientific-audience.md#37-quantum-information-and-localized-quantum-registers)
 - [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
   - [4.1. Canonical Lean module catalogue](docs/building-and-verification.md#41-canonical-lean-module-catalogue)
   - [4.2. Lean toolchain and build commands](docs/building-and-verification.md#42-lean-toolchain-and-build-commands)
@@ -65,6 +68,7 @@ Select a chapter or section to open its heading.
     - [4.3.11. Exact protection against localized defects](docs/building-and-verification.md#4311-exact-protection-against-localized-defects)
     - [4.3.12. Quantitative availability of protected cells](docs/building-and-verification.md#4312-quantitative-availability-of-protected-cells)
     - [4.3.13. Exact leakage coupling and local cancellation](docs/building-and-verification.md#4313-exact-leakage-coupling-and-local-cancellation)
+    - [4.3.14. Exact two-qubit product-state preparation](docs/building-and-verification.md#4314-exact-two-qubit-product-state-preparation)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -77,8 +81,6 @@ Select a chapter or section to open its heading.
     - [A6 — Structural zero constraints](docs/research-tracks.md#a6--structural-zero-constraints)
   - [5.2. Track B — Localized modes and coherent control](docs/multi-qubit-roadmap.md#52-track-b--localized-modes-and-coherent-control)
     - [B10 — Tensor-product quantum registers](docs/multi-qubit-roadmap.md#b10--tensor-product-quantum-registers)
-      - [B10.1 — Two-particle operator on the infinite graph](docs/multi-qubit-roadmap.md#b101--two-particle-operator-on-the-infinite-graph)
-      - [B10.2 — Exact two-qubit preparation](docs/multi-qubit-roadmap.md#b102--exact-two-qubit-preparation)
       - [B10.3 — Arbitrary finite quantum register](docs/multi-qubit-roadmap.md#b103--arbitrary-finite-quantum-register)
       - [B10.4 — Optional central-cell inclusion](docs/multi-qubit-roadmap.md#b104--optional-central-cell-inclusion)
     - [B11 — Exact geometry-induced entanglement](docs/multi-qubit-roadmap.md#b11--exact-geometry-induced-entanglement)
@@ -295,7 +297,7 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 *Figure — The capped radial potential and fixed central correction retain the isolated central double eigenvalue. N remote regions on the constant exterior are schematic; their compact eigenstates are not classified by this theorem. The bulk enclosure is not a filled spectrum, and the central gap is magnified.*
 
-**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These later results extend the scope of the sixth theorem; they do not establish tensor-product qubits or experimental feasibility.
+**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These results extend the scope of the sixth theorem. The [fourteenth theorem](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph) subsequently constructs a genuine noninteracting two-qubit register on the same bounded plateau, with exact product-state preparation and zero leakage. It does not establish entangling gates or experimental feasibility.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -521,6 +523,52 @@ The result concerns leakage from one selected plane, not fidelity, phase preserv
 
 [↑ Back to table of contents](#table-of-contents)
 
+### 1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph
+
+The ninth theorem showed that several localized two-state systems on an infinite Ammann–Beenker graph can be controlled independently and simultaneously. However, those systems belonged to a single-particle state space. They formed a direct sum, not a quantum register.
+
+The fourteenth theorem takes the next step: it constructs a genuine two-qubit register on the same infinite graph.
+
+Each selected cell contains two compact localized modes supported on two rings of eight vertices. Two remote cells are chosen so that their complete local neighborhoods are disjoint and their geometry is certified by the recurrence results established earlier.
+
+One excitation is placed in each cell. The two local two-dimensional spaces now form a four-dimensional computational space. The full Hamiltonian is the sum of the same controlled one-particle Hamiltonian acting on each of the two coordinates.
+
+**The result.** Starting with both cells in their normalized dark states, three common control intervals prepare any prescribed normalized product state:
+
+$
+(a|0\rangle+b|1\rangle)\otimes(c|0\rangle+d|1\rangle),
+$
+
+up to a single global phase, where the coefficients are complex and satisfy
+
+$
+|a|^2+|b|^2=|c|^2+|d|^2=1.
+$
+
+Throughout the evolution, the state remains normalized and entirely within the four-dimensional computational space. Leakage is exactly zero, including at the switching times. The evolution is that generated by the actual Hamiltonian on the full infinite state space, not by an independently assumed four-dimensional matrix.
+
+The same construction works for two identical bosons or two identical fermions. The logical qubits correspond to occupied local mode spaces rather than to individual particle labels. Exactly one excitation remains in each cell, and joint ring-measurement probabilities factor into the corresponding local probabilities.
+
+**Why this is interesting.** The previous results established the existence, replication, independent control and protection of localized states. This theorem connects those results to the mathematical structure of a quantum register. It shows that two spatially separated qubits can coexist and be prepared independently within one connected quasiperiodic graph, without additional permanent confining potentials or an assumed spectral gap.
+
+The general theory of noninteracting particles is standard. The specific contribution is its exact realization using the recurrent compact modes and spatially selective controls of this infinite geometric model.
+
+The result concerns noninteracting excitations and product-state preparation. It does not establish entangling gates, universal quantum computation or experimental fault tolerance. It provides a rigorous foundation for investigating larger registers and controlled interactions between localized qubits.
+
+The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules. All 47 selected statements passed independent comparison using the Lean default, NanoDa and con-ron kernels. Independent human peer review and assessment of scientific novelty remain open.
+
+[↑ Back to table of contents](#table-of-contents) · [Mathematical proof record and Lean declarations](docs/natural-two-qubit-preparation.md)
+
+#### 1.14.1. Visual summary of the fourteenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact two-qubit preparation: two recurrent cells, three shared pulse intervals, and the invariant four-dimensional computational space](docs/figures/theorem-14-two-qubit-preparation.svg)
+
+*Figure — Two selected remote cells, shown with their local ring geometry and exterior neighbors. The intervening graph and separation are schematic, not a finite-sample simulation. Both local dark states evolve under the same three time intervals with independently chosen local control settings. The normalized product stays in the four-dimensional computational space with exactly zero leakage, also in the symmetric and antisymmetric encodings.*
+
+[↑ Back to table of contents](#table-of-contents)
+
 ## 7. References
 
 [↑ Back to table of contents](#table-of-contents)
@@ -534,6 +582,7 @@ These references provide scientific and formalization context.
 - F. P. M. Beenker. [Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus](https://pure.tue.nl/ws/files/4269555/253166.pdf).
 - S. Albeverio, A. K. Motovilov. [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778). arXiv:2011.02778.
 - S. Albeverio, A. K. Motovilov. [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). arXiv:2111.05677.
+- H. M. Wiseman, J. A. Vaccaro. [Entanglement of indistinguishable particles shared between two parties](https://doi.org/10.1103/PhysRevLett.91.097902). DOI: `10.1103/PhysRevLett.91.097902`.
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)

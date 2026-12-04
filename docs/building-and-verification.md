@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **173 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and fifty-eight infinite geometry/operator/spectral modules.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **184 Lean modules**, all checked by Lean/Mathlib, including the eleven modules of the two-qubit register. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -194,6 +194,19 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 
+- **Two-qubit tensor register (11; consolidated theorem 14):**
+  - [`AmmannBeenkerTensorRegisterAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterHilbert.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterHamiltonian.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterComplexification.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterPairPlane.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterPairPlane.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterExchange.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExchange.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterEvolution.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterEvolution.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterProtocol.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterProductDynamics.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProductDynamics.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
+
 ### 4.2. Lean toolchain and build commands
 
 [↑ Back to table of contents](../README.md#table-of-contents)
@@ -202,12 +215,12 @@ The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every 
 
 ```bash
 lake exe cache get
-lake build SpectralGeometry Challenge Solution
+lake build SpectralGeometry Palomar14Challenge Palomar14Solution
 ```
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
 `lake-manifest.json`. Run `lake update` only when intentionally updating
-dependencies, not as part of routine verification. `Challenge.lean`
+dependencies, not as part of routine verification. The active `Palomar14Challenge.lean`
 contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
@@ -216,7 +229,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The thirteen results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but not registered. The twelfth is formally proved, independently compared and registered in the Palomar Registry. The thirteenth is formally proved, independently compared and registered in the Palomar Registry. Eleven of the thirteen results are registered.
+The fourteen results are listed in the same order as in Chapter 1. The first nine, the twelfth and the thirteenth are registered in the Palomar Registry. The tenth, eleventh and fourteenth are formally proved and independently compared but not registered. Eleven of the fourteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -260,7 +273,7 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. The preparation workflow builds and compares these two independently, in order (10 then 11), before the active root selection.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 14 only.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -269,6 +282,10 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 #### 4.3.13. Exact leakage coupling and local cancellation
 
 [Palomar package](../palomar/natural-exact-leakage-coupling/) · [Selected statements and proof details](natural-exact-leakage-coupling.md#selected-statements) · [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1) — formally proved, independently compared and registered.
+
+#### 4.3.14. Exact two-qubit product-state preparation
+
+[Verification package](../palomar/natural-two-qubit-preparation/) · [Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements) — formally proved and independently compared, not registered. The full 184-module library and all 47 selected statements passed Lean/Mathlib and independent comparison using the Lean default, NanoDa and con-ron kernels. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
@@ -296,12 +313,13 @@ with Bubblewrap configured, execute:
 
 ```bash
 python3 scripts/check-unified-comparator.py
-bash scripts/verify-comparator.sh
+bash scripts/verify-comparator.sh palomar/natural-two-qubit-preparation/comparator.json
 ```
 
 The automated verification workflow first checks the complete Lean library
 and then performs packaging, metadata and independent Lean, NanoDa and
-con-ron comparison of the **selected** Challenge statements.
+con-ron comparison of the **selected theorem 14** Challenge statements only.
+Historical comparison packages are preserved for explicit manual use.
 Cached pinned dependencies and compiled artifacts speed up verification
 without replacing the full build or independent comparison. The workflow
 configuration documents the operational details.

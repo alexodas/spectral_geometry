@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Exact Leakage Coupling and Local Cancellation in an Infinite Ammann–Beenker Graph",
-    "description": "What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.\n\nWe use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then\n\n    ε² = (U + V + √((U − V)² + 4W²))/2.\n\nThis identity holds for any bounded real linear map P. For real symmetric perturbations it supplies the effective coupling in the tenth theorem's gap-free dynamical bound.\n\nFirst consider a bounded onsite change p, which changes the energy assigned to each vertex. The coupling is exactly the larger of the two population standard deviations of p on the rings. It vanishes precisely when p is constant on each ring separately; the constants may differ, and p may take arbitrary bounded values elsewhere. Even a perturbation that acts throughout the infinite graph can therefore have zero coupling on a particular cell.\n\nNext consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign s_i = (−1)^i. Write u_i for the center-to-A edge; v_i and w_i for the edges from B_i to A_i and A_(i+1); and x_i and y_i for the edges from the exterior vertex X_i to B_i and B_(i+1). For pure hopping, zero coupling requires the alternating sum of the u_i to vanish, the v_i to be constant, the w_i to be constant independently, and x_i = y_i for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The u_i must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.\n\nFor simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √max(U,V) and √(U+V); a further bound separates the diagonal standard deviations from the hopping residual norms.\n\n**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.\n\n**Intended scientific audience.** Researchers in spectral graph theory and discrete Schrödinger operators can use the explicit local kernel classification to study invariant compact subspaces. Researchers on quasicrystals and compact localized states can compare cancellation under hopping disorder with cancellation under weighted Laplacian changes. Mathematical physicists studying subspace leakage and coherent control can use the exact coupling as an input to finite-time bounds, rather than a global perturbation norm. These are plausible research uses, not evidence of experimental feasibility or independent scientific endorsement.\n\nThe result concerns leakage from one selected plane, not fidelity, phase preservation, collective protection for arbitrary cell families, general complex perturbations or experimental feasibility. All 173 substantive Lean modules have passed the full Lean/Mathlib proof check. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. This theorem is formally proved and independently compared but is not registered in the Palomar Registry; no independent human peer review or scientific priority claim is made.",
+    "name": "Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph",
+    "description": "The ninth theorem showed that several localized two-state systems on an infinite Ammann–Beenker graph can be controlled independently and simultaneously. However, those systems belonged to a single-particle state space. They formed a direct sum, not a quantum register.\n\nThe fourteenth theorem takes the next step: it constructs a genuine two-qubit register on the same infinite graph.\n\nEach selected cell contains two compact localized modes supported on two rings of eight vertices. Two remote cells are chosen so that their complete local neighborhoods are disjoint and their geometry is certified by the recurrence results established earlier.\n\nOne excitation is placed in each cell. The two local two-dimensional spaces now form a four-dimensional computational space. The full Hamiltonian is the sum of the same controlled one-particle Hamiltonian acting on each of the two coordinates.\n\n**The result.** Starting with both cells in their normalized dark states, three common control intervals prepare any prescribed normalized product state:\n\n$\n(a|0\\rangle+b|1\\rangle)\\otimes(c|0\\rangle+d|1\\rangle),\n$\n\nup to a single global phase, where the coefficients are complex and satisfy\n\n$\n|a|^2+|b|^2=|c|^2+|d|^2=1.\n$\n\nThroughout the evolution, the state remains normalized and entirely within the four-dimensional computational space. Leakage is exactly zero, including at the switching times. The evolution is that generated by the actual Hamiltonian on the full infinite state space, not by an independently assumed four-dimensional matrix.\n\nThe same construction works for two identical bosons or two identical fermions. The logical qubits correspond to occupied local mode spaces rather than to individual particle labels. Exactly one excitation remains in each cell, and joint ring-measurement probabilities factor into the corresponding local probabilities.\n\n**Why this is interesting.** The previous results established the existence, replication, independent control and protection of localized states. This theorem connects those results to the mathematical structure of a quantum register. It shows that two spatially separated qubits can coexist and be prepared independently within one connected quasiperiodic graph, without additional permanent confining potentials or an assumed spectral gap.\n\nThe general theory of noninteracting particles is standard. The specific contribution is its exact realization using the recurrent compact modes and spatially selective controls of this infinite geometric model.\n\nThe result concerns noninteracting excitations and product-state preparation. It does not establish entangling gates, universal quantum computation or experimental fault tolerance. It provides a rigorous foundation for investigating larger registers and controlled interactions between localized qubits.\n\nThe complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules. All 47 selected statements passed independent comparison using the Lean default, NanoDa and con-ron kernels. Independent human peer review and assessment of scientific novelty remain open.",
     "authors": [
       "Alessandro Odasso"
     ],
@@ -13,24 +13,24 @@
   },
   "classification": {
     "arxiv": [
-      "math.SP",
-      "cond-mat.mes-hall"
+      "quant-ph",
+      "math.SP"
     ],
     "msc2020": [
-      "05C50",
-      "05C63",
-      "47A75",
+      "81P68",
+      "81Q10",
       "47B36",
+      "05C50",
       "52C23"
     ]
   },
   "sources": [
     {
-      "title": "Exact Leakage Coupling and Local Cancellation in an Infinite Ammann–Beenker Graph",
+      "title": "Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
-      "note": "AI-generated substantive proofs under the maintainer's direction. General rank-two Gram and variance identities are standard; the contribution presented is the exact recurrent-cell geometry and local cancellation classification. No priority claim.",
+      "note": "AI-generated proof development under the maintainer's direction. Standard noninteracting tensor evolution is used; the concrete infinite-graph preparation is the contribution. No priority claim.",
       "contributors": [
         {
           "name": "Alessandro Odasso",
@@ -78,19 +78,19 @@
       "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
     },
     {
-      "title": "Optimal bounds on the speed of subspace evolution",
+      "title": "Entanglement of indistinguishable particles shared between two parties",
       "authors": [
-        "S. Albeverio",
-        "A. K. Motovilov"
+        "H. M. Wiseman",
+        "J. A. Vaccaro"
       ],
       "type": "paper",
       "relationship": "background",
-      "id": "https://arxiv.org/abs/2111.05677",
-      "note": "General subspace evolution bounds are background, not the claimed novel part of the local classification."
+      "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
+      "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
     }
   ],
   "status": {
-    "scope": "One specified infinite Ammann–Beenker admitted-vertex graph; certified recurrent cells; bounded real linear maps for the abstract Gram identity; bounded real symmetric nearest-neighbor weights and bounded real onsite multipliers for the concrete formulas; 25 sites and 40 incident edges, exact local cancellation spaces of real dimensions 17 and 5; no spectral gap assumed.",
+    "scope": "Two distinct certified remote recurrent cells with disjoint complete candidate neighborhoods in a finite controlled family on the specified infinite admitted-vertex Ammann–Beenker graph. Bounded complex noninteracting pair Hamiltonian; three unit-duration control intervals; arbitrary normalized local product targets; both normalized exchange encodings. No assumed spectral gap or new permanent remote wells.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -115,286 +115,403 @@
     "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
   },
   "fidelity": {
-    "divergences": "Single selected plane; real signed bounded maps acting on both components for dynamical interpretation; nearest-neighbor classification only; signed edge changes need not preserve positivity. The auxiliary single-edge examples are mathematical corollaries rather than separate compared declarations. No experimental feasibility, fidelity, general complex self-adjoint perturbation, collective gap or scientific priority claim."
+    "divergences": "Noninteracting two-particle model only; ideal bounded controls, cell-mode encoding and product-state preparation. No arbitrary entangled-state preparation, full local gate controllability claim, interactions, collective spectral isolation, robustness against arbitrary perturbations, or experimental fault tolerance. The recurrence and separation assumptions are explicit; the recurrence theorem supplies admissible families."
   },
   "review": {
-    "status": "Full substantive Lean/Mathlib verification passed for all 173 modules. All 31 selected propositions passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Not registered in the Palomar Registry; no independent human peer review claimed.",
+    "status": "Full Lean/Mathlib proof checking of 184 substantive modules and independent comparison of all 47 selected statements using Lean default, NanoDa and con-ron kernels passed. Registry review and independent human peer review have not been completed.",
     "reviewers": [],
-    "notes": "The rank-two Gram identity and onsite variance calculation are general mathematics. The exact graph-dependent residual table, realization and dimension classification are the concrete contribution. Independent literature-priority and scientific significance assessment remain open. The intended audience and potential mathematical uses are identified in the project description; no independent expert endorsement is claimed."
+    "notes": "Formal correctness and scientific priority are distinct. Standard tensor lifting and exchange symmetrization are not novelty claims. Model-specific realization, progression from the single-particle direct sum and comparison with periodic alternatives merit independent assessment."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
     "statements": [
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
         "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The origin is an admitted vertex of the concrete graph."
+        "note": "admitted zero"
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
         "lean": "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The bounded physical-radius vertex sets are finite."
+        "note": "finite norm sublevel"
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
         "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
         "module": "SpectralGeometry.AmmannBeenkerGraph",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The matching for each graph color is an involution."
+        "note": "mate involutive"
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Each of the seventeen central lifts is admitted."
+        "note": "centralLift admitted"
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "exact recurrent natural plateau pairs"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalControlSelectivity",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalFamilyHamiltonian pair action"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_apply",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "registerProduct apply"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_norm_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "registerProduct norm sq"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerPairHamiltonian_product",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "registerPairHamiltonian product"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_selfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairHamiltonian selfAdjoint"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairHamiltonian bound"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairBasis_orthonormal",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairBasis orthonormal"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairPlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairPlane dimension"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalExchangeBasis_orthonormal",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterExchange",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalExchangeBasis orthonormal"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalExchangePlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterExchange",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalExchangePlane dimension"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairProtocol_dynamics",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterProtocol",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairProtocol dynamics"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairPlane_orthogonal_invariant",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterProtocol",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalPairPlane orthogonal invariant"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalExchangePlane_orthogonal_invariant",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterProtocol",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalExchangePlane orthogonal invariant"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRegisterState_norm_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterLocalTrajectories",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "naturalRegisterState norm sq"
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "status": "Proved in substantive Lean source; independent statement comparison passed.",
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralPatch_card",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The central patch contains seventeen distinct vertices."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalOnsite_normalized_bound",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateau_eq_bulk_of_exterior_support",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The normalized onsite multiplier satisfies the contraction bound."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalOuterLift_admitted",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPlateauPair_eigenvectors",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Each of the eight exterior lifts is admitted."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalEdgeColorWeight_bound",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalWeightedEdges",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The color weights obey the global bound, including missing partners."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalCenterSum_add",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_norm_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The alternating center sum is additive."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalCenterSum_smul",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The alternating center sum is homogeneous."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeBound_pos",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The realization bound is strictly positive."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedEdgeWeights_edge_bound",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The realized edge function satisfies the prescribed bound on actual edges."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteUnitAB_orthonormal",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalRingProjection",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The two normalized compact modes are orthonormal."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteLeakageCoupling_gram",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalGramCoupling",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Exact full-space norm squared from the Gram matrix of the two residual waves."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_coupling",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Exact maximum population standard deviation for bounded real onsite multiplication."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteBoundedOnsite_zero_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalOnsiteCoupling",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerReal_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Separate ring constancy is necessary and sufficient for zero onsite coupling."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteRingNeighborhood_card",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalRingNeighborhood",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerReal_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The relevant actual translated neighborhood has 25 distinct vertices."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteIncidentEdges_card",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeResiduals",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplex_norm_point",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Exactly 40 incident edges in the certified oriented enumeration."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalIncidentWeights_finrank",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The full incident-weight array has real dimension 40."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalAdjacencyCancellation_finrank",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The local adjacency cancellation space has real dimension 17."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalLaplacianCancellation_finrank",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeCancellationAlgebra",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The local Laplacian cancellation space has real dimension 5."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteWeighted_cancellation_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "General symmetric signed diagonal-hopping law: zero coupling iff both effective diagonals are constant and the independent hopping constraints hold."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemotePureAdjacency_cancellation_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeTable",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Complete zero test for bounded symmetric weighted adjacency."
+        "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemotePureLaplacian_cancellation_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Complete zero test for bounded symmetric weighted Laplacian."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalReadIncidentWeights_surjective",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Any arbitrary forty-coordinate array is realized by a globally bounded symmetric function on actual edges."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedAdjacency_zero_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The adjacency cancellation submodule is exactly the zero-coupling locus of concrete realized edge weights."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRealizedLaplacian_zero_iff",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalEdgeRealization",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The Laplacian cancellation submodule is exactly the zero-coupling locus of concrete realized edge weights."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedAdjacency_coupling_sq",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Explicit joint Gram formula for bounded onsite addition and symmetric weighted adjacency."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteCombinedLaplacian_coupling_sq",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Explicit joint Gram formula for bounded onsite addition and symmetric weighted Laplacian."
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison passed.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_bounds",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalTensorRegister_two_exact_preparation",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation",
         "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "The largest Gram diagonal and Gram trace bound the exact squared coupling."
-      },
-      {
-        "source": "README §1.13; docs/natural-exact-leakage-coupling.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_triangle",
-        "module": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
-        "status": "Proved in substantive Lean source; independent statement comparison passed.",
-        "note": "Local diagonal standard-deviation and independent hopping budgets bound the exact coupling for either signed hopping convention."
+        "note": "Main theorem: exact common control preparation and full canonical evolution in both exchange sectors."
       }
     ]
   },
-  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; Palomar provides an independent statement-verification framework. No independent human mathematical peer review is claimed.",
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; No independent human mathematical peer review is claimed.",
   "related_formalizations": [
     {
       "id": "PALOMAR-2026-11-06-000012",
       "relationship": "other",
-      "note": "Version 1: the confined central crossing has exactly two independent localized eigenstates; historical foundation of the compact-mode geometry, not a remote spectral-gap hypothesis."
+      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
       "relationship": "other",
-      "note": "Version 1: signed bright-level splitting under one changed edge in the confined model; a related perturbation problem, distinct from the present complete local coupling classification on the bounded plateau."
+      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model, an earlier result on local control."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
       "relationship": "other",
-      "note": "Version 1: exact preparation by coordinated controls preserving the compact plane in the confined model; a predecessor of the invariant-plane control setting, not a claim that arbitrary edge perturbations preserve it."
+      "note": "Version 1: coordinated exact preparation in a localized two-state plane, a predecessor of the present product-state protocol."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
       "relationship": "other",
-      "note": "Version 1: spectral protection under sufficiently weak coordinated controls in the confined model; a contrasting mechanism based on a certified gap, which is not assumed by the present theorem."
+      "note": "Version 1: spectral protection under weak coordinated controls in the confined model; a contrasting mechanism, since theorem 14 assumes no collective spectral gap."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
       "relationship": "other",
-      "note": "Version 1: exact protected preparation with arbitrarily weak controls in the confined model; related ideal-control result, not a guarantee of weak-control preparation on the natural remote plateau."
+      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model; no analogous weak-control guarantee is claimed for the present remote register."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
       "relationship": "builds-on",
-      "note": "Version 1: canonical bounded plateau and isolated central pair; the present theorem uses the same plateau."
+      "note": "Version 1: the canonical bounded plateau and its central correction."
     },
     {
       "id": "PALOMAR-2026-11-27-000067",
       "relationship": "builds-on",
-      "note": "Version 1: exact recurrent orthogonal compact-mode replication for the graph Laplacian, supplying the spatial selection mechanism."
+      "note": "Version 1: exact spatial recurrence and compact-mode replication."
     },
     {
       "id": "PALOMAR-2026-11-28-000052",
       "relationship": "builds-on",
-      "note": "Version 1: local completeness and infinite global multiplicity of remote plateau eigenstates and obstruction to individual isolation; supplies the compact plateau planes."
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity."
     },
     {
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
-      "note": "Version 1: exact simultaneous finite-family preparation by spatially selective controls on the unchanged plateau. The present single-cell coupling supplies a local perturbation measure for the ideal invariant-plane protocols; it does not establish a collective-family leakage bound."
+      "note": "Version 1: exact simultaneous single-particle direct-sum preparation supplies the local trajectories and controls lifted here to a genuine two-excitation register."
     },
     {
       "id": "PALOMAR-2026-11-30-000037",
-      "relationship": "builds-on",
-      "note": "Version 1: quantitative availability under finite defects; the new local criterion treats perturbations that act on the cell."
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells under finite defects; related geometric selection results, not a proof of two-particle perturbation protection."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present theorem proves ideal noninteracting product preparation, not stability under arbitrary perturbations."
     }
   ]
 }

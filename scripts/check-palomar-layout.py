@@ -42,6 +42,8 @@ for name in (
     "palomar/natural-quantitative-protected-cells/formalization.yaml",
     "palomar/natural-exact-leakage-coupling/comparator.json",
     "palomar/natural-exact-leakage-coupling/formalization.yaml",
+    "palomar/natural-two-qubit-preparation/comparator.json",
+    "palomar/natural-two-qubit-preparation/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))

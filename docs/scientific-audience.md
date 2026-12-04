@@ -44,3 +44,14 @@ The original localized patterns themselves were known before this formalization.
 
 These are **plausible research audiences**, not evidence of originality, practical usefulness or scientific impact. Independent expert evaluation and comparison with the specialist literature are still needed.
 
+### 3.7. Quantum information and localized quantum registers
+
+[↑ Back to table of contents](../README.md#table-of-contents)
+
+**Researchers in quantum information, quantum control and mathematical many-particle dynamics** may be interested in the [fourteenth theorem](../README.md#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph). It goes beyond the single-particle direct sum of the ninth theorem by constructing a four-dimensional tensor-product computational space on the same connected infinite graph. Two certified remote cells, with one noninteracting excitation in each, admit exact preparation of every normalized product of local qubit states, up to a single global phase. Independently chosen local control strengths act during three shared time intervals. The actual full-space evolution preserves the encoded space exactly, including the switching times, without requiring an individual or collective spectral gap.
+
+The construction applies also to identical bosons and identical fermions, using normalized exchange-symmetric and exchange-antisymmetric encodings. It preserves one excitation per cell and gives factorized joint ring-measurement probabilities along the prepared product trajectories. The standard noninteracting tensor-product construction is not in itself a novelty claim; the point to assess is its concrete realization through the certified recurrent compact modes and exact spatially selective controls of this model.
+
+This result may provide a mathematical starting point for investigating finite registers, logical interactions and entangling operations. It does not yet establish arbitrary-size tensor registers, general local gate controllability, entangling gates, immunity to general perturbations, computational universality or experimental feasibility. All 184 substantive modules and 47 selected statements passed full Lean/Mathlib and independent statement comparison. Independent scientific assessment, including comparison with periodic and physically disconnected architectures under comparable resource assumptions, remains necessary.
+
+[↑ Back to table of contents](../README.md#table-of-contents)

@@ -6,8 +6,8 @@ This chapter records the current author-designated research target and its inter
 
 ### 2.1. Current target theorem
 
-No new target has been designated by the author. The previous objective, B3.1.3, is consolidated as [the thirteenth theorem](../README.md#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph); its [mathematical proof record](natural-exact-leakage-coupling-proof.md) preserves the accumulated results. Remaining scientific objectives are listed in [Chapter 5](research-roadmap.md#5-research-roadmap-and-open-questions).
+No new target is designated. The two-particle foundations and exact two-qubit preparation have been consolidated in [the fourteenth theorem](../README.md#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph). The remaining finite-register extension and other open questions are in [Chapter 5](research-roadmap.md#5-research-roadmap-and-open-questions).
 
 ### 2.2. Intermediate steps
 
-No intermediate steps for a new target have been recorded.
+The completed proof structure, assumptions, limitations and all eleven register modules are preserved in [the mathematical proof record](natural-two-qubit-preparation.md). The [preliminary derivation](b10-tensor-register-working-proof.md) retains the broader prospective finite-register argument. No new proof program is begun until the author designates it.

@@ -174,6 +174,28 @@ public import SpectralGeometry.AmmannBeenkerNaturalProtectedCellPacking
 public import SpectralGeometry.AmmannBeenkerNaturalProtectedCellDensity
 public import SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterAlgebra
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterHilbert
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterComplexification
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterExchange
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterEvolution
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterProtocol
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterProductDynamics
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterLocalTrajectories
+
+public import SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation
+
 public section
 
 /-!
