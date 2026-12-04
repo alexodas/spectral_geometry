@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **190 Lean modules** on the active research branch: 189 Lean/Mathlib-verified modules (including five B10.3 modules) and one additional B10.3 candidate whose verification is pending. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **191 Lean modules** on the active research branch: 190 Lean/Mathlib-verified modules (including six B10.3 modules) and one additional B10.3 candidate whose verification is pending. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -207,13 +207,14 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
 
-- **Arbitrary finite register (B10.3; 6, five verified and one candidate):**
+- **Arbitrary finite register (B10.3; 7, six verified and one candidate):**
   - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; Lean/Mathlib verified. See [Chapter 2](work-in-progress.md#22-intermediate-steps).
   - [`AmmannBeenkerFiniteRegisterBasis.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterBasis.lean) — factorized inner product, product phase, orthonormal basis and dimension; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterInvariant.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInvariant.lean) — reducing computational span and actual Hamiltonian invariance; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterPreparation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterPreparation.lean) — exact ordered finite-register preparation and canonical evolution; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterOccupation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterOccupation.lean) — coordinate equivalence, ordered configuration support, occupation and measurement probabilities; Lean/Mathlib verified.
-  - [`AmmannBeenkerFiniteRegisterPermutations.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterPermutations.lean) — full-space coordinate permutation operators and orthogonality of distinct permuted planes; candidate, verification pending.
+  - [`AmmannBeenkerFiniteRegisterPermutations.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterPermutations.lean) — full-space coordinate permutation operators and orthogonality of distinct permuted planes; Lean/Mathlib verified.
+  - [`AmmannBeenkerFiniteRegisterExchange.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchange.lean) — normalized exchange encodings, character symmetry, isometry and dimension; candidate, verification pending.
 
 ### 4.2. Lean toolchain and build commands
 
