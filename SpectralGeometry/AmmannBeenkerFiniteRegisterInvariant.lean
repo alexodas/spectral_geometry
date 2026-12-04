@@ -19,10 +19,6 @@ open scoped Classical InnerProductSpace
 
 universe u
 
--- The recursive coordinate type is a definitional alias at each successor.
--- Make that reduction available to the membership and rewriting tactics.
-attribute [local reducible] RegisterNonemptyCoordinates
-
 theorem registerProduct_zero_left {α β : Type*} (g : RegisterL2 β) :
     registerProduct (0 : RegisterL2 α) g = 0 := by
   apply lp.ext
@@ -95,11 +91,15 @@ theorem registerFinitePlane_succ_product_mem {α : Type u} (n : ℕ)
   apply registerProduct_mem_of_spans (e 0) (registerFiniteBasis n (fun j => e j.succ))
     (registerFinitePlane (n + 1) e) _ f g hf hg
   intro i b
+  have heq : registerFiniteBasis (n + 1) e (Fin.cases i b) =
+      registerProduct (e 0 i) (registerFiniteBasis n (fun j => e j.succ) b) := by
+    change registerProduct (e 0 (Fin.cases i b 0))
+      (registerNonemptyProduct n (fun j => e j.succ (Fin.cases i b j.succ))) =
+      registerProduct (e 0 i) (registerNonemptyProduct n (fun j => e j.succ (b j)))
+    simp only [Fin.cases_zero, Fin.cases_succ]
   have hm := registerFiniteBasis_mem (n + 1) e (Fin.cases i b)
-  change registerProduct (e 0 (Fin.cases i b 0))
-    (registerNonemptyProduct n (fun j => e j.succ (Fin.cases i b j.succ))) ∈
-      registerFinitePlane (n + 1) e at hm
-  simpa only [Fin.cases_zero, Fin.cases_succ, registerFiniteBasis] using hm
+  rw [heq] at hm
+  exact hm
 
 theorem registerFinitePlane_product_mem {α : Type u} (n : ℕ)
     (e : Fin (n + 1) → Bool → RegisterL2 α)
