@@ -24,13 +24,18 @@ open scoped Classical
 @[expose] def naturalRegisterCell (v x : Vertex) : Prop :=
   ∃ q ∈ centralPatch, x.val = q.val + v.val
 
+set_option maxRecDepth 4096 in
 theorem naturalRegisterCell_disjoint (v w x : Vertex)
     (hd : ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
       n + v.val ≠ m + w.val) :
     ¬ (naturalRegisterCell v x ∧ naturalRegisterCell w x) := by
   rintro ⟨⟨q,hq,eq⟩,⟨r,hr,er⟩⟩
-  exact hd q.val (centralPatch_val_mem_recurrence q hq)
-    r.val (centralPatch_val_mem_recurrence r hr) (eq.symm.trans er)
+  have hq' : q.val ∈ centralRecurrenceLifts :=
+    centralPatch_val_mem_recurrence q hq
+  have hr' : r.val ∈ centralRecurrenceLifts :=
+    centralPatch_val_mem_recurrence r hr
+  have he : q.val + v.val = r.val + w.val := eq.symm.trans er
+  exact hd q.val hq' r.val hr' he
 
 theorem naturalRegisterRing_zero_outside (v x : Vertex) (b : Bool)
     (hx : ¬ naturalRegisterCell v x) : naturalRegisterRing v b x = 0 := by
@@ -74,7 +79,7 @@ theorem naturalPairPlane_cross_swap (v w : Vertex)
     inner ℂ f (registerSwap g) = 0 := by
   rw [lp.inner_eq_tsum]
   calc
-    _ = ∑' _p : Vertex × Vertex, (0 : ℂ) := by
+    _ = (∑' _p : Vertex × Vertex, (0 : ℂ)) := by
       apply tsum_congr
       rintro ⟨x,y⟩
       by_cases hxy : naturalRegisterCell v x ∧ naturalRegisterCell w y
@@ -84,7 +89,7 @@ theorem naturalPairPlane_cross_swap (v w : Vertex)
         rw [registerSwap_apply, naturalPairPlane_zero_outside v w g hg y x hyx,
           inner_zero_right]
       · rw [naturalPairPlane_zero_outside v w f hf x y hxy, inner_zero_left]
-    _ = tsum_zero
+    _ = 0 := tsum_zero
 
 @[expose] def registerExchangeScale : ℝ := 1 / Real.sqrt 2
 
@@ -115,10 +120,10 @@ theorem registerExchangeLinear_eigen (fermionic : Bool)
       if fermionic then -(registerExchangeLinear fermionic f)
       else registerExchangeLinear fermionic f := by
   cases fermionic
-  · simp only [registerExchangeLinear_apply, Bool.false_eq_true, if_false]
+  · simp only [registerExchangeLinear_apply, Bool.false_eq_true, ite_false]
     change registerSwapCLM ((registerExchangeScale : ℂ) • (f + registerSwap f)) = _
     rw [map_smul, map_add, registerSwapCLM_apply, registerSwapCLM_apply, registerSwap_swap, add_comm]
-  · simp only [registerExchangeLinear_apply, if_true]
+  · simp only [registerExchangeLinear_apply, ite_true]
     change registerSwapCLM ((registerExchangeScale : ℂ) • (f - registerSwap f)) = _
     rw [map_smul, map_sub, registerSwapCLM_apply, registerSwapCLM_apply, registerSwap_swap,
       ← smul_neg, neg_sub]
@@ -138,17 +143,17 @@ theorem naturalExchange_inner (fermionic : Bool) (v w : Vertex)
         (registerSwap_inner _ _).symm
       _ = 0 := by rw [registerSwap_swap, hfg]
   have hc : (registerExchangeScale : ℂ) * (registerExchangeScale : ℂ) = 1 / 2 := by
-    exact_mod_cast (show registerExchangeScale * registerExchangeScale = 1 / 2 by
-      rw [← pow_two, registerExchangeScale_sq])
+    rw [← Complex.ofReal_mul, ← pow_two, registerExchangeScale_sq]
+    norm_num
   cases fermionic
-  · simp only [registerExchangeLinear_apply, Bool.false_eq_true, if_false,
+  · simp only [registerExchangeLinear_apply, Bool.false_eq_true, ite_false,
       inner_smul_left, inner_smul_right, Complex.conj_ofReal,
       inner_add_left, inner_add_right, hfg, hgf, registerSwap_inner, add_zero, zero_add]
     calc
       _ = ((registerExchangeScale : ℂ) * (registerExchangeScale : ℂ)) *
           (2 * inner ℂ f g) := by ring
       _ = _ := by rw [hc]; ring
-  · simp only [registerExchangeLinear_apply, if_true,
+  · simp only [registerExchangeLinear_apply, ite_true,
       inner_smul_left, inner_smul_right, Complex.conj_ofReal,
       inner_sub_left, inner_sub_right, hfg, hgf, registerSwap_inner]
     calc
@@ -162,9 +167,10 @@ theorem naturalExchange_norm (fermionic : Bool) (v w : Vertex)
     (f : AmmannBeenkerTwoParticleHilbert) (hf : f ∈ naturalPairPlane v w) :
     ‖registerExchangeLinear fermionic f‖ = ‖f‖ := by
   have h := naturalExchange_inner fermionic v w hd f f hf hf
-  have hr := congrArg Complex.re h
   have hn : ‖registerExchangeLinear fermionic f‖ ^ 2 = ‖f‖ ^ 2 := by
-    simpa only [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, Complex.ofReal_re] using hr
+    simpa only [inner_self_eq_norm_sq_to_K, norm_pow, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)] using
+      congrArg (fun z : ℂ => ‖z‖) h
   nlinarith [norm_nonneg (registerExchangeLinear fermionic f), norm_nonneg f]
 
 /-- No encoded amplitude has both coordinates in one cell or outside the
@@ -177,9 +183,15 @@ theorem naturalExchange_zero_outside (fermionic : Bool) (v w : Vertex)
     registerExchangeLinear fermionic f (x,y) = 0 := by
   have h1 := naturalPairPlane_zero_outside v w f hf x y (fun h => hxy (Or.inl h))
   have h2 := naturalPairPlane_zero_outside v w f hf y x (fun h => hxy (Or.inr h))
-  cases fermionic <;>
-    simp [registerExchangeLinear_apply, lp.coeFn_smul, Pi.smul_apply,
-      lp.coeFn_add, lp.coeFn_sub, Pi.add_apply, Pi.sub_apply, registerSwap_apply, h1, h2]
+  cases fermionic
+  · rw [registerExchangeLinear_apply]
+    change ((registerExchangeScale : ℂ) • (f + registerSwap f)) (x,y) = 0
+    simp only [lp.coeFn_smul, Pi.smul_apply, lp.coeFn_add, Pi.add_apply,
+      registerSwap_apply, h1, h2, add_zero, smul_zero]
+  · rw [registerExchangeLinear_apply]
+    change ((registerExchangeScale : ℂ) • (f - registerSwap f)) (x,y) = 0
+    simp only [lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sub, Pi.sub_apply,
+      registerSwap_apply, h1, h2, sub_zero, smul_zero]
 
 @[expose] def naturalExchangeBasis (fermionic : Bool) (v w : Vertex)
     (p : Bool × Bool) : AmmannBeenkerTwoParticleHilbert :=
@@ -239,7 +251,7 @@ theorem registerExchange_intertwines (fermionic : Bool)
       naturalPairHamiltonian S δ η (registerSwap f) :=
     registerPairHamiltonian_swap _ f
   cases fermionic <;>
-    simp only [registerExchangeLinear_apply, Bool.false_eq_true, if_false, if_true,
+    simp only [registerExchangeLinear_apply, Bool.false_eq_true, ite_false, ite_true,
       map_smul, map_add, map_sub, hs]
 
 theorem naturalExchangePlane_invariant (fermionic : Bool) (S : Finset Vertex)
