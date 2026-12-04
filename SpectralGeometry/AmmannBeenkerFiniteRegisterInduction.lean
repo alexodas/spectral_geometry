@@ -39,7 +39,7 @@ theorem registerNonemptyHamiltonian_bound {α : Type u}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (n : ℕ) :
     ‖registerNonemptyHamiltonian h n‖ ≤ ((n : ℝ) + 1) * ‖h‖ := by
   induction n with
-  | zero => simp [registerNonemptyHamiltonian]
+  | zero => simp [registerNonemptyHamiltonian] <;> exact le_rfl
   | succ n ih =>
     apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     intro f
@@ -51,8 +51,21 @@ theorem registerNonemptyHamiltonian_bound {α : Type u}
       _ ≤ ‖h‖ * ‖f‖ + ‖registerNonemptyHamiltonian h n‖ * ‖f‖ :=
         add_le_add (registerLeft_bound h f) (registerRight_bound _ f)
       _ ≤ ‖h‖ * ‖f‖ + (((n : ℝ) + 1) * ‖h‖) * ‖f‖ :=
-        add_le_add_left (mul_le_mul_of_nonneg_right ih (norm_nonneg f)) _
+        add_le_add (le_refl _) (mul_le_mul_of_nonneg_right ih (norm_nonneg f))
       _ = _ := by push_cast; ring
+
+theorem registerMixedHamiltonian_selfAdjoint {α β : Type*}
+    (h : RegisterL2 α →L[ℂ] RegisterL2 α)
+    (k : RegisterL2 β →L[ℂ] RegisterL2 β)
+    (hh : IsSelfAdjoint h) (hk : IsSelfAdjoint k) :
+    IsSelfAdjoint (registerLeft (β := β) h + registerRight (α := α) k) := by
+  apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
+  intro f g
+  change inner ℂ (registerLeft h f + registerRight k f) g =
+    inner ℂ f (registerLeft h g + registerRight k g)
+  rw [inner_add_left, inner_add_right,
+    registerLeft_symmetric h (fun a b => hh.isSymmetric a b),
+    registerRight_symmetric k (fun a b => hk.isSymmetric a b)]
 
 theorem registerNonemptyHamiltonian_selfAdjoint {α : Type u}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (hh : IsSelfAdjoint h) (n : ℕ) :
@@ -60,13 +73,7 @@ theorem registerNonemptyHamiltonian_selfAdjoint {α : Type u}
   induction n with
   | zero => exact hh
   | succ n ih =>
-    apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
-    intro f g
-    change inner ℂ (registerLeft h f + registerRight (registerNonemptyHamiltonian h n) f) g =
-      inner ℂ f (registerLeft h g + registerRight (registerNonemptyHamiltonian h n) g)
-    rw [inner_add_left, inner_add_right,
-      registerLeft_symmetric h (fun a b => hh.isSymmetric a b),
-      registerRight_symmetric (registerNonemptyHamiltonian h n) (fun a b => ih.isSymmetric a b)]
+    exact registerMixedHamiltonian_selfAdjoint h (registerNonemptyHamiltonian h n) hh ih
 
 @[expose] def registerNonemptyProduct {α : Type u} :
     (n : ℕ) → (Fin (n + 1) → RegisterL2 α) →
@@ -81,7 +88,8 @@ theorem registerMixedProduct_solvesAt {α β : Type*}
     (ha : HasDerivAt a ((-Complex.I) • h (a t)) t)
     (hb : HasDerivAt b ((-Complex.I) • k (b t)) t) :
     HasDerivAt (fun s => registerProduct (a s) (b s))
-      ((-Complex.I) • (registerLeft h + registerRight k) (registerProduct (a t) (b t))) t := by
+      ((-Complex.I) • (registerLeft (β := β) h + registerRight (α := α) k :
+        RegisterL2 (α × β) →L[ℂ] RegisterL2 (α × β)) (registerProduct (a t) (b t))) t := by
   have hd := registerProduct_deriv a b _ _ t ha hb
   rw [registerProduct_smul_right, registerProduct_smul_left] at hd
   rw [ContinuousLinearMap.add_apply, registerLeft_product, registerRight_product, smul_add, add_comm]
