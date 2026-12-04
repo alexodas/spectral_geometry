@@ -194,6 +194,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterProductDynamics
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterLocalTrajectories
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation
+
 public section
 
 /-!

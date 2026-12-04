@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **183 Lean modules**: the previously checked 182 modules (including the first nine B10 modules), plus one new B10 candidate module whose proof checking is pending. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **184 Lean modules**: the previously checked 183 modules (including the first ten B10 modules), plus one new B10 candidate module whose proof checking is pending. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -194,7 +194,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
 
-- **Tensor-register foundations (10; B10 work in progress):**
+- **Tensor-register foundations (11; B10 work in progress):**
   - [`AmmannBeenkerTensorRegisterAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterHilbert.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterHamiltonian.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean) — Lean/Mathlib verified
@@ -204,7 +204,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterEvolution.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterEvolution.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterProtocol.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterProductDynamics.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProductDynamics.lean) — Lean/Mathlib verified
-  - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — verification pending
+  - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
+  - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — verification pending
 
 ### 4.2. Lean toolchain and build commands
 
