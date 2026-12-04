@@ -215,7 +215,7 @@ The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every 
 
 ```bash
 lake exe cache get
-lake build SpectralGeometry Challenge Solution
+lake build SpectralGeometry Challenge Solution Palomar14Challenge Palomar14Solution
 ```
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
@@ -273,7 +273,7 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. The preparation workflow builds and compares these two independently, in order (10 then 11), before the active root selection.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. The preparation workflow builds and compares these two independently, in order (10 then 11), before the thirteenth and fourteenth theorem selections.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -285,7 +285,7 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.14. Exact two-qubit product-state preparation
 
-[Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements). The complete substantive library has passed Lean/Mathlib checking. Independent statement comparison is pending.
+[Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements). The complete substantive library has passed Lean/Mathlib checking. Independent statement comparison is pending. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
@@ -313,7 +313,7 @@ with Bubblewrap configured, execute:
 
 ```bash
 python3 scripts/check-unified-comparator.py
-bash scripts/verify-comparator.sh
+bash scripts/verify-comparator.sh palomar/natural-two-qubit-preparation/comparator.json
 ```
 
 The automated verification workflow first checks the complete Lean library

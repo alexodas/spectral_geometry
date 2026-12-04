@@ -19,7 +19,7 @@ archived_config_path = root / "palomar/dark-bright/comparator.json"
 try:
     statement = challenge.read_text(encoding="utf-8")
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    metadata = json.loads((root / "formalization.yaml").read_text(encoding="utf-8"))
+    metadata = json.loads((config_path.parent / "formalization.yaml").read_text(encoding="utf-8"))
     solution_text = solution.read_text(encoding="utf-8")
 except (OSError, UnicodeError, ValueError) as error:
     print(f"Comparator packaging error: {error}", file=sys.stderr)
@@ -41,6 +41,7 @@ if per_theorem_configs != [
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
+    "palomar/natural-two-qubit-preparation/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
     "palomar/recurrent-compact-mode-pairs/comparator.json",
@@ -322,7 +323,7 @@ expected_sources = {
     "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_bounds": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
     "SpectralGeometry.AmmannBeenker.naturalRemoteJoint_triangle": "SpectralGeometry.AmmannBeenkerNaturalJointCoupling",
 }
-for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml"):
+for filename in ("Challenge.lean", "Solution.lean"):
     if (root / filename).read_bytes() != (config_path.parent / filename).read_bytes():
         errors.append(f"Active root {filename} differs from its candidate snapshot")
 registered = root / "palomar/signed-bright-splitting"
@@ -582,6 +583,56 @@ for key, kind in (("theorem_names", "theorem"), ("definition_names", "definition
 files = sorted(path.name for path in root.glob("comparator*.json"))
 if files:
     errors.append(f"No root Comparator config is allowed, found {files}")
+
+# Preserve the preceding root Challenge/Solution and independently audit theorem 14.
+fourteenth = root / "palomar/natural-two-qubit-preparation"
+fourteenth_cfg = json.loads((fourteenth / "comparator.json").read_text(encoding="utf-8"))
+fourteenth_metadata = json.loads((fourteenth / "formalization.yaml").read_text(encoding="utf-8"))
+fourteenth_challenge = (fourteenth / "Palomar14Challenge.lean").read_text(encoding="utf-8")
+fourteenth_solution = (fourteenth / "Palomar14Solution.lean").read_text(encoding="utf-8")
+if (root / "formalization.yaml").read_bytes() != (fourteenth / "formalization.yaml").read_bytes():
+    errors.append("Active metadata must match theorem 14 snapshot")
+if (fourteenth_cfg.get("challenge_module"), fourteenth_cfg.get("solution_module")) != ("Palomar14Challenge", "Palomar14Solution"):
+    errors.append("Theorem 14 must use its own Lake modules")
+fourteenth_names = [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action",
+    "SpectralGeometry.AmmannBeenker.registerProduct_apply",
+    "SpectralGeometry.AmmannBeenker.registerProduct_norm_sq",
+    "SpectralGeometry.AmmannBeenker.registerPairHamiltonian_product",
+    "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_selfAdjoint",
+    "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_bound",
+    "SpectralGeometry.AmmannBeenker.naturalPairBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalPairPlane_dimension",
+    "SpectralGeometry.AmmannBeenker.naturalExchangeBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalExchangePlane_dimension",
+    "SpectralGeometry.AmmannBeenker.naturalPairProtocol_dynamics",
+    "SpectralGeometry.AmmannBeenker.naturalPairPlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.naturalExchangePlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.naturalRegisterState_norm_sq",
+    "SpectralGeometry.AmmannBeenker.naturalTensorRegister_two_exact_preparation"
+]
+if fourteenth_cfg.get("theorem_names") != fourteenth_names or [s.get("lean") for s in fourteenth_metadata.get("alignment", {}).get("statements", [])] != fourteenth_names:
+    errors.append("Theorem 14 statement selection or metadata alignment differs")
+if fourteenth_cfg.get("definition_names") != [] or fourteenth_cfg.get("permitted_axioms") != fourteenth_metadata.get("status", {}).get("axioms"):
+    errors.append("Theorem 14 definitions or permitted axioms mismatch")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", fourteenth_challenge, re.MULTILINE) != ["Mathlib"]:
+    errors.append("Theorem 14 Challenge must import exactly Mathlib")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", fourteenth_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation"]:
+    errors.append("Theorem 14 Solution import differs")
+if len(fourteenth_challenge.splitlines()) > 1000 or len(fourteenth_challenge.encode("utf-8")) > 100 * 1024:
+    errors.append("Theorem 14 Challenge exceeds source limits")
+for qualified in fourteenth_names:
+    if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", fourteenth_challenge, re.MULTILINE):
+        errors.append("Theorem 14 missing Challenge declaration: " + qualified)
+fourteenth_summary = readme.split("### 1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
+fourteenth_proof = (root / "docs/natural-two-qubit-preparation.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical assumptions", 1)[0]
+if fourteenth_summary != fourteenth_metadata["project"]["description"] or fourteenth_proof != fourteenth_summary:
+    errors.append("Theorem 14 descriptions differ")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

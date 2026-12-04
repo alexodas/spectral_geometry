@@ -68,7 +68,28 @@ The [preliminary mathematical derivation](b10-tensor-register-working-proof.md) 
 
 ## Selected statements
 
-The principal declaration is [`naturalTensorRegister_two_exact_preparation`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean). The preceding modules establish the operator, dimension, symmetry, occupation and dynamical properties on the full space.
+The main theorem and the supporting concrete statements are:
+
+- [`admitted_zero`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
+- [`finite_norm_sublevel`](../SpectralGeometry/AmmannBeenkerCutProject.lean)
+- [`mate_involutive`](../SpectralGeometry/AmmannBeenkerGraph.lean)
+- [`centralLift_admitted`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
+- [`exact_recurrent_natural_plateau_pairs`](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean)
+- [`naturalFamilyHamiltonian_pair_action`](../SpectralGeometry/AmmannBeenkerNaturalControlSelectivity.lean)
+- [`registerProduct_apply`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerProduct_norm_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerPairHamiltonian_product`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean)
+- [`naturalPairHamiltonian_selfAdjoint`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`naturalPairHamiltonian_bound`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`naturalPairBasis_orthonormal`](../SpectralGeometry/AmmannBeenkerTensorRegisterPairPlane.lean)
+- [`naturalPairPlane_dimension`](../SpectralGeometry/AmmannBeenkerTensorRegisterPairPlane.lean)
+- [`naturalExchangeBasis_orthonormal`](../SpectralGeometry/AmmannBeenkerTensorRegisterExchange.lean)
+- [`naturalExchangePlane_dimension`](../SpectralGeometry/AmmannBeenkerTensorRegisterExchange.lean)
+- [`naturalPairProtocol_dynamics`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean)
+- [`naturalPairPlane_orthogonal_invariant`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean)
+- [`naturalExchangePlane_orthogonal_invariant`](../SpectralGeometry/AmmannBeenkerTensorRegisterProtocol.lean)
+- [`naturalRegisterState_norm_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean)
+- [`naturalTensorRegister_two_exact_preparation`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean)
 
 ## Scientific context
 

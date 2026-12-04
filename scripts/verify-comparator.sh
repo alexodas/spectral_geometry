@@ -32,7 +32,7 @@ done
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-source_config=${1:-palomar/natural-exact-leakage-coupling/comparator.json}
+source_config=${1:-palomar/natural-two-qubit-preparation/comparator.json}
 python3 - "$source_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib

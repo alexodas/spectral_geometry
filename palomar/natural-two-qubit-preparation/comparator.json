@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Palomar14Challenge",
+  "solution_module": "Palomar14Solution",
+  "theorem_names": [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.finite_norm_sublevel",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+    "SpectralGeometry.AmmannBeenker.naturalFamilyHamiltonian_pair_action",
+    "SpectralGeometry.AmmannBeenker.registerProduct_apply",
+    "SpectralGeometry.AmmannBeenker.registerProduct_norm_sq",
+    "SpectralGeometry.AmmannBeenker.registerPairHamiltonian_product",
+    "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_selfAdjoint",
+    "SpectralGeometry.AmmannBeenker.naturalPairHamiltonian_bound",
+    "SpectralGeometry.AmmannBeenker.naturalPairBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalPairPlane_dimension",
+    "SpectralGeometry.AmmannBeenker.naturalExchangeBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalExchangePlane_dimension",
+    "SpectralGeometry.AmmannBeenker.naturalPairProtocol_dynamics",
+    "SpectralGeometry.AmmannBeenker.naturalPairPlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.naturalExchangePlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.naturalRegisterState_norm_sq",
+    "SpectralGeometry.AmmannBeenker.naturalTensorRegister_two_exact_preparation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

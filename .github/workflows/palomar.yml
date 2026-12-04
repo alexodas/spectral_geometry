@@ -115,7 +115,7 @@ jobs:
     if: needs.changes.outputs.comparator == 'true'
     # Match the PalomarTemplate disposable-runner environment.
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - name: Install elan and Lean
@@ -138,6 +138,7 @@ jobs:
           ruby scripts/validate-formalization.rb
           ruby scripts/validate-formalization.rb palomar/natural-optimal-leakage/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-local-defect-protection/formalization.yaml
+          ruby scripts/validate-formalization.rb palomar/natural-two-qubit-preparation/formalization.yaml
           python3 scripts/check-full-proof-coverage.py
           python3 scripts/check-no-proof-holes.py
       # The earlier Lean job is the sole cache writer. Restore its entire
@@ -164,7 +165,7 @@ jobs:
             lake exe cache get
           fi
       - name: Build complete mathematical library and Comparator modules
-        run: lake build SpectralGeometry Challenge Solution
+        run: lake build SpectralGeometry Challenge Solution Palomar14Challenge Palomar14Solution
       - name: Prepare disposable Comparator sandbox
         run: |
           sudo apt-get update -qq >/dev/null
@@ -182,7 +183,11 @@ jobs:
       - name: Compare exact leakage coupling with bundled kernels
         id: comparator
         run: |
-          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh
+          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh palomar/natural-exact-leakage-coupling/comparator.json
+      - name: Compare exact two-qubit preparation with bundled kernels
+        id: comparator14
+        run: |
+          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh palomar/natural-two-qubit-preparation/comparator.json
       - name: Diagnose declaration differences after comparison failure
         if: failure() && steps.comparator.outcome == 'failure'
         run: python3 scripts/diagnose-comparator.py
