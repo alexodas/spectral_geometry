@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **184 Lean modules**, all checked by Lean/Mathlib, including the eleven modules of the two-qubit register. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **185 Lean modules** on the active research branch: the 184 previously checked modules, including the eleven modules of the two-qubit register, and one B10.3 candidate module whose verification is pending. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -206,6 +206,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterProductDynamics.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterProductDynamics.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
+
+- **Arbitrary finite register (B10.3; candidate, verification pending):**
+  - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; see [Chapter 2](work-in-progress.md#22-intermediate-steps).
 
 ### 4.2. Lean toolchain and build commands
 

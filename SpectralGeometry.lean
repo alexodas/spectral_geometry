@@ -196,6 +196,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterLocalTrajectories
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation
 
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterInduction
+
 public section
 
 /-!
