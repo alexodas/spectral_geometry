@@ -215,7 +215,7 @@ The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every 
 
 ```bash
 lake exe cache get
-lake build SpectralGeometry Challenge Solution Palomar14Challenge Palomar14Solution
+lake build SpectralGeometry Palomar14Challenge Palomar14Solution
 ```
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
@@ -273,7 +273,7 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. The preparation workflow builds and compares these two independently, in order (10 then 11), before the thirteenth and fourteenth theorem selections.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 14 only.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -318,7 +318,8 @@ bash scripts/verify-comparator.sh palomar/natural-two-qubit-preparation/comparat
 
 The automated verification workflow first checks the complete Lean library
 and then performs packaging, metadata and independent Lean, NanoDa and
-con-ron comparison of the **selected** Challenge statements.
+con-ron comparison of the **selected theorem 14** Challenge statements only.
+Historical comparison packages are preserved for explicit manual use.
 Cached pinned dependencies and compiled artifacts speed up verification
 without replacing the full build or independent comparison. The workflow
 configuration documents the operational details.

@@ -39,6 +39,7 @@ Select a chapter or section to open its heading.
   - [1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph](#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph)
     - [1.13.1. Visual summary of the thirteenth theorem](#1131-visual-summary-of-the-thirteenth-theorem)
   - [1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph)
+    - [1.14.1. Visual summary of the fourteenth theorem](#1141-visual-summary-of-the-fourteenth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -556,6 +557,16 @@ The result concerns noninteracting excitations and product-state preparation. It
 The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules.
 
 [↑ Back to table of contents](#table-of-contents) · [Mathematical proof record and Lean declarations](docs/natural-two-qubit-preparation.md)
+
+#### 1.14.1. Visual summary of the fourteenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Exact two-qubit preparation: two recurrent cells, three shared pulse intervals, and the invariant four-dimensional computational space](docs/figures/theorem-14-two-qubit-preparation.svg)
+
+*Figure — Two selected remote cells, shown with their local ring geometry and exterior neighbors. The intervening graph and separation are schematic, not a finite-sample simulation. Both local dark states evolve under the same three time intervals with independently chosen local control settings. The normalized product stays in the four-dimensional computational space with exactly zero leakage, also in the symmetric and antisymmetric encodings.*
+
+[↑ Back to table of contents](#table-of-contents)
 
 ## 7. References
 
