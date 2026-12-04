@@ -29,7 +29,9 @@ theorem registerSolution_norm_sq_deriv_zero {α : Type*}
   have hi := hf.inner ℂ hf
   have hz : inner ℂ (f t) ((-Complex.I) • h (f t)) +
       inner ℂ ((-Complex.I) • h (f t)) (f t) = 0 := by
-    rw [inner_smul_right, inner_smul_left, hh.isSymmetric (f t) (f t)]
+    have hs : inner ℂ (h (f t)) (f t) = inner ℂ (f t) (h (f t)) :=
+      hh.isSymmetric (f t) (f t)
+    rw [inner_smul_right, inner_smul_left, hs]
     simp [Complex.star_def, Complex.conj_I]
   rw [hz] at hi
   have hr := Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hi
