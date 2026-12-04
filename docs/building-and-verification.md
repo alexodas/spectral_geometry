@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **173 Lean modules**: eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and fifty-eight infinite geometry/operator/spectral modules.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **174 Lean modules**: the previously checked 173 modules (eleven analytic and window modules, four finite-dimensional geometry modules, and one hundred and fifty-eight infinite geometry/operator/spectral modules), plus one B10 candidate module whose proof checking is pending. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -193,6 +193,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
 - **Bounded spectral errors and full zero-cluster certificates (2):**
   - [`InfiniteBoundedSpectralStability.lean`](../SpectralGeometry/InfiniteBoundedSpectralStability.lean)
   - [`InfiniteFullSpectralCluster.lean`](../SpectralGeometry/InfiniteFullSpectralCluster.lean)
+
+- **Tensor-register logical coefficient algebra (1; B10 candidate, verification pending):**
+  - [`AmmannBeenkerTensorRegisterAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean)
 
 ### 4.2. Lean toolchain and build commands
 
