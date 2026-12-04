@@ -91,6 +91,30 @@ The main theorem and the supporting concrete statements are:
 - [`naturalRegisterState_norm_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean)
 - [`naturalTensorRegister_two_exact_preparation`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean)
 
+### Supporting declarations included in the independent selection
+
+- [`canonicalPlateauHeight_ge_five`](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean)
+- [`plateauPotential_normalized_norm_le`](../SpectralGeometry/AmmannBeenkerPlateauOperator.lean)
+- [`centralPatch_card`](../SpectralGeometry/AmmannBeenkerCentralPatch.lean)
+- [`canonicalPlateau_eq_bulk_of_exterior_support`](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean)
+- [`naturalPlateauPair_eigenvectors`](../SpectralGeometry/AmmannBeenkerNaturalPlateauPairs.lean)
+- [`registerL2_summable_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerL2_norm_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerL2_mem_of_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerSlice_add`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerSlice_smul`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerRight_summable`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerRightLinear_bound`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerSwap_norm`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean)
+- [`registerReal_summable_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerReal_mem_of_sq`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerComplex_norm_point`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerRe_add`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerIm_add`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerRe_smul`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerIm_smul`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerComplexLinear_bound`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+
 ## Scientific context
 
 The [ninth theorem](../README.md#19-exact-simultaneous-leakage-free-preparation-of-localized-states) supplies the simultaneous direct-sum controls, while the seventh and eighth results supply recurrence and compact plateau modes. The eleventh and twelfth results concern spatial selection against finite defects, and the tenth and thirteenth concern leakage estimates and local cancellation; those perturbation claims are not automatically transferred to the interacting or two-particle problem. The tensor lifting and exchange construction are standard general mathematics. [Oktel (2021)](https://doi.org/10.1103/PhysRevB.104.014204) provides background on octagonal localized states in a different tight-binding model. [Wiseman and Vaccaro (2003)](https://doi.org/10.1103/PhysRevLett.91.097902) distinguishes identical-particle entanglement and local mode descriptions. The exact geometric realization on this concrete weighted plateau is the focus; scientific priority and independent human peer review are not claimed. Comparison with periodic and disconnected alternatives remains open under C3.
