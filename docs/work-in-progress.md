@@ -29,4 +29,8 @@ These are prospective conclusions, not a new established result. Distinguish pro
 
 The existing Lean declarations `naturalFamilyHamiltonian_agrees_state`, `naturalFamilySolvesAt_of_local` and `naturalFinite_exact_preparation` are the starting point; they concern the one-particle operator and must not be reported as many-particle theorems.
 
+#### First Lean candidate — finite logical coefficient algebra
+
+**Status: written, verification pending.** The new [candidate module](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean) gives statements and proof scripts for the number of logical bit-string labels, factorization of local endpoint phases into one unit-modulus global phase, factorization of squared coefficient moduli and normalization of the four two-qubit product coefficients. It is included in the canonical root import so the full build checks it. These are finite coefficient identities, not a proof of the physical-space encoding, the full many-particle Hamiltonian or its evolution. No claim of successful Lean checking is made yet.
+
 The previous target B3.1.3 remains consolidated as [the thirteenth theorem](../README.md#113-exact-leakage-coupling-and-local-cancellation-on-an-infinite-ammannbeenker-graph), with its [mathematical proof record](natural-exact-leakage-coupling-proof.md) preserved.
