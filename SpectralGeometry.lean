@@ -180,6 +180,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterHilbert
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterComplexification
+
 public section
 
 /-!
