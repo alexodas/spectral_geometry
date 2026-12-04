@@ -184,6 +184,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterComplexification
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterExchange
+
 public section
 
 /-!
