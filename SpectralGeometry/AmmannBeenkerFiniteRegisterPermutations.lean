@@ -27,9 +27,13 @@ universe u
   toFun x := registerCoordinatesOf n (fun j => registerCoordinates n x (σ j))
   invFun x := registerCoordinatesOf n (fun j => registerCoordinates n x (σ.symm j))
   left_inv x := by
+    change registerCoordinatesOf n (fun j => registerCoordinates n
+      (registerCoordinatesOf n (fun k => registerCoordinates n x (σ k))) (σ.symm j)) = x
     rw [registerCoordinates_rightInverse]
     simp only [Equiv.apply_symm_apply, registerCoordinates_leftInverse]
   right_inv x := by
+    change registerCoordinatesOf n (fun j => registerCoordinates n
+      (registerCoordinatesOf n (fun k => registerCoordinates n x (σ.symm k))) (σ j)) = x
     rw [registerCoordinates_rightInverse]
     simp only [Equiv.symm_apply_apply, registerCoordinates_leftInverse]
 
@@ -118,7 +122,7 @@ theorem registerPermutation_mul {α : Type u} (n : ℕ)
   apply lp.ext
   funext x
   simp only [registerPermutation_apply]
-  congr 1
+  apply congrArg (fun y => f y)
   apply (registerCoordinatesEquiv α n).injective
   funext j
   change registerCoordinates n
@@ -134,8 +138,9 @@ theorem registerPermutation_product {α : Type u} (n : ℕ)
   funext x
   rw [registerPermutation_apply, registerNonemptyProduct_apply, registerNonemptyProduct_apply]
   simp only [registerPermutationEquiv_coordinate]
-  have h := σ.prod_comp (fun j => f (σ.symm j) (registerCoordinates n x j))
-  simpa only [Equiv.symm_apply_apply] using h
+  apply Fintype.prod_equiv σ
+  intro j
+  simp only [Equiv.symm_apply_apply]
 
 /-- Two differently permuted ordered planes are orthogonal, including
 arbitrary superpositions, by the disjoint complete cell neighborhoods. -/
@@ -152,7 +157,8 @@ theorem naturalFinitePermutation_cross_inner (n : ℕ) (S : Finset Vertex)
   have hex : ∃ j, σ j ≠ τ j := by
     by_contra hn
     apply hne
-    ext j
+    apply Equiv.ext
+    intro j
     by_contra hj
     exact hn ⟨j,hj⟩
   obtain ⟨i,hi⟩ := hex
@@ -178,7 +184,7 @@ theorem naturalFinitePermutation_cross_inner (n : ℕ) (S : Finset Vertex)
           rw [registerPermutationEquiv_coordinate] at h1 h2
           rw [hk] at h2
           exact naturalRegisterCell_disjoint (v i) (v k) _
-            (hd (v i) (hv i) (v k) (fun h => hik (hinj h))) ⟨h1,h2⟩
+            (hd (v i) (hv i) (v k) (hv k) (fun h => hik (hinj h))) ⟨h1,h2⟩
         rw [naturalFinitePlane_zero_outside n v g hg _ ht, inner_zero_right]
       · rw [naturalFinitePlane_zero_outside n v f hf _ hs, inner_zero_left]
     _ = 0 := tsum_zero
