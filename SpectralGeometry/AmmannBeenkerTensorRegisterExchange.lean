@@ -168,9 +168,12 @@ theorem naturalExchange_norm (fermionic : Bool) (v w : Vertex)
     ‖registerExchangeLinear fermionic f‖ = ‖f‖ := by
   have h := naturalExchange_inner fermionic v w hd f f hf hf
   have hn : ‖registerExchangeLinear fermionic f‖ ^ 2 = ‖f‖ ^ 2 := by
-    simpa only [inner_self_eq_norm_sq_to_K, norm_pow, Complex.norm_real,
-      Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)] using
-      congrArg (fun z : ℂ => ‖z‖) h
+    calc
+      _ = RCLike.re (inner ℂ (registerExchangeLinear fermionic f)
+          (registerExchangeLinear fermionic f)) :=
+        norm_sq_eq_re_inner (𝕜 := ℂ) _
+      _ = RCLike.re (inner ℂ f f) := congrArg (fun z : ℂ => RCLike.re z) h
+      _ = _ := (norm_sq_eq_re_inner (𝕜 := ℂ) f).symm
   nlinarith [norm_nonneg (registerExchangeLinear fermionic f), norm_nonneg f]
 
 /-- No encoded amplitude has both coordinates in one cell or outside the
