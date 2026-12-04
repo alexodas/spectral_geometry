@@ -91,14 +91,23 @@ theorem naturalFiniteExchange_occupation (fermionic : Bool) (n : ℕ) (S : Finse
       g (registerPermutationEquiv Vertex n σ x) ≠ 0 := by
     by_contra hn
     apply hx
-    rw [registerFiniteExchange_apply]
-    simp only [lp.coeFn_smul, Pi.smul_apply, lp.coeFn_sum, Finset.sum_apply,
-      registerPermutation_apply]
+    let E : NaturalFiniteRegisterHilbert n →ₗ[ℂ] ℂ :=
+      lp.evalₗ (fun _ : RegisterNonemptyCoordinates Vertex n => ℂ) 2 x
     have hz (σ : Equiv.Perm (Fin (n + 1))) :
         g (registerPermutationEquiv Vertex n σ x) = 0 := by
       by_contra hne
       exact hn ⟨σ,hne⟩
-    simp [hz]
+    change E (registerFiniteExchange fermionic n g) = 0
+    rw [registerFiniteExchange_apply, map_smul, map_sum]
+    have hsum : (∑ σ : Equiv.Perm (Fin (n + 1)),
+        E (registerFiniteCharacter fermionic n σ • registerPermutation n σ g)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro σ _
+      rw [map_smul]
+      have he : E (registerPermutation n σ g) = 0 :=
+        (registerPermutation_apply n σ g x).trans (hz σ)
+      rw [he, smul_zero]
+    rw [hsum, smul_zero]
   obtain ⟨σ,hσ⟩ := hex
   have hall (j : Fin (n + 1)) := naturalFinitePlane_occupation n S hd v hv hinj g hg
     (registerPermutationEquiv Vertex n σ x) hσ j
