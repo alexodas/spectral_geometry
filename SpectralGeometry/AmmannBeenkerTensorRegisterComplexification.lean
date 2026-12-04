@@ -183,9 +183,9 @@ theorem registerJoin_inner_re {α : Type*} (r i s j : TileHilbert α) :
     _ = ∑' x, (inner ℝ (r x) (s x) + inner ℝ (i x) (j x)) := by
       apply tsum_congr
       intro x
-      simp only [registerJoin_apply, RCLike.inner_apply, Real.inner_apply]
-      change s x * r x - j x * (-i x) = r x * s x + i x * j x
-      ring
+      rw [Real.inner_apply, Real.inner_apply]
+      simp only [registerJoin_apply, RCLike.inner_apply, Complex.mul_re,
+        Complex.conj_re, Complex.conj_im] <;> ring
     _ = _ := (lp.summable_inner (𝕜 := ℝ) r s).tsum_add
       (lp.summable_inner (𝕜 := ℝ) i j)
 
@@ -198,9 +198,9 @@ theorem registerJoin_inner_im {α : Type*} (r i s j : TileHilbert α) :
     _ = ∑' x, (inner ℝ (r x) (j x) - inner ℝ (i x) (s x)) := by
       apply tsum_congr
       intro x
-      simp only [registerJoin_apply, RCLike.inner_apply, Real.inner_apply]
-      change s x * (-i x) + j x * r x = r x * j x - i x * s x
-      ring
+      rw [Real.inner_apply, Real.inner_apply]
+      simp only [registerJoin_apply, RCLike.inner_apply, Complex.mul_im,
+        Complex.conj_re, Complex.conj_im] <;> ring
     _ = _ := (lp.summable_inner (𝕜 := ℝ) r j).tsum_sub
       (lp.summable_inner (𝕜 := ℝ) i s)
 
