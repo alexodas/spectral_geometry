@@ -199,6 +199,7 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterExactPreparation
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterInduction
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterBasis
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterInvariant
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterPreparation
 
 public section
 
