@@ -108,7 +108,10 @@ theorem naturalFiniteExchange_inner (fermionic : Bool) (n : ℕ) (S : Finset Ver
   have hdiag (σ : Equiv.Perm (Fin (n + 1))) : inner ℂ (F σ) (G σ) = inner ℂ f g := by
     dsimp [F,G]
     rw [inner_smul_left, inner_smul_right, registerPermutation_inner]
-    rw [← mul_assoc, registerFiniteCharacter_conj_mul, one_mul]
+    rw [← mul_assoc]
+    change (star (registerFiniteCharacter fermionic n σ) *
+      registerFiniteCharacter fermionic n σ) * inner ℂ f g = inner ℂ f g
+    rw [registerFiniteCharacter_conj_mul, one_mul]
   have hoff (σ τ : Equiv.Perm (Fin (n + 1))) (hne : σ ≠ τ) :
       inner ℂ (F σ) (G τ) = 0 := by
     dsimp [F,G]
