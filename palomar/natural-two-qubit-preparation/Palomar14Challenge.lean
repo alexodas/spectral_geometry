@@ -515,21 +515,22 @@ theorem registerSlice_smul {α β : Type*} (c : ℂ)
     (f : RegisterL2 (α × β)) (x : α) :
     registerSlice (c • f) x = c • registerSlice f x := by
   sorry
+theorem registerAssemble_mem {α β : Type*} (f : α → RegisterL2 β)
+    (hf : Summable fun x => ‖f x‖ ^ 2) :
+    Memℓp (fun p : α × β => f p.1 p.2) 2 := by
+  sorry
 @[expose] def registerAssemble {α β : Type*} (f : α → RegisterL2 β)
     (hf : Summable fun x => ‖f x‖ ^ 2) : RegisterL2 (α × β) :=
-  ⟨fun p => f p.1 p.2, by
-    apply registerL2_mem_of_sq
-    apply (summable_prod_of_nonneg (fun _ => by positivity)).2
-    exact ⟨fun x => registerL2_summable_sq (f x),
-      by simpa only [← registerL2_norm_sq] using hf⟩⟩
+  ⟨fun p => f p.1 p.2, registerAssemble_mem f hf⟩
 theorem registerAssemble_apply {α β : Type*} (f : α → RegisterL2 β)
     (hf : Summable fun x => ‖f x‖ ^ 2) (p : α × β) :
     registerAssemble f hf p = f p.1 p.2 := rfl
+theorem registerProduct_summable {α β : Type*} (a : RegisterL2 α)
+    (b : RegisterL2 β) : Summable fun x => ‖a x • b‖ ^ 2 := by
+  sorry
 @[expose] def registerProduct {α β : Type*} (a : RegisterL2 α)
     (b : RegisterL2 β) : RegisterL2 (α × β) :=
-  registerAssemble (fun x => a x • b) (by
-    simp only [norm_smul, mul_pow]
-    exact (registerL2_summable_sq a).mul_right _)
+  registerAssemble (fun x => a x • b) (registerProduct_summable a b)
 theorem registerProduct_apply {α β : Type*} (a : RegisterL2 α)
     (b : RegisterL2 β) (x : α) (y : β) :
     registerProduct a b (x,y) = a x * b y := by
@@ -564,12 +565,12 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 
+theorem registerSwap_mem {α β : Type*} (f : RegisterL2 (α × β)) :
+    Memℓp (fun p : β × α => f (p.2,p.1)) 2 := by
+  sorry
 @[expose] def registerSwap {α β : Type*} (f : RegisterL2 (α × β)) :
     RegisterL2 (β × α) :=
-  ⟨fun p => f (p.2,p.1),
-    registerL2_mem_of_sq _ (by
-      have h := (registerL2_summable_sq f).prod_symm
-      exact h)⟩
+  ⟨fun p => f (p.2,p.1), registerSwap_mem f⟩
 theorem registerSwap_apply {α β : Type*} (f : RegisterL2 (α × β)) (p : β × α) :
     registerSwap f p = f (p.2,p.1) := rfl
 theorem registerSwap_norm {α β : Type*} (f : RegisterL2 (α × β)) :
@@ -613,27 +614,24 @@ theorem registerReal_summable_sq {α : Type*} (f : TileHilbert α) :
 theorem registerReal_mem_of_sq {α : Type*} (f : α → ℝ)
     (hf : Summable fun x => ‖f x‖ ^ 2) : Memℓp f 2 := by
   sorry
+theorem registerRe_mem {α : Type*} (f : RegisterL2 α) :
+    Memℓp (fun x => (f x).re) 2 := by
+  sorry
 @[expose] def registerRe {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).re, registerReal_mem_of_sq _ (by
-    apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
-      (registerL2_summable_sq f)
-    rw [Real.norm_eq_abs]
-    gcongr
-    exact Complex.abs_re_le_norm _)⟩
+  ⟨fun x => (f x).re, registerRe_mem f⟩
+theorem registerIm_mem {α : Type*} (f : RegisterL2 α) :
+    Memℓp (fun x => (f x).im) 2 := by
+  sorry
 @[expose] def registerIm {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).im, registerReal_mem_of_sq _ (by
-    apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
-      (registerL2_summable_sq f)
-    rw [Real.norm_eq_abs]
-    gcongr
-    exact Complex.abs_im_le_norm _)⟩
+  ⟨fun x => (f x).im, registerIm_mem f⟩
 theorem registerComplex_norm_point (z : ℂ) :
     ‖z‖ ^ 2 = ‖z.re‖ ^ 2 + ‖z.im‖ ^ 2 := by
   sorry
+theorem registerJoin_mem {α : Type*} (r i : TileHilbert α) :
+    Memℓp (fun x => (⟨r x, i x⟩ : ℂ)) 2 := by
+  sorry
 @[expose] def registerJoin {α : Type*} (r i : TileHilbert α) : RegisterL2 α :=
-  ⟨fun x => ⟨r x, i x⟩, registerL2_mem_of_sq _ (by
-    simp only [registerComplex_norm_point]
-    exact (registerReal_summable_sq r).add (registerReal_summable_sq i))⟩
+  ⟨fun x => ⟨r x, i x⟩, registerJoin_mem r i⟩
 theorem registerJoin_apply {α : Type*} (r i : TileHilbert α) (x : α) :
     registerJoin r i x = ⟨r x, i x⟩ := rfl
 theorem registerRe_add {α : Type*} (f g : RegisterL2 α) :

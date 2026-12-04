@@ -115,6 +115,15 @@ The main theorem and the supporting concrete statements are:
 - [`registerIm_smul`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
 - [`registerComplexLinear_bound`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
 
+The following named square-summability witnesses are also selected, so the concrete definitions can be compared without depending on anonymous generated proof declarations:
+
+- [`registerAssemble_mem`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerProduct_summable`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean)
+- [`registerSwap_mem`](../SpectralGeometry/AmmannBeenkerTensorRegisterHamiltonian.lean)
+- [`registerRe_mem`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerIm_mem`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+- [`registerJoin_mem`](../SpectralGeometry/AmmannBeenkerTensorRegisterComplexification.lean)
+
 ## Scientific context
 
 The [ninth theorem](../README.md#19-exact-simultaneous-leakage-free-preparation-of-localized-states) supplies the simultaneous direct-sum controls, while the seventh and eighth results supply recurrence and compact plateau modes. The eleventh and twelfth results concern spatial selection against finite defects, and the tenth and thirteenth concern leakage estimates and local cancellation; those perturbation claims are not automatically transferred to the interacting or two-particle problem. The tensor lifting and exchange construction are standard general mathematics. [Oktel (2021)](https://doi.org/10.1103/PhysRevB.104.014204) provides background on octagonal localized states in a different tight-binding model. [Wiseman and Vaccaro (2003)](https://doi.org/10.1103/PhysRevLett.91.097902) distinguishes identical-particle entanglement and local mode descriptions. The exact geometric realization on this concrete weighted plateau is the focus; scientific priority and independent human peer review are not claimed. Comparison with periodic and disconnected alternatives remains open under C3.

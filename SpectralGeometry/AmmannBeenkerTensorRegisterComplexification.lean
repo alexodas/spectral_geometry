@@ -31,21 +31,29 @@ theorem registerReal_mem_of_sq {α : Type*} (f : α → ℝ)
   apply memℓp_gen
   simpa [Real.rpow_natCast] using hf
 
+theorem registerRe_mem {α : Type*} (f : RegisterL2 α) :
+    Memℓp (fun x => (f x).re) 2 := by
+  apply registerReal_mem_of_sq
+  apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
+    (registerL2_summable_sq f)
+  rw [Real.norm_eq_abs]
+  gcongr
+  exact Complex.abs_re_le_norm _
+
 @[expose] def registerRe {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).re, registerReal_mem_of_sq _ (by
-    apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
-      (registerL2_summable_sq f)
-    rw [Real.norm_eq_abs]
-    gcongr
-    exact Complex.abs_re_le_norm _)⟩
+  ⟨fun x => (f x).re, registerRe_mem f⟩
+
+theorem registerIm_mem {α : Type*} (f : RegisterL2 α) :
+    Memℓp (fun x => (f x).im) 2 := by
+  apply registerReal_mem_of_sq
+  apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
+    (registerL2_summable_sq f)
+  rw [Real.norm_eq_abs]
+  gcongr
+  exact Complex.abs_im_le_norm _
 
 @[expose] def registerIm {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).im, registerReal_mem_of_sq _ (by
-    apply Summable.of_nonneg_of_le (fun _ => by positivity) (fun x => ?_)
-      (registerL2_summable_sq f)
-    rw [Real.norm_eq_abs]
-    gcongr
-    exact Complex.abs_im_le_norm _)⟩
+  ⟨fun x => (f x).im, registerIm_mem f⟩
 
 theorem registerRe_apply {α : Type*} (f : RegisterL2 α) (x : α) :
     registerRe f x = (f x).re := rfl
@@ -59,10 +67,14 @@ theorem registerComplex_norm_point (z : ℂ) :
   simp only [Real.norm_eq_abs, sq_abs]
   ring
 
+theorem registerJoin_mem {α : Type*} (r i : TileHilbert α) :
+    Memℓp (fun x => (⟨r x, i x⟩ : ℂ)) 2 := by
+  apply registerL2_mem_of_sq
+  simp only [registerComplex_norm_point]
+  exact (registerReal_summable_sq r).add (registerReal_summable_sq i)
+
 @[expose] def registerJoin {α : Type*} (r i : TileHilbert α) : RegisterL2 α :=
-  ⟨fun x => ⟨r x, i x⟩, registerL2_mem_of_sq _ (by
-    simp only [registerComplex_norm_point]
-    exact (registerReal_summable_sq r).add (registerReal_summable_sq i))⟩
+  ⟨fun x => ⟨r x, i x⟩, registerJoin_mem r i⟩
 
 theorem registerJoin_apply {α : Type*} (r i : TileHilbert α) (x : α) :
     registerJoin r i x = ⟨r x, i x⟩ := rfl

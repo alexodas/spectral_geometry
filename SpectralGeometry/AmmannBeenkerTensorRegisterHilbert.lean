@@ -74,13 +74,17 @@ theorem registerSlice_norm_sq {α β : Type*} (f : RegisterL2 (α × β)) :
     _ = _ := by simp only [registerL2_norm_sq, registerSlice_apply]
 
 /-- Assemble a square-summable family of slices into one full state. -/
+theorem registerAssemble_mem {α β : Type*} (f : α → RegisterL2 β)
+    (hf : Summable fun x => ‖f x‖ ^ 2) :
+    Memℓp (fun p : α × β => f p.1 p.2) 2 := by
+  apply registerL2_mem_of_sq
+  apply (summable_prod_of_nonneg (fun _ => by positivity)).2
+  exact ⟨fun x => registerL2_summable_sq (f x),
+    by simpa only [← registerL2_norm_sq] using hf⟩
+
 @[expose] def registerAssemble {α β : Type*} (f : α → RegisterL2 β)
     (hf : Summable fun x => ‖f x‖ ^ 2) : RegisterL2 (α × β) :=
-  ⟨fun p => f p.1 p.2, by
-    apply registerL2_mem_of_sq
-    apply (summable_prod_of_nonneg (fun _ => by positivity)).2
-    exact ⟨fun x => registerL2_summable_sq (f x),
-      by simpa only [← registerL2_norm_sq] using hf⟩⟩
+  ⟨fun p => f p.1 p.2, registerAssemble_mem f hf⟩
 
 theorem registerAssemble_apply {α β : Type*} (f : α → RegisterL2 β)
     (hf : Summable fun x => ‖f x‖ ^ 2) (p : α × β) :
@@ -100,11 +104,14 @@ theorem registerAssemble_norm_sq {α β : Type*} (f : α → RegisterL2 β)
   simp only [registerSlice_assemble]
 
 /-- The actual ordered product wave on the infinite Cartesian product. -/
+theorem registerProduct_summable {α β : Type*} (a : RegisterL2 α)
+    (b : RegisterL2 β) : Summable fun x => ‖a x • b‖ ^ 2 := by
+  simp only [norm_smul, mul_pow]
+  exact (registerL2_summable_sq a).mul_right _
+
 @[expose] def registerProduct {α β : Type*} (a : RegisterL2 α)
     (b : RegisterL2 β) : RegisterL2 (α × β) :=
-  registerAssemble (fun x => a x • b) (by
-    simp only [norm_smul, mul_pow]
-    exact (registerL2_summable_sq a).mul_right _)
+  registerAssemble (fun x => a x • b) (registerProduct_summable a b)
 
 theorem registerProduct_apply {α β : Type*} (a : RegisterL2 α)
     (b : RegisterL2 β) (x : α) (y : β) :

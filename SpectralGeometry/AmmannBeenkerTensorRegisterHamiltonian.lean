@@ -19,12 +19,15 @@ namespace SpectralGeometry.AmmannBeenker
 noncomputable section
 
 /-- Coordinate interchange on the full square-summable pair space. -/
+theorem registerSwap_mem {α β : Type*} (f : RegisterL2 (α × β)) :
+    Memℓp (fun p : β × α => f (p.2,p.1)) 2 := by
+  apply registerL2_mem_of_sq
+  have h := (registerL2_summable_sq f).prod_symm
+  exact h
+
 @[expose] def registerSwap {α β : Type*} (f : RegisterL2 (α × β)) :
     RegisterL2 (β × α) :=
-  ⟨fun p => f (p.2,p.1),
-    registerL2_mem_of_sq _ (by
-      have h := (registerL2_summable_sq f).prod_symm
-      exact h)⟩
+  ⟨fun p => f (p.2,p.1), registerSwap_mem f⟩
 
 theorem registerSwap_apply {α β : Type*} (f : RegisterL2 (α × β)) (p : β × α) :
     registerSwap f p = f (p.2,p.1) := rfl

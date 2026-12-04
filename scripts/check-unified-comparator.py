@@ -635,6 +635,12 @@ fourteenth_names = [
     "SpectralGeometry.AmmannBeenker.registerRe_smul",
     "SpectralGeometry.AmmannBeenker.registerIm_smul",
     "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+    "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+    "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+    "SpectralGeometry.AmmannBeenker.registerRe_mem",
+    "SpectralGeometry.AmmannBeenker.registerIm_mem",
+    "SpectralGeometry.AmmannBeenker.registerJoin_mem",
     "SpectralGeometry.AmmannBeenker.naturalTensorRegister_two_exact_preparation"
 ]
 if fourteenth_cfg.get("theorem_names") != fourteenth_names or [s.get("lean") for s in fourteenth_metadata.get("alignment", {}).get("statements", [])] != fourteenth_names:

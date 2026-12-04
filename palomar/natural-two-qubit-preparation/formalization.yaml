@@ -118,7 +118,7 @@
     "divergences": "Noninteracting two-particle model only; ideal bounded controls, cell-mode encoding and product-state preparation. No arbitrary entangled-state preparation, full local gate controllability claim, interactions, collective spectral isolation, robustness against arbitrary perturbations, or experimental fault tolerance. The recurrence and separation assumptions are explicit; the recurrence theorem supplies admissible families."
   },
   "review": {
-    "status": "Full substantive Lean/Mathlib proof check passed for 184 modules. Independent statement comparison for this new selection is pending; independent human peer review has not been completed.",
+    "status": "The 184-module substantive library passed Lean/Mathlib before the proof-witness refactoring. Rechecking and independent statement comparison are pending; independent human peer review has not been completed.",
     "reviewers": [],
     "notes": "Formal correctness and scientific priority are distinct. Standard tensor lifting and exchange symmetrization are not novelty claims. Model-specific realization, progression from the single-particle direct sum and comparison with periodic alternatives merit independent assessment."
   },
@@ -404,6 +404,48 @@
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "status": "Proved in substantive Lean source; independent statement comparison pending.",
         "note": "Supporting statement of the concrete model or a bounded coordinate-space construction used by theorem 14."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
+      },
+      {
+        "source": "README §1.14; docs/natural-two-qubit-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "status": "Supporting proof; independent statement comparison pending.",
+        "note": "Named square-summability witness for a concrete full-space definition."
       },
       {
         "source": "README §1.14; docs/natural-two-qubit-preparation.md",
