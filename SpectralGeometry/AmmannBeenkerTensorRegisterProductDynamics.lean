@@ -95,10 +95,10 @@ theorem naturalRingProduct_mem (v w : Vertex) (a b c d : ℂ) :
         naturalPairPlane v w := by
   rw [registerProduct_add_left, registerProduct_add_right, registerProduct_add_right]
   simp only [registerProduct_smul_left, registerProduct_smul_right, smul_smul]
-  change ((a * c) • naturalPairBasis v w (false,false) +
-      (a * d) • naturalPairBasis v w (false,true)) +
-    ((b * c) • naturalPairBasis v w (true,false) +
-      (b * d) • naturalPairBasis v w (true,true)) ∈ naturalPairPlane v w
+  change ((c * a) • naturalPairBasis v w (false,false) +
+      (d * a) • naturalPairBasis v w (false,true)) +
+    ((c * b) • naturalPairBasis v w (true,false) +
+      (d * b) • naturalPairBasis v w (true,true)) ∈ naturalPairPlane v w
   exact (naturalPairPlane v w).add_mem
     ((naturalPairPlane v w).add_mem
       ((naturalPairPlane v w).smul_mem _ (naturalPairBasis_mem v w _))
