@@ -567,6 +567,8 @@ The complete mathematical development has passed Lean 4 and Mathlib verification
 
 *Figure — Two selected remote cells, shown with their local ring geometry and exterior neighbors. The intervening graph and separation are schematic, not a finite-sample simulation. Both local dark states evolve under the same three time intervals with independently chosen local control settings. The normalized product stays in the four-dimensional computational space with exactly zero leakage, also in the symmetric and antisymmetric encodings.*
 
+**Palomar registration.** The fourteenth result was registered on 4 December 2026 as [PALOMAR-2026-12-04-000089 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000089&version=1). Registration does not establish independent human peer review or scientific novelty.
+
 [↑ Back to table of contents](#table-of-contents)
 
 ## 7. References
