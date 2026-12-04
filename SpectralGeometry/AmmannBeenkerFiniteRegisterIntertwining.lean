@@ -76,8 +76,12 @@ theorem registerNonemptyProduct_delta {α : Type u} (n : ℕ)
       by_contra hne
       exact hn ⟨j,hne⟩
     obtain ⟨j,hj⟩ := hj
-    rw [lp.single_apply_ne 2 x (1 : ℂ) he]
-    exact Finset.prod_eq_zero (Finset.mem_univ j) (lp.single_apply_ne 2 _ (1 : ℂ) hj)
+    have hz : (lp.single 2 x (1 : ℂ) : RegisterL2 (RegisterNonemptyCoordinates α n)) y = 0 :=
+      lp.single_apply_ne (E := fun _ : RegisterNonemptyCoordinates α n => ℂ) 2 x 1 he
+    have hjz : (lp.single 2 (registerCoordinates n x j) (1 : ℂ) : RegisterL2 α)
+        (registerCoordinates n y j) = 0 :=
+      lp.single_apply_ne (E := fun _ : α => ℂ) 2 _ 1 hj
+    exact (Finset.prod_eq_zero (Finset.mem_univ j) hjz).trans hz.symm
 
 theorem registerPermutation_Hamiltonian {α : Type u}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (n : ℕ)
