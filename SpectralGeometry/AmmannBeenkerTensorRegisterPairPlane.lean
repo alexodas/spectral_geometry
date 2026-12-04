@@ -130,20 +130,16 @@ theorem naturalRegisterRing_orthonormal (v : Vertex)
   cases i <;> cases j
   · change inner ℂ (registerRealEmbed (naturalExchangeUnitA v))
       (registerRealEmbed (naturalExchangeUnitA v)) = 1
-    rw [registerRealEmbed_inner, haa]
-    norm_num
+    rw [registerRealEmbed_inner, haa] <;> norm_num
   · change inner ℂ (registerRealEmbed (naturalExchangeUnitA v))
       (registerRealEmbed (naturalRemoteUnitB v)) = 0
-    rw [registerRealEmbed_inner, hab]
-    norm_num
+    rw [registerRealEmbed_inner, hab] <;> norm_num
   · change inner ℂ (registerRealEmbed (naturalRemoteUnitB v))
       (registerRealEmbed (naturalExchangeUnitA v)) = 0
-    rw [registerRealEmbed_inner, hba]
-    norm_num
+    rw [registerRealEmbed_inner, hba] <;> norm_num
   · change inner ℂ (registerRealEmbed (naturalRemoteUnitB v))
       (registerRealEmbed (naturalRemoteUnitB v)) = 1
-    rw [registerRealEmbed_inner, hbb]
-    norm_num
+    rw [registerRealEmbed_inner, hbb] <;> norm_num
 
 /-- Every local ring mode stays in the same two-dimensional plane under the
 common controlled real Hamiltonian. This uses exactly its existing pair action. -/
