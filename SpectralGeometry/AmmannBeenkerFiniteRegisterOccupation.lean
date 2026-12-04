@@ -38,7 +38,8 @@ theorem registerCoordinates_leftInverse {α : Type u} (n : ℕ)
   | succ n ih =>
     change (Fin.cases x.1 (registerCoordinates n x.2) 0,
       registerCoordinatesOf n (fun j => Fin.cases x.1 (registerCoordinates n x.2) j.succ)) = x
-    simp only [Fin.cases_zero, Fin.cases_succ, ih, Prod.eta]
+    simp only [Fin.cases_zero, Fin.cases_succ, ih]
+    rfl
 
 theorem registerCoordinates_rightInverse {α : Type u} (n : ℕ)
     (x : Fin (n + 1) → α) :
@@ -46,7 +47,11 @@ theorem registerCoordinates_rightInverse {α : Type u} (n : ℕ)
   induction n with
   | zero =>
     funext j
-    have hj : j = 0 := Subsingleton.elim _ _
+    have hj : j = 0 := by
+      apply Fin.ext
+      have hjlt := j.isLt
+      change j.val = 0
+      omega
     subst j
     rfl
   | succ n ih =>
