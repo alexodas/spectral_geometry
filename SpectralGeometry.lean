@@ -201,6 +201,7 @@ public import SpectralGeometry.AmmannBeenkerFiniteRegisterBasis
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterInvariant
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterPreparation
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations
 
 public section
 
