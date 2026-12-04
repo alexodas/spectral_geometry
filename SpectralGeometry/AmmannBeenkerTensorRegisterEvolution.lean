@@ -35,8 +35,11 @@ theorem registerPropagator_zero {α : Type*}
     registerPropagator h 0 f = f := by
   unfold registerPropagator
   have hz : (0 : ℝ) • registerGenerator h = 0 := by
-    change ((0 : ℝ) : ℂ) • registerGenerator h = 0
-    rw [Complex.ofReal_zero, zero_smul]
+    ext x
+    change (0 : ℝ) • (registerGenerator h x) = 0
+    change ((0 : ℝ) : ℂ) • (registerGenerator h x) = 0
+    rw [Complex.ofReal_zero]
+    exact zero_smul ℂ _
   rw [hz, NormedSpace.exp_zero]
   rfl
 
