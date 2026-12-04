@@ -50,6 +50,7 @@ Select a chapter or section to open its heading.
   - [3.4. Localized spectral defects](docs/scientific-audience.md#34-localized-spectral-defects)
   - [3.5. Spectral graph theory and aperiodic order](docs/scientific-audience.md#35-spectral-graph-theory-and-aperiodic-order)
   - [3.6. Formalized mathematics](docs/scientific-audience.md#36-formalized-mathematics)
+  - [3.7. Quantum information and localized quantum registers](docs/scientific-audience.md#37-quantum-information-and-localized-quantum-registers)
 - [4. Building and verification](docs/building-and-verification.md#4-building-and-verification)
   - [4.1. Canonical Lean module catalogue](docs/building-and-verification.md#41-canonical-lean-module-catalogue)
   - [4.2. Lean toolchain and build commands](docs/building-and-verification.md#42-lean-toolchain-and-build-commands)
@@ -296,7 +297,7 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 *Figure — The capped radial potential and fixed central correction retain the isolated central double eigenvalue. N remote regions on the constant exterior are schematic; their compact eigenstates are not classified by this theorem. The bulk enclosure is not a filled spectrum, and the central gap is magnified.*
 
-**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These later results extend the scope of the sixth theorem; they do not establish tensor-product qubits or experimental feasibility.
+**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These results extend the scope of the sixth theorem. The [fourteenth theorem](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph) subsequently constructs a genuine noninteracting two-qubit register on the same bounded plateau, with exact product-state preparation and zero leakage. It does not establish entangling gates or experimental feasibility.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -554,7 +555,7 @@ The general theory of noninteracting particles is standard. The specific contrib
 
 The result concerns noninteracting excitations and product-state preparation. It does not establish entangling gates, universal quantum computation or experimental fault tolerance. It provides a rigorous foundation for investigating larger registers and controlled interactions between localized qubits.
 
-The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules.
+The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules. All 47 selected statements passed independent comparison using the Lean default, NanoDa and con-ron kernels. Independent human peer review and assessment of scientific novelty remain open.
 
 [↑ Back to table of contents](#table-of-contents) · [Mathematical proof record and Lean declarations](docs/natural-two-qubit-preparation.md)
 

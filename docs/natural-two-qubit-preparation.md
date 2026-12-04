@@ -34,7 +34,7 @@ The general theory of noninteracting particles is standard. The specific contrib
 
 The result concerns noninteracting excitations and product-state preparation. It does not establish entangling gates, universal quantum computation or experimental fault tolerance. It provides a rigorous foundation for investigating larger registers and controlled interactions between localized qubits.
 
-The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules.
+The complete mathematical development has passed Lean 4 and Mathlib verification, covering 184 substantive modules. All 47 selected statements passed independent comparison using the Lean default, NanoDa and con-ron kernels. Independent human peer review and assessment of scientific novelty remain open.
 
 ## Mathematical assumptions and construction
 
@@ -50,7 +50,7 @@ The proof concerns product preparation, not arbitrary local gates or arbitrary t
 
 ## Proof structure and verified modules
 
-All eleven register modules below are part of the complete verified 184-module library.
+All eleven register modules below are part of the complete verified 184-module library. All 47 selected statements passed independent comparison using the Lean default, NanoDa and con-ron kernels; this does not establish independent human review or scientific novelty.
 
 - [`AmmannBeenkerTensorRegisterAlgebra.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterAlgebra.lean) — Logical coefficient algebra; exact phase multiplication and factorized coefficient probabilities.
 - [`AmmannBeenkerTensorRegisterHilbert.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterHilbert.lean) — Square summability, slices and assembly on the full complex ℓ²(V × V); product norm and bounded coordinate action.

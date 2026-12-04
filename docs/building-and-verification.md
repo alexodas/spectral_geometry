@@ -220,7 +220,7 @@ lake build SpectralGeometry Palomar14Challenge Palomar14Solution
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
 `lake-manifest.json`. Run `lake update` only when intentionally updating
-dependencies, not as part of routine verification. `Challenge.lean`
+dependencies, not as part of routine verification. The active `Palomar14Challenge.lean`
 contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
@@ -229,7 +229,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The thirteen results are listed in the same order as in Chapter 1. The first nine are registered in the Palomar Registry; the tenth and eleventh are formally proved and independently compared but not registered. The twelfth is formally proved, independently compared and registered in the Palomar Registry. The thirteenth is formally proved, independently compared and registered in the Palomar Registry. Eleven of the thirteen results are registered.
+The fourteen results are listed in the same order as in Chapter 1. The first nine, the twelfth and the thirteenth are registered in the Palomar Registry. The tenth, eleventh and fourteenth are formally proved and independently compared but not registered. Eleven of the fourteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -285,7 +285,7 @@ The thirteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.14. Exact two-qubit product-state preparation
 
-[Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements). The complete substantive library has passed Lean/Mathlib checking. Independent statement comparison is pending. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
+[Verification package](../palomar/natural-two-qubit-preparation/) · [Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements) — formally proved and independently compared, not registered. The full 184-module library and all 47 selected statements passed Lean/Mathlib and independent comparison using the Lean default, NanoDa and con-ron kernels. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
