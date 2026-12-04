@@ -186,6 +186,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterExchange
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterEvolution
+
 public section
 
 /-!
