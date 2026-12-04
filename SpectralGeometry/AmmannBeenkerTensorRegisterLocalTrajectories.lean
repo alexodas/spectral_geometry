@@ -113,8 +113,8 @@ theorem naturalRegisterState_norm_sq (v : Vertex)
 /-- Exact change of basis to the two normalized physical ring modes. -/
 theorem naturalRegisterState_ring (v : Vertex) (a b : ℂ) :
     naturalRegisterState v (a,b) =
-      ((Real.sqrt 8 / 4 : ℝ) : ℂ) * (a+b) • naturalRegisterRing v false +
-      ((Real.sqrt 8 / 4 : ℝ) : ℂ) * (a-b) • naturalRegisterRing v true := by
+      (((Real.sqrt 8 / 4 : ℝ) : ℂ) * (a+b)) • naturalRegisterRing v false +
+      (((Real.sqrt 8 / 4 : ℝ) : ℂ) * (a-b)) • naturalRegisterRing v true := by
   let c : ℝ := Real.sqrt 8 / 4
   have hcoef : c * (1 / Real.sqrt 8) = 1 / 4 := by
     dsimp [c]
