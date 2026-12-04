@@ -176,6 +176,8 @@ public import SpectralGeometry.AmmannBeenkerNaturalProtectedEdgePacking
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterAlgebra
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterHilbert
+
 public section
 
 /-!
