@@ -93,12 +93,12 @@ theorem registerRealEmbed_combination {α : Type*} (a b : ℝ)
     (r s : TileHilbert α) :
     registerRealEmbed (a • r + b • s) =
       (a : ℂ) • registerRealEmbed r + (b : ℂ) • registerRealEmbed s := by
-  apply lp.ext
-  funext x
-  apply Complex.ext <;>
-    simp [registerRealEmbed, registerJoin_apply, lp.coeFn_add, lp.coeFn_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul, Complex.mul_re, Complex.mul_im,
-      Complex.add_re, Complex.add_im]
+  change registerJoin (a • r + b • s) 0 =
+    (a : ℂ) • registerJoin r 0 + (b : ℂ) • registerJoin s 0
+  rw [← registerJoin_re_im ((a : ℂ) • registerJoin r 0 + (b : ℂ) • registerJoin s 0)]
+  simp only [registerRe_add, registerIm_add, registerRe_smul, registerIm_smul,
+    Complex.ofReal_re, Complex.ofReal_im, registerRe_join, registerIm_join,
+    zero_smul, smul_zero, sub_zero, add_zero, zero_add]
 
 theorem registerComplexify_embed {α : Type*}
     (h : TileHilbert α →L[ℝ] TileHilbert α) (r : TileHilbert α) :
@@ -127,8 +127,23 @@ theorem naturalRegisterRing_orthonormal (v : Vertex)
     rw [real_inner_self_eq_norm_sq, hb]
     norm_num
   intro i j
-  cases i <;> cases j <;>
-    simp [naturalRegisterRing, naturalRegisterRingReal, registerRealEmbed_inner, haa, hbb, hab, hba]
+  cases i <;> cases j
+  · change inner ℂ (registerRealEmbed (naturalExchangeUnitA v))
+      (registerRealEmbed (naturalExchangeUnitA v)) = 1
+    rw [registerRealEmbed_inner, haa]
+    norm_num
+  · change inner ℂ (registerRealEmbed (naturalExchangeUnitA v))
+      (registerRealEmbed (naturalRemoteUnitB v)) = 0
+    rw [registerRealEmbed_inner, hab]
+    norm_num
+  · change inner ℂ (registerRealEmbed (naturalRemoteUnitB v))
+      (registerRealEmbed (naturalExchangeUnitA v)) = 0
+    rw [registerRealEmbed_inner, hba]
+    norm_num
+  · change inner ℂ (registerRealEmbed (naturalRemoteUnitB v))
+      (registerRealEmbed (naturalRemoteUnitB v)) = 1
+    rw [registerRealEmbed_inner, hbb]
+    norm_num
 
 /-- Every local ring mode stays in the same two-dimensional plane under the
 common controlled real Hamiltonian. This uses exactly its existing pair action. -/
