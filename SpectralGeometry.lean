@@ -192,6 +192,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterProtocol
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterProductDynamics
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterLocalTrajectories
+
 public section
 
 /-!
