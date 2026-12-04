@@ -34,7 +34,9 @@ theorem registerPropagator_zero {α : Type*}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (f : RegisterL2 α) :
     registerPropagator h 0 f = f := by
   unfold registerPropagator
-  have hz : (0 : ℝ) • registerGenerator h = 0 := zero_smul ℝ _
+  have hz : (0 : ℝ) • registerGenerator h = 0 := by
+    change ((0 : ℝ) : ℂ) • registerGenerator h = 0
+    rw [Complex.ofReal_zero, zero_smul]
   rw [hz, NormedSpace.exp_zero]
   rfl
 
@@ -68,9 +70,9 @@ theorem registerGenerator_skew {α : Type*}
 theorem registerPropagator_unitary {α : Type*}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (hh : IsSelfAdjoint h) (t : ℝ) :
     registerPropagator h t ∈ unitary (RegisterL2 α →L[ℂ] RegisterL2 α) := by
-  letI : NormedAlgebra ℚ (RegisterL2 α →L[ℂ] RegisterL2 α) where
-    norm_smul_le q x := by
-      rw [← smul_one_smul ℝ q x, Rat.smul_one_eq_cast, norm_smul, Rat.norm_cast_real]
+  letI : NormedAlgebra ℚ (RegisterL2 α →L[ℂ] RegisterL2 α) := {
+    norm_smul_le := fun q x => by
+      rw [← smul_one_smul ℝ q x, Rat.smul_one_eq_cast, norm_smul, Rat.norm_cast_real] }
   unfold registerPropagator
   apply NormedSpace.exp_mem_unitary_of_mem_skewAdjoint
   rw [skewAdjoint.mem_iff]
