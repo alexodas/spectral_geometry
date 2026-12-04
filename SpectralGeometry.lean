@@ -205,6 +205,7 @@ public import SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterExchange
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterIntertwining
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterExchangePreparation
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterExistence
 
 public section
 
