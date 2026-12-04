@@ -182,6 +182,8 @@ public import SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian
 
 public import SpectralGeometry.AmmannBeenkerTensorRegisterComplexification
 
+public import SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane
+
 public section
 
 /-!
