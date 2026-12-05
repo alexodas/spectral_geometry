@@ -39,7 +39,7 @@ theorem radialEnergyPhase_difference_norm (E t : ℝ) :
     · simp [Complex.sub_re, Complex.exp_re, Complex.mul_re, Complex.mul_im,
         Real.cos_neg, neg_mul, mul_neg, ← Complex.ofReal_mul]
     · simp [Complex.sub_im, Complex.exp_im, Complex.mul_re, Complex.mul_im,
-        Real.sin_neg, neg_mul, mul_neg, ← Complex.ofReal_mul]
+        Real.sin_neg, neg_mul, mul_neg, ← Complex.ofReal_mul, Complex.sin_ofReal_re]
       <;> ring
   rw [he, norm_mul, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs]
   norm_num
