@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **196 Lean modules**: 195 Lean/Mathlib-verified modules, including ten modules for theorem 15 and the radial-parity module, and one new radial-interaction module pending verification. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **197 Lean modules**: 196 Lean/Mathlib-verified modules, including ten modules for theorem 15 and the radial parity and interaction modules, and one new encoded-action module pending verification. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -219,7 +219,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterExchangePreparation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangePreparation.lean) — full-space propagator intertwining, exact exchange occupation and simultaneous preparation; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterExistence.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExistence.lean) — arbitrary-size certified geometry, logical coefficient extension and final exact preparation theorem; Lean/Mathlib verified.
   - [`AmmannBeenkerRadialParity.lean`](../SpectralGeometry/AmmannBeenkerRadialParity.lean) — exact radial parity decoder on actual vertex pairs; Lean/Mathlib verified, independent comparison pending. See [§2.2](work-in-progress.md#22-intermediate-steps).
-  - [`AmmannBeenkerRadialInteraction.lean`](../SpectralGeometry/AmmannBeenkerRadialInteraction.lean) — bounded real diagonal finite-range interaction and exchange symmetry on the full pair Hilbert space; proof check pending.
+  - [`AmmannBeenkerRadialInteraction.lean`](../SpectralGeometry/AmmannBeenkerRadialInteraction.lean) — bounded real diagonal finite-range interaction and exchange symmetry on the full pair Hilbert space; Lean/Mathlib verified, independent comparison pending.
+  - [`AmmannBeenkerRadialEncodedAction.lean`](../SpectralGeometry/AmmannBeenkerRadialEncodedAction.lean) — ring parity, sufficient interaction range, exact logical eigenvalues and reducing plane; proof check pending.
 
 ### 4.2. Lean toolchain and build commands
 
