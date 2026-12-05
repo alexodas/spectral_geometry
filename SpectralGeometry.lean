@@ -210,6 +210,7 @@ public import SpectralGeometry.AmmannBeenkerRadialParity
 public import SpectralGeometry.AmmannBeenkerRadialInteraction
 public import SpectralGeometry.AmmannBeenkerRadialEncodedAction
 public import SpectralGeometry.AmmannBeenkerRadialPhaseEvolution
+public import SpectralGeometry.AmmannBeenkerRadialConcurrence
 
 public section
 
