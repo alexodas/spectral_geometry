@@ -44,13 +44,13 @@ theorem radialParity_add (m n : Lattice) :
     radialParity (m + n) = radialParity m * radialParity n := by
   unfold radialParity
   rw [radialLiftSum_add]
-  split_ifs <;> first | norm_num | omega
+  split_ifs <;> norm_num <;> omega
 
 theorem radialParity_sub (m n : Lattice) :
     radialParity (m - n) = radialParity m * radialParity n := by
   unfold radialParity
   rw [radialLiftSum_sub]
-  split_ifs <;> first | norm_num | omega
+  split_ifs <;> norm_num <;> omega
 
 theorem radialLiftSum_inflate (n : Lattice) :
     radialLiftSum (inflate n) = radialLiftSum n + 2 * (n 1 + n 2) := by
@@ -202,7 +202,6 @@ theorem radialDecoder_exact (v w : Vertex) :
       2 * Real.pi * (1 - 2 * alpha) ^ 2 = x + (m : ℝ) * Real.pi := by
     dsimp [x]
     have hh := congrArg (fun y : ℝ => Real.pi * y / 2) hj
-    dsimp at hh
     linear_combination hh
   have hm : m % 2 = radialLiftSum n % 2 := radialInflatedSquareSum_mod_two n
   have he : radialParity n = radialParity v.val * radialParity w.val :=
