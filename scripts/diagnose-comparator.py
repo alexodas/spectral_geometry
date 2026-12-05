@@ -12,11 +12,11 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parent.parent
-config = json.loads((root / "palomar/natural-finite-register-preparation/comparator.json").read_text())
+config = json.loads((root / "palomar/natural-radial-entanglement/comparator.json").read_text())
 targets = set(config["theorem_names"])
 namespaces = []
 names = []
-for line in (root / "palomar/natural-finite-register-preparation/Palomar15Challenge.lean").read_text().splitlines():
+for line in (root / "palomar/natural-radial-entanglement/Palomar16Challenge.lean").read_text().splitlines():
     namespace = re.fullmatch(r"namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)", line.strip())
     if namespace:
         namespaces.append(namespace.group(1))

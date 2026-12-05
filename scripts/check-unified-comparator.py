@@ -42,6 +42,7 @@ if per_theorem_configs != [
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
+    "palomar/natural-radial-entanglement/comparator.json",
     "palomar/natural-two-qubit-preparation/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
@@ -715,8 +716,6 @@ finite_names = [
     "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_probability",
     "SpectralGeometry.AmmannBeenker.naturalTensorRegister_finite_exact_preparation"
 ]
-if (root / "formalization.yaml").read_bytes() != (finite / "formalization.yaml").read_bytes():
-    errors.append("Active metadata must match B10.3 candidate snapshot")
 if (finite_cfg.get("challenge_module"), finite_cfg.get("solution_module")) != ("Palomar15Challenge", "Palomar15Solution"):
     errors.append("B10.3 must use its own Lake modules")
 if finite_cfg.get("theorem_names") != finite_names or [s.get("lean") for s in finite_meta.get("alignment", {}).get("statements", [])] != finite_names:
@@ -738,6 +737,89 @@ if finite_summary != finite_meta["project"]["description"]:
 fifteenth_summary = readme.split("### 1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
 if fifteenth_summary != finite_summary:
     errors.append("Theorem 15 README executive summary and metadata differ")
+
+# Audit the new candidate independently; preserve the preceding snapshots.
+radial = root / "palomar/natural-radial-entanglement"
+radial_cfg = json.loads((radial / "comparator.json").read_text(encoding="utf-8"))
+radial_meta = json.loads((radial / "formalization.yaml").read_text(encoding="utf-8"))
+radial_challenge = (radial / "Palomar16Challenge.lean").read_text(encoding="utf-8")
+radial_solution = (radial / "Palomar16Solution.lean").read_text(encoding="utf-8")
+radial_names = [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+    "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+    "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+    "SpectralGeometry.AmmannBeenker.registerSlice_add",
+    "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+    "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+    "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+    "SpectralGeometry.AmmannBeenker.registerRight_summable",
+    "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+    "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+    "SpectralGeometry.AmmannBeenker.registerRe_mem",
+    "SpectralGeometry.AmmannBeenker.registerIm_mem",
+    "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+    "SpectralGeometry.AmmannBeenker.registerRe_add",
+    "SpectralGeometry.AmmannBeenker.registerIm_add",
+    "SpectralGeometry.AmmannBeenker.registerRe_smul",
+    "SpectralGeometry.AmmannBeenker.registerIm_smul",
+    "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+    "SpectralGeometry.AmmannBeenker.naturalPairBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalPairPlane_dimension",
+    "SpectralGeometry.AmmannBeenker.naturalExchangeBasis_orthonormal",
+    "SpectralGeometry.AmmannBeenker.naturalExchangePlane_dimension",
+    "SpectralGeometry.AmmannBeenker.radialParity_cases",
+    "SpectralGeometry.AmmannBeenker.radialDecoder_bounds",
+    "SpectralGeometry.AmmannBeenker.radialDecoder_continuous",
+    "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+    "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+    "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+    "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+    "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+    "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+    "SpectralGeometry.AmmannBeenker.radialPairInteraction_apply",
+    "SpectralGeometry.AmmannBeenker.radialPairInteraction_bound",
+    "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_selfAdjoint",
+    "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_swap",
+    "SpectralGeometry.AmmannBeenker.radialRegisterRing_support_parity",
+    "SpectralGeometry.AmmannBeenker.radialCellRange_covers",
+    "SpectralGeometry.AmmannBeenker.radialPairInteraction_basis",
+    "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_basis",
+    "SpectralGeometry.AmmannBeenker.naturalRadialPairPlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.radialOrderedPath_expansion",
+    "SpectralGeometry.AmmannBeenker.radialOrderedPath_probability",
+    "SpectralGeometry.AmmannBeenker.radialOrderedPath_concurrence",
+    "SpectralGeometry.AmmannBeenker.radialPulseDuration_exact",
+    "SpectralGeometry.AmmannBeenker.radialBalancedInput_initial",
+    "SpectralGeometry.AmmannBeenker.radialExchange_propagator",
+    "SpectralGeometry.AmmannBeenker.radialExchangePath_concurrence",
+    "SpectralGeometry.AmmannBeenker.naturalRadialPair_exact_entanglement"
+]
+if (root / "formalization.yaml").read_bytes() != (radial / "formalization.yaml").read_bytes():
+    errors.append("Active metadata must match theorem 16 candidate")
+if (radial_cfg.get("challenge_module"), radial_cfg.get("solution_module")) != ("Palomar16Challenge", "Palomar16Solution"):
+    errors.append("Theorem 16 module names differ")
+if radial_cfg.get("theorem_names") != radial_names or [s.get("lean") for s in radial_meta.get("alignment", {}).get("statements", [])] != radial_names:
+    errors.append("Theorem 16 statement selection or metadata alignment differs")
+if radial_cfg.get("definition_names") != [] or radial_cfg.get("permitted_axioms") != radial_meta.get("status", {}).get("axioms"):
+    errors.append("Theorem 16 definitions or permitted axioms differ")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", radial_challenge, re.MULTILINE) != ["Mathlib"]:
+    errors.append("Theorem 16 Challenge must import exactly Mathlib")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", radial_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerRadialEntanglement"]:
+    errors.append("Theorem 16 Solution import differs")
+if len(radial_challenge.splitlines()) > 1000 or len(radial_challenge.encode("utf-8")) > 100 * 1024:
+    errors.append("Theorem 16 Challenge exceeds source limits")
+for qualified in radial_names:
+    if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", radial_challenge, re.MULTILINE):
+        errors.append("Theorem 16 missing Challenge declaration: " + qualified)
+radial_summary = (root / "docs/work-in-progress.md").read_text(encoding="utf-8").split("#### Candidate executive summary\n\n", 1)[1].split("\n\nThe previous mathematical development", 1)[0]
+if radial_summary != radial_meta["project"]["description"]:
+    errors.append("Theorem 16 candidate executive summary and metadata differ")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

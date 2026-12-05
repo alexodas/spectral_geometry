@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph",
-    "description": "Can the two-qubit register of the fourteenth theorem be extended to a hundred qubits, a thousand, or any larger finite number, without changing the underlying infinite graph? This theorem shows that it can, within the ideal noninteracting model.\n\nThe Ammann–Beenker graph contains repeated local patterns. For any positive integer N, we can choose N remote cells with the same certified local geometry and with any prescribed minimum separation. Each cell has two compact modes on rings of eight vertices. Together they define one logical qubit. The cells can be selected before we decide which quantum states to prepare.\n\nPlace one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2^N. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.\n\n**The result.** Starting with every cell in its dark state, we can prepare any independently prescribed normalized product of local qubit states, up to one global phase:\n\n$\ne^{i\\phi}\\bigotimes_{j=1}^{N}(a_j|0\\rangle+b_j|1\\rangle),\\qquad |a_j|^2+|b_j|^2=1.\n$\n\nHere the logical basis is the normalized dark and bright pair in each cell. The same three unit-duration control intervals work for every finite N; the control strengths are chosen separately for each cell. Throughout the evolution, including the switching times, the state remains normalized and entirely in the computational space. Leakage is exactly zero. The result requires no collective spectral gap and is not obtained by replacing the infinite graph with a finite matrix.\n\nThe theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2^N, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.\n\n**Why this may be useful.** The result shows that exact spatially selective preparation is not limited to two cells. It gives a mathematical model of a distributed quantum register in one connected quasiperiodic network, where many local states can be prepared at once without spreading into unwanted modes. This may help researchers investigate localized quantum memories, parallel state initialization and future interactions between encoded qubits. The general noninteracting tensor and exchange constructions are standard; the specific contribution is their exact realization through the certified recurring modes and controls of this graph.\n\nThree common time intervals do not mean constant physical cost: the number of addressed sites and edges grows with N, and the required spatial extent also grows. The theorem does not prove entangling gates, arbitrary entangled-state preparation, general gate control, robustness to arbitrary perturbations, or an advantage over periodic or disconnected architectures. It is not a hardware demonstration. Mixed particle species and inclusion of the original central cell are separate questions.\n\nAll 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 selected statements passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Registry registration, independent human peer review and assessment of scientific novelty remain separate; this result has not been submitted to the Palomar Registry.",
+    "name": "Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph",
+    "description": "The preceding finite-register theorem established exact preparation of independent localized qubits on the actual infinite Ammann–Beenker graph. Its noninteracting Hamiltonian cannot generate entanglement between the occupied cell factors. This result gives an explicit interaction that can do so without changing the one-particle graph, its static plateau potential, or the populations of the four logical ring modes.\n\nTake two certified remote recurring cells with disjoint complete neighborhoods. Their two normalized compact ring modes A and B span one logical qubit per cell. Start with the product of their normalized dark modes, equivalently (AA+AB+BA+BB)/2. The actual Hamiltonian acts on the complex square-summable functions on the ordered pairs of vertices.\n\nThe added two-body multiplication interaction is a continuous bounded function of physical distance alone. Write d for the distance, λ=1+√2, sat(x)=max(−1,min(1,x)), and χ_R(s)=max(0,min(1,R²+1−s)). The signed radial coefficient is J χ_R(d²) sat(3 cos(πλ²d²/2+2π/λ²)). The parameter R is the cell-center distance plus four, sufficient to cover every cross-cell configuration; the interaction vanishes at and beyond √(R²+1). The uncut saturated cosine recovers the product of the two integer-lift parity signs on every actual vertex pair. This exact arithmetic identity uses the inflation and the bounded internal window of the cut-and-project model. The two rings have opposite relative parities. The interaction acts by (u,−u,−u,u) on AA, AB, BA, BB, with u=±J. The original additive free energies remain present.\n\nThe full bounded self-adjoint Hamiltonian preserves the encoded plane and generates unitary evolution. The four measured modal probabilities remain exactly 1/4 at every time, the state stays normalized, and leakage is zero. With ℏ=1, the standard pure-state logical concurrence is C(t)=|sin(2Jt)|. For any J>0 and any target c in [0,1], a single constant pulse of duration T=arcsin(c)/(2J) reaches concurrence c, including zero and maximal entanglement. Positive concurrence excludes an ordered product of one-particle waves. The same pulse gives the same logical coefficients and concurrence in the homogeneous bosonic and fermionic exchange encodings; one excitation stays in each cell. The qubits are the cell modes, not individual particle labels.\n\nThe specific contribution is the radial parity decoder and its exact implementation of an entangling interaction on this previously certified infinite-graph register. The abstract controlled-phase mechanism and pure-state concurrence are standard. No hardware synthesis, natural monotone force, selective gates in a larger occupied register, arbitrary entangled-state preparation, mixed species, spectral gap, robustness or advantage over periodic architectures is claimed. The result is a mathematical construction under the stated model hypotheses, not a physical experiment.\n\nAll 200 substantive Lean modules have passed the full Lean/Mathlib proof check. Independent Comparator verification of the selected statements is pending; registry review, independent human peer review and assessment of scientific novelty are separate and have not been completed.",
     "authors": [
       "Alessandro Odasso"
     ],
@@ -26,11 +26,11 @@
   },
   "sources": [
     {
-      "title": "Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph",
+      "title": "Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
-      "note": "AI-generated proof development under the maintainer's direction. Standard noninteracting tensor evolution and exchange encodings are used; the exact arbitrary-finite-size realization on the concrete graph is the contribution. No priority claim.",
+      "note": "AI-generated proof development under the maintainer's direction. The standard controlled-phase dynamics is not a priority claim; the model-specific radial parity construction is the proposed contribution.",
       "contributors": [
         {
           "name": "Alessandro Odasso",
@@ -87,10 +87,20 @@
       "relationship": "background",
       "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
       "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
+    },
+    {
+      "title": "Entanglement of Formation of an Arbitrary State of Two Qubits",
+      "authors": [
+        "William K. Wootters"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.80.2245",
+      "note": "Standard pure-state concurrence; not a claim of novelty for the concurrence formula."
     }
   ],
   "status": {
-    "scope": "Every positive finite N, certified distinct remote recurrent cells with disjoint complete neighborhoods and arbitrarily prescribed separation and remoteness; actual bounded complex noninteracting Hamiltonian; three unit-duration control intervals; normalized product targets; ordered, bosonic and fermionic encodings. No assumed collective gap or additional permanent remote wells.",
+    "scope": "Two certified remote recurring cells with disjoint complete neighborhoods; explicit finite-range radial pair interaction, positive strength and any prescribed pure-state logical concurrence, full-space ordered and homogeneous bosonic and fermionic encodings, constant logical mode probabilities and zero leakage.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -115,337 +125,393 @@
     "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
   },
   "fidelity": {
-    "divergences": "Finite positive N only, identical one-particle Hamiltonian and no interactions. Ideal spatially selective controls and product-state preparation. No arbitrary entangled-state preparation, universal computation, mixed species, central cell inclusion, collective spectral isolation, robustness or experimental fault tolerance."
+    "divergences": "Ideal signed nonmonotone radial interaction; no hardware synthesis, robustness, spectral gap, selectivity among more than two occupied cells, mixed species, arbitrary entangled-state preparation or periodic-architecture advantage."
   },
   "review": {
-    "status": "Full Lean/Mathlib proof checking of 194 substantive modules and independent comparison of all 46 selected statements using Lean default, NanoDa and con-ron kernels passed. Registry review and independent human peer review have not been completed.",
+    "status": "All 200 substantive Lean modules passed full Lean/Mathlib verification. Independent Comparator verification pending. Registry review and independent human peer review not completed.",
     "reviewers": [],
-    "notes": "Formal correctness and scientific priority are distinct. Standard tensor lifting and exchange symmetrization are not novelty claims. Model-specific realization, progression from the two-qubit register and comparison with periodic alternatives merit independent assessment."
+    "notes": "The abstract phase gate and concurrence are standard. The exact geometric radial decoder and its full-space realization require independent scientific assessment; no priority or hardware feasibility claim."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
     "statements": [
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "admitted zero"
+        "note": "admitted zero",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
         "module": "SpectralGeometry.AmmannBeenkerGraph",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "mate involutive"
+        "note": "mate involutive",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "canonicalPlateauHeight ge five"
+        "note": "canonicalPlateauHeight ge five",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "plateauPotential normalized norm le"
+        "note": "plateauPotential normalized norm le",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "centralLift admitted"
+        "note": "centralLift admitted",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
         "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "exact recurrent natural plateau pairs"
+        "note": "exact recurrent natural plateau pairs",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerL2 summable sq"
+        "note": "registerL2 summable sq",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerL2 mem of sq"
+        "note": "registerL2 mem of sq",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerSlice add"
+        "note": "registerSlice add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerSlice smul"
+        "note": "registerSlice smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerAssemble mem"
+        "note": "registerAssemble mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerProduct summable"
+        "note": "registerProduct summable",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRight summable"
+        "note": "registerRight summable",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRightLinear bound"
+        "note": "registerRightLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerSwap mem"
+        "note": "registerSwap mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerSwap norm"
+        "note": "registerSwap norm",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRe mem"
+        "note": "registerRe mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerIm mem"
+        "note": "registerIm mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerJoin mem"
+        "note": "registerJoin mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRe add"
+        "note": "registerRe add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerIm add"
+        "note": "registerIm add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRe smul"
+        "note": "registerRe smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerIm smul"
+        "note": "registerIm smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
+        "source": "docs/work-in-progress.md §2.1–2.2",
         "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerComplexLinear bound"
+        "note": "registerComplexLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerNonemptyHamiltonian bound"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairBasis_orthonormal",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane",
+        "note": "The orthonormal four-mode encoding and its dimension.",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerNonemptyHamiltonian selfAdjoint"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalPairPlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane",
+        "note": "The orthonormal four-mode encoding and its dimension.",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerNonemptyProduct inner"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalExchangeBasis_orthonormal",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterExchange",
+        "note": "The orthonormal four-mode encoding and its dimension.",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteRegisterPlane dimension"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalExchangePlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterExchange",
+        "note": "The orthonormal four-mode encoding and its dimension.",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerCoordinates leftInverse"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialParity_cases",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialParity cases",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerCoordinates rightInverse"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_bounds",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialDecoder bounds",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerNonemptyProduct apply"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialDecoder continuous",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRelabel mem"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialDecoder exact",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRelabel apply"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonal mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerRelabel norm"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonalLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile continuous",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile zero",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialPairWeight bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerFiniteExchange eigen"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairInteraction_apply",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialPairInteraction apply",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteExchange inner"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairInteraction_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialPairInteraction bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteExchangePlane dimension"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_selfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "naturalRadialPairHamiltonian selfAdjoint",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerPermutation_Hamiltonian",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterIntertwining",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerPermutation Hamiltonian"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_swap",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "naturalRadialPairHamiltonian swap",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_orthogonal_invariant",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterIntertwining",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteExchangePlane orthogonal invariant"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialRegisterRing_support_parity",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEncodedAction",
+        "note": "radialRegisterRing support parity",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_propagator",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangePreparation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "registerFiniteExchange propagator"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialCellRange_covers",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEncodedAction",
+        "note": "radialCellRange covers",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_occupation",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangePreparation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteExchange occupation"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairInteraction_basis",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEncodedAction",
+        "note": "radialPairInteraction basis",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_probability",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangePreparation",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "naturalFiniteExchange probability"
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRadialPairHamiltonian_basis",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEncodedAction",
+        "note": "naturalRadialPairHamiltonian basis",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       },
       {
-        "source": "README §1.15; docs/natural-finite-register-preparation.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalTensorRegister_finite_exact_preparation",
-        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExistence",
-        "status": "Lean/Mathlib verified; independent statement comparison passed.",
-        "note": "Main theorem: arbitrary certified finite register size, exact simultaneous product preparation, dimension and occupation."
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRadialPairPlane_orthogonal_invariant",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEncodedAction",
+        "note": "naturalRadialPairPlane orthogonal invariant",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialOrderedPath_expansion",
+        "module": "SpectralGeometry.AmmannBeenkerRadialPhaseEvolution",
+        "note": "radialOrderedPath expansion",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialOrderedPath_probability",
+        "module": "SpectralGeometry.AmmannBeenkerRadialPhaseEvolution",
+        "note": "radialOrderedPath probability",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialOrderedPath_concurrence",
+        "module": "SpectralGeometry.AmmannBeenkerRadialConcurrence",
+        "note": "radialOrderedPath concurrence",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPulseDuration_exact",
+        "module": "SpectralGeometry.AmmannBeenkerRadialConcurrence",
+        "note": "radialPulseDuration exact",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialBalancedInput_initial",
+        "module": "SpectralGeometry.AmmannBeenkerRadialConcurrence",
+        "note": "radialBalancedInput initial",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialExchange_propagator",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEntanglement",
+        "note": "radialExchange propagator",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.radialExchangePath_concurrence",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEntanglement",
+        "note": "radialExchangePath concurrence",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2.1–2.2",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalRadialPair_exact_entanglement",
+        "module": "SpectralGeometry.AmmannBeenkerRadialEntanglement",
+        "note": "Main theorem: exact single radial pulse for every prescribed concurrence, with ordered and homogeneous exchange encodings and constant modal probabilities.",
+        "status": "Lean/Mathlib verified; independent comparison pending."
       }
     ]
   },
@@ -504,12 +570,12 @@
     {
       "id": "PALOMAR-2026-12-03-000037",
       "relationship": "other",
-      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present theorem proves ideal noninteracting product preparation, not stability under arbitrary perturbations."
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present interacting result does not establish stability under arbitrary perturbations."
     },
     {
       "id": "PALOMAR-2026-12-04-000089",
       "relationship": "builds-on",
-      "note": "Version 1: the two-qubit noninteracting register, including both exchange encodings, generalized here to every positive finite size."
+      "note": "Version 1: the two-qubit noninteracting register, including both exchange encodings, provides the previously certified two-cell tensor and exchange encodings."
     }
   ]
 }
