@@ -1,6 +1,6 @@
 # Spectral Geometry
 
-**DOI (all versions):** [10.5281/zenodo.24012128](https://doi.org/10.5281/zenodo.24012128)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24012128.svg)](https://doi.org/10.5281/zenodo.24012128)
 
 **A research program in Lean 4 and Mathlib studying how local changes to
 operators on infinite geometric graphs affect their energy levels and the
