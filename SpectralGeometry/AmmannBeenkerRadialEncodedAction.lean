@@ -89,7 +89,7 @@ theorem radialCellRange_covers (v w x y : Vertex)
           ‖position w - position y‖ := norm_add_le _ _
       _ ≤ ‖position x - position v‖ + ‖position v - position w‖ +
           ‖position w - position y‖ :=
-        add_le_add_right (norm_add_le _ _) _
+        by linarith [norm_add_le (position x - position v) (position v - position w)]
       _ ≤ radialCellRange v w := by
         rw [norm_sub_rev (position w) (position y)]
         unfold radialCellRange
@@ -167,9 +167,9 @@ theorem radialRegisterRing_eigen (v : Vertex) (hr : 4 < ‖position v‖)
   rw [he, radialRegisterReal_ring_eigen v hr hrec b]
   apply lp.ext
   funext x
-  apply Complex.ext <;>
-    simp [registerRealEmbed, registerJoin_apply, lp.coeFn_smul, Pi.smul_apply,
-      smul_eq_mul, Complex.mul_re, Complex.mul_im]
+  change (⟨radialRingEnergy b * naturalRegisterRingReal v b x, 0⟩ : ℂ) =
+    (radialRingEnergy b : ℂ) * (⟨naturalRegisterRingReal v b x, 0⟩ : ℂ)
+  apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
 
 @[expose] def radialLogicalEnergy (J : ℝ) (v w : Vertex)
     (p : Bool × Bool) : ℝ :=
