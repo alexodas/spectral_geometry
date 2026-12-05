@@ -40,6 +40,8 @@ Select a chapter or section to open its heading.
     - [1.13.1. Visual summary of the thirteenth theorem](#1131-visual-summary-of-the-thirteenth-theorem)
   - [1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph)
     - [1.14.1. Visual summary of the fourteenth theorem](#1141-visual-summary-of-the-fourteenth-theorem)
+  - [1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph)
+    - [1.15.1. Visual summary of the fifteenth theorem](#1151-visual-summary-of-the-fifteenth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -69,6 +71,7 @@ Select a chapter or section to open its heading.
     - [4.3.12. Quantitative availability of protected cells](docs/building-and-verification.md#4312-quantitative-availability-of-protected-cells)
     - [4.3.13. Exact leakage coupling and local cancellation](docs/building-and-verification.md#4313-exact-leakage-coupling-and-local-cancellation)
     - [4.3.14. Exact two-qubit product-state preparation](docs/building-and-verification.md#4314-exact-two-qubit-product-state-preparation)
+    - [4.3.15. Exact finite-register product-state preparation](docs/building-and-verification.md#4315-exact-finite-register-product-state-preparation)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -81,7 +84,6 @@ Select a chapter or section to open its heading.
     - [A6 — Structural zero constraints](docs/research-tracks.md#a6--structural-zero-constraints)
   - [5.2. Track B — Localized modes and coherent control](docs/multi-qubit-roadmap.md#52-track-b--localized-modes-and-coherent-control)
     - [B10 — Tensor-product quantum registers](docs/multi-qubit-roadmap.md#b10--tensor-product-quantum-registers)
-      - [B10.3 — Arbitrary finite quantum register](docs/multi-qubit-roadmap.md#b103--arbitrary-finite-quantum-register)
       - [B10.4 — Optional central-cell inclusion](docs/multi-qubit-roadmap.md#b104--optional-central-cell-inclusion)
     - [B11 — Exact geometry-induced entanglement](docs/multi-qubit-roadmap.md#b11--exact-geometry-induced-entanglement)
       - [B11.1 — Interaction classification and obstructions](docs/multi-qubit-roadmap.md#b111--interaction-classification-and-obstructions)
@@ -568,6 +570,46 @@ The complete mathematical development has passed Lean 4 and Mathlib verification
 *Figure — Two selected remote cells, shown with their local ring geometry and exterior neighbors. The intervening graph and separation are schematic, not a finite-sample simulation. Both local dark states evolve under the same three time intervals with independently chosen local control settings. The normalized product stays in the four-dimensional computational space with exactly zero leakage, also in the symmetric and antisymmetric encodings.*
 
 **Palomar registration.** The fourteenth result was registered on 4 December 2026 as [PALOMAR-2026-12-04-000089 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000089&version=1). Registration does not establish independent human peer review or scientific novelty.
+
+[↑ Back to table of contents](#table-of-contents)
+
+### 1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph
+
+Can the two-qubit register of the fourteenth theorem be extended to a hundred qubits, a thousand, or any larger finite number, without changing the underlying infinite graph? This theorem shows that it can, within the ideal noninteracting model.
+
+The Ammann–Beenker graph contains repeated local patterns. For any positive integer N, we can choose N remote cells with the same certified local geometry and with any prescribed minimum separation. Each cell has two compact modes on rings of eight vertices. Together they define one logical qubit. The cells can be selected before we decide which quantum states to prepare.
+
+Place one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2^N. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.
+
+**The result.** Starting with every cell in its dark state, we can prepare any independently prescribed normalized product of local qubit states, up to one global phase:
+
+$
+e^{i\phi}\bigotimes_{j=1}^{N}(a_j|0\rangle+b_j|1\rangle),\qquad |a_j|^2+|b_j|^2=1.
+$
+
+Here the logical basis is the normalized dark and bright pair in each cell. The same three unit-duration control intervals work for every finite N; the control strengths are chosen separately for each cell. Throughout the evolution, including the switching times, the state remains normalized and entirely in the computational space. Leakage is exactly zero. The result requires no collective spectral gap and is not obtained by replacing the infinite graph with a finite matrix.
+
+The theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2^N, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.
+
+**Why this may be useful.** The result shows that exact spatially selective preparation is not limited to two cells. It gives a mathematical model of a distributed quantum register in one connected quasiperiodic network, where many local states can be prepared at once without spreading into unwanted modes. This may help researchers investigate localized quantum memories, parallel state initialization and future interactions between encoded qubits. The general noninteracting tensor and exchange constructions are standard; the specific contribution is their exact realization through the certified recurring modes and controls of this graph.
+
+Three common time intervals do not mean constant physical cost: the number of addressed sites and edges grows with N, and the required spatial extent also grows. The theorem does not prove entangling gates, arbitrary entangled-state preparation, general gate control, robustness to arbitrary perturbations, or an advantage over periodic or disconnected architectures. It is not a hardware demonstration. Mixed particle species and inclusion of the original central cell are separate questions.
+
+All 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 selected statements passed independent Comparator verification using the Lean default, NanoDa and con-ron kernels. Registry registration, independent human peer review and assessment of scientific novelty remain separate; this result has not been submitted to the Palomar Registry.
+
+[↑ Back to table of contents](#table-of-contents) · [Mathematical proof record and Lean declarations](docs/natural-finite-register-preparation.md)
+
+#### 1.15.1. Visual summary of the fifteenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Many remote cells, one excitation and two local ring modes per cell](docs/figures/theorem-15-distributed-register.svg)
+
+*Figure 1 — A schematic placement of arbitrarily many remote cells in the same connected infinite graph. Each highlighted local neighborhood uses the two-ring geometry; the intervening connections and positions are illustrative, not a computed tiling or a packing bound.*
+
+![Three common control intervals for arbitrary finite product preparation](docs/figures/theorem-15-common-pulses.svg)
+
+*Figure 2 — All cells share three time intervals with independently selected local settings. The ordered, bosonic and fermionic encodings retain unit norm, dimension 2^N and one excitation per cell. The protocol prepares product states, not entangling gates.*
 
 [↑ Back to table of contents](#table-of-contents)
 

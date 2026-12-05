@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules** on the active research branch: all 194 Lean/Mathlib-verified modules (including ten B10.3 modules); independent comparison of B10.3 is pending. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules** on the active research branch: all 194 Lean/Mathlib-verified modules, including ten modules for theorem 15. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -207,7 +207,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
 
-- **Arbitrary finite register (B10.3; 10, all Lean/Mathlib verified):**
+- **Arbitrary finite register (10; consolidated theorem 15):**
   - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; Lean/Mathlib verified. See [Chapter 2](work-in-progress.md#22-intermediate-steps).
   - [`AmmannBeenkerFiniteRegisterBasis.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterBasis.lean) — factorized inner product, product phase, orthonormal basis and dimension; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterInvariant.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInvariant.lean) — reducing computational span and actual Hamiltonian invariance; Lean/Mathlib verified.
@@ -241,7 +241,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The fourteen results are listed in the same order as in Chapter 1. The first nine, the twelfth and the thirteenth are registered in the Palomar Registry. The tenth, eleventh and fourteenth are formally proved and independently compared but not registered. Eleven of the fourteen results are registered.
+The fifteen results are listed in the same order as in Chapter 1. The first nine and the twelfth through fourteenth are registered in the Palomar Registry. The tenth, eleventh and fifteenth are formally proved and independently compared but not registered. Twelve of the fifteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -285,7 +285,7 @@ The fourteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 14 only.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 15 only.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -297,7 +297,11 @@ The fourteen results are listed in the same order as in Chapter 1. The first nin
 
 #### 4.3.14. Exact two-qubit product-state preparation
 
-[Verification package](../palomar/natural-two-qubit-preparation/) · [Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements) — formally proved and independently compared, not registered. The full 184-module library and all 47 selected statements passed Lean/Mathlib and independent comparison using the Lean default, NanoDa and con-ron kernels. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
+[Verification package](../palomar/natural-two-qubit-preparation/) · [Selected statements and proof details](natural-two-qubit-preparation.md#selected-statements) · [PALOMAR-2026-12-04-000089 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000089&version=1) — formally proved, independently compared and registered. The full 184-module library and all 47 selected statements passed Lean/Mathlib and independent comparison using the Lean default, NanoDa and con-ron kernels. The separate Lake modules are `Palomar14Challenge` and `Palomar14Solution`.
+
+#### 4.3.15. Exact finite-register product-state preparation
+
+[Verification package](../palomar/natural-finite-register-preparation/) · [Selected statements and proof details](natural-finite-register-preparation.md#selected-statements) — formally proved and independently compared; not registered. All 194 substantive modules and 46 selected statements passed Lean/Mathlib and independent comparison using the Lean default, NanoDa and con-ron kernels. The separate Lake modules are `Palomar15Challenge` and `Palomar15Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
@@ -325,12 +329,12 @@ with Bubblewrap configured, execute:
 
 ```bash
 python3 scripts/check-unified-comparator.py
-bash scripts/verify-comparator.sh palomar/natural-two-qubit-preparation/comparator.json
+bash scripts/verify-comparator.sh palomar/natural-finite-register-preparation/comparator.json
 ```
 
 The automated verification workflow first checks the complete Lean library
 and then performs packaging, metadata and independent Lean, NanoDa and
-con-ron comparison of the **selected theorem 14** Challenge statements only.
+con-ron comparison of the **selected theorem 15** Challenge statements only.
 Historical comparison packages are preserved for explicit manual use.
 Cached pinned dependencies and compiled artifacts speed up verification
 without replacing the full build or independent comparison. The workflow

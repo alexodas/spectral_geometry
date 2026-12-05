@@ -734,7 +734,10 @@ for qualified in finite_names:
         errors.append("B10.3 missing Challenge declaration: " + qualified)
 finite_summary = (root / "docs/natural-finite-register-preparation.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope", 1)[0]
 if finite_summary != finite_meta["project"]["description"]:
-    errors.append("B10.3 executive summary and metadata differ")
+    errors.append("Theorem 15 executive summary and metadata differ")
+fifteenth_summary = readme.split("### 1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
+if fifteenth_summary != finite_summary:
+    errors.append("Theorem 15 README executive summary and metadata differ")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)
