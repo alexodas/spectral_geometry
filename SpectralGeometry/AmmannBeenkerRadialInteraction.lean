@@ -184,9 +184,17 @@ theorem radialPairInteraction_swap (J R : ℝ) (f : AmmannBeenkerTwoParticleHilb
 
 theorem naturalRadialPairHamiltonian_selfAdjoint (J R : ℝ) :
     IsSelfAdjoint (naturalRadialPairHamiltonian J R) := by
-  unfold naturalRadialPairHamiltonian
-  exact (naturalPairHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)).add
-    (radialPairInteraction_selfAdjoint J R)
+  apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
+  intro f g
+  change inner ℂ
+      (naturalPairHamiltonian ∅ (fun _ => 0) (fun _ => 0) f +
+        radialPairInteraction J R f) g =
+    inner ℂ f
+      (naturalPairHamiltonian ∅ (fun _ => 0) (fun _ => 0) g +
+        radialPairInteraction J R g)
+  rw [inner_add_left, inner_add_right,
+    (naturalPairHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)).isSymmetric f g,
+    (radialPairInteraction_selfAdjoint J R).isSymmetric f g]
 
 theorem naturalRadialPairHamiltonian_swap (J R : ℝ)
     (f : AmmannBeenkerTwoParticleHilbert) :
