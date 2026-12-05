@@ -596,6 +596,8 @@ theorem naturalPairBasis_orthonormal (v w : Vertex)
 theorem naturalPairPlane_dimension (v w : Vertex)
     (hv : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
     (hw : ∀ n ∈ centralRecurrenceLifts, Admitted (n + w.val) ↔ Admitted n) :
+    Module.finrank ℂ (naturalPairPlane v w) = 4 := by
+  sorry
 end
 -- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterExchange
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
