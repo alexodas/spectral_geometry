@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules** on the active research branch: all 194 Lean/Mathlib-verified modules, including ten modules for theorem 15. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules**: all 194 Lean/Mathlib-verified modules, including ten modules for theorem 15. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -208,7 +208,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
 
 - **Arbitrary finite register (10; consolidated theorem 15):**
-  - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; Lean/Mathlib verified. See [Chapter 2](work-in-progress.md#22-intermediate-steps).
+  - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; Lean/Mathlib verified. See the [mathematical proof record](natural-finite-register-preparation.md#proof-development).
   - [`AmmannBeenkerFiniteRegisterBasis.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterBasis.lean) — factorized inner product, product phase, orthonormal basis and dimension; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterInvariant.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInvariant.lean) — reducing computational span and actual Hamiltonian invariance; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterPreparation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterPreparation.lean) — exact ordered finite-register preparation and canonical evolution; Lean/Mathlib verified.
@@ -227,12 +227,12 @@ The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every 
 
 ```bash
 lake exe cache get
-lake build SpectralGeometry Palomar14Challenge Palomar14Solution
+lake build SpectralGeometry Palomar15Challenge Palomar15Solution
 ```
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
 `lake-manifest.json`. Run `lake update` only when intentionally updating
-dependencies, not as part of routine verification. The active `Palomar14Challenge.lean`
+dependencies, not as part of routine verification. The active `Palomar15Challenge.lean`
 contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
