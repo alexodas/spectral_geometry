@@ -817,9 +817,10 @@ if len(radial_challenge.splitlines()) > 1000 or len(radial_challenge.encode("utf
 for qualified in radial_names:
     if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", radial_challenge, re.MULTILINE):
         errors.append("Theorem 16 missing Challenge declaration: " + qualified)
-radial_summary = (root / "docs/work-in-progress.md").read_text(encoding="utf-8").split("#### Candidate executive summary\n\n", 1)[1].split("\n\nThe previous mathematical development", 1)[0]
-if radial_summary != radial_meta["project"]["description"]:
-    errors.append("Theorem 16 candidate executive summary and metadata differ")
+radial_summary = (root / "docs/natural-radial-entanglement.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
+radial_readme_summary = readme.split("### 1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.16.1.", 1)[0]
+if radial_summary != radial_meta["project"]["description"] or radial_readme_summary != radial_summary:
+    errors.append("Theorem 16 executive summary, README and metadata differ")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

@@ -44,6 +44,11 @@ Select a chapter or section to open its heading.
     - [1.14.1. Visual summary of the fourteenth theorem](#1141-visual-summary-of-the-fourteenth-theorem)
   - [1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph)
     - [1.15.1. Visual summary of the fifteenth theorem](#1151-visual-summary-of-the-fifteenth-theorem)
+  - [1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph)
+    - [1.16.1. From independent qubits to an interacting pair](#1161-from-independent-qubits-to-an-interacting-pair)
+    - [1.16.2. Why physical distance reveals parity](#1162-why-physical-distance-reveals-parity)
+    - [1.16.3. Changing entanglement without changing probabilities](#1163-changing-entanglement-without-changing-probabilities)
+    - [1.16.4. Why this result matters](#1164-why-this-result-matters)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -74,6 +79,7 @@ Select a chapter or section to open its heading.
     - [4.3.13. Exact leakage coupling and local cancellation](docs/building-and-verification.md#4313-exact-leakage-coupling-and-local-cancellation)
     - [4.3.14. Exact two-qubit product-state preparation](docs/building-and-verification.md#4314-exact-two-qubit-product-state-preparation)
     - [4.3.15. Exact finite-register product-state preparation](docs/building-and-verification.md#4315-exact-finite-register-product-state-preparation)
+    - [4.3.16. Exact radial phase-controlled entanglement](docs/building-and-verification.md#4316-exact-radial-phase-controlled-entanglement)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -90,6 +96,8 @@ Select a chapter or section to open its heading.
     - [B11 — Exact geometry-induced entanglement](docs/multi-qubit-roadmap.md#b11--exact-geometry-induced-entanglement)
       - [B11.1 — Interaction classification and obstructions](docs/multi-qubit-roadmap.md#b111--interaction-classification-and-obstructions)
       - [B11.2 — Parity and degree as logical observables](docs/multi-qubit-roadmap.md#b112--parity-and-degree-as-logical-observables)
+      - [B11.3 — Ring-selective spatial response and minimal interaction construction](docs/multi-qubit-roadmap.md#b113--ring-selective-spatial-response-and-minimal-interaction-construction)
+      - [B11.4 — Optional dynamical mediator and closed-cycle entangling pulse](docs/multi-qubit-roadmap.md#b114--optional-dynamical-mediator-and-closed-cycle-entangling-pulse)
     - [B12 — Inflation-induced high-fidelity entangling gates](docs/multi-qubit-roadmap.md#b12--inflation-induced-high-fidelity-entangling-gates)
       - [B12.1 — Uniform physical-space approximation of parity](docs/multi-qubit-roadmap.md#b121--uniform-physical-space-approximation-of-parity)
       - [B12.2 — Quantitative full-space gate accuracy](docs/multi-qubit-roadmap.md#b122--quantitative-full-space-gate-accuracy)
@@ -615,6 +623,107 @@ All 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 s
 
 [↑ Back to table of contents](#table-of-contents)
 
+### 1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph
+
+**Can two spatially separated qubits become entangled without changing their occupation probabilities or allowing their states to spread through the network?** The sixteenth theorem gives an exact affirmative answer for a specified interaction on the infinite Ammann–Beenker graph.
+
+The preceding theorem established arbitrarily large finite registers of localized qubits, but only independent product-state preparation. Here we select any two certified remote cells with disjoint complete neighborhoods. Each cell has two normalized compact modes, A and B, on separate rings of eight vertices. One excitation occupies each cell. The initial state is the balanced product (AA+AB+BA+BB)/2, equivalently the product of the two dark modes. Each of the four logical measurement outcomes has probability 1/4.
+
+The new ingredient is a genuine two-body interaction depending only on the physical distance d between particles. It is not a change to the original one-particle hopping or potential. The interaction is real, bounded, continuous and of finite range. In units where ℏ=1, put λ=1+√2, sat(x)=max(−1,min(1,x)), and χ_R(s)=max(0,min(1,R²+1−s)). The interaction coefficient is
+
+$
+W(d)=J\chi_R(d^2)\operatorname{sat}\left(3\cos\left(\frac{\pi\lambda^2 d^2}{2}+\frac{2\pi}{\lambda^2}\right)\right).
+$
+
+Here J>0 is the strength and R is the distance between the cell centers plus four, sufficient to cover their cross-cell configurations. The coefficient vanishes at and beyond distance √(R²+1).
+
+The key mathematical result is that the uncut saturated cosine recovers the product of the integer-lift parity signs on **every actual vertex pair**. One inflation step and the bounded internal-space window make this exact distance decoder possible. The A and B rings have opposite relative parity. Thus the four logical modes receive interaction energies (u,−u,−u,u), where u=±J depends on the centers. The original additive free energies remain present.
+
+The actual self-adjoint Hamiltonian on complex square-summable two-particle states preserves the computational space. Throughout the pulse, each logical probability stays exactly 1/4, the state has unit norm, and leakage is zero. Only the relative phases evolve. The pure-state logical concurrence, a standard measure of two-qubit entanglement, is exactly
+
+$
+C(t)=|\sin(2Jt)|,\qquad T(c)=\frac{\arcsin(c)}{2J}.
+$
+
+For every prescribed c between zero and one, a single constant pulse of duration T(c) reaches that concurrence, including maximal entanglement at π/(4J). Positive concurrence excludes any ordered product of one-particle states. The same logical result holds for two identical bosons or two identical fermions, using the cell-labelled exchange encodings. One excitation remains in each cell.
+
+**Scientific significance.** The result connects cut-and-project geometry to exact entanglement generation in a connected infinite network of compact modes, without an assumed collective spectral gap, new confining wells or individual vertex addressing during this pulse. The specific contribution is the radial parity decoder and its full-space realization; the abstract controlled-phase mechanism is standard. This is an ideal signed, nonmonotone interaction, not a naturally occurring force or demonstrated hardware. Pair selectivity in a larger occupied register, general gate control, robustness, resource scaling and advantages over periodic architectures remain open.
+
+All 200 substantive Lean modules and all 54 selected statements passed Lean/Mathlib and independent Comparator verification, respectively, including Lean default, NanoDa and con-ron. Registry registration, independent human peer review and assessment of scientific novelty are separate and have not been completed.
+
+#### 1.16.1. From independent qubits to an interacting pair
+
+[↑ Back to table of contents](#table-of-contents)
+
+The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) allows the cells to be chosen before specifying their local states, with any prescribed minimum separation and remoteness. The present theorem applies to any such pair, with the established recurrence and disjoint-neighborhood certificates. It is not restricted to a numerically selected finite patch.
+
+A quantum state has both amplitudes and phases. A measurement in the ring basis reveals the squared magnitudes of its coefficients, not all their phases. Initially the four amplitudes are equal and real. The state factors into two independent local superpositions. An interaction can alter the joint phases without redistributing the four probabilities. The question is whether this is possible on the actual infinite graph rather than in a logical matrix chosen in advance.
+
+![Two certified compact-mode cells and their distance-dependent interaction](docs/figures/theorem-16-interacting-cells.svg)
+
+*Figure 1 — The central vertex and two eight-site rings of each translated cell are drawn with their projected local geometry. The separation and intervening graph are schematic. Colors distinguish the two relative lift parities, not the signs of the alternating wave amplitudes. The distance law acts on every pair configuration, not only the illustrated pair of vertices.*
+
+The uncontrolled two-particle Hamiltonian is the sum of the same original one-particle Hamiltonian on both coordinates. Such a sum cannot entangle a product of the two localized factors. Adding a real multiplication operator on the full pair-coordinate space changes that situation. Its value at a pair of vertices is an interaction energy, not a probability and not a new edge of the one-particle graph.
+
+#### 1.16.2. Why physical distance reveals parity
+
+[↑ Back to table of contents](#table-of-contents)
+
+Every vertex in our cut-and-project model has a four-integer lift. It has a physical position in the plane and an internal-space position constrained to an octagonal window. Give each lift a sign according to whether the sum of its integer coordinates is even or odd. The inner ring has relative sign −1 and the outer ring +1; translating a cell multiplies both signs by the sign of its center.
+
+The remarkable point is that the parity product of two vertices can be recovered using only their distance. Let s be the squared physical distance of a displacement and s' its squared internal distance. The internal-window certificate gives 0 ≤ s' < 8. Inflation multiplies the physical distance by λ and the internal distance in magnitude by 1/λ. The joint norm identity gives
+
+$
+\lambda^2 s+\lambda^{-2}s'=2m,
+$
+
+where m is the sum of squares of the inflated integer coordinates. The parity of m equals the parity of the original displacement. Consequently the cosine in the interaction formula has phase mπ plus a residual whose absolute value is at most 3π/8. Its sign is therefore correct, and its magnitude is at least 1/3. Multiplying by three and saturating at ±1 removes the residual exactly.
+
+![Continuous saturated cosine and the arithmetic parity certificate](docs/figures/theorem-16-radial-decoder.svg)
+
+*Figure 2 — The continuous uncut decoder as a function of squared distance. Its plateaus return ±1 at all realized vertex-pair distances; the intermediate portions belong to the continuous extension. The inset shows the bounded residual phase about an even or odd multiple of π. The finite-range cutoff is applied separately.*
+
+This is a geometry-specific identity, not an assumption that all points of the plane have integer parity. Nor is it necessary to enumerate a finite list of pair distances. The same oscillatory expression works on the entire vertex set. The cutoff permits a finite interaction range adapted to the chosen pair.
+
+On each of the four ring-pair supports the resulting interaction is constant. Hence each compact product is an eigenvector of the actual interacting Hamiltonian. Since the operator is bounded and self-adjoint, the four-dimensional span and its orthogonal complement are invariant. No component escapes to other modes during the ideal pulse, even though no collective spectral isolation is assumed.
+
+#### 1.16.3. Changing entanglement without changing probabilities
+
+[↑ Back to table of contents](#table-of-contents)
+
+Write E_A and E_B for the original one-particle ring energies. The four full energies are
+
+| Logical mode | Original free energy | Interaction energy |
+| --- | --- | --- |
+| AA | 2E_A | u |
+| AB | E_A+E_B | −u |
+| BA | E_A+E_B | −u |
+| BB | 2E_B | u |
+
+Each coefficient of the balanced input acquires its own complex phase of unit magnitude. Its probability therefore stays at 1/4. The phases cannot in general be attributed to independent evolutions of the two cells: the combination of energies E_AA+E_BB−E_AB−E_BA is 4u, not zero.
+
+For a normalized pure two-qubit state with ring coefficients a, b, c, d, concurrence is 2|ad−bc|. It vanishes for a product and equals one for a maximally entangled pair. The two products in that determinant have a common free phase and opposite interaction phases. The common phase has modulus one and drops out; the remaining phase difference yields the exact sine law in the executive summary.
+
+![Exact concurrence and invariant measurement probabilities during one pulse](docs/figures/theorem-16-phase-pulse.svg)
+
+*Figure 3 — Analytic evolution on the first increasing branch, with horizontal axis Jt. At Jt=0 the state is a product; at Jt=π/4 it is maximally entangled. All four ring-basis probabilities coincide at 1/4, while the leakage probability is zero. An intermediate target fixes the switch-off time by the inverse sine formula. The curves are exact expressions, not simulation data.*
+
+The fact that the joint ring probabilities remain equal does not contradict entanglement. Those probabilities alone do not characterize a pure quantum state. The phases determine the nonzero determinant, so correlations can be revealed in other local measurement bases. The theorem does not require either particle to leave its cell or the two particles to exchange positions.
+
+For identical particles, the labels of coordinates are not logical qubit labels. The disjoint cell supports supply normalized symmetric and antisymmetric encodings of the same four-dimensional logical space. The interaction commutes with particle exchange, as does its full propagator. Inner products between the encoded modes and the evolving state are the same in these encodings as in the ordered description. The concurrence here is therefore entanglement of the two occupied cell-mode factors, not merely a consequence of symmetrization or antisymmetrization.
+
+#### 1.16.4. Why this result matters
+
+[↑ Back to table of contents](#table-of-contents)
+
+The earlier results supplied spatially repeated compact states and exact independent initialization. This theorem adds the missing nonlocal operation for a pair. It shows how arithmetic information hidden in a quasiperiodic geometry can become an exact logical interaction without destroying localization. A mathematical design of an interacting distributed register can therefore begin with two certified compact qubits and a single controllable duration, rather than assuming a four-state gate from the outset.
+
+The distinctive result is not the sine law alone: controlled-phase gates are established quantum information theory. It is the proof that a concrete continuous distance-dependent law produces exactly the required relative parity on this infinite cut-and-project graph, together with the verified full-space dynamics.
+
+There are substantial limits. Increasing the separation requires increasing the cutoff range; the oscillation of the decoder as a function of physical distance becomes more rapid at large distances. The result does not guarantee feasible spatial resolution, microscopic synthesis, arbitrary entangled-state preparation, general local unitaries, immunity to geometric disorder or selective coupling among many simultaneously occupied cells. The signed nonmonotone radial interaction is a specified ideal Hamiltonian term. Establishing physically accessible interactions and comparing resource costs with periodic architectures are open scientific tasks.
+
+[↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
+
 ## 7. References
 
 [↑ Back to table of contents](#table-of-contents)
@@ -629,6 +738,9 @@ These references provide scientific and formalization context.
 - S. Albeverio, A. K. Motovilov. [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778). arXiv:2011.02778.
 - S. Albeverio, A. K. Motovilov. [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). arXiv:2111.05677.
 - H. M. Wiseman, J. A. Vaccaro. [Entanglement of indistinguishable particles shared between two parties](https://doi.org/10.1103/PhysRevLett.91.097902). DOI: `10.1103/PhysRevLett.91.097902`.
+- W. K. Wootters. [Entanglement of Formation of an Arbitrary State of Two Qubits](https://doi.org/10.1103/PhysRevLett.80.2245). DOI: `10.1103/PhysRevLett.80.2245`.
+- K. Barkan, H. Diamant, R. Lifshitz. [Stability of quasicrystals composed of soft isotropic particles](https://doi.org/10.1103/PhysRevB.83.172201).
+- K. Barkan, M. Engel, R. Lifshitz. [Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals](https://doi.org/10.1103/PhysRevLett.113.098304).
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)
