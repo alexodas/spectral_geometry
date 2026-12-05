@@ -52,6 +52,9 @@ theorem radialExchange_propagator (fermionic : Bool) (J R : ℝ)
   let A := ContinuousLinearMap.apply ℂ AmmannBeenkerTwoParticleHilbert f
   let B := ContinuousLinearMap.apply ℂ AmmannBeenkerTwoParticleHilbert (L f)
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℂ) G
+  rw [← registerExchangeCLM_apply fermionic f,
+    ← registerExchangeCLM_apply fermionic
+      (registerPropagator (naturalRadialPairHamiltonian J R) t f)]
   change NormedSpace.exp G (L f) = L (NormedSpace.exp G f)
   rw [NormedSpace.exp_eq_tsum ℂ]
   change B (∑' k : ℕ, ((Nat.factorial k : ℂ)⁻¹) • G ^ k) =
