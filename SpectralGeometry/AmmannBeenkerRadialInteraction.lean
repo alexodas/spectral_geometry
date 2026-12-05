@@ -192,9 +192,10 @@ theorem naturalRadialPairHamiltonian_selfAdjoint (J R : ℝ) :
     inner ℂ f
       (naturalPairHamiltonian ∅ (fun _ => 0) (fun _ => 0) g +
         radialPairInteraction J R g)
-  rw [inner_add_left, inner_add_right,
-    (naturalPairHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)).isSymmetric f g,
-    (radialPairInteraction_selfAdjoint J R).isSymmetric f g]
+  rw [inner_add_left, inner_add_right]
+  exact congrArg₂ (· + ·)
+    ((naturalPairHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)).isSymmetric f g)
+    ((radialPairInteraction_selfAdjoint J R).isSymmetric f g)
 
 theorem naturalRadialPairHamiltonian_swap (J R : ℝ)
     (f : AmmannBeenkerTwoParticleHilbert) :
