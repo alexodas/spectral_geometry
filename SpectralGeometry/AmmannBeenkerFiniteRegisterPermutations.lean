@@ -72,23 +72,32 @@ theorem registerRelabel_norm {α β : Type*} (e : α ≃ β) (f : RegisterL2 β)
     exact e.tsum_eq (fun x : β => ‖f x‖ ^ 2)
   nlinarith [norm_nonneg (registerRelabel e f), norm_nonneg f]
 
+theorem registerRelabel_add {α β : Type*} (e : α ≃ β) (f g : RegisterL2 β) :
+    registerRelabel e (f + g) = registerRelabel e f + registerRelabel e g := by
+  apply lp.ext
+  funext x
+  simp only [registerRelabel_apply, lp.coeFn_add, Pi.add_apply]
+
+theorem registerRelabel_smul {α β : Type*} (e : α ≃ β) (c : ℂ) (f : RegisterL2 β) :
+    registerRelabel e (c • f) = c • registerRelabel e f := by
+  apply lp.ext
+  funext x
+  simp only [registerRelabel_apply, lp.coeFn_smul, Pi.smul_apply]
+
 @[expose] def registerRelabelLinear {α β : Type*} (e : α ≃ β) :
     RegisterL2 β →ₗ[ℂ] RegisterL2 α where
   toFun := registerRelabel e
-  map_add' f g := by
-    apply lp.ext
-    funext x
-    simp only [registerRelabel_apply, lp.coeFn_add, Pi.add_apply]
-  map_smul' c f := by
-    apply lp.ext
-    funext x
-    simp only [registerRelabel_apply, lp.coeFn_smul, Pi.smul_apply, RingHom.id_apply]
+  map_add' := registerRelabel_add e
+  map_smul' := registerRelabel_smul e
+
+theorem registerRelabelLinear_bound {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) :
+    ‖registerRelabelLinear e f‖ ≤ 1 * ‖f‖ := by
+  change ‖registerRelabel e f‖ ≤ 1 * ‖f‖
+  rw [registerRelabel_norm, one_mul]
 
 @[expose] def registerRelabelCLM {α β : Type*} (e : α ≃ β) :
     RegisterL2 β →L[ℂ] RegisterL2 α :=
-  (registerRelabelLinear e).mkContinuous 1 (fun f => by
-    change ‖registerRelabel e f‖ ≤ 1 * ‖f‖
-    rw [registerRelabel_norm, one_mul])
+  (registerRelabelLinear e).mkContinuous 1 (registerRelabelLinear_bound e)
 
 @[expose] def registerPermutation {α : Type u} (n : ℕ)
     (σ : Equiv.Perm (Fin (n + 1))) :

@@ -118,7 +118,7 @@
     "divergences": "Finite positive N only, identical one-particle Hamiltonian and no interactions. Ideal spatially selective controls and product-state preparation. No arbitrary entangled-state preparation, universal computation, mixed species, central cell inclusion, collective spectral isolation, robustness or experimental fault tolerance."
   },
   "review": {
-    "status": "Full Lean/Mathlib proof checking of 194 substantive modules passed. Independent Comparator verification is pending. No new registry review or independent human peer review has been completed.",
+    "status": "Full Lean/Mathlib proof checking of the 194-module mathematical development passed. Independent Comparator comparison remains pending after a definition-certificate refactor. No new registry review or independent human peer review has been completed.",
     "reviewers": [],
     "notes": "Formal correctness and scientific priority are distinct. Standard tensor lifting and exchange symmetrization are not novelty claims. Model-specific realization, progression from the two-qubit register and comparison with periodic alternatives merit independent assessment."
   },
@@ -362,6 +362,27 @@
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "status": "Lean/Mathlib verified; independent comparison pending.",
         "note": "registerRelabel norm"
+      },
+      {
+        "source": "Chapter 2; docs/natural-finite-register-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Named supporting proof; verification pending after packaging refactor.",
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
+      },
+      {
+        "source": "Chapter 2; docs/natural-finite-register-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Named supporting proof; verification pending after packaging refactor.",
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
+      },
+      {
+        "source": "Chapter 2; docs/natural-finite-register-preparation.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Named supporting proof; verification pending after packaging refactor.",
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator."
       },
       {
         "source": "Chapter 2; docs/natural-finite-register-preparation.md",

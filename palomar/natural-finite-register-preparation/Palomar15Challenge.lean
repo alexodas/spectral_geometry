@@ -371,6 +371,16 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
+
 @[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
 @[expose] def naturalRemoteBright (t : Lattice) : TileHilbert Vertex :=
@@ -542,6 +552,10 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+
 @[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
 end
@@ -728,22 +742,28 @@ theorem registerRelabel_apply {α β : Type*} (e : α ≃ β)
 theorem registerRelabel_norm {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) :
     ‖registerRelabel e f‖ = ‖f‖ := by
   sorry
+theorem registerRelabel_add {α β : Type*} (e : α ≃ β) (f g : RegisterL2 β) :
+    registerRelabel e (f + g) = registerRelabel e f + registerRelabel e g := by
+  sorry
+
+theorem registerRelabel_smul {α β : Type*} (e : α ≃ β) (c : ℂ) (f : RegisterL2 β) :
+    registerRelabel e (c • f) = c • registerRelabel e f := by
+  sorry
+
 @[expose] def registerRelabelLinear {α β : Type*} (e : α ≃ β) :
     RegisterL2 β →ₗ[ℂ] RegisterL2 α where
   toFun := registerRelabel e
-  map_add' f g := by
-    apply lp.ext
-    funext x
-    simp only [registerRelabel_apply, lp.coeFn_add, Pi.add_apply]
-  map_smul' c f := by
-    apply lp.ext
-    funext x
-    simp only [registerRelabel_apply, lp.coeFn_smul, Pi.smul_apply, RingHom.id_apply]
+  map_add' := registerRelabel_add e
+  map_smul' := registerRelabel_smul e
+
+theorem registerRelabelLinear_bound {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) :
+    ‖registerRelabelLinear e f‖ ≤ 1 * ‖f‖ := by
+  sorry
+
 @[expose] def registerRelabelCLM {α β : Type*} (e : α ≃ β) :
     RegisterL2 β →L[ℂ] RegisterL2 α :=
-  (registerRelabelLinear e).mkContinuous 1 (fun f => by
-    change ‖registerRelabel e f‖ ≤ 1 * ‖f‖
-    rw [registerRelabel_norm, one_mul])
+  (registerRelabelLinear e).mkContinuous 1 (registerRelabelLinear_bound e)
+
 @[expose] def registerPermutation {α : Type u} (n : ℕ)
     (σ : Equiv.Perm (Fin (n + 1))) :
     RegisterL2 (RegisterNonemptyCoordinates α n) →L[ℂ]
