@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules** on the active research branch: 193 Lean/Mathlib-verified modules (including nine B10.3 modules) and one additional B10.3 candidate whose verification is pending. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules** on the active research branch: all 194 Lean/Mathlib-verified modules (including ten B10.3 modules); independent comparison of B10.3 is pending. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -207,7 +207,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerTensorRegisterLocalTrajectories.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterLocalTrajectories.lean) — Lean/Mathlib verified
   - [`AmmannBeenkerTensorRegisterExactPreparation.lean`](../SpectralGeometry/AmmannBeenkerTensorRegisterExactPreparation.lean) — Lean/Mathlib verified
 
-- **Arbitrary finite register (B10.3; 10, nine verified and one candidate):**
+- **Arbitrary finite register (B10.3; 10, all Lean/Mathlib verified):**
   - [`AmmannBeenkerFiniteRegisterInduction.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInduction.lean) — recursive full-space operator and product dynamics; Lean/Mathlib verified. See [Chapter 2](work-in-progress.md#22-intermediate-steps).
   - [`AmmannBeenkerFiniteRegisterBasis.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterBasis.lean) — factorized inner product, product phase, orthonormal basis and dimension; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterInvariant.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInvariant.lean) — reducing computational span and actual Hamiltonian invariance; Lean/Mathlib verified.
@@ -217,7 +217,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterExchange.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchange.lean) — normalized exchange encodings, character symmetry, isometry and dimension; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterIntertwining.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterIntertwining.lean) — full-space Hamiltonian commutation with permutations and reducing exchange planes; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterExchangePreparation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangePreparation.lean) — full-space propagator intertwining, exact exchange occupation and simultaneous preparation; Lean/Mathlib verified.
-  - [`AmmannBeenkerFiniteRegisterExistence.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExistence.lean) — arbitrary-size certified geometry, logical coefficient extension and final exact preparation theorem; candidate, verification pending.
+  - [`AmmannBeenkerFiniteRegisterExistence.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExistence.lean) — arbitrary-size certified geometry, logical coefficient extension and final exact preparation theorem; Lean/Mathlib verified.
 
 ### 4.2. Lean toolchain and build commands
 
