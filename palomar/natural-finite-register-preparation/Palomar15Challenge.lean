@@ -327,11 +327,17 @@ end
 -- Source module: SpectralGeometry.AmmannBeenkerCoordinatedEuler
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
+@[expose] def coordinatedPhase (t : ℝ) : ℂ :=
+  Complex.exp ((t : ℂ) * Complex.I)
 end
+
 -- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPairDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
 end
+
 -- Source module: SpectralGeometry.AmmannBeenkerCoordinatedPulseComposition
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section

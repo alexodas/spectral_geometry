@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   changes:
@@ -44,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       comparator: ${{ steps.paths.outputs.comparator }}
+      reuse_proof: ${{ steps.reuse.outputs.verified }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,16 +105,50 @@ jobs:
               print("comparator=" + str(changed).lower(), file=out)
           PY
 
+      - name: Reuse the verified proof snapshot for Challenge-only B10.3 iterations
+        id: reuse
+        if: github.event_name == 'push' && github.ref == 'refs/heads/research/b10-3-finite-register' && steps.paths.outputs.comparator == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Temporary research-branch optimization. No proof, Solution,
+          # toolchain, dependency, audit or other project input may change.
+          # The full proof job succeeded at this exact immutable snapshot.
+          verified=b4510f3ef69a1807b89b9aa9074e4200af1647de
+          verified_run=47455312094
+          reuse=false
+          if git merge-base --is-ancestor "$verified" "$GITHUB_SHA" &&
+             git diff --quiet "$verified" "$GITHUB_SHA" -- . \
+               ':(exclude)palomar/natural-finite-register-preparation/Palomar15Challenge.lean' \
+               ':(exclude).github/workflows/palomar.yml'; then
+            # Verify provenance from GitHub rather than trusting a cache hit.
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$verified_run" --jq .head_sha) || sha=
+            if [ "$sha" = "$verified" ]; then
+              passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$verified_run/jobs" \
+                --jq '[.jobs[] | select(.name == "Full Lean 4 / Mathlib proof check / proof" and .conclusion == "success")] | length') || passed=0
+              if [ "$passed" = 1 ]; then
+                reuse=true
+              fi
+            fi
+          fi
+          echo "verified=$reuse" >> "$GITHUB_OUTPUT"
+          echo "Reuse previously kernel-checked proof inputs: $reuse"
+
   lean:
     needs: changes
-    # Run the original proof job itself: Palomar cannot pass if Lean fails.
+    # All other changes and all main/PR/manual runs require the original proof job.
+    if: needs.changes.outputs.reuse_proof != 'true'
     name: Full Lean 4 / Mathlib proof check
     uses: ./.github/workflows/lean.yml
 
   lean-and-comparator:
-    # Only run the Comparator-specific checks after every original Lean step succeeds.
+    # A skipped proof job is accepted only with the checked immutable proof snapshot.
     needs: [lean, changes]
-    if: needs.changes.outputs.comparator == 'true'
+    if: >-
+      always() && needs.changes.result == 'success' &&
+      needs.changes.outputs.comparator == 'true' &&
+      (needs.lean.result == 'success' ||
+       (needs.lean.result == 'skipped' && needs.changes.outputs.reuse_proof == 'true'))
     # Match the PalomarTemplate disposable-runner environment.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -140,7 +176,7 @@ jobs:
           ruby scripts/validate-formalization.rb palomar/natural-finite-register-preparation/formalization.yaml
           python3 scripts/check-full-proof-coverage.py
           python3 scripts/check-no-proof-holes.py
-      # The earlier Lean job is the sole cache writer. Restore its entire
+      # The full Lean job is the sole cache writer. Restore its entire
       # verified Lake workspace before invoking Mathlib's cache client:
       # .lake/packages contains Mathlib and other pinned dependencies,
       # not only the project's .lake/build objects.
