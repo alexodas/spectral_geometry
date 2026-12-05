@@ -37,6 +37,7 @@ if per_theorem_configs != [
     "palomar/exact-leakage-free-preparation/comparator.json",
     "palomar/natural-exact-leakage-coupling/comparator.json",
     "palomar/natural-finite-preparation/comparator.json",
+    "palomar/natural-finite-register-preparation/comparator.json",
     "palomar/natural-local-defect-protection/comparator.json",
     "palomar/natural-optimal-leakage/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
@@ -590,8 +591,7 @@ fourteenth_cfg = json.loads((fourteenth / "comparator.json").read_text(encoding=
 fourteenth_metadata = json.loads((fourteenth / "formalization.yaml").read_text(encoding="utf-8"))
 fourteenth_challenge = (fourteenth / "Palomar14Challenge.lean").read_text(encoding="utf-8")
 fourteenth_solution = (fourteenth / "Palomar14Solution.lean").read_text(encoding="utf-8")
-if (root / "formalization.yaml").read_bytes() != (fourteenth / "formalization.yaml").read_bytes():
-    errors.append("Active metadata must match theorem 14 snapshot")
+
 if (fourteenth_cfg.get("challenge_module"), fourteenth_cfg.get("solution_module")) != ("Palomar14Challenge", "Palomar14Solution"):
     errors.append("Theorem 14 must use its own Lake modules")
 fourteenth_names = [
@@ -660,6 +660,84 @@ fourteenth_summary = readme.split("### 1.14. Exact Two-Qubit Product-State Prepa
 fourteenth_proof = (root / "docs/natural-two-qubit-preparation.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical assumptions", 1)[0]
 if fourteenth_summary != fourteenth_metadata["project"]["description"] or fourteenth_proof != fourteenth_summary:
     errors.append("Theorem 14 descriptions differ")
+
+# Independently audit the active B10.3 candidate without changing the historical snapshots.
+finite = root / "palomar/natural-finite-register-preparation"
+finite_cfg = json.loads((finite / "comparator.json").read_text(encoding="utf-8"))
+finite_meta = json.loads((finite / "formalization.yaml").read_text(encoding="utf-8"))
+finite_challenge = (finite / "Palomar15Challenge.lean").read_text(encoding="utf-8")
+finite_solution = (finite / "Palomar15Solution.lean").read_text(encoding="utf-8")
+finite_names = [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+    "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+    "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+    "SpectralGeometry.AmmannBeenker.registerSlice_add",
+    "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+    "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+    "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+    "SpectralGeometry.AmmannBeenker.registerRight_summable",
+    "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+    "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+    "SpectralGeometry.AmmannBeenker.registerRe_mem",
+    "SpectralGeometry.AmmannBeenker.registerIm_mem",
+    "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+    "SpectralGeometry.AmmannBeenker.registerRe_add",
+    "SpectralGeometry.AmmannBeenker.registerIm_add",
+    "SpectralGeometry.AmmannBeenker.registerRe_smul",
+    "SpectralGeometry.AmmannBeenker.registerIm_smul",
+    "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
+    "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
+    "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
+    "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+    "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+    "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+    "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
+    "SpectralGeometry.AmmannBeenker.registerPermutation_Hamiltonian",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_orthogonal_invariant",
+    "SpectralGeometry.AmmannBeenker.registerFiniteExchange_propagator",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_occupation",
+    "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_probability",
+    "SpectralGeometry.AmmannBeenker.naturalTensorRegister_finite_exact_preparation"
+]
+if (root / "formalization.yaml").read_bytes() != (finite / "formalization.yaml").read_bytes():
+    errors.append("Active metadata must match B10.3 candidate snapshot")
+if (finite_cfg.get("challenge_module"), finite_cfg.get("solution_module")) != ("Palomar15Challenge", "Palomar15Solution"):
+    errors.append("B10.3 must use its own Lake modules")
+if finite_cfg.get("theorem_names") != finite_names or [s.get("lean") for s in finite_meta.get("alignment", {}).get("statements", [])] != finite_names:
+    errors.append("B10.3 statement selection or metadata alignment differs")
+if finite_cfg.get("definition_names") != [] or finite_cfg.get("permitted_axioms") != finite_meta.get("status", {}).get("axioms"):
+    errors.append("B10.3 definitions or permitted axioms mismatch")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", finite_challenge, re.MULTILINE) != ["Mathlib"]:
+    errors.append("B10.3 Challenge must import exactly Mathlib")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", finite_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerFiniteRegisterExistence"]:
+    errors.append("B10.3 Solution import differs")
+if len(finite_challenge.splitlines()) > 1000 or len(finite_challenge.encode("utf-8")) > 100 * 1024:
+    errors.append("B10.3 Challenge exceeds source limits")
+for qualified in finite_names:
+    if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", finite_challenge, re.MULTILINE):
+        errors.append("B10.3 missing Challenge declaration: " + qualified)
+finite_summary = (root / "docs/natural-finite-register-preparation.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope", 1)[0]
+if finite_summary != finite_meta["project"]["description"]:
+    errors.append("Theorem 15 executive summary and metadata differ")
+fifteenth_summary = readme.split("### 1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
+if fifteenth_summary != finite_summary:
+    errors.append("Theorem 15 README executive summary and metadata differ")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

@@ -47,3 +47,13 @@ roots = ["Palomar14Challenge"]
 name = "Palomar14Solution"
 srcDir = "palomar/natural-two-qubit-preparation"
 roots = ["Palomar14Solution"]
+
+[[lean_lib]]
+name = "Palomar15Challenge"
+srcDir = "palomar/natural-finite-register-preparation"
+roots = ["Palomar15Challenge"]
+
+[[lean_lib]]
+name = "Palomar15Solution"
+srcDir = "palomar/natural-finite-register-preparation"
+roots = ["Palomar15Solution"]
