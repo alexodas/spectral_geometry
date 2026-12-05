@@ -59,8 +59,9 @@ theorem registerDiagonalLinear_bound {ι : Type*} (a : ι → ℝ) (M : ℝ)
   · intro x
     gcongr
     exact ha x
-  · simpa only [norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow] using
-      registerL2_summable_sq (registerDiagonalLinear a M hM ha f)
+  · have hs := registerL2_summable_sq (registerDiagonalLinear a M hM ha f)
+    change Summable (fun x : ι => ‖(a x : ℂ) * f x‖ ^ 2) at hs
+    simpa only [norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow] using hs
   · exact (registerL2_summable_sq f).mul_left _
 
 @[expose] def registerDiagonal {ι : Type*} (a : ι → ℝ) (M : ℝ)
@@ -85,7 +86,8 @@ theorem registerDiagonal_selfAdjoint {ι : Type*} (a : ι → ℝ) (M : ℝ)
   rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
   apply tsum_congr
   intro x
-  rw [registerDiagonal_apply, registerDiagonal_apply]
+  change inner ℂ ((a x : ℂ) * f x) (g x) =
+    inner ℂ (f x) ((a x : ℂ) * g x)
   simp only [RCLike.inner_apply, map_mul, Complex.conj_ofReal]
   ring
 
@@ -124,7 +126,9 @@ theorem radialInteractionProfile_bound (J R t : ℝ) :
   unfold radialInteractionProfile
   rw [abs_mul, abs_mul, abs_of_nonneg hc.1]
   calc
-    |J| * radialCutoff R t * |radialDecoder t| ≤ |J| * 1 * 1 := by gcongr
+    |J| * radialCutoff R t * |radialDecoder t| ≤ |J| * 1 * 1 := by
+      exact mul_le_mul (mul_le_mul_of_nonneg_left hc.2 (abs_nonneg J)) hd
+        (abs_nonneg _) (mul_nonneg (abs_nonneg J) zero_le_one)
     _ = |J| := by ring
 
 theorem radialInteractionProfile_zero {J R t : ℝ} (ht : R ^ 2 + 1 ≤ t) :
@@ -179,8 +183,10 @@ theorem radialPairInteraction_swap (J R : ℝ) (f : AmmannBeenkerTwoParticleHilb
   naturalPairHamiltonian ∅ (fun _ => 0) (fun _ => 0) + radialPairInteraction J R
 
 theorem naturalRadialPairHamiltonian_selfAdjoint (J R : ℝ) :
-    IsSelfAdjoint (naturalRadialPairHamiltonian J R) :=
-  (naturalPairHamiltonian_selfAdjoint _ _ _).add (radialPairInteraction_selfAdjoint J R)
+    IsSelfAdjoint (naturalRadialPairHamiltonian J R) := by
+  unfold naturalRadialPairHamiltonian
+  exact (naturalPairHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)).add
+    (radialPairInteraction_selfAdjoint J R)
 
 theorem naturalRadialPairHamiltonian_swap (J R : ℝ)
     (f : AmmannBeenkerTwoParticleHilbert) :
@@ -190,9 +196,8 @@ theorem naturalRadialPairHamiltonian_swap (J R : ℝ)
     radialPairInteraction J R f) = _
   rw [map_add]
   simp only [registerSwapCLM_apply, naturalRadialPairHamiltonian,
-    ContinuousLinearMap.add_apply, registerPairHamiltonian_swap,
-    radialPairInteraction_swap]
-  rfl
+    ContinuousLinearMap.add_apply, naturalPairHamiltonian,
+    registerPairHamiltonian_swap, radialPairInteraction_swap]
 
 end
 end SpectralGeometry.AmmannBeenker
