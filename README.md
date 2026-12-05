@@ -627,25 +627,43 @@ All 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 s
 
 **Can two spatially separated qubits become entangled without changing their occupation probabilities or allowing their states to spread through the network?** The sixteenth theorem gives an exact affirmative answer for a specified interaction on the infinite Ammann–Beenker graph.
 
-The preceding theorem established arbitrarily large finite registers of localized qubits, but only independent product-state preparation. Here we select any two certified remote cells with disjoint complete neighborhoods. Each cell has two normalized compact modes, A and B, on separate rings of eight vertices. One excitation occupies each cell. The initial state is the balanced product (AA+AB+BA+BB)/2, equivalently the product of the two dark modes. Each of the four logical measurement outcomes has probability 1/4.
+The preceding theorem established arbitrarily large finite registers of localized qubits, but only independent product-state preparation. Here we select any two certified remote cells with disjoint complete neighborhoods. Each cell has two normalized compact modes, A and B, on separate rings of eight vertices. One excitation occupies each cell. The initial state is the product of the two normalized dark modes. Let |AA⟩ denote the state in which both cells occupy mode A, and similarly for the other three mode pairs. The balanced initial state ψ₀ is
 
-The new ingredient is a genuine two-body interaction depending only on the physical distance d between particles. It is not a change to the original one-particle hopping or potential. The interaction is real, bounded, continuous and of finite range. In units where ℏ=1, put λ=1+√2, sat(x)=max(−1,min(1,x)), and χ_R(s)=max(0,min(1,R²+1−s)). The interaction coefficient is
+ψ₀ = (|AA⟩ + |AB⟩ + |BA⟩ + |BB⟩) / 2.
 
-$
-W(d)=J\chi_R(d^2)\operatorname{sat}\left(3\cos\left(\frac{\pi\lambda^2 d^2}{2}+\frac{2\pi}{\lambda^2}\right)\right).
-$
+Each of the four logical measurement outcomes has probability 1/4.
 
-Here J>0 is the strength and R is the distance between the cell centers plus four, sufficient to cover their cross-cell configurations. The coefficient vanishes at and beyond distance √(R²+1).
+The new ingredient is a genuine two-body interaction depending only on the physical distance d between particles, measured in units of the graph's edge length. It is not a change to the original one-particle hopping or potential. The interaction is real, bounded, continuous and of finite range.
 
-The key mathematical result is that the uncut saturated cosine recovers the product of the integer-lift parity signs on **every actual vertex pair**. One inflation step and the bounded internal-space window make this exact distance decoder possible. The A and B rings have opposite relative parity. Thus the four logical modes receive interaction energies (u,−u,−u,u), where u=±J depends on the centers. The original additive free energies remain present.
+Let s = d² be the squared distance, and λ = 1 + √2 the inflation factor. Define the two constants κ = π λ² / 2 and θ = 2π / λ². The saturation function clips any real input x to the interval from −1 to +1:
 
-The actual self-adjoint Hamiltonian on complex square-summable two-particle states preserves the computational space. Throughout the pulse, each logical probability stays exactly 1/4, the state has unit norm, and leakage is zero. Only the relative phases evolve. The pure-state logical concurrence, a standard measure of two-qubit entanglement, is exactly
+sat(x) = max(−1, min(1, x)).
 
-$
-C(t)=|\sin(2Jt)|,\qquad T(c)=\frac{\arcsin(c)}{2J}.
-$
+The uncut radial decoder F is
 
-For every prescribed c between zero and one, a single constant pulse of duration T(c) reaches that concurrence, including maximal entanglement at π/(4J). Positive concurrence excludes any ordered product of one-particle states. The same logical result holds for two identical bosons or two identical fermions, using the cell-labelled exchange encodings. One excitation remains in each cell.
+F(s) = sat(3 cos(κ s + θ)).
+
+Choose R equal to the distance between the cell centers plus four, sufficient to cover their cross-cell configurations. The range cutoff χ is
+
+χ(s) = max(0, min(1, R² + 1 − s)).
+
+For a positive interaction strength J, the final interaction energy is simply
+
+**W(d) = J χ(d²) F(d²).**
+
+Its magnitude is at most J, and it vanishes at and beyond distance √(R² + 1).
+
+The key mathematical result is that the uncut saturated cosine recovers the product of the integer-lift parity signs on **every actual vertex pair**. One inflation step and the bounded internal-space window make this exact distance decoder possible. The A and B rings have opposite relative parity. Thus the four logical modes AA, AB, BA and BB receive interaction energies (u, −u, −u, u), where u = ±J is determined by the product of the two center parity signs. The original additive free energies remain present.
+
+The actual self-adjoint Hamiltonian on complex square-summable two-particle states preserves the computational space. Throughout the pulse, each logical probability stays exactly 1/4, the state has unit norm, and leakage is zero. The four coefficients change only by phases. In units where the reduced Planck constant ℏ = 1, the pure-state logical concurrence C(t), a standard measure of two-qubit entanglement at elapsed time t, is exactly
+
+**C(t) = |sin(2 J t)|.**
+
+For a prescribed concurrence c between zero (a product state) and one (maximal entanglement), choose the pulse duration T(c) as
+
+**T(c) = arcsin(c) / (2 J).**
+
+A single constant pulse of this duration reaches exactly the requested concurrence. The maximum is achieved at T(1) = π / (4 J). Positive concurrence excludes any ordered product of one-particle states. The same logical result holds for two identical bosons or two identical fermions, using the cell-labelled exchange encodings. One excitation remains in each cell.
 
 **Scientific significance.** The result connects cut-and-project geometry to exact entanglement generation in a connected infinite network of compact modes, without an assumed collective spectral gap, new confining wells or individual vertex addressing during this pulse. The specific contribution is the radial parity decoder and its full-space realization; the abstract controlled-phase mechanism is standard. This is an ideal signed, nonmonotone interaction, not a naturally occurring force or demonstrated hardware. Pair selectivity in a larger occupied register, general gate control, robustness, resource scaling and advantages over periodic architectures remain open.
 
@@ -669,15 +687,25 @@ The uncontrolled two-particle Hamiltonian is the sum of the same original one-pa
 
 [↑ Back to table of contents](#table-of-contents)
 
-Every vertex in our cut-and-project model has a four-integer lift. It has a physical position in the plane and an internal-space position constrained to an octagonal window. Give each lift a sign according to whether the sum of its integer coordinates is even or odd. The inner ring has relative sign −1 and the outer ring +1; translating a cell multiplies both signs by the sign of its center.
+Every vertex in our cut-and-project model has a four-integer lift. It has a physical position in the plane and an internal-space position constrained to an octagonal window. Give each vertex v a parity sign S(v) according to its four-integer lift (n₀, n₁, n₂, n₃):
 
-The remarkable point is that the parity product of two vertices can be recovered using only their distance. Let s be the squared physical distance of a displacement and s' its squared internal distance. The internal-window certificate gives 0 ≤ s' < 8. Inflation multiplies the physical distance by λ and the internal distance in magnitude by 1/λ. The joint norm identity gives
+S(v) = (−1)ⁿ, where n = n₀ + n₁ + n₂ + n₃.
 
-$
-\lambda^2 s+\lambda^{-2}s'=2m,
-$
+An even sum gives +1 and an odd sum gives −1. The inner ring has relative sign −1 and the outer ring +1; translating a cell multiplies both signs by the sign of its center. This parity is distinct from the alternating wave amplitudes on either ring.
 
-where m is the sum of squares of the inflated integer coordinates. The parity of m equals the parity of the original displacement. Consequently the cosine in the interaction formula has phase mπ plus a residual whose absolute value is at most 3π/8. Its sign is therefore correct, and its magnitude is at least 1/3. Multiplying by three and saturating at ±1 removes the residual exactly.
+The remarkable point is that the parity product of two vertices can be recovered using only their distance. Let s = d² be the squared physical distance of a displacement between two actual vertices v and w, and s′ its squared internal-space distance. The internal-window certificate gives 0 ≤ s′ < 8. Inflation multiplies the physical distance by λ = 1 + √2 and the magnitude of the internal distance by 1 / λ. The joint norm identity gives
+
+λ² s + λ⁻² s′ = 2 m,
+
+where m is the integer sum of squares of the inflated displacement coordinates. The parity of m equals the parity of the original displacement. Using the constants κ and θ defined above, the cosine phase can be written as
+
+κ s + θ = m π + x,
+
+where x = π (4 − s′) / (2 λ²) is the residual phase. The bound |x| ≤ 3π / 8 implies cos(x) ≥ 1/3. Therefore the cosine has the correct parity sign and a magnitude of at least 1/3. Multiplying by three and saturating at ±1 removes the residual exactly:
+
+**F(d²) = S(v) S(w).**
+
+This equality holds for all admitted vertex pairs, before applying the range cutoff.
 
 ![Continuous saturated cosine and the arithmetic parity certificate](docs/figures/theorem-16-radial-decoder.svg)
 
@@ -691,22 +719,28 @@ On each of the four ring-pair supports the resulting interaction is constant. He
 
 [↑ Back to table of contents](#table-of-contents)
 
-Write E_A and E_B for the original one-particle ring energies. The four full energies are
+Let ε(A) and ε(B) denote the original one-particle ring energies. Write E(AA), E(AB), E(BA) and E(BB) for the corresponding full two-particle energies, including the interaction. They are the sums shown below.
 
 | Logical mode | Original free energy | Interaction energy |
 | --- | --- | --- |
-| AA | 2E_A | u |
-| AB | E_A+E_B | −u |
-| BA | E_A+E_B | −u |
-| BB | 2E_B | u |
+| AA | 2 ε(A) | u |
+| AB | ε(A) + ε(B) | −u |
+| BA | ε(A) + ε(B) | −u |
+| BB | 2 ε(B) | u |
 
-Each coefficient of the balanced input acquires its own complex phase of unit magnitude. Its probability therefore stays at 1/4. The phases cannot in general be attributed to independent evolutions of the two cells: the combination of energies E_AA+E_BB−E_AB−E_BA is 4u, not zero.
+Each coefficient of the balanced input acquires its own complex phase of unit magnitude. Its probability therefore stays at 1/4. The phases cannot in general be attributed to independent evolutions of the two cells: the following nonlocal energy difference, denoted Δ, is nonzero for J > 0.
 
-For a normalized pure two-qubit state with ring coefficients a, b, c, d, concurrence is 2|ad−bc|. It vanishes for a product and equals one for a maximally entangled pair. The two products in that determinant have a common free phase and opposite interaction phases. The common phase has modulus one and drops out; the remaining phase difference yields the exact sine law in the executive summary.
+Δ = E(AA) + E(BB) − E(AB) − E(BA) = 4 u.
+
+For a normalized pure two-qubit state ψ, write z₁, z₂, z₃ and z₄ for the complex coefficients of AA, AB, BA and BB, respectively. Their squared magnitudes sum to one. The standard concurrence is
+
+C(ψ) = 2 |z₁ z₄ − z₂ z₃|.
+
+It vanishes for a product and equals one for a maximally entangled pair. The two products in that determinant have a common free phase and opposite interaction phases. The common phase has modulus one and drops out; the remaining phase difference yields the exact sine law in the executive summary.
 
 ![Exact concurrence and invariant measurement probabilities during one pulse](docs/figures/theorem-16-phase-pulse.svg)
 
-*Figure 3 — Analytic evolution on the first increasing branch, with horizontal axis Jt. At Jt=0 the state is a product; at Jt=π/4 it is maximally entangled. All four ring-basis probabilities coincide at 1/4, while the leakage probability is zero. An intermediate target fixes the switch-off time by the inverse sine formula. The curves are exact expressions, not simulation data.*
+*Figure 3 — Analytic evolution on the first increasing branch, with horizontal axis J t. At J t = 0 the state is a product; at J t = π / 4 it is maximally entangled. All four ring-basis probabilities coincide at 1/4, while the leakage probability is zero. An intermediate target fixes the switch-off time by the inverse sine formula. The curves are exact expressions, not simulation data.*
 
 The fact that the joint ring probabilities remain equal does not contradict entanglement. Those probabilities alone do not characterize a pure quantum state. The phases determine the nonzero determinant, so correlations can be revealed in other local measurement bases. The theorem does not require either particle to leave its cell or the two particles to exchange positions.
 
