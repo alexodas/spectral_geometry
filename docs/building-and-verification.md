@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **194 Lean modules**: all 194 Lean/Mathlib-verified modules, including ten modules for theorem 15. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **195 Lean modules**: 194 previously Lean/Mathlib-verified modules, including ten modules for theorem 15, and one new radial-parity module pending verification. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -218,6 +218,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterIntertwining.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterIntertwining.lean) — full-space Hamiltonian commutation with permutations and reducing exchange planes; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterExchangePreparation.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangePreparation.lean) — full-space propagator intertwining, exact exchange occupation and simultaneous preparation; Lean/Mathlib verified.
   - [`AmmannBeenkerFiniteRegisterExistence.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExistence.lean) — arbitrary-size certified geometry, logical coefficient extension and final exact preparation theorem; Lean/Mathlib verified.
+  - [`AmmannBeenkerRadialParity.lean`](../SpectralGeometry/AmmannBeenkerRadialParity.lean) — prospective exact radial parity decoder on actual vertex pairs; proof check pending. See [§2.2](work-in-progress.md#22-intermediate-steps).
 
 ### 4.2. Lean toolchain and build commands
 
