@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **199 Lean modules**: 198 Lean/Mathlib-verified modules, including ten modules for theorem 15 and four modules for the current B11 target, and one new concurrence module pending verification. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **200 Lean modules**: 199 Lean/Mathlib-verified modules, including ten modules for theorem 15 and five modules for the current B11 target, and one new entanglement module pending verification. All 46 selected statements of theorem 15 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -222,7 +222,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerRadialInteraction.lean`](../SpectralGeometry/AmmannBeenkerRadialInteraction.lean) — bounded real diagonal finite-range interaction and exchange symmetry on the full pair Hilbert space; Lean/Mathlib verified, independent comparison pending.
   - [`AmmannBeenkerRadialEncodedAction.lean`](../SpectralGeometry/AmmannBeenkerRadialEncodedAction.lean) — ring parity, sufficient interaction range, exact logical eigenvalues and reducing plane; Lean/Mathlib verified, independent comparison pending.
   - [`AmmannBeenkerRadialPhaseEvolution.lean`](../SpectralGeometry/AmmannBeenkerRadialPhaseEvolution.lean) — operator eigenvector exponential, balanced input, exact modal coefficients, probabilities and support; Lean/Mathlib verified, independent comparison pending.
-  - [`AmmannBeenkerRadialConcurrence.lean`](../SpectralGeometry/AmmannBeenkerRadialConcurrence.lean) — pure logical concurrence, prescribed pulse duration and balanced input identity; proof check pending.
+  - [`AmmannBeenkerRadialConcurrence.lean`](../SpectralGeometry/AmmannBeenkerRadialConcurrence.lean) — pure logical concurrence, prescribed pulse duration and balanced input identity; Lean/Mathlib verified, independent comparison pending.
+  - [`AmmannBeenkerRadialEntanglement.lean`](../SpectralGeometry/AmmannBeenkerRadialEntanglement.lean) — interacting exchange-sector evolution, nonproduct witness and combined exact entanglement theorem; proof check pending.
 
 ### 4.2. Lean toolchain and build commands
 
