@@ -33,7 +33,6 @@ theorem registerPropagator_eigen {α : Type*}
   have hg : G f = z • f := by
     change (t : ℂ) • ((-Complex.I) • h f) = _
     rw [he, smul_smul, smul_smul]
-    rfl
   have hp (n : ℕ) : (G ^ n) f = z ^ n • f := by
     induction n with
     | zero => simp
@@ -132,11 +131,15 @@ theorem radialBalancedInput_norm (v w : Vertex)
     rw [sum_inner]
     simp only [inner_smul_left, radialBalancedInput,
       radialPairBasis_amplitude v w hv hw]
-    norm_num [Finset.sum_const, Fintype.card_prod]
+    have hc : (starRingEnd ℂ) (2 : ℂ) = 2 := by
+      rw [show (2 : ℂ) = 1 + 1 by norm_num]
+      simp only [map_add, map_one]
+    norm_num [Finset.sum_const, Fintype.card_prod] <;> rw [hc] <;> norm_num
   have hn := norm_sq_eq_re_inner (𝕜 := ℂ) (radialBalancedInput v w)
-  rw [hs] at hn
-  norm_num at hn
-  nlinarith [norm_nonneg (radialBalancedInput v w)]
+  have hn' : ‖radialBalancedInput v w‖ ^ 2 = (1 : ℝ) ^ 2 := by
+    rw [hn, hs]
+    norm_num
+  exact (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp hn'
 
 theorem radialOrderedPath_norm (J : ℝ) (v w : Vertex)
     (hv : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
