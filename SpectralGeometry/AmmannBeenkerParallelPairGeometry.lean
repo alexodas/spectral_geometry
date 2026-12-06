@@ -184,6 +184,7 @@ structure ParallelPairFamily (s : Bool → Vertex) (D : ℝ) (N : ℕ) where
       D < ‖physical (n + (center i k).val) -
         physical (m + (center j l).val)‖
 
+set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 4096 in
 theorem parallelPairFamily_exists (s : Bool → Vertex)
     (hs : Function.Injective s)
@@ -245,7 +246,7 @@ theorem parallelPairFamily_exists (s : Bool → Vertex)
   · intro i j k l hij n hn m hm he
     by_cases h : i = j
     · subst j
-      have hkl : k ≠ l := fun h => hij (by rw [h])
+      have hkl : k ≠ l := fun hkl => hij (congrArg (fun q : Bool => (i,q)) hkl)
       apply hdis k l hkl n hn m hm
       have hh : (n + (s k).val) + (t i).val = (m + (s l).val) + (t i).val := by
         simpa only [hv, ← add_assoc] using he
