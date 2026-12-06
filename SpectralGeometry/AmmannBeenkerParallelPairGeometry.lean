@@ -746,5 +746,362 @@ theorem naturalParallelRadialPropagator_factorizedPhase {s : Bool → Vertex} {N
   unfold parallelPairTotalEnergy
   rw [parallelEnergyPhase_sum]
 
+/-! ## Exact balanced-input evolution and occupation -/
+
+open scoped InnerProductSpace in
+theorem parallelOrthonormal_amplitude {α ι : Type*} [Fintype ι]
+    (B : ι → RegisterL2 α) (hB : Orthonormal ℂ B)
+    (a : ι → ℂ) (p : ι) :
+    inner ℂ (B p) (∑ q, a q • B q) = a p := by
+  classical
+  have ho := orthonormal_iff_ite.mp hB
+  rw [inner_sum]
+  simp only [inner_smul_right, ho]
+  rw [Finset.sum_eq_single p]
+  · simp
+  · intro q _ hne
+    simp [Ne.symm hne]
+  · simp
+
+open scoped InnerProductSpace in
+theorem parallelOrthonormal_expansion {α ι : Type*} [Fintype ι]
+    (B : ι → RegisterL2 α) (hB : Orthonormal ℂ B)
+    (g : RegisterL2 α) (hg : g ∈ Submodule.span ℂ (Set.range B)) :
+    g = ∑ q, inner ℂ (B q) g • B q := by
+  classical
+  have ho := orthonormal_iff_ite.mp hB
+  induction hg using Submodule.span_induction with
+  | mem g hg =>
+    obtain ⟨p,rfl⟩ := hg
+    symm
+    rw [Finset.sum_eq_single p]
+    · simp [ho]
+    · intro q _ hne
+      simp [ho,hne]
+    · simp
+  | zero => simp
+  | add g h hg hh ig ih =>
+    simp only [inner_add_right, add_smul, Finset.sum_add_distrib]
+    exact congrArg₂ (· + ·) ig ih
+  | smul z g hg ig =>
+    simp only [inner_smul_right, ← smul_smul, Finset.smul_sum]
+    exact congrArg (fun w => z • w) ig
+
+@[expose] def parallelDarkCoefficient : ℂ := ((Real.sqrt 8 / 4 : ℝ) : ℂ)
+
+theorem parallelDarkCoefficient_sq :
+    parallelDarkCoefficient * parallelDarkCoefficient = (1 / 2 : ℂ) := by
+  have h : (Real.sqrt 8 / 4 : ℝ) ^ 2 = 1 / 2 := by
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8)]
+    norm_num
+  unfold parallelDarkCoefficient
+  rw [← Complex.ofReal_mul, ← pow_two, h]
+  norm_num
+
+theorem parallelDark_ring (v : Vertex) :
+    registerRealEmbed (naturalRemoteDark v.val) =
+      parallelDarkCoefficient • naturalRegisterRing v false +
+      parallelDarkCoefficient • naturalRegisterRing v true := by
+  have h := naturalRegisterState_ring v 1 0
+  rw [naturalRegisterState_embed] at h
+  simpa [parallelDarkCoefficient] using h
+
+theorem parallelDark_mem (v : Vertex) :
+    registerRealEmbed (naturalRemoteDark v.val) ∈
+      Submodule.span ℂ (Set.range (naturalRegisterRing v)) := by
+  rw [parallelDark_ring]
+  exact Submodule.add_mem _
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨false,rfl⟩))
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨true,rfl⟩))
+
+open scoped InnerProductSpace in
+theorem parallelDark_amplitude (v : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n)
+    (b : Bool) :
+    inner ℂ (naturalRegisterRing v b) (registerRealEmbed (naturalRemoteDark v.val)) =
+      parallelDarkCoefficient := by
+  have ho := orthonormal_iff_ite.mp (naturalRegisterRing_orthonormal v hrec)
+  rw [parallelDark_ring, inner_add_right, inner_smul_right, inner_smul_right]
+  cases b <;> simp [ho]
+
+theorem parallelProd_bool {A : Type*} [CommMonoid A] (g : Bool → A) :
+    (∏ k : Bool, g k) = g false * g true := by
+  have h : (Finset.univ : Finset Bool) = {false,true} := by decide
+  rw [h]
+  simp
+
+open scoped InnerProductSpace in
+theorem parallelInitial_amplitude {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool)
+    (b : Fin (n + 1) → Bool) :
+    inner ℂ (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b)
+      (naturalFiniteRegisterInitial n (parallelPairCenters f e)) =
+      ∏ _i : Fin N, (1 / 2 : ℂ) := by
+  unfold registerFiniteBasis naturalFiniteRegisterInitial
+  rw [registerNonemptyProduct_inner]
+  have h : (∏ j : Fin (n + 1), inner ℂ
+      (naturalRegisterRing (parallelPairCenters f e j) (b j))
+      (registerRealEmbed (naturalRemoteDark (parallelPairCenters f e j).val))) =
+      ∏ _j : Fin (n + 1), parallelDarkCoefficient := by
+    apply Finset.prod_congr rfl
+    intro j _
+    exact parallelDark_amplitude _ (f.recurrence (e j).1 (e j).2) _
+  rw [h]
+  calc
+    _ = ∏ _p : Fin N × Bool, parallelDarkCoefficient := by
+      apply Fintype.prod_equiv e
+      intro j
+      rfl
+    _ = _ := by
+      rw [Fintype.prod_prod_type]
+      simp only [parallelProd_bool, parallelDarkCoefficient_sq]
+
+@[expose] def naturalParallelRadialPath {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) : NaturalFiniteRegisterHilbert n :=
+  registerPropagator (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t
+    (naturalFiniteRegisterInitial n (parallelPairCenters f e))
+
+theorem parallelInitial_mem {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool) :
+    naturalFiniteRegisterInitial n (parallelPairCenters f e) ∈
+      registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)) := by
+  apply registerFinitePlane_product_mem
+  intro j
+  exact parallelDark_mem _
+
+set_option maxHeartbeats 1000000 in
+open scoped InnerProductSpace in
+/-- The actual full-space evolution from the product of dark modes
+has the tensor-product coefficient array of N identical pair states. -/
+theorem naturalParallelRadialPath_expansion {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) :
+    naturalParallelRadialPath f e J t =
+      ∑ b : Fin (n + 1) → Bool,
+        (∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i)) •
+          registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b := by
+  classical
+  let B := registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j))
+  let g := naturalFiniteRegisterInitial n (parallelPairCenters f e)
+  have ho : Orthonormal ℂ B := naturalFiniteRegisterBasis_orthonormal n _
+    (fun j => f.recurrence (e j).1 (e j).2)
+  have hg : g = ∑ b, (∏ _i : Fin N, (1 / 2 : ℂ)) • B b := by
+    calc
+      g = ∑ b, inner ℂ (B b) g • B b :=
+        parallelOrthonormal_expansion B ho g (parallelInitial_mem f e)
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro b _
+        rw [show inner ℂ (B b) g = ∏ _i : Fin N, (1 / 2 : ℂ) from
+          parallelInitial_amplitude f e b]
+  change registerPropagator
+    (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t g = _
+  rw [hg,map_sum]
+  apply Finset.sum_congr rfl
+  intro b _
+  rw [map_smul]
+  change (∏ _i : Fin N, (1 / 2 : ℂ)) •
+    registerPropagator (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t
+      (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) = _
+  rw [naturalParallelRadialPropagator_factorizedPhase f e J t b, smul_smul]
+  simp only [radialEncodedCoefficient, Finset.prod_mul_distrib]
+
+open scoped InnerProductSpace in
+theorem naturalParallelRadialPath_amplitude {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) (b : Fin (n + 1) → Bool) :
+    inner ℂ (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b)
+      (naturalParallelRadialPath f e J t) =
+      ∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i) := by
+  rw [naturalParallelRadialPath_expansion f e J t]
+  exact parallelOrthonormal_amplitude _
+    (naturalFiniteRegisterBasis_orthonormal n _ (fun j => f.recurrence (e j).1 (e j).2)) _ b
+
+theorem naturalParallelRadialPath_mem {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) :
+    naturalParallelRadialPath f e J t ∈
+      registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)) := by
+  unfold naturalParallelRadialPath
+  exact registerPropagator_mem _ _ (registerFinitePlane_closed n _)
+    (naturalParallelRadialHamiltonian_invariant f e J) _ (parallelInitial_mem f e) t
+
+theorem parallelDark_norm (v : Vertex)
+    (hrec : ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n) :
+    ‖registerRealEmbed (naturalRemoteDark v.val)‖ = 1 := by
+  have h := naturalRegisterState_norm_sq v hrec (1,0)
+  rw [naturalRegisterState_embed] at h
+  simp only [one_smul, zero_smul, add_zero, norm_one, norm_zero] at h
+  have hh : ‖registerRealEmbed (naturalRemoteDark v.val)‖ ^ 2 = (1 : ℝ) ^ 2 := by
+    norm_num at h ⊢
+    exact h
+  exact (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp hh
+
+theorem naturalParallelRadialPath_norm {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) :
+    ‖naturalParallelRadialPath f e J t‖ = 1 := by
+  unfold naturalParallelRadialPath
+  rw [registerPropagator_norm _ (naturalParallelRadialHamiltonian_selfAdjoint n J _)]
+  exact registerNonemptyProduct_unit n _
+    (fun j => parallelDark_norm _ (f.recurrence (e j).1 (e j).2))
+
+theorem parallelPairCenters_injective {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool) :
+    Function.Injective (parallelPairCenters f e) := by
+  intro i j h
+  exact e.injective (f.injective h)
+
+@[expose] def parallelPairCenterSet {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool) : Finset Vertex :=
+  Finset.univ.image (parallelPairCenters f e)
+
+theorem parallelPairCenterSet_mem {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool)
+    (j : Fin (n + 1)) : parallelPairCenters f e j ∈ parallelPairCenterSet f e :=
+  Finset.mem_image_of_mem _ (Finset.mem_univ j)
+
+set_option maxRecDepth 4096 in
+theorem parallelPairCenterSet_disjoint {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool) :
+    ∀ v ∈ parallelPairCenterSet f e, ∀ w ∈ parallelPairCenterSet f e, v ≠ w →
+      ∀ a ∈ centralRecurrenceLifts, ∀ b ∈ centralRecurrenceLifts, a + v.val ≠ b + w.val := by
+  intro v hv w hw hne
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hv
+  obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hw
+  exact f.disjoint (e i).1 (e j).1 (e i).2 (e j).2
+    (fun h => hne (congrArg (fun p : Fin N × Bool => f.center p.1 p.2) h))
+
+theorem naturalParallelRadialPath_occupation {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ)
+    (x : RegisterNonemptyCoordinates Vertex n) (hx : naturalParallelRadialPath f e J t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (parallelPairCenters f e j) (registerCoordinates n x k) :=
+  naturalFinitePlane_occupation n (parallelPairCenterSet f e)
+    (parallelPairCenterSet_disjoint f e) _ (parallelPairCenterSet_mem f e)
+    (parallelPairCenters_injective f e) _ (naturalParallelRadialPath_mem f e J t) x hx
+
+theorem naturalParallelRadialPropagator_exchange (fermionic : Bool) (n : ℕ)
+    (J R : ℝ) (g : NaturalFiniteRegisterHilbert n) (t : ℝ) :
+    registerPropagator (naturalParallelRadialHamiltonian n J R) t
+      (registerFiniteExchange fermionic n g) =
+    registerFiniteExchange fermionic n
+      (registerPropagator (naturalParallelRadialHamiltonian n J R) t g) := by
+  let A := registerFiniteExchange fermionic n
+  let H := naturalParallelRadialHamiltonian n J R
+  let G := t • registerGenerator H
+  have hG (x : NaturalFiniteRegisterHilbert n) : G (A x) = A (G x) := by
+    change (t : ℂ) • ((-Complex.I) • H (A x)) = A ((t : ℂ) • ((-Complex.I) • H x))
+    rw [map_smul,map_smul,naturalParallelRadialHamiltonian_exchange]
+  have hp (k : ℕ) : (G ^ k) (A g) = A ((G ^ k) g) := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [pow_succ']
+      change G ((G ^ k) (A g)) = A (G ((G ^ k) g))
+      rw [ih,hG]
+  let L := ContinuousLinearMap.apply ℂ (NaturalFiniteRegisterHilbert n) g
+  let M := ContinuousLinearMap.apply ℂ (NaturalFiniteRegisterHilbert n) (A g)
+  have hs := NormedSpace.expSeries_summable' (𝕂 := ℂ) G
+  change NormedSpace.exp G (A g) = A (NormedSpace.exp G g)
+  rw [NormedSpace.exp_eq_tsum ℂ]
+  change M (∑' k : ℕ, ((Nat.factorial k : ℂ)⁻¹) • G ^ k) =
+    A (L (∑' k : ℕ, ((Nat.factorial k : ℂ)⁻¹) • G ^ k))
+  rw [M.map_tsum hs,L.map_tsum hs,A.map_tsum (L.summable hs)]
+  apply tsum_congr
+  intro k
+  change ((Nat.factorial k : ℂ)⁻¹) • (G ^ k) (A g) =
+    A (((Nat.factorial k : ℂ)⁻¹) • (G ^ k) g)
+  rw [hp,map_smul]
+
+@[expose] def naturalParallelExchangePath {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ) :
+    NaturalFiniteRegisterHilbert n :=
+  registerPropagator (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t
+    (registerFiniteExchange fermionic n (naturalFiniteRegisterInitial n (parallelPairCenters f e)))
+
+theorem naturalParallelExchangePath_eq {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ) :
+    naturalParallelExchangePath f e fermionic J t =
+      registerFiniteExchange fermionic n (naturalParallelRadialPath f e J t) :=
+  naturalParallelRadialPropagator_exchange fermionic n J _ _ t
+
+open scoped InnerProductSpace in
+theorem naturalParallelExchangePath_amplitude {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ)
+    (b : Fin (n + 1) → Bool) :
+    inner ℂ (naturalFiniteExchangeBasis fermionic n (parallelPairCenters f e) b)
+      (naturalParallelExchangePath f e fermionic J t) =
+      ∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i) := by
+  rw [naturalParallelExchangePath_eq]
+  unfold naturalFiniteExchangeBasis
+  rw [naturalFiniteExchange_inner fermionic n (parallelPairCenterSet f e)
+    (parallelPairCenterSet_disjoint f e) _ (parallelPairCenterSet_mem f e)
+    (parallelPairCenters_injective f e) _ _ (registerFiniteBasis_mem n _ _)
+    (naturalParallelRadialPath_mem f e J t)]
+  exact naturalParallelRadialPath_amplitude f e J t b
+
+theorem naturalParallelExchangePath_mem {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ) :
+    naturalParallelExchangePath f e fermionic J t ∈
+      naturalFiniteExchangePlane fermionic n (parallelPairCenters f e) := by
+  rw [naturalParallelExchangePath_eq]
+  exact naturalFiniteExchange_mem _ _ _ _ (naturalParallelRadialPath_mem f e J t)
+
+theorem naturalParallelExchangePath_norm {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ) :
+    ‖naturalParallelExchangePath f e fermionic J t‖ = 1 := by
+  rw [naturalParallelExchangePath_eq, naturalFiniteExchange_norm fermionic n
+    (parallelPairCenterSet f e) (parallelPairCenterSet_disjoint f e) _
+    (parallelPairCenterSet_mem f e) (parallelPairCenters_injective f e) _
+    (naturalParallelRadialPath_mem f e J t), naturalParallelRadialPath_norm]
+
+theorem naturalParallelExchangePath_occupation {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (fermionic : Bool) (J t : ℝ)
+    (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : naturalParallelExchangePath f e fermionic J t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (parallelPairCenters f e j) (registerCoordinates n x k) :=
+  naturalFiniteExchange_occupation fermionic n (parallelPairCenterSet f e)
+    (parallelPairCenterSet_disjoint f e) _ (parallelPairCenterSet_mem f e)
+    (parallelPairCenters_injective f e) _ (naturalParallelExchangePath_mem f e fermionic J t) x hx
+
+/-- All positive pair counts have a coordinate enumeration of exactly
+twice as many particles in the existing finite-register Hilbert space. -/
+theorem parallelPairEnumeration (N : ℕ) :
+    Nonempty (Fin (2 * N + 1 + 1) ≃ Fin (N + 1) × Bool) := by
+  apply Nonempty.intro
+  apply Fintype.equivOfCardEq
+  simp [Fintype.card_prod]
+  omega
+
+theorem parallelPairCommonConcurrence (s : Bool → Vertex) (J c : ℝ)
+    (hJ : 0 < J) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
+    0 ≤ radialPulseDuration J c ∧
+      radialPulseDuration J c ≤ Real.pi / (4 * J) ∧
+      radialLogicalConcurrence
+        (radialEncodedCoefficient J (s false) (s true) (radialPulseDuration J c)) = c := by
+  exact ⟨radialPulseDuration_nonneg hJ hc0, radialPulseDuration_le hJ,
+    (radialEncodedCoefficient_concurrence J (s false) (s true) _).trans
+      (radialPulseDuration_exact hJ hc0 hc1)⟩
+
 end
 end SpectralGeometry.AmmannBeenker
