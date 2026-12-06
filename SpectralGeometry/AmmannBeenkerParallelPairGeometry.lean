@@ -327,5 +327,176 @@ theorem naturalParallelPairFamily_exists :
   exact ⟨s,hs,hcert,hdis,fun N => parallelPairFamily_exists s hs
     (fun k => (hcert k).2) hdis _ (Real.sqrt_nonneg _) N⟩
 
+/-! ## Full-space radial interaction for arbitrary finite registers
+
+The same radial law acts between every distinct pair of coordinates.
+The half of the ordered double sum counts each unordered pair once,
+without introducing a preferred particle ordering.
+-/
+
+@[expose] def parallelRadialTerm {ι : Type*} [DecidableEq ι]
+    (J R : ℝ) (x : ι → Vertex) (i j : ι) : ℝ :=
+  if i = j then 0 else radialPairWeight J R (x i,x j)
+
+theorem parallelRadialTerm_bound {ι : Type*} [DecidableEq ι]
+    (J R : ℝ) (x : ι → Vertex) (i j : ι) :
+    |parallelRadialTerm J R x i j| ≤ |J| := by
+  unfold parallelRadialTerm
+  split_ifs
+  · simpa only [abs_zero] using abs_nonneg J
+  · exact radialPairWeight_bound J R _
+
+@[expose] def parallelRadialWeight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (J R : ℝ) (x : ι → Vertex) : ℝ :=
+  (∑ i, ∑ j, parallelRadialTerm J R x i j) / 2
+
+theorem parallelRadialWeight_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (J R : ℝ) (x : ι → Vertex) :
+    |parallelRadialWeight J R x| ≤ (Fintype.card ι : ℝ) ^ 2 * |J| / 2 := by
+  have hb (i j : ι) := abs_le.mp (parallelRadialTerm_bound J R x i j)
+  have hlo : (∑ i : ι, ∑ _j : ι, -|J|) ≤
+      ∑ i : ι, ∑ j : ι, parallelRadialTerm J R x i j :=
+    Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => (hb i j).1))
+  have hhi : (∑ i : ι, ∑ j : ι, parallelRadialTerm J R x i j) ≤
+      ∑ _i : ι, ∑ _j : ι, |J| :=
+    Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => (hb i j).2))
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hlo hhi
+  unfold parallelRadialWeight
+  apply abs_le.mpr
+  constructor <;> nlinarith [hlo,hhi]
+
+/-- Relabeling every coordinate preserves the actual full-space
+interaction, not merely its action on the selected cells. -/
+theorem parallelRadialWeight_relabel {ι κ : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (e : ι ≃ κ) (J R : ℝ) (x : κ → Vertex) :
+    parallelRadialWeight J R (fun i => x (e i)) = parallelRadialWeight J R x := by
+  unfold parallelRadialWeight
+  congr 1
+  apply Fintype.sum_equiv e
+  intro i
+  apply Fintype.sum_equiv e
+  intro j
+  unfold parallelRadialTerm
+  by_cases h : i = j
+  · simp [h]
+  · have he : e i ≠ e j := fun hh => h (e.injective hh)
+    simp [h,he]
+
+@[expose] def parallelRegisterWeight (n : ℕ) (J R : ℝ)
+    (x : RegisterNonemptyCoordinates Vertex n) : ℝ :=
+  parallelRadialWeight J R (registerCoordinates n x)
+
+theorem parallelRegisterWeight_bound (n : ℕ) (J R : ℝ)
+    (x : RegisterNonemptyCoordinates Vertex n) :
+    |parallelRegisterWeight n J R x| ≤ ((n : ℝ) + 1) ^ 2 * |J| / 2 := by
+  unfold parallelRegisterWeight
+  simpa only [Fintype.card_fin, Nat.cast_add, Nat.cast_one] using
+    (parallelRadialWeight_bound J R (registerCoordinates n x))
+
+@[expose] def parallelRegisterInteraction (n : ℕ) (J R : ℝ) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  registerDiagonal (parallelRegisterWeight n J R)
+    (((n : ℝ) + 1) ^ 2 * |J| / 2) (by positivity)
+    (parallelRegisterWeight_bound n J R)
+
+theorem parallelRegisterInteraction_apply (n : ℕ) (J R : ℝ)
+    (f : NaturalFiniteRegisterHilbert n) (x : RegisterNonemptyCoordinates Vertex n) :
+    parallelRegisterInteraction n J R f x = (parallelRegisterWeight n J R x : ℂ) * f x :=
+  rfl
+
+theorem parallelRegisterInteraction_bound (n : ℕ) (J R : ℝ) :
+    ‖parallelRegisterInteraction n J R‖ ≤ ((n : ℝ) + 1) ^ 2 * |J| / 2 :=
+  registerDiagonal_bound _ _ _ _
+
+theorem parallelRegisterInteraction_selfAdjoint (n : ℕ) (J R : ℝ) :
+    IsSelfAdjoint (parallelRegisterInteraction n J R) :=
+  registerDiagonal_selfAdjoint _ _ _ _
+
+theorem parallelRegisterWeight_permutation (n : ℕ) (J R : ℝ)
+    (σ : Equiv.Perm (Fin (n + 1))) (x : RegisterNonemptyCoordinates Vertex n) :
+    parallelRegisterWeight n J R (registerPermutationEquiv Vertex n σ x) =
+      parallelRegisterWeight n J R x := by
+  unfold parallelRegisterWeight
+  have h : registerCoordinates n (registerPermutationEquiv Vertex n σ x) =
+      (fun j => registerCoordinates n x (σ j)) := by
+    funext j
+    exact registerPermutationEquiv_coordinate n σ x j
+  rw [h]
+  exact parallelRadialWeight_relabel σ J R (registerCoordinates n x)
+
+theorem parallelRegisterInteraction_permutation (n : ℕ) (J R : ℝ)
+    (σ : Equiv.Perm (Fin (n + 1))) (f : NaturalFiniteRegisterHilbert n) :
+    registerPermutation n σ (parallelRegisterInteraction n J R f) =
+      parallelRegisterInteraction n J R (registerPermutation n σ f) := by
+  apply lp.ext
+  funext x
+  simp only [registerPermutation_apply, parallelRegisterInteraction_apply,
+    parallelRegisterWeight_permutation]
+
+@[expose] def naturalParallelRadialHamiltonian (n : ℕ) (J R : ℝ) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  registerNonemptyHamiltonian (naturalComplexFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0)) n +
+    parallelRegisterInteraction n J R
+
+theorem naturalParallelRadialHamiltonian_selfAdjoint (n : ℕ) (J R : ℝ) :
+    IsSelfAdjoint (naturalParallelRadialHamiltonian n J R) := by
+  apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
+  intro f g
+  unfold naturalParallelRadialHamiltonian
+  rw [ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply,
+    inner_add_left, inner_add_right]
+  exact congrArg₂ (· + ·)
+    ((registerNonemptyHamiltonian_selfAdjoint _
+      (naturalComplexFamilyHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)) n).isSymmetric f g)
+    ((parallelRegisterInteraction_selfAdjoint n J R).isSymmetric f g)
+
+theorem naturalParallelRadialHamiltonian_bound (n : ℕ) (J R : ℝ) :
+    ‖naturalParallelRadialHamiltonian n J R‖ ≤
+      ((n : ℝ) + 1) * ‖naturalComplexFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0)‖ +
+      ((n : ℝ) + 1) ^ 2 * |J| / 2 := by
+  unfold naturalParallelRadialHamiltonian
+  exact (norm_add_le _ _).trans (add_le_add
+    (registerNonemptyHamiltonian_bound _ n) (parallelRegisterInteraction_bound n J R))
+
+theorem naturalParallelRadialHamiltonian_permutation (n : ℕ) (J R : ℝ)
+    (σ : Equiv.Perm (Fin (n + 1))) (f : NaturalFiniteRegisterHilbert n) :
+    registerPermutation n σ (naturalParallelRadialHamiltonian n J R f) =
+      naturalParallelRadialHamiltonian n J R (registerPermutation n σ f) := by
+  simp only [naturalParallelRadialHamiltonian, ContinuousLinearMap.add_apply,
+    map_add, registerPermutation_Hamiltonian, parallelRegisterInteraction_permutation]
+
+theorem naturalParallelRadialHamiltonian_exchange (fermionic : Bool) (n : ℕ)
+    (J R : ℝ) (f : NaturalFiniteRegisterHilbert n) :
+    naturalParallelRadialHamiltonian n J R (registerFiniteExchange fermionic n f) =
+      registerFiniteExchange fermionic n (naturalParallelRadialHamiltonian n J R f) := by
+  rw [registerFiniteExchange_apply, registerFiniteExchange_apply]
+  simp only [map_smul, map_sum, naturalParallelRadialHamiltonian_permutation]
+
+set_option maxRecDepth 4096 in
+/-- Each intended pair has exactly the reference logical interaction
+on every nonzero configuration of its four product modes. -/
+theorem parallelPairFamily_intraWeight {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (J : ℝ) (i : Fin N) (p : Bool × Bool)
+    (x y : Vertex) (hx : naturalRegisterRing (f.center i false) p.1 x ≠ 0)
+    (hy : naturalRegisterRing (f.center i true) p.2 y ≠ 0) :
+    radialPairWeight J (radialCellRange (s false) (s true)) (x,y) =
+      radialLogicalWeight J (s false) (s true) p := by
+  have hcx : naturalRegisterCell (f.center i false) x := by
+    by_contra h
+    exact hx (naturalRegisterRing_zero_outside _ _ _ h)
+  have hcy : naturalRegisterCell (f.center i true) y := by
+    by_contra h
+    exact hy (naturalRegisterRing_zero_outside _ _ _ h)
+  rw [← parallelPairFamily_range f i]
+  rw [radialPairWeight_exact x y (radialCellRange_covers _ _ _ _ hcx hcy),
+    radialRegisterRing_support_parity _ (f.recurrence i false) _ _ hx,
+    radialRegisterRing_support_parity _ (f.recurrence i true) _ _ hy]
+  unfold radialLogicalWeight
+  calc
+    _ = J * (radialParity (f.center i false).val * radialParity (f.center i true).val) *
+      radialRingSign p.1 * radialRingSign p.2 := by ring
+    _ = _ := by rw [parallelPairFamily_parity f i]; ring
+
 end
 end SpectralGeometry.AmmannBeenker
