@@ -9,7 +9,6 @@ The model definitions are explicit; only theorem proofs are placeholders.
 namespace SpectralGeometry
 noncomputable section
 @[expose] abbrev TileHilbert (Tile : Type*) : Type _ := lp (fun _ : Tile => ℝ) 2
--- Source module: SpectralGeometry.InfiniteOnsiteCompactResolvent
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 variable {Tile : Type*}
@@ -48,7 +47,6 @@ variable {Tile : Type*}
           _ = ‖f t‖ := one_mul _)
       _ = 1 * ‖f‖ := (one_mul _).symm)
 end
--- Source module: SpectralGeometry.InfiniteLocalMatching
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 variable {Tile : Type*} [DecidableEq Tile]
@@ -100,7 +98,6 @@ variable {Tile : Type*} [DecidableEq Tile]
   ContinuousLinearMap.id ℝ (TileHilbert Tile) -
     (infiniteTileReindex σ).toContinuousLinearMap
 end
--- Source module: SpectralGeometry.InfiniteLocalBoundedDegree
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 variable {Tile : Type*} [DecidableEq Tile]
@@ -109,7 +106,6 @@ variable {Tile : Type*} [DecidableEq Tile]
     TileHilbert Tile →L[ℝ] TileHilbert Tile :=
   ∑ i : Fin D, w i • infiniteMatchingLaplacian (σ i)
 end
--- Source module: SpectralGeometry.InfiniteLowEnergyObservation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 variable {Tile : Type*} [DecidableEq Tile]
@@ -118,7 +114,6 @@ variable {Tile : Type*} [DecidableEq Tile]
   infiniteOnsiteDiagonalContraction (fun t => if t ∈ F then 1 else 0)
     (fun t => by split_ifs <;> norm_num)
 end
--- Source module: SpectralGeometry.InfiniteFiniteEdgeInteraction
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 variable {Tile : Type*} [DecidableEq Tile]
@@ -127,7 +122,6 @@ variable {Tile : Type*} [DecidableEq Tile]
     lp.single (2 : ENNReal) b (1 : ℝ)
 end
 namespace AmmannBeenker
--- Source module: SpectralGeometry.AmmannBeenkerCutProject
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 abbrev Lattice := Fin 4 → ℤ
@@ -148,7 +142,6 @@ theorem admitted_zero : Admitted 0 := by
 @[expose] def origin : Vertex := ⟨0, admitted_zero⟩
 @[expose] def basis (i : Fin 4) : Lattice := Pi.single i 1
 end
--- Source module: SpectralGeometry.AmmannBeenkerGraph
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 abbrev Color := Fin 4 × Fin 2
@@ -169,12 +162,10 @@ theorem mate_involutive (c : Color) : Function.Involutive (mate c) := by
 @[expose] def interaction : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   infiniteLocalMatchingLaplacian 8 matching8 (fun _ => 1 / 16)
 end
--- Source module: SpectralGeometry.AmmannBeenkerOperator
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def potential (v : Vertex) : ℝ := 1 + ‖position v‖ ^ 2
 end
--- Source module: SpectralGeometry.AmmannBeenkerCompactModes
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -199,14 +190,12 @@ open scoped Classical
     + latticeSingle ![0, 0, -1, -1]
     - latticeSingle ![1, 0, 0, -1]
 end
--- Source module: SpectralGeometry.AmmannBeenkerCompactCrossing
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def ringInteraction (t : ℝ) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   interaction + t • finiteSectorProjection (neighbors origin)
 @[expose] def crossingParameter : ℝ := 17 / 16 + 2 * alpha
 end
--- Source module: SpectralGeometry.AmmannBeenkerPlateauOperator
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def plateauPotential (C : ℝ) (v : Vertex) : ℝ := min (potential v) C
@@ -225,20 +214,17 @@ theorem plateauPotential_normalized_norm_le (C : ℝ) (hC : 1 ≤ C)
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   plateauOnsite C hC + ringInteraction crossingParameter
 end
--- Source module: SpectralGeometry.AmmannBeenkerPlateauBulk
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def canonicalPlateauHamiltonian : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   plateauHamiltonian canonicalPlateauHeight
     (le_trans (by norm_num : (1 : ℝ) ≤ 5) canonicalPlateauHeight_ge_five)
 end
--- Source module: SpectralGeometry.AmmannBeenkerCompactStates
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
 @[expose] def latticeVertex (n : Lattice) (hn : Admitted n) : Vertex := ⟨n, hn⟩
 end
--- Source module: SpectralGeometry.AmmannBeenkerCentralPatch
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def centralLift (i : Fin 17) : Lattice :=
@@ -274,7 +260,6 @@ theorem secondRingIndex_lt (i : Fin 8) : i.val + 9 < 17 :=
 @[expose] def secondRingVertex (i : Fin 8) : Vertex :=
   centralVertex ⟨i.val + 9, secondRingIndex_lt i⟩
 end
--- Source module: SpectralGeometry.AmmannBeenkerPatchNeighborhood
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 @[expose] def patchNeighborhoodLifts (F : Finset Lattice) : Finset Lattice := by
@@ -285,7 +270,6 @@ section
 @[expose] def centralRecurrenceLifts : Finset Lattice :=
   patchNeighborhoodLifts (patchNeighborhoodLifts centralLifts)
 end
--- Source module: SpectralGeometry.AmmannBeenkerTranslatedModes
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -299,7 +283,16 @@ open scoped Classical
 @[expose] def translatedCompactB (t : Lattice) : TileHilbert Vertex :=
   translateFiniteState centralPatch t compactB
 end
--- Source module: SpectralGeometry.AmmannBeenkerNaturalRemoteControls
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedPhase (t : ℝ) : ℂ :=
+  Complex.exp ((t : ℂ) * Complex.I)
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
+end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -319,7 +312,6 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   ∑ i : Fin 8, naturalRemoteEdge t i
 end
--- Source module: SpectralGeometry.AmmannBeenkerNaturalControlSelectivity
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -330,14 +322,22 @@ open scoped Classical
     TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   canonicalPlateauHamiltonian + ∑ v ∈ S, naturalRemotePerturbation v.val (δ v) (η v)
 end
--- Source module: SpectralGeometry.AmmannBeenkerNaturalPairDynamics
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
 @[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
+@[expose] def naturalRemoteBright (t : Lattice) : TileHilbert Vertex :=
+  (1 / 4 : ℝ) • (translatedCompactA t - translatedCompactB t)
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterHilbert
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped BigOperators
@@ -397,7 +397,6 @@ theorem registerRightLinear_bound {α β : Type*} (h : RegisterL2 β →L[ℂ] R
     RegisterL2 (α × β) →L[ℂ] RegisterL2 (α × β) :=
   (registerRightLinear h).mkContinuous ‖h‖ (registerRightLinear_bound h)
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 theorem registerSwap_mem {α β : Type*} (f : RegisterL2 (α × β)) :
@@ -435,7 +434,6 @@ theorem registerSwap_norm {α β : Type*} (f : RegisterL2 (α × β)) :
     RegisterL2 (α × α) →L[ℂ] RegisterL2 (α × α) :=
   registerLeft h + registerRight h
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterComplexification
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 theorem registerRe_mem {α : Type*} (f : RegisterL2 α) :
@@ -497,21 +495,21 @@ theorem registerComplexLinear_bound {α : Type*}
     AmmannBeenkerTwoParticleHilbert →L[ℂ] AmmannBeenkerTwoParticleHilbert :=
   registerPairHamiltonian (naturalComplexFamilyHamiltonian S δ η)
 end
--- Source module: SpectralGeometry.AmmannBeenkerNaturalLeakageSaturation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
 @[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
 end
--- Source module: SpectralGeometry.AmmannBeenkerNaturalRingProjection
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
 @[expose] def naturalRemoteUnitB (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactB v.val
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterPairPlane
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -526,14 +524,12 @@ open scoped Classical
     AmmannBeenkerTwoParticleHilbert :=
   registerProduct (naturalRegisterRing v p.1) (naturalRegisterRing w p.2)
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterExchange
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
 @[expose] def naturalRegisterCell (v x : Vertex) : Prop :=
   ∃ q ∈ centralPatch, x.val = q.val + v.val
 end
--- Source module: SpectralGeometry.AmmannBeenkerTensorRegisterEvolution
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
@@ -546,7 +542,6 @@ open scoped Classical
     RegisterL2 α →L[ℂ] RegisterL2 α :=
   NormedSpace.exp (t • registerGenerator h)
 end
--- Source module: SpectralGeometry.AmmannBeenkerRadialParity
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -564,7 +559,6 @@ theorem radialDecoder_exact (v w : Vertex) :
       radialParity v.val * radialParity w.val := by
   sorry
 end
--- Source module: SpectralGeometry.AmmannBeenkerRadialInteraction
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -615,7 +609,6 @@ theorem radialPairWeight_bound (J R : ℝ) (p : Vertex × Vertex) :
     AmmannBeenkerTwoParticleHilbert →L[ℂ] AmmannBeenkerTwoParticleHilbert :=
   naturalPairHamiltonian ∅ (fun _ => 0) (fun _ => 0) + radialPairInteraction J R
 end
--- Source module: SpectralGeometry.AmmannBeenkerRadialEncodedAction
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -632,7 +625,6 @@ open scoped Classical BigOperators InnerProductSpace
     (p : Bool × Bool) : ℝ :=
   radialRingEnergy p.1 + radialRingEnergy p.2 + radialLogicalWeight J v w p
 end
--- Source module: SpectralGeometry.AmmannBeenkerRadialPhaseEvolution
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -648,7 +640,6 @@ open scoped Classical BigOperators InnerProductSpace
   registerPropagator (naturalRadialPairHamiltonian J (radialCellRange v w))
     t (radialBalancedInput v w)
 end
--- Source module: SpectralGeometry.AmmannBeenkerRadialConcurrence
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -660,7 +651,6 @@ open scoped Classical BigOperators InnerProductSpace
 @[expose] def radialPulseDuration (J c : ℝ) : ℝ :=
   Real.arcsin c / (2 * J)
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterInduction
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical InnerProductSpace
@@ -680,7 +670,6 @@ universe u
   | 0, f => f 0
   | n + 1, f => registerProduct (f 0) (registerNonemptyProduct n (fun j => f j.succ))
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterBasis
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators
@@ -694,7 +683,6 @@ universe u
     Submodule ℂ (RegisterL2 (RegisterNonemptyCoordinates α n)) :=
   Submodule.span ℂ (Set.range (registerFiniteBasis n e))
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterPreparation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
@@ -704,7 +692,6 @@ open scoped Classical BigOperators InnerProductSpace
     NaturalFiniteRegisterHilbert n :=
   registerNonemptyProduct n (fun j => registerRealEmbed (naturalRemoteDark (v j).val))
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators
@@ -726,7 +713,6 @@ theorem registerCoordinates_rightInverse {α : Type u} (n : ℕ)
     registerCoordinates n (registerCoordinatesOf n x) = x := by
   sorry
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators
@@ -775,7 +761,6 @@ theorem registerRelabelLinear_bound {α β : Type*} (e : α ≃ β) (f : Registe
       RegisterL2 (RegisterNonemptyCoordinates α n) :=
   registerRelabelCLM (registerPermutationEquiv α n σ)
 end
--- Source module: SpectralGeometry.AmmannBeenkerFiniteRegisterExchange
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace

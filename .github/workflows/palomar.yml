@@ -44,6 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       comparator: ${{ steps.paths.outputs.comparator }}
+      reuse_proof: ${{ steps.paths.outputs.reuse_proof }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +58,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           MANUAL_COMPARATOR: ${{ inputs.run_comparator }}
+          HEAD_REF: ${{ github.ref }}
         run: |
           python3 - <<'PY'
           import os
@@ -98,20 +100,42 @@ jobs:
                   or p in {"lakefile.toml", ".github/workflows/palomar.yml"}
                   for p in paths
               )
+          # Research-branch Comparator iterations may reuse the full proof check
+          # from the successful Lean job of run 47714973637, on this exact commit.
+          # Compare the complete mathematical source, build inputs, and full-check
+          # scripts against that immutable verified baseline, not just the parent.
+          verified = "ea9f32a3c73082ecf148be4dd29a1ec14596ffb8"
+          proof_inputs = ["SpectralGeometry.lean", "SpectralGeometry", "Challenge.lean",
+                          "Solution.lean", "lean-toolchain", "lakefile.toml",
+                          "lake-manifest.json", ".github/workflows/lean.yml", "scripts"]
+          reuse = False
+          if changed and event == "push" and os.environ["HEAD_REF"] == "refs/heads/research/b11-parallel-entangled-pairs":
+              exists = subprocess.run(["git", "cat-file", "-e", verified + "^{commit}"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+              if exists:
+                  reuse = subprocess.run(["git", "diff", "--quiet", verified, os.environ["HEAD_SHA"],
+                                          "--", *proof_inputs]).returncode == 0
+          print("Reuse previously verified proof inputs:", reuse)
           print("Comparator requested:", changed)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("comparator=" + str(changed).lower(), file=out)
+              print("reuse_proof=" + str(reuse).lower(), file=out)
           PY
 
   lean:
     needs: changes
-    # Run the full proof check before independent comparison.
+    if: needs.changes.outputs.reuse_proof != 'true'
+    # Run the full proof check unless the identical proof inputs were already checked.
     name: Full Lean 4 / Mathlib proof check
     uses: ./.github/workflows/lean.yml
 
   lean-and-comparator:
     needs: [lean, changes]
-    if: needs.changes.outputs.comparator == 'true'
+    if: >-
+      !cancelled() && needs.changes.result == 'success' &&
+      needs.changes.outputs.comparator == 'true' &&
+      (needs.lean.result == 'success' ||
+       (needs.lean.result == 'skipped' && needs.changes.outputs.reuse_proof == 'true'))
     # Match the PalomarTemplate disposable-runner environment.
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -164,8 +188,8 @@ jobs:
             echo "Mathlib build absent: fetching pinned cache artifacts"
             lake exe cache get
           fi
-      - name: Build complete mathematical library and Comparator modules
-        run: lake build SpectralGeometry Palomar17Challenge Palomar17Solution
+      - name: Build Comparator modules (reuse unchanged verified dependencies)
+        run: lake build Palomar17Challenge Palomar17Solution
       - name: Prepare disposable Comparator sandbox
         run: |
           sudo apt-get update -qq >/dev/null
