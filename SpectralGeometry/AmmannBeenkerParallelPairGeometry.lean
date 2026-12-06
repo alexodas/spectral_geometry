@@ -10,8 +10,8 @@ public section
 
 The entire two-cell candidate pattern, not just its admitted sites, is
 translated by a single lattice displacement. These proof scripts are
-research drafts pending Lean checking; this module is not yet imported by
-the canonical root module.
+research drafts pending Lean checking; the canonical root imports this
+module so that the full-project build checks it.
 -/
 
 namespace SpectralGeometry.AmmannBeenker
