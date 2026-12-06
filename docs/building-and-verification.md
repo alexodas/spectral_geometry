@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). It imports **200 Lean modules**, all Lean/Mathlib verified, including ten modules for theorem 15 and six modules for consolidated theorem 16. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated baseline contains **200 Lean/Mathlib-verified modules**, including ten modules for theorem 15 and six modules for consolidated theorem 16. The research branch imports **201 Lean modules** in total, including one new B11 module whose verification is pending. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -226,6 +226,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerRadialPhaseEvolution.lean`](../SpectralGeometry/AmmannBeenkerRadialPhaseEvolution.lean) — operator eigenvector exponential, balanced input, exact modal coefficients, probabilities and support; Lean/Mathlib verified, selected statements independently compared.
   - [`AmmannBeenkerRadialConcurrence.lean`](../SpectralGeometry/AmmannBeenkerRadialConcurrence.lean) — pure logical concurrence, prescribed pulse duration and balanced input identity; Lean/Mathlib verified, selected statements independently compared.
   - [`AmmannBeenkerRadialEntanglement.lean`](../SpectralGeometry/AmmannBeenkerRadialEntanglement.lean) — interacting exchange-sector evolution, nonproduct witness and combined exact entanglement theorem; Lean/Mathlib verified, selected statements independently compared.
+
+- **Parallel identical entangled pairs (1; B11 work in progress):**
+  - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, separation and parity; included in the full-project build, Lean/Mathlib verification pending. See [Chapter 2](work-in-progress.md#22-intermediate-steps).
 
 ### 4.2. Lean toolchain and build commands
 
