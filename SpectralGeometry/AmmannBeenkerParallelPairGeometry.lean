@@ -71,48 +71,54 @@ candidate neighborhoods. -/
     ((centralRecurrenceLifts.image (fun n => n + a.val)) ∪
       (centralRecurrenceLifts.image (fun n => n + b.val))))
 
+set_option maxRecDepth 4096 in
 theorem parallelPairPattern_left (a b : Vertex) (n : Lattice)
     (hn : n ∈ centralRecurrenceLifts) :
     n + a.val ∈ parallelPairPattern a b := by
-  classical
   have hm : n + a.val ∈ centralRecurrenceLifts.image (fun k => k + a.val) :=
-    Finset.mem_image.mpr ⟨n, hn, rfl⟩
+    Finset.mem_image_of_mem (fun k : Lattice => k + a.val) hn
   exact Finset.mem_insert_of_mem
     (Finset.mem_insert_of_mem (Finset.mem_union_left _ hm))
 
+set_option maxRecDepth 4096 in
 theorem parallelPairPattern_right (a b : Vertex) (n : Lattice)
     (hn : n ∈ centralRecurrenceLifts) :
     n + b.val ∈ parallelPairPattern a b := by
-  classical
   have hm : n + b.val ∈ centralRecurrenceLifts.image (fun k => k + b.val) :=
-    Finset.mem_image.mpr ⟨n, hn, rfl⟩
+    Finset.mem_image_of_mem (fun k : Lattice => k + b.val) hn
   exact Finset.mem_insert_of_mem
     (Finset.mem_insert_of_mem (Finset.mem_union_right _ hm))
 
 /-- Composition of recurrence certificates through translation of a
 whole absolute candidate motif. -/
+set_option maxRecDepth 4096 in
 theorem parallelPair_translate_left (a b t : Vertex)
     (ha : ∀ n ∈ centralRecurrenceLifts, Admitted (n + a.val) ↔ Admitted n)
     (ht : ∀ n ∈ parallelPairPattern a b, Admitted (n + t.val) ↔ Admitted n) :
     ∃ a' : Vertex, a'.val = a.val + t.val ∧
       ∀ n ∈ centralRecurrenceLifts, Admitted (n + a'.val) ↔ Admitted n := by
-  classical
-  have hm : a.val ∈ parallelPairPattern a b := by simp [parallelPairPattern]
-  let a' : Vertex := ⟨a.val + t.val, (ht _ hm).mpr a.property⟩
+  have hm : a.val ∈ parallelPairPattern a b := by
+    unfold parallelPairPattern
+    exact Finset.mem_insert_self _ _
+  have hadm : Admitted (a.val + t.val) := (ht a.val hm).mpr a.property
+  let a' : Vertex := ⟨a.val + t.val, hadm⟩
   refine ⟨a', rfl, ?_⟩
   intro n hn
   change Admitted (n + (a.val + t.val)) ↔ Admitted n
   rw [← add_assoc]
   exact (ht _ (parallelPairPattern_left a b n hn)).trans (ha n hn)
 
+set_option maxRecDepth 4096 in
 theorem parallelPair_translate_right (a b t : Vertex)
     (hb : ∀ n ∈ centralRecurrenceLifts, Admitted (n + b.val) ↔ Admitted n)
     (ht : ∀ n ∈ parallelPairPattern a b, Admitted (n + t.val) ↔ Admitted n) :
     ∃ b' : Vertex, b'.val = b.val + t.val ∧
       ∀ n ∈ centralRecurrenceLifts, Admitted (n + b'.val) ↔ Admitted n := by
-  classical
-  have hm : b.val ∈ parallelPairPattern a b := by simp [parallelPairPattern]
-  let b' : Vertex := ⟨b.val + t.val, (ht _ hm).mpr b.property⟩
+  have hm : b.val ∈ parallelPairPattern a b := by
+    unfold parallelPairPattern
+    exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
+  have hadm : Admitted (b.val + t.val) := (ht b.val hm).mpr b.property
+  let b' : Vertex := ⟨b.val + t.val, hadm⟩
   refine ⟨b', rfl, ?_⟩
   intro n hn
   change Admitted (n + (b.val + t.val)) ↔ Admitted n
