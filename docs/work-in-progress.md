@@ -2,12 +2,12 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-This chapter records the current author-designated research target and its intermediate mathematical results, following [§6.6](maintenance-rules.md#66-research-workflow).
-
 ### 2.1. Current target theorem
 
-No new research target has been designated. The completed finite-register result is consolidated in [§1.15](../README.md#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) and its [mathematical proof record](natural-finite-register-preparation.md). Remaining objectives are listed in [Chapter 5](research-roadmap.md#5-research-roadmap-and-open-questions).
+No new research target has been designated. The completed [sixteenth theorem](../README.md#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) is consolidated in Chapter 1. Select the next objective from the [remaining roadmap](research-roadmap.md#5-research-roadmap-and-open-questions) in accordance with the [research workflow](maintenance-rules.md#66-research-workflow).
 
 ### 2.2. Intermediate steps
 
-No new proof program is underway. The previous mathematical development is preserved in the linked proof record of theorem 15.
+No new proof development is underway. The previous intermediate results are preserved in the [mathematical proof record](natural-radial-entanglement.md#proof-development).
+
+[↑ Back to table of contents](../README.md#table-of-contents)

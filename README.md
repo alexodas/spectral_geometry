@@ -44,6 +44,11 @@ Select a chapter or section to open its heading.
     - [1.14.1. Visual summary of the fourteenth theorem](#1141-visual-summary-of-the-fourteenth-theorem)
   - [1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph)
     - [1.15.1. Visual summary of the fifteenth theorem](#1151-visual-summary-of-the-fifteenth-theorem)
+  - [1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph)
+    - [1.16.1. From independent qubits to an interacting pair](#1161-from-independent-qubits-to-an-interacting-pair)
+    - [1.16.2. Why physical distance reveals parity](#1162-why-physical-distance-reveals-parity)
+    - [1.16.3. Changing entanglement without changing probabilities](#1163-changing-entanglement-without-changing-probabilities)
+    - [1.16.4. Why this result matters](#1164-why-this-result-matters)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -74,6 +79,7 @@ Select a chapter or section to open its heading.
     - [4.3.13. Exact leakage coupling and local cancellation](docs/building-and-verification.md#4313-exact-leakage-coupling-and-local-cancellation)
     - [4.3.14. Exact two-qubit product-state preparation](docs/building-and-verification.md#4314-exact-two-qubit-product-state-preparation)
     - [4.3.15. Exact finite-register product-state preparation](docs/building-and-verification.md#4315-exact-finite-register-product-state-preparation)
+    - [4.3.16. Exact radial phase-controlled entanglement](docs/building-and-verification.md#4316-exact-radial-phase-controlled-entanglement)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -90,6 +96,8 @@ Select a chapter or section to open its heading.
     - [B11 — Exact geometry-induced entanglement](docs/multi-qubit-roadmap.md#b11--exact-geometry-induced-entanglement)
       - [B11.1 — Interaction classification and obstructions](docs/multi-qubit-roadmap.md#b111--interaction-classification-and-obstructions)
       - [B11.2 — Parity and degree as logical observables](docs/multi-qubit-roadmap.md#b112--parity-and-degree-as-logical-observables)
+      - [B11.3 — Ring-selective spatial response and minimal interaction construction](docs/multi-qubit-roadmap.md#b113--ring-selective-spatial-response-and-minimal-interaction-construction)
+      - [B11.4 — Optional dynamical mediator and closed-cycle entangling pulse](docs/multi-qubit-roadmap.md#b114--optional-dynamical-mediator-and-closed-cycle-entangling-pulse)
     - [B12 — Inflation-induced high-fidelity entangling gates](docs/multi-qubit-roadmap.md#b12--inflation-induced-high-fidelity-entangling-gates)
       - [B12.1 — Uniform physical-space approximation of parity](docs/multi-qubit-roadmap.md#b121--uniform-physical-space-approximation-of-parity)
       - [B12.2 — Quantitative full-space gate accuracy](docs/multi-qubit-roadmap.md#b122--quantitative-full-space-gate-accuracy)
@@ -301,7 +309,7 @@ The substantive theorem and its supporting results have passed Lean and Mathlib 
 
 *Figure — The capped radial potential and fixed central correction retain the isolated central double eigenvalue. N remote regions on the constant exterior are schematic; their compact eigenstates are not classified by this theorem. The bulk enclosure is not a filled spectrum, and the central gap is magnified.*
 
-**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These results extend the scope of the sixth theorem. The [fourteenth theorem](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph) subsequently constructs a genuine noninteracting two-qubit register on the same bounded plateau, with exact product-state preparation and zero leakage. It does not establish entangling gates or experimental feasibility.
+**Subsequent developments:** The eighth and ninth results establish local completeness, infinite spectral multiplicity and exact simultaneous preparation in separated cells of the same bounded plateau model. The tenth result establishes sharp gap-free leakage bounds and exact nonlocal saturation. These results extend the scope of the sixth theorem. The [fourteenth theorem](#114-exact-two-qubit-product-state-preparation-without-leakage-on-an-infinite-ammannbeenker-graph) subsequently constructs a genuine noninteracting two-qubit register on the same bounded plateau, with exact product-state preparation and zero leakage. That noninteracting result does not establish entangling gates or experimental feasibility. The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) extends product preparation to arbitrary finite registers, and the [sixteenth theorem](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) establishes an exact interacting two-cell phase pulse; experimental realization remains open.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -399,13 +407,13 @@ Now add a fixed bounded real symmetric perturbation P. It acts on both real and 
 
 Only the part QPΠ of the perturbation couples the selected subspace to its complement. Its operator norm ε = ‖QPΠ‖ is the effective coupling strength, which is no larger than ‖P‖. By constructing the actual full-space evolution and controlling its leakage derivative on every control interval, the proof establishes
 
-    L(t) ≤ sin²(εt),    retained weight ≥ cos²(εt),    when 0 ≤ εt ≤ π/2.
+L(t) ≤ sin²(ε t),    retained weight ≥ cos²(ε t),    when 0 ≤ ε t ≤ π / 2.
 
-These bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε²t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.
+These bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε² t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.
 
 The final part establishes exact attainability on the infinite graph itself. For any certified remote cell, recurrence supplies another cell beyond any prescribed separation, with disjoint complete candidate neighborhoods. Choose their normalized first-ring modes a and b, which have exactly the same energy C + 3/16, where C = 4 + 2√2. Select only the first cell's two-state subspace. A static symmetric exchange of strength ε > 0 maps a to εb and b to εa, vanishing on their common orthogonal complement. It has rank two, and both its full operator norm and its effective leakage coupling equal ε.
 
-Starting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(εt) and retained weight exactly cos²(εt) for every t ≥ 0. At π/(2ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.
+Starting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(ε t) and retained weight exactly cos²(ε t) for every t ≥ 0. At π / (2 ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
@@ -435,7 +443,7 @@ The new theorem proves that, for any finite number N, we can select N certified 
 
 Write Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:
 
-    ψ_P(t) = ψ_0(t),    L(t) = 0.
+ψ(P; t) = ψ₀(t),    L(t) = 0.
 
 This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
 
@@ -453,7 +461,7 @@ The result does not cover distributed defects, guarantee a supply of protected c
 
 ### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph
 
-**Registration status:** Registered in the Palomar Registry on 30 November 2026 — [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+**Registration status:** Registered in the Palomar Registry on 30 November 2026 — [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1). The scientific description below preserves the deposited mathematical content and historical pre-registration wording, with notation-only editorial updates. The original description remains verbatim in its Palomar package. Registration does not imply independent human peer review or a priority claim.
 
 The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?
 
@@ -463,19 +471,15 @@ The same graph, bounded plateau Hamiltonian and ideal controls are used. Each ce
 
 **The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying
 
-$
-|T|\geq\max\left(0,\left\lfloor\frac{R-145}{2(145+D)}\right\rfloor^2-m(R)-e(R)\right).
-$
+|T| ≥ max(0, ⌊(R − 145) / [2 (145 + D)]⌋² − m(R) − e(R)).
 
 Every complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.
 
 For a finite support of m vertices, a sufficient search radius for N protected cells is at most
 
-$
-145+2(145+D)(\sqrt{N+m}+1).
-$
+145 + 2 (145 + D) (√(N + m) + 1).
 
-For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
+For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R² / 672800 guarantees at least R² / 672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
 
 **Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.
 
@@ -495,23 +499,23 @@ The six new substantive modules and the complete 163-module build passed Lean/Ma
 
 ### 1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph
 
-**Registration status:** Registered in the Palomar Registry on 3 December 2026 — [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+**Registration status:** Registered in the Palomar Registry on 3 December 2026 — [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1). The scientific description below preserves the deposited mathematical content and historical pre-registration wording, with notation-only editorial updates. The original description remains verbatim in its Palomar package. Registration does not imply independent human peer review or a priority claim.
 
 What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.
 
-We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then
+We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r(A) = QPa and r(B) = QPb for the two residual waves. If U = ‖r(A)‖², V = ‖r(B)‖² and W = ⟨r(A), r(B)⟩, then
 
-    ε² = (U + V + √((U − V)² + 4W²))/2.
+ε² = (U + V + √((U − V)² + 4 W²)) / 2.
 
 This identity holds for any bounded real linear map P. For real symmetric perturbations it supplies the effective coupling in the tenth theorem's gap-free dynamical bound.
 
 First consider a bounded onsite change p, which changes the energy assigned to each vertex. The coupling is exactly the larger of the two population standard deviations of p on the rings. It vanishes precisely when p is constant on each ring separately; the constants may differ, and p may take arbitrary bounded values elsewhere. Even a perturbation that acts throughout the infinite graph can therefore have zero coupling on a particular cell.
 
-Next consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign s_i = (−1)^i. Write u_i for the center-to-A edge; v_i and w_i for the edges from B_i to A_i and A_(i+1); and x_i and y_i for the edges from the exterior vertex X_i to B_i and B_(i+1). For pure hopping, zero coupling requires the alternating sum of the u_i to vanish, the v_i to be constant, the w_i to be constant independently, and x_i = y_i for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The u_i must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.
+Next consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign sᵢ = (−1)ⁱ. Write uᵢ for the center-to-A edge; vᵢ and wᵢ for the edges from Bᵢ to Aᵢ and Aᵢ₊₁; and xᵢ and yᵢ for the edges from the exterior vertex Xᵢ to Bᵢ and Bᵢ₊₁. For pure hopping, zero coupling requires the alternating sum of the uᵢ to vanish, the vᵢ to be constant, the wᵢ to be constant independently, and xᵢ = yᵢ for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The uᵢ must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.
 
-For simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √max(U,V) and √(U+V); a further bound separates the diagonal standard deviations from the hopping residual norms.
+For simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √(max(U, V)) and √(U + V); a further bound separates the diagonal standard deviations from the hopping residual norms.
 
-**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.
+**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(ε t) for 0 ≤ ε t ≤ π / 2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.
 
 **Intended scientific audience.** Researchers in spectral graph theory and discrete Schrödinger operators can use the explicit local kernel classification to study invariant compact subspaces. Researchers on quasicrystals and compact localized states can compare cancellation under hopping disorder with cancellation under weighted Laplacian changes. Mathematical physicists studying subspace leakage and coherent control can use the exact coupling as an input to finite-time bounds, rather than a global perturbation norm. These are plausible research uses, not evidence of experimental feasibility or independent scientific endorsement.
 
@@ -539,15 +543,11 @@ One excitation is placed in each cell. The two local two-dimensional spaces now 
 
 **The result.** Starting with both cells in their normalized dark states, three common control intervals prepare any prescribed normalized product state:
 
-$
-(a|0\rangle+b|1\rangle)\otimes(c|0\rangle+d|1\rangle),
-$
+(a |0⟩ + b |1⟩) ⊗ (c |0⟩ + d |1⟩),
 
 up to a single global phase, where the coefficients are complex and satisfy
 
-$
-|a|^2+|b|^2=|c|^2+|d|^2=1.
-$
+|a|² + |b|² = |c|² + |d|² = 1.
 
 Throughout the evolution, the state remains normalized and entirely within the four-dimensional computational space. Leakage is exactly zero, including at the switching times. The evolution is that generated by the actual Hamiltonian on the full infinite state space, not by an independently assumed four-dimensional matrix.
 
@@ -581,17 +581,15 @@ Can the two-qubit register of the fourteenth theorem be extended to a hundred qu
 
 The Ammann–Beenker graph contains repeated local patterns. For any positive integer N, we can choose N remote cells with the same certified local geometry and with any prescribed minimum separation. Each cell has two compact modes on rings of eight vertices. Together they define one logical qubit. The cells can be selected before we decide which quantum states to prepare.
 
-Place one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2^N. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.
+Place one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2ᴺ. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.
 
 **The result.** Starting with every cell in its dark state, we can prepare any independently prescribed normalized product of local qubit states, up to one global phase:
 
-$
-e^{i\phi}\bigotimes_{j=1}^{N}(a_j|0\rangle+b_j|1\rangle),\qquad |a_j|^2+|b_j|^2=1.
-$
+exp(i φ) ⊗[j = 1,…,N] (aⱼ |0⟩ + bⱼ |1⟩),    |aⱼ|² + |bⱼ|² = 1.
 
 Here the logical basis is the normalized dark and bright pair in each cell. The same three unit-duration control intervals work for every finite N; the control strengths are chosen separately for each cell. Throughout the evolution, including the switching times, the state remains normalized and entirely in the computational space. Leakage is exactly zero. The result requires no collective spectral gap and is not obtained by replacing the infinite graph with a finite matrix.
 
-The theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2^N, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.
+The theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2ᴺ, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.
 
 **Why this may be useful.** The result shows that exact spatially selective preparation is not limited to two cells. It gives a mathematical model of a distributed quantum register in one connected quasiperiodic network, where many local states can be prepared at once without spreading into unwanted modes. This may help researchers investigate localized quantum memories, parallel state initialization and future interactions between encoded qubits. The general noninteracting tensor and exchange constructions are standard; the specific contribution is their exact realization through the certified recurring modes and controls of this graph.
 
@@ -611,9 +609,144 @@ All 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 s
 
 ![Three common control intervals for arbitrary finite product preparation](docs/figures/theorem-15-common-pulses.svg)
 
-*Figure 2 — All cells share three time intervals with independently selected local settings. The ordered, bosonic and fermionic encodings retain unit norm, dimension 2^N and one excitation per cell. The protocol prepares product states, not entangling gates.*
+*Figure 2 — All cells share three time intervals with independently selected local settings. The ordered, bosonic and fermionic encodings retain unit norm, dimension 2ᴺ and one excitation per cell. The protocol prepares product states, not entangling gates.*
 
 [↑ Back to table of contents](#table-of-contents)
+
+### 1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph
+
+**Can two spatially separated qubits become entangled without changing their occupation probabilities or allowing their states to spread through the network?** The sixteenth theorem gives an exact affirmative answer for a specified interaction on the infinite Ammann–Beenker graph.
+
+The preceding theorem established arbitrarily large finite registers of localized qubits, but only independent product-state preparation. Here we select any two certified remote cells with disjoint complete neighborhoods. Each cell has two normalized compact modes, A and B, on separate rings of eight vertices. One excitation occupies each cell. The initial state is the product of the two normalized dark modes. Let |AA⟩ denote the state in which both cells occupy mode A, and similarly for the other three mode pairs. The balanced initial state ψ₀ is
+
+ψ₀ = (|AA⟩ + |AB⟩ + |BA⟩ + |BB⟩) / 2.
+
+Each of the four logical measurement outcomes has probability 1/4.
+
+The new ingredient is a genuine two-body interaction depending only on the physical distance d between particles, measured in units of the graph's edge length. It is not a change to the original one-particle hopping or potential. The interaction is real, bounded, continuous and of finite range.
+
+Let s = d² be the squared distance, and λ = 1 + √2 the inflation factor. Define the two constants κ = π λ² / 2 and θ = 2π / λ². The saturation function clips any real input x to the interval from −1 to +1:
+
+sat(x) = max(−1, min(1, x)).
+
+The uncut radial decoder F is
+
+F(s) = sat(3 cos(κ s + θ)).
+
+Choose R equal to the distance between the cell centers plus four, sufficient to cover their cross-cell configurations. The range cutoff χ is
+
+χ(s) = max(0, min(1, R² + 1 − s)).
+
+For a positive interaction strength J, the final interaction energy is simply
+
+**W(d) = J χ(d²) F(d²).**
+
+Its magnitude is at most J, and it vanishes at and beyond distance √(R² + 1).
+
+The key mathematical result is that the uncut saturated cosine recovers the product of the integer-lift parity signs on **every actual vertex pair**. One inflation step and the bounded internal-space window make this exact distance decoder possible. The A and B rings have opposite relative parity. Thus the four logical modes AA, AB, BA and BB receive interaction energies (u, −u, −u, u), where u = ±J is determined by the product of the two center parity signs. The original additive free energies remain present.
+
+The actual self-adjoint Hamiltonian on complex square-summable two-particle states preserves the computational space. Throughout the pulse, each logical probability stays exactly 1/4, the state has unit norm, and leakage is zero. The four coefficients change only by phases. In units where the reduced Planck constant ℏ = 1, the pure-state logical concurrence C(t), a standard measure of two-qubit entanglement at elapsed time t, is exactly
+
+**C(t) = |sin(2 J t)|.**
+
+For a prescribed concurrence c between zero (a product state) and one (maximal entanglement), choose the pulse duration T(c) as
+
+**T(c) = arcsin(c) / (2 J).**
+
+A single constant pulse of this duration reaches exactly the requested concurrence. The maximum is achieved at T(1) = π / (4 J). Positive concurrence excludes any ordered product of one-particle states. The same logical result holds for two identical bosons or two identical fermions, using the cell-labelled exchange encodings. One excitation remains in each cell.
+
+**Scientific significance.** The result connects cut-and-project geometry to exact entanglement generation in a connected infinite network of compact modes, without an assumed collective spectral gap, new confining wells or individual vertex addressing during this pulse. The specific contribution is the radial parity decoder and its full-space realization; the abstract controlled-phase mechanism is standard. This is an ideal signed, nonmonotone interaction, not a naturally occurring force or demonstrated hardware. Pair selectivity in a larger occupied register, general gate control, robustness, resource scaling and advantages over periodic architectures remain open.
+
+All 200 substantive Lean modules and all 54 selected statements passed Lean/Mathlib and independent Comparator verification, respectively, including Lean default, NanoDa and con-ron. Registry registration, independent human peer review and assessment of scientific novelty are separate and have not been completed.
+
+#### 1.16.1. From independent qubits to an interacting pair
+
+[↑ Back to table of contents](#table-of-contents)
+
+The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) allows the cells to be chosen before specifying their local states, with any prescribed minimum separation and remoteness. The present theorem applies to any such pair, with the established recurrence and disjoint-neighborhood certificates. It is not restricted to a numerically selected finite patch.
+
+A quantum state has both amplitudes and phases. A measurement in the ring basis reveals the squared magnitudes of its coefficients, not all their phases. Initially the four amplitudes are equal and real. The state factors into two independent local superpositions. An interaction can alter the joint phases without redistributing the four probabilities. The question is whether this is possible on the actual infinite graph rather than in a logical matrix chosen in advance.
+
+![Two certified compact-mode cells and their distance-dependent interaction](docs/figures/theorem-16-interacting-cells.svg)
+
+*Figure 1 — The central vertex and two eight-site rings of each translated cell are drawn with their projected local geometry. The separation and intervening graph are schematic. Colors distinguish the two relative lift parities, not the signs of the alternating wave amplitudes. The distance law acts on every pair configuration, not only the illustrated pair of vertices.*
+
+The uncontrolled two-particle Hamiltonian is the sum of the same original one-particle Hamiltonian on both coordinates. Such a sum cannot entangle a product of the two localized factors. Adding a real multiplication operator on the full pair-coordinate space changes that situation. Its value at a pair of vertices is an interaction energy, not a probability and not a new edge of the one-particle graph.
+
+#### 1.16.2. Why physical distance reveals parity
+
+[↑ Back to table of contents](#table-of-contents)
+
+Every vertex in our cut-and-project model has a four-integer lift. It has a physical position in the plane and an internal-space position constrained to an octagonal window. Give each vertex v a parity sign S(v) according to its four-integer lift (n₀, n₁, n₂, n₃):
+
+S(v) = (−1)ⁿ, where n = n₀ + n₁ + n₂ + n₃.
+
+An even sum gives +1 and an odd sum gives −1. The inner ring has relative sign −1 and the outer ring +1; translating a cell multiplies both signs by the sign of its center. This parity is distinct from the alternating wave amplitudes on either ring.
+
+The remarkable point is that the parity product of two vertices can be recovered using only their distance. Let s = d² be the squared physical distance of a displacement between two actual vertices v and w, and s′ its squared internal-space distance. The internal-window certificate gives 0 ≤ s′ < 8. Inflation multiplies the physical distance by λ = 1 + √2 and the magnitude of the internal distance by 1 / λ. The joint norm identity gives
+
+λ² s + λ⁻² s′ = 2 m,
+
+where m is the integer sum of squares of the inflated displacement coordinates. The parity of m equals the parity of the original displacement. Using the constants κ and θ defined above, the cosine phase can be written as
+
+κ s + θ = m π + x,
+
+where x = π (4 − s′) / (2 λ²) is the residual phase. The bound |x| ≤ 3π / 8 implies cos(x) ≥ 1/3. Therefore the cosine has the correct parity sign and a magnitude of at least 1/3. Multiplying by three and saturating at ±1 removes the residual exactly:
+
+**F(d²) = S(v) S(w).**
+
+This equality holds for all admitted vertex pairs, before applying the range cutoff.
+
+![Continuous saturated cosine and the arithmetic parity certificate](docs/figures/theorem-16-radial-decoder.svg)
+
+*Figure 2 — The continuous uncut decoder as a function of squared distance. Its plateaus return ±1 at all realized vertex-pair distances; the intermediate portions belong to the continuous extension. The inset shows the bounded residual phase about an even or odd multiple of π. The finite-range cutoff is applied separately.*
+
+This is a geometry-specific identity, not an assumption that all points of the plane have integer parity. Nor is it necessary to enumerate a finite list of pair distances. The same oscillatory expression works on the entire vertex set. The cutoff permits a finite interaction range adapted to the chosen pair.
+
+On each of the four ring-pair supports the resulting interaction is constant. Hence each compact product is an eigenvector of the actual interacting Hamiltonian. Since the operator is bounded and self-adjoint, the four-dimensional span and its orthogonal complement are invariant. No component escapes to other modes during the ideal pulse, even though no collective spectral isolation is assumed.
+
+#### 1.16.3. Changing entanglement without changing probabilities
+
+[↑ Back to table of contents](#table-of-contents)
+
+Let ε(A) and ε(B) denote the original one-particle ring energies. Write E(AA), E(AB), E(BA) and E(BB) for the corresponding full two-particle energies, including the interaction. They are the sums shown below.
+
+| Logical mode | Original free energy | Interaction energy |
+| --- | --- | --- |
+| AA | 2 ε(A) | u |
+| AB | ε(A) + ε(B) | −u |
+| BA | ε(A) + ε(B) | −u |
+| BB | 2 ε(B) | u |
+
+Each coefficient of the balanced input acquires its own complex phase of unit magnitude. Its probability therefore stays at 1/4. The phases cannot in general be attributed to independent evolutions of the two cells: the following nonlocal energy difference, denoted Δ, is nonzero for J > 0.
+
+Δ = E(AA) + E(BB) − E(AB) − E(BA) = 4 u.
+
+For a normalized pure two-qubit state ψ, write z₁, z₂, z₃ and z₄ for the complex coefficients of AA, AB, BA and BB, respectively. Their squared magnitudes sum to one. The standard concurrence is
+
+C(ψ) = 2 |z₁ z₄ − z₂ z₃|.
+
+It vanishes for a product and equals one for a maximally entangled pair. The two products in that determinant have a common free phase and opposite interaction phases. The common phase has modulus one and drops out; the remaining phase difference yields the exact sine law in the executive summary.
+
+![Exact concurrence and invariant measurement probabilities during one pulse](docs/figures/theorem-16-phase-pulse.svg)
+
+*Figure 3 — Analytic evolution on the first increasing branch, with horizontal axis J t. At J t = 0 the state is a product; at J t = π / 4 it is maximally entangled. All four ring-basis probabilities coincide at 1/4, while the leakage probability is zero. An intermediate target fixes the switch-off time by the inverse sine formula. The curves are exact expressions, not simulation data.*
+
+The fact that the joint ring probabilities remain equal does not contradict entanglement. Those probabilities alone do not characterize a pure quantum state. The phases determine the nonzero determinant, so correlations can be revealed in other local measurement bases. The theorem does not require either particle to leave its cell or the two particles to exchange positions.
+
+For identical particles, the labels of coordinates are not logical qubit labels. The disjoint cell supports supply normalized symmetric and antisymmetric encodings of the same four-dimensional logical space. The interaction commutes with particle exchange, as does its full propagator. Inner products between the encoded modes and the evolving state are the same in these encodings as in the ordered description. The concurrence here is therefore entanglement of the two occupied cell-mode factors, not merely a consequence of symmetrization or antisymmetrization.
+
+#### 1.16.4. Why this result matters
+
+[↑ Back to table of contents](#table-of-contents)
+
+The earlier results supplied spatially repeated compact states and exact independent initialization. This theorem adds the missing nonlocal operation for a pair. It shows how arithmetic information hidden in a quasiperiodic geometry can become an exact logical interaction without destroying localization. A mathematical design of an interacting distributed register can therefore begin with two certified compact qubits and a single controllable duration, rather than assuming a four-state gate from the outset.
+
+The distinctive result is not the sine law alone: controlled-phase gates are established quantum information theory. It is the proof that a concrete continuous distance-dependent law produces exactly the required relative parity on this infinite cut-and-project graph, together with the verified full-space dynamics.
+
+There are substantial limits. Increasing the separation requires increasing the cutoff range; the oscillation of the decoder as a function of physical distance becomes more rapid at large distances. The result does not guarantee feasible spatial resolution, microscopic synthesis, arbitrary entangled-state preparation, general local unitaries, immunity to geometric disorder or selective coupling among many simultaneously occupied cells. The signed nonmonotone radial interaction is a specified ideal Hamiltonian term. Establishing physically accessible interactions and comparing resource costs with periodic architectures are open scientific tasks.
+
+[↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
 
 ## 7. References
 
@@ -629,6 +762,9 @@ These references provide scientific and formalization context.
 - S. Albeverio, A. K. Motovilov. [Quantum speed limits for time evolution of a system subspace](https://arxiv.org/abs/2011.02778). arXiv:2011.02778.
 - S. Albeverio, A. K. Motovilov. [Optimal bounds on the speed of subspace evolution](https://arxiv.org/abs/2111.05677). arXiv:2111.05677.
 - H. M. Wiseman, J. A. Vaccaro. [Entanglement of indistinguishable particles shared between two parties](https://doi.org/10.1103/PhysRevLett.91.097902). DOI: `10.1103/PhysRevLett.91.097902`.
+- W. K. Wootters. [Entanglement of Formation of an Arbitrary State of Two Qubits](https://doi.org/10.1103/PhysRevLett.80.2245). DOI: `10.1103/PhysRevLett.80.2245`.
+- K. Barkan, H. Diamant, R. Lifshitz. [Stability of quasicrystals composed of soft isotropic particles](https://doi.org/10.1103/PhysRevB.83.172201).
+- K. Barkan, M. Engel, R. Lifshitz. [Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals](https://doi.org/10.1103/PhysRevLett.113.098304).
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)
