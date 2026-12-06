@@ -6,7 +6,7 @@
 
 #### A1 — Complex resolvent and Green-matrix interface
 
-**Depends on C1.** Construct the complex interface on the original confined natural domain; the real spectral foundations are already established.
+**Depends on C1.** Construct the complex interface on the original confined natural domain; the real spectral foundations are already established. Let V be the admitted vertex set, and let ℋ = ℓ²(V; ℂ) be the Hilbert space of complex square-summable vertex states. Write H for the intended complex confined Hamiltonian on its natural domain, z for a complex spectral parameter, and I for the identity on ℋ. For a finite set S of vertices, let ιₛ insert a vector in ℂˢ into ℋ by extending it by zero outside S; its Hilbert-space adjoint ιₛ* restricts a state to S. The intended Green matrix Gₛ(z) is the compression of the shifted inverse (H − z I)⁻¹ to these coordinates, defined when z belongs to the resolvent set of H (the set where that inverse exists as a bounded operator on ℋ). The complex construction remains a research objective.
 
 - [ ] Construct the complex shifted inverse on that natural domain.
 - [ ] Prove the resolvent identities, analyticity and compression facts
@@ -29,29 +29,33 @@ The full products and zero-counting results are documented in the [canonical mod
 
 The relative determinant and its geometric application remain open. The target uses A1 and C1.
 
-Suppose the self-adjoint operators H and H′, related by
+Use the complex vertex Hilbert space ℋ and finite-coordinate insertion ιₛ from A1. Suppose the self-adjoint confined Hamiltonians H and H′, acting on the same natural domain in ℋ, are related by
 
 H′ = H + ιₛ K ιₛ*,
 
-have a strictly positive spectral gap, compact resolvent and inverse-square-summable
-ordered spectra. Here S is finite, ιₛ is coordinate insertion and
-K is a finite Hermitian matrix (real symmetric in the real model).
+where K is a Hermitian matrix acting on the finite-dimensional coordinate space ℂˢ (real symmetric in the real model), and ιₛ* is the adjoint of insertion, namely restriction to S. Assume that both operators have spectra bounded below by a strictly positive number, compact resolvent and inverse-square-summable ordered eigenvalues counted with multiplicity.
 
-After constructing the necessary complex resolvent interface, define the
-finite Green matrix and perturbation determinant
+After constructing the necessary complex resolvent interface, define the finite Green matrix for every complex parameter z in the resolvent set of H:
 
-Gₛ(z) = ιₛ* (H − z I)⁻¹ ιₛ,
+Gₛ(z) = ιₛ* (H − z I)⁻¹ ιₛ.
 
-Δₛ(z) = det(I + K Gₛ(z)).
+Here I denotes the identity on ℋ, and the inverse is the bounded resolvent mapping into the natural domain of H. Define the perturbation determinant on the same set by
+
+Δₛ(z) = det(I + K Gₛ(z)),
+
+where I now denotes the identity on ℂˢ and det is the ordinary finite-dimensional determinant.
+
+For either operator T = H or T = H′, write Eₙ(T) for its positive ordered eigenvalues, indexed by nonnegative integers n and repeated according to multiplicity. Inverse-square summability means that the sum of 1 / Eₙ(T)² over all n is finite. Define its normalized paired canonical spectral product by
+
+F(T; z) = ∏ (1 − z² / Eₙ(T)²),
+
+where the product runs over all n and z is the complex spectral coordinate before any affine change of variables. This is the existing canonical-product convention with center zero and direction one, so F(T; 0) = 1.
 
 The proposed identity to establish is
 
 F(H′; z) / F(H; z) = [Δₛ(z) Δₛ(−z)] / Δₛ(0)².
 
-It must be stated away from the original spectrum, with nonvanishing
-normalization at zero and a meromorphic interpretation accounting for common
-zeros, poles and multiplicities. **This identity is a research target, not a
-theorem currently verified in this repository.**
+The initial common domain consists of those complex z for which both z and −z lie in the resolvent set of H and F(H; z) is nonzero. The proof must justify Δₛ(0) ≠ 0 and the meromorphic interpretation accounting for common zeros, poles and multiplicities. **This identity is a research target, not a theorem currently verified in this repository.**
 
 The determinant has finite size, but its Green-matrix entries still depend on
 the infinite operator. Certified finite-patch approximation is therefore part
@@ -107,7 +111,7 @@ The objective is a certified approximation to the infinite operator, not merely 
   spectral zero-cluster certificate is available only after a compatible error bound
   has been proved; it does not identify a finite matrix with the infinite
   operator. The scalar approximation and disk zero-count theorems supply local location estimates with
-  exponent 1 / m and exact counts with multiplicities on disks under a
+  exponent 1 / m, where m is the multiplicity of the reference zero, and exact counts with multiplicities on disks under a
   strict scalar boundary error. A finite-patch application must still
   construct that error certificate and its boundary margins. Counts on
   noncircular contours and the required finite-patch error bounds remain
