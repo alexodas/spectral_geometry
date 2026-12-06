@@ -29,19 +29,23 @@ The full products and zero-counting results are documented in the [canonical mod
 
 The relative determinant and its geometric application remain open. The target uses A1 and C1.
 
-Suppose the self-adjoint operators H and
-H′ = H + ιₛ K ιₛ*
+Suppose the self-adjoint operators H and H′, related by
+
+H′ = H + ιₛ K ιₛ*,
+
 have a strictly positive spectral gap, compact resolvent and inverse-square-summable
 ordered spectra. Here S is finite, ιₛ is coordinate insertion and
 K is a finite Hermitian matrix (real symmetric in the real model).
 
 After constructing the necessary complex resolvent interface, define the
 finite Green matrix and perturbation determinant
+
 Gₛ(z) = ιₛ* (H − z I)⁻¹ ιₛ,
 
 Δₛ(z) = det(I + K Gₛ(z)).
 
 The proposed identity to establish is
+
 F(H′; z) / F(H; z) = [Δₛ(z) Δₛ(−z)] / Δₛ(0)².
 
 It must be stated away from the original spectrum, with nonvanishing

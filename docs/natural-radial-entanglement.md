@@ -89,11 +89,11 @@ The completed finite-register result remains consolidated in its [mathematical p
 
 ### Step 1 — The arithmetic radial decoder
 
-**Status: Lean/Mathlib verified; selected statements independently compared.** The first module is [AmmannBeenkerRadialParity.lean](../SpectralGeometry/AmmannBeenkerRadialParity.lean). Define lift parity by the integer coordinate sum modulo two. Adding or subtracting lifts multiplies their signs, and one inflation preserves the sign. Since every integer square has the same parity as the integer, the inflated squared-coordinate sum has the parity of the original lift. For a difference n of admitted lifts, the already proved internal-window bound and triangle inequality give ||internal n||² < 8. The joint norm identity applied after inflation yields
+**Status: Lean/Mathlib verified; selected statements independently compared.** The first module is [AmmannBeenkerRadialParity.lean](../SpectralGeometry/AmmannBeenkerRadialParity.lean). Define lift parity by the integer coordinate sum modulo two. Adding or subtracting lifts multiplies their signs, and one inflation preserves the sign. Since every integer square has the same parity as the integer, the inflated squared-coordinate sum has the parity of the original lift. For a difference n of admitted lifts, the already proved internal-window bound and triangle inequality give ‖internal n‖² < 8. With α = √2 / 2, the joint norm identity applied after inflation yields
 
-(1+2α)² ||physical n||² + (1−2α)² ||internal n||² = 2m,
+(1 + 2α)² ‖physical n‖² + (1 − 2α)² ‖internal n‖² = 2 m,
 
-where m is the integer squared-coordinate sum of the inflated lift. Thus the proposed radial cosine phase equals mπ plus the residual x = π(1−2α)²(4−||internal n||²)/2. The residual is bounded in absolute value by 3π/8, and cos(x) is at least 1/3. Saturating three times the cosine therefore gives exactly the parity sign of n.
+where m is the integer squared-coordinate sum of the inflated lift. Thus the proposed radial cosine phase equals m π plus the residual x = π (1 − 2α)² (4 − ‖internal n‖²) / 2. The residual is bounded in absolute value by 3π/8, and cos(x) is at least 1/3. Saturating three times the cosine therefore gives exactly the parity sign of n.
 
 The declaration `radialDecoder_exact` expresses this equality for every pair of actual vertices, with no restriction to a selected finite patch. Its supporting declarations include `radialParity_add`, `radialParity_sub`, `radialParity_inflate`, `radialInflatedSquareSum_mod_two`, `radial_internal_difference_sq_lt_eight`, `radial_inflated_norm_identity`, `radial_phase_residual_bound`, `radial_cos_residual_lower` and the bounded continuous profile `radialDecoder`. The implementation uses (1−2α)², algebraically equal to λ⁻². This arithmetic identity is independent of the interaction operator and dynamics proved below. The arithmetic declarations in this step passed the full Lean/Mathlib proof check.
 

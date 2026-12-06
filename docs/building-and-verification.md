@@ -289,11 +289,11 @@ The sixteen results are listed in the same order as in Chapter 1. The first nine
 
 #### 4.3.10. Sharp gap-free leakage and exact saturation
 
-[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar10Challenge` and `Palomar10Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root.
+[Palomar package](../palomar/natural-optimal-leakage/) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar10Challenge` and `Palomar10Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root.
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The current Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is the theorem 16 candidate only.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is the theorem 16 candidate only.
 
 #### 4.3.12. Quantitative availability of protected cells
 
