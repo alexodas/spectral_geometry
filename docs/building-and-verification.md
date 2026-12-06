@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated baseline contains **200 Lean/Mathlib-verified modules**, including ten modules for theorem 15 and six modules for consolidated theorem 16. The research branch imports **201 Lean modules** in total, including one new B11 module whose geometric family-existence theorem and radial separation consequences passed Lean/Mathlib verification. Its full-space Hamiltonian extension has also passed Lean/Mathlib verification. The encoded spectral and phase extension has also passed Lean/Mathlib verification; the balanced-state and exchange evolution extension has passed Lean/Mathlib verification. The assembled B11 theorem awaits verification. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated baseline contains **200 Lean/Mathlib-verified modules**, including ten modules for theorem 15 and six modules for consolidated theorem 16. The research branch imports **201 Lean modules** in total, including one new B11 module whose geometric family-existence theorem and radial separation consequences passed Lean/Mathlib verification. Its full-space Hamiltonian extension has also passed Lean/Mathlib verification. The encoded spectral and phase extension has also passed Lean/Mathlib verification; the balanced-state and exchange evolution extension has passed Lean/Mathlib verification. The assembled B11 theorem has passed Lean/Mathlib verification; its dedicated Comparator package awaits independent verification. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -228,7 +228,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerRadialEntanglement.lean`](../SpectralGeometry/AmmannBeenkerRadialEntanglement.lean) — interacting exchange-sector evolution, nonproduct witness and combined exact entanglement theorem; Lean/Mathlib verified, selected statements independently compared.
 
 - **Parallel identical entangled pairs (1; B11 work in progress):**
-  - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (Lean/Mathlib verified); additive encoded energies, invariance and factorized basis phases (Lean/Mathlib verified); dark-input state expansion, measured amplitudes, exact occupation and exchange evolution (Lean/Mathlib verified); assembled `naturalParallelPairs_exact_preparation` and its certificate (pending verification). See [Chapter 2](work-in-progress.md#22-intermediate-steps).
+  - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (Lean/Mathlib verified); additive encoded energies, invariance and factorized basis phases (Lean/Mathlib verified); dark-input state expansion, measured amplitudes, exact occupation and exchange evolution (Lean/Mathlib verified); assembled `naturalParallelPairs_exact_preparation` and its certificate (Lean/Mathlib verified; independent comparison pending). See [Chapter 2](work-in-progress.md#22-intermediate-steps).
 
 ### 4.2. Lean toolchain and build commands
 
@@ -296,7 +296,7 @@ The sixteen results are listed in the same order as in Chapter 1. The first nine
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is the theorem 16 candidate only.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the automated Comparator selection on the B11 research branch is the dedicated B11 candidate; theorem 16 and earlier packages remain preserved.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -355,3 +355,12 @@ Cached pinned dependencies and compiled artifacts speed up verification
 without replacing the full build or independent comparison. The workflow
 configuration documents the operational details.
 
+
+### B11 research candidate (not consolidated)
+
+[Independent verification package](../palomar/natural-parallel-entangled-pairs/) · [Chapter 2](work-in-progress.md#21-current-target-theorem). The full 201-module Lean/Mathlib check passed; the 45 selected declarations await independent comparison. The separate Lake modules are `Palomar17Challenge` and `Palomar17Solution`. The root metadata and all predecessor packages are unchanged. Run from the repository root:
+
+```sh
+lake build SpectralGeometry Palomar17Challenge Palomar17Solution
+bash scripts/verify-comparator.sh palomar/natural-parallel-entangled-pairs/comparator.json
+```

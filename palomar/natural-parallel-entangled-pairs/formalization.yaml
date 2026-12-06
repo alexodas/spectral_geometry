@@ -1,0 +1,561 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage",
+    "description": "**Can a single radial interaction prepare any positive finite number of identical, mutually independent entangled pairs on the same infinite Ammann–Beenker graph, without leakage?** Fix one certified ordered pair of remote cells on the canonical graph. Let N be any positive integer. Exact recurrence of the complete two-cell motif gives N translated copies with 2N distinct cells, disjoint complete candidate neighborhoods and no radial coupling between different copies.\n\nLet D₀ be the physical distance between the seed cell centers in unit-edge coordinates, R = D₀ + 4 and L = √(R² + 1). The interaction W is the continuous bounded radial law of the preceding two-cell result. For distance d, put s = d², λ = 1 + √2, κ = πλ²/2 and θ = 2π/λ². Its energy is\n\nW(d) = J max(0, min(1, R² + 1 − s)) max(−1, min(1, 3 cos(κs + θ))),\n\nwhere J > 0 is the strength. W vanishes for d ≥ L. The seed fixes R and L before N is specified, and the cells can be chosen before J and the desired concurrence c ∈ [0,1].\n\nFor m = 2N particles, the full bounded self-adjoint Hamiltonian on the square-summable complex configuration space ℓ²(Vᵐ), where V is the admitted vertex set, is the sum of the same canonical one-particle Hamiltonian in each coordinate and the radial energy for every unordered pair of distinct coordinates. No cross-pair term is deleted by hand. The initial state is the normalized product of the compact dark modes, one per cell. Each pair starts in an equal positive superposition of the four normalized logical ring products AA, AB, BA and BB.\n\nFor a logical word b, let bᵢ be its two-mode label in pair i and E(bᵢ) the sum of its two free ring energies and the seed's signed radial logical weight. On every encoded basis vector the total energy is Σᵢ E(bᵢ). At every real time t the actual full-space propagator has the coefficient array\n\nA(b,t) = ∏ᵢ [exp(−itE(bᵢ))/2].\n\nThus in the cell-labelled logical factors the state is the tensor product of N identical pure pair states. Each isolated physical pair has exactly those same complex coefficients, including the free phases. The normalized bosonic and fermionic exchange encodings have identical measured coefficients. The paths stay normalized in their encoded spaces with exactly one particle in each cell throughout. The ordered encoded plane and its orthogonal complement are invariant under the Hamiltonian.\n\nThe common pure-state logical concurrence is |sin(2Jt)|. For any prescribed c ∈ [0,1], choose the single global pulse duration T(c) = arcsin(c)/(2J), using units ℏ = 1. This lies between zero and π/(4J). The strength, range and duration do not grow with N, although the occupied physical region and particle count do. No collective spectral gap is assumed.\n\nThe result concerns the specified dark initial state and exact model, not preparation from arbitrary initial states, arbitrary entangled-state synthesis, noise robustness, physical implementation, a fixed finite apparatus, or a priority claim. Independence concerns cell-mode logical factors, not identical-particle labels. The substantive proof is the repository's Lean development. The assembled theorem has passed full Lean/Mathlib verification; independent Comparator checking and independent human scientific assessment are separate.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.SP"
+    ],
+    "msc2020": [
+      "81P68",
+      "81Q10",
+      "47B36",
+      "05C50",
+      "52C23"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated proof development under the maintainer's direction. The contribution is the exact simultaneous realization of a finite logical matching by replicated certified cell motifs and a fixed distance-only radial interaction; no novelty claim for tensor factorization or controlled-phase gates.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    },
+    {
+      "title": "Entanglement of indistinguishable particles shared between two parties",
+      "authors": [
+        "H. M. Wiseman",
+        "J. A. Vaccaro"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
+      "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
+    },
+    {
+      "title": "Entanglement of Formation of an Arbitrary State of Two Qubits",
+      "authors": [
+        "William K. Wootters"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.80.2245",
+      "note": "Standard pure-state concurrence; not a claim of novelty for the concurrence formula."
+    },
+    {
+      "title": "Stability of quasicrystals composed of soft isotropic particles",
+      "authors": [
+        "Kobi Barkan",
+        "Haim Diamant",
+        "Ron Lifshitz"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.83.172201",
+      "note": "Designed isotropic pair potentials in soft matter, not this quantum interaction."
+    },
+    {
+      "title": "Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals",
+      "authors": [
+        "Kobi Barkan",
+        "Michael Engel",
+        "Ron Lifshitz"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.113.098304",
+      "note": "Context for isotropic potential design; not a realization of the radial parity decoder."
+    },
+    {
+      "title": "Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.123.170503",
+      "note": "Experimental precedent for parallel gates, not this exact graph Hamiltonian."
+    },
+    {
+      "title": "High-fidelity parallel entangling gates on a neutral-atom quantum computer",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1038/s41586-023-06481-y",
+      "note": "Experimental parallel entangling gates; not a realization of this radial law."
+    }
+  ],
+  "status": {
+    "scope": "Arbitrary positive finite N, 2N certified compact cells, fixed seed and cutoff, common radial strength and target concurrence, exact full-space ordered and exchange-encoded dynamics, no leakage and exact single occupation.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "Exact ideal signed radial interaction, initial compact dark product, finite particle number and unbounded available graph. No arbitrary entangled-state synthesis, robustness, hardware synthesis, collective spectral gap, fixed control region or priority claim."
+  },
+  "review": {
+    "status": "All 201 substantive Lean modules and the assembled theorem passed full Lean/Mathlib checking. Independent Comparator verification of this candidate is pending; registry review and independent human peer review are not completed.",
+    "reviewers": [],
+    "notes": "Standard tensor factorization and controlled-phase concurrence are not priority claims. Independent scientific assessment of the graph-specific realization remains open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "note": "admitted zero",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "note": "mate involutive",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "canonicalPlateauHeight ge five",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "plateauPotential normalized norm le",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "note": "centralLift admitted",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerL2 summable sq",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerL2 mem of sq",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerSlice add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerSlice smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerAssemble mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerProduct summable",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerRight summable",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerRightLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "registerSwap mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "registerSwap norm",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerJoin mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerComplexLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialDecoder exact",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonal mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonalLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile continuous",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile zero",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialPairWeight bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "registerCoordinates leftInverse",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "registerCoordinates rightInverse",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel mem",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel add",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel smul",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabelLinear bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "registerFiniteExchange eigen",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelFinitePattern_separated",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelFinitePattern separated",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_crossWeight_zero",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelPairFamily crossWeight zero",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairFamily_exists",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "naturalParallelPairFamily exists",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRadialWeight_relabel",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelRadialWeight relabel",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelRegisterWeight bound",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_weight_on_support",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelPairFamily weight on support",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialHamiltonian_basis",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "naturalParallelRadialHamiltonian basis",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialPropagator_factorizedPhase",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "naturalParallelRadialPropagator factorizedPhase",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; candidate executive summary and source definitions",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairs_exact_preparation",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "naturalParallelPairs exact preparation",
+        "status": "Lean/Mathlib verified; independent comparison pending."
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; No independent human mathematical peer review is claimed.",
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "other",
+      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model, an earlier result on local control."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "other",
+      "note": "Version 1: coordinated exact preparation in a localized two-state plane, a predecessor of the present product-state protocol."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "other",
+      "note": "Version 1: spectral protection under weak coordinated controls in the confined model; a contrasting mechanism, since theorem 14 assumes no collective spectral gap."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "other",
+      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model; no analogous weak-control guarantee is claimed for the present remote register."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: the canonical bounded plateau and its central correction."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact spatial recurrence and compact-mode replication."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: exact simultaneous single-particle direct-sum preparation supplies the local trajectories and controls lifted here to a genuine two-excitation register."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells under finite defects; related geometric selection results, not a proof of two-particle perturbation protection."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present interacting result does not establish stability under arbitrary perturbations."
+    },
+    {
+      "id": "PALOMAR-2026-12-04-000089",
+      "relationship": "builds-on",
+      "note": "Version 1: the two-qubit noninteracting register, including both exchange encodings, provides the previously certified two-cell tensor and exchange encodings."
+    },
+    {
+      "id": "PALOMAR-2026-12-06-000024",
+      "relationship": "builds-on",
+      "note": "Version 1: the concrete bounded radial parity decoder and exact two-cell entangling dynamics."
+    }
+  ]
+}
