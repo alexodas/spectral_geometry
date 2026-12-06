@@ -2,16 +2,16 @@ module
 
 public import SpectralGeometry.AmmannBeenkerRadialEncodedAction
 public import SpectralGeometry.AmmannBeenkerPatchRecurrence
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterExistence
 
 public section
 
 /-!
-# Research draft: finite-range separation of recurrent pair motifs
+# Finite-range separation of recurrent pair motifs
 
 The entire two-cell candidate pattern, not just its admitted sites, is
-translated by a single lattice displacement. These proof scripts are
-research drafts pending Lean checking; the canonical root imports this
-module so that the full-project build checks it.
+translated by a single lattice displacement. The canonical root imports
+this module so that all statements are included in the full-project build.
 -/
 
 namespace SpectralGeometry.AmmannBeenker
@@ -148,6 +148,183 @@ theorem parallelPair_weight_zero (J R : ℝ) (x y : Vertex)
     radialPairWeight J R (x,y) = 0 := by
   unfold radialPairWeight
   exact radialInteractionProfile_zero h
+
+set_option maxRecDepth 4096 in
+theorem parallelPairPattern_center (s : Bool → Vertex) (k : Bool) :
+    (s k).val ∈ parallelPairPattern (s false) (s true) := by
+  cases k
+  · unfold parallelPairPattern
+    exact Finset.mem_insert_self _ _
+  · unfold parallelPairPattern
+    exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
+
+set_option maxRecDepth 4096 in
+theorem parallelPairPattern_candidate (s : Bool → Vertex) (k : Bool)
+    (n : Lattice) (hn : n ∈ centralRecurrenceLifts) :
+    n + (s k).val ∈ parallelPairPattern (s false) (s true) := by
+  cases k
+  · exact parallelPairPattern_left (s false) (s true) n hn
+  · exact parallelPairPattern_right (s false) (s true) n hn
+
+/-- A fixed two-cell seed and its indexed, fully certified copies. The
+cross-copy condition applies even to excluded candidate lifts. -/
+structure ParallelPairFamily (s : Bool → Vertex) (D : ℝ) (N : ℕ) where
+  center : Fin N → Bool → Vertex
+  translation : Fin N → Vertex
+  shift : ∀ i k, (center i k).val = (s k).val + (translation i).val
+  injective : Function.Injective (fun p : Fin N × Bool => center p.1 p.2)
+  remote : ∀ i k, 4 < ‖position (center i k)‖
+  recurrence : ∀ i k n, n ∈ centralRecurrenceLifts →
+    (Admitted (n + (center i k).val) ↔ Admitted n)
+  disjoint : ∀ i j k l, (i,k) ≠ (j,l) →
+    ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      n + (center i k).val ≠ m + (center j l).val
+  crossDistance : ∀ i j, i ≠ j → ∀ k l,
+    ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+      D < ‖physical (n + (center i k).val) -
+        physical (m + (center j l).val)‖
+
+set_option maxRecDepth 4096 in
+theorem parallelPairFamily_exists (s : Bool → Vertex)
+    (hs : Function.Injective s)
+    (hrec : ∀ k n, n ∈ centralRecurrenceLifts →
+      (Admitted (n + (s k).val) ↔ Admitted n))
+    (hdis : ∀ k l, k ≠ l → ∀ n ∈ centralRecurrenceLifts,
+      ∀ m ∈ centralRecurrenceLifts, n + (s k).val ≠ m + (s l).val)
+    (D : ℝ) (hD : 0 ≤ D) (N : ℕ) :
+    Nonempty (ParallelPairFamily s D N) := by
+  classical
+  obtain ⟨S,hc,hp,hd⟩ :=
+    parallelFinitePattern_separated (parallelPairPattern (s false) (s true)) 4 D hD N
+  let e : Fin N ≃ S := (Finset.equivFinOfCardEq hc).symm
+  let t : Fin N → Vertex := fun i => (e i).val
+  have ht (i : Fin N) : t i ∈ S := (e i).property
+  have hti : Function.Injective t := by
+    intro i j hij
+    exact e.injective (Subtype.ext hij)
+  have hex (i : Fin N) (k : Bool) : ∃ v : Vertex,
+      v.val = (s k).val + (t i).val ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + v.val) ↔ Admitted n := by
+    have h (n : Lattice) (hn : n ∈ parallelPairPattern (s false) (s true)) :
+        Admitted (n + (t i).val) ↔ Admitted n :=
+      (hp (t i) (ht i) n hn).1
+    cases k
+    · exact parallelPair_translate_left (s false) (s true) (t i) (hrec false) h
+    · exact parallelPair_translate_right (s false) (s true) (t i) (hrec true) h
+  choose v hv hr using hex
+  have hcross (i j : Fin N) (hij : i ≠ j) (k l : Bool)
+      (n : Lattice) (hn : n ∈ centralRecurrenceLifts)
+      (m : Lattice) (hm : m ∈ centralRecurrenceLifts) :
+      D < ‖physical (n + (v i k).val) - physical (m + (v j l).val)‖ := by
+    rw [hv i k, hv j l]
+    simp only [← add_assoc]
+    exact hd (t i) (ht i) (t j) (ht j) (fun h => hij (hti h))
+      (n + (s k).val) (parallelPairPattern_candidate s k n hn)
+      (m + (s l).val) (parallelPairPattern_candidate s l m hm)
+  refine ⟨⟨v,t,hv,?_,?_,hr,?_,hcross⟩⟩
+  · rintro ⟨i,k⟩ ⟨j,l⟩ he
+    change v i k = v j l at he
+    by_cases hij : i = j
+    · subst j
+      have h := congrArg (fun w : Vertex => w.val) he
+      rw [hv i k, hv i l] at h
+      have hkl : k = l := hs (Subtype.ext (add_right_cancel h))
+      subst l
+      rfl
+    · have h := hd (t i) (ht i) (t j) (ht j) (fun h => hij (hti h))
+        (s k).val (parallelPairPattern_center s k)
+        (s l).val (parallelPairPattern_center s l)
+      have hh : (s k).val + (t i).val = (s l).val + (t j).val :=
+        (hv i k).symm.trans ((congrArg (fun w : Vertex => w.val) he).trans (hv j l))
+      rw [hh, sub_self, norm_zero] at h
+      exact False.elim ((not_lt_of_ge hD) h)
+  · intro i k
+    change 4 < ‖physical (v i k).val‖
+    rw [hv i k]
+    exact (hp (t i) (ht i) (s k).val (parallelPairPattern_center s k)).2
+  · intro i j k l hij n hn m hm he
+    by_cases h : i = j
+    · subst j
+      have hkl : k ≠ l := fun h => hij (by rw [h])
+      apply hdis k l hkl n hn m hm
+      have hh : (n + (s k).val) + (t i).val = (m + (s l).val) + (t i).val := by
+        simpa only [hv, ← add_assoc] using he
+      exact add_right_cancel hh
+    · have hh := hcross i j h k l n hn m hm
+      rw [he, sub_self, norm_zero] at hh
+      exact (not_lt_of_ge hD) hh
+
+theorem parallelPairFamily_range {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (i : Fin N) :
+    radialCellRange (f.center i false) (f.center i true) =
+      radialCellRange (s false) (s true) := by
+  unfold radialCellRange
+  change ‖physical (f.center i false).val - physical (f.center i true).val‖ + 4 =
+    ‖physical (s false).val - physical (s true).val‖ + 4
+  rw [f.shift i false, f.shift i true, parallelPair_physical_distance_translate]
+
+theorem parallelPairFamily_parity {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (i : Fin N) :
+    radialParity (f.center i false).val * radialParity (f.center i true).val =
+      radialParity (s false).val * radialParity (s true).val := by
+  rw [f.shift i false, f.shift i true, parallelPair_parity_translate]
+
+theorem parallelPairFamily_energy {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (J : ℝ) (i : Fin N) (p : Bool × Bool) :
+    radialLogicalEnergy J (f.center i false) (f.center i true) p =
+      radialLogicalEnergy J (s false) (s true) p := by
+  unfold radialLogicalEnergy radialLogicalWeight
+  rw [mul_assoc J, parallelPairFamily_parity f i, ← mul_assoc J]
+
+set_option maxRecDepth 4096 in
+theorem parallelPairFamily_crossWeight_zero {s : Bool → Vertex} {N : ℕ}
+    (R : ℝ) (f : ParallelPairFamily s (Real.sqrt (R ^ 2 + 1)) N)
+    (J : ℝ) (i j : Fin N) (hij : i ≠ j) (k l : Bool) (x y : Vertex)
+    (hx : naturalRegisterCell (f.center i k) x)
+    (hy : naturalRegisterCell (f.center j l) y) :
+    radialPairWeight J R (x,y) = 0 := by
+  obtain ⟨n,hn,he⟩ := hx
+  obtain ⟨m,hm,hf⟩ := hy
+  have h := f.crossDistance i j hij k l n.val (centralPatch_val_mem_recurrence n hn)
+    m.val (centralPatch_val_mem_recurrence m hm)
+  apply parallelPair_weight_zero
+  have hsq : (Real.sqrt (R ^ 2 + 1)) ^ 2 ≤ ‖position x - position y‖ ^ 2 := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (norm_nonneg _)).mpr
+    change Real.sqrt (R ^ 2 + 1) ≤ ‖physical x.val - physical y.val‖
+    rw [he,hf]
+    exact le_of_lt h
+  rw [Real.sq_sqrt (by positivity : 0 ≤ R ^ 2 + 1)] at hsq
+  exact hsq
+
+set_option maxRecDepth 4096 in
+/-- The seed and its range are chosen before the number of copies. Every
+finite number of pairs uses the same radial profile and the same logical
+pair energies; no increase of the cutoff is required. -/
+theorem naturalParallelPairFamily_exists :
+    ∃ s : Bool → Vertex, Function.Injective s ∧
+      (∀ k, 4 < ‖position (s k)‖ ∧
+        ∀ n ∈ centralRecurrenceLifts, Admitted (n + (s k).val) ↔ Admitted n) ∧
+      (∀ k l, k ≠ l → ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + (s k).val ≠ m + (s l).val) ∧
+      ∀ N : ℕ, Nonempty (ParallelPairFamily s
+        (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N) := by
+  obtain ⟨S,v,_,hi,hv,hp,hd⟩ := naturalFiniteRegister_certified_exists 1 4 0 (by norm_num)
+  let s : Bool → Vertex := fun k => v (if k then 1 else 0)
+  have hs : Function.Injective s := by
+    intro k l he
+    have hh : (if k then (1 : Fin (1 + 1)) else 0) =
+        (if l then (1 : Fin (1 + 1)) else 0) := hi he
+    cases k <;> cases l <;> simp_all
+  have hmem (k : Bool) : s k ∈ S := hv _
+  have hcert (k : Bool) : 4 < ‖position (s k)‖ ∧
+      ∀ n ∈ centralRecurrenceLifts, Admitted (n + (s k).val) ↔ Admitted n :=
+    (hp (s k) (hmem k)).2
+  have hdis (k l : Bool) (hkl : k ≠ l) :
+      ∀ n ∈ centralRecurrenceLifts, ∀ m ∈ centralRecurrenceLifts,
+        n + (s k).val ≠ m + (s l).val :=
+    (hd (s k) (hmem k) (s l) (hmem l) (fun h => hkl (hs h))).2
+  exact ⟨s,hs,hcert,hdis,fun N => parallelPairFamily_exists s hs
+    (fun k => (hcert k).2) hdis _ (Real.sqrt_nonneg _) N⟩
 
 end
 end SpectralGeometry.AmmannBeenker
