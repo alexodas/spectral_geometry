@@ -1,6 +1,6 @@
 module
 
-public import SpectralGeometry.AmmannBeenkerRadialEncodedAction
+public import SpectralGeometry.AmmannBeenkerRadialConcurrence
 public import SpectralGeometry.AmmannBeenkerPatchRecurrence
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterExistence
 
@@ -501,6 +501,247 @@ theorem parallelPairFamily_intraWeight {s : Bool → Vertex} {D : ℝ} {N : ℕ}
     _ = J * (radialParity (f.center i false).val * radialParity (f.center i true).val) *
       radialRingSign p.1 * radialRingSign p.2 := by ring
     _ = _ := by rw [parallelPairFamily_parity f i]; ring
+
+/-! ## Exact spectral action on the paired computational basis -/
+
+theorem parallelSum_bool {A : Type*} [AddCommMonoid A] (g : Bool → A) :
+    (∑ k : Bool, g k) = g false + g true := by
+  have h : (Finset.univ : Finset Bool) = {false,true} := by decide
+  rw [h]
+  simp
+
+set_option maxRecDepth 4096 in
+theorem parallelPairFamily_supportCell {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (i : Fin N) (k b : Bool) (x : Vertex)
+    (hx : naturalRegisterRing (f.center i k) b x ≠ 0) :
+    naturalRegisterCell (f.center i k) x := by
+  by_contra h
+  exact hx (naturalRegisterRing_zero_outside _ _ _ h)
+
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 4096 in
+theorem parallelPairFamily_weight_on_support {s : Bool → Vertex} {N : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (J : ℝ) (b : Fin N → Bool → Bool) (x : Fin N × Bool → Vertex)
+    (hx : ∀ i k, naturalRegisterRing (f.center i k) (b i k) (x (i,k)) ≠ 0) :
+    parallelRadialWeight J (radialCellRange (s false) (s true)) x =
+      ∑ i, radialLogicalWeight J (s false) (s true) (b i false,b i true) := by
+  classical
+  let R := radialCellRange (s false) (s true)
+  let w : Fin N → ℝ :=
+    fun i => radialLogicalWeight J (s false) (s true) (b i false,b i true)
+  have hintra (i : Fin N) : radialPairWeight J R (x (i,false),x (i,true)) = w i :=
+    parallelPairFamily_intraWeight f J i (b i false,b i true) _ _ (hx i false) (hx i true)
+  have hrow (i : Fin N) (k : Bool) :
+      (∑ q : Fin N × Bool, parallelRadialTerm J R x (i,k) q) = w i := by
+    rw [Fintype.sum_prod_type]
+    rw [Finset.sum_eq_single i]
+    · rw [parallelSum_bool]
+      cases k
+      · have h0 : parallelRadialTerm J R x (i,false) (i,false) = 0 := by
+          unfold parallelRadialTerm
+          rw [if_pos rfl]
+        have h1 : parallelRadialTerm J R x (i,false) (i,true) = w i := by
+          unfold parallelRadialTerm
+          rw [if_neg (by simp), hintra i]
+        rw [h0,h1,zero_add]
+      · have h0 : parallelRadialTerm J R x (i,true) (i,false) = w i := by
+          unfold parallelRadialTerm
+          rw [if_neg (by simp), radialPairWeight_swap, hintra i]
+        have h1 : parallelRadialTerm J R x (i,true) (i,true) = 0 := by
+          unfold parallelRadialTerm
+          rw [if_pos rfl]
+        rw [h0,h1,add_zero]
+    · intro j _ hji
+      apply Finset.sum_eq_zero
+      intro l _
+      have hij : i ≠ j := Ne.symm hji
+      unfold parallelRadialTerm
+      rw [if_neg (fun h => hij (congrArg Prod.fst h))]
+      exact parallelPairFamily_crossWeight_zero R f J i j hij k l _ _
+        (parallelPairFamily_supportCell f i k _ _ (hx i k))
+        (parallelPairFamily_supportCell f j l _ _ (hx j l))
+    · intro h
+      exact False.elim (h (Finset.mem_univ i))
+  change (∑ p : Fin N × Bool, ∑ q : Fin N × Bool, parallelRadialTerm J R x p q) / 2 =
+    ∑ i, w i
+  have hsum : (∑ p : Fin N × Bool, ∑ q : Fin N × Bool,
+      parallelRadialTerm J R x p q) = ∑ p : Fin N × Bool, w p.1 := by
+    apply Finset.sum_congr rfl
+    intro p _
+    exact hrow p.1 p.2
+  rw [hsum,Fintype.sum_prod_type]
+  simp only [parallelSum_bool,Finset.sum_add_distrib]
+  ring
+
+/-- A product of one-particle eigenvectors has the sum of their
+energies under the recursively lifted noninteracting Hamiltonian. -/
+theorem parallelRegister_free_eigen {α : Type*}
+    (h : RegisterL2 α →L[ℂ] RegisterL2 α) (n : ℕ)
+    (g : Fin (n + 1) → RegisterL2 α) (E : Fin (n + 1) → ℝ)
+    (he : ∀ j, h (g j) = (E j : ℂ) • g j) :
+    registerNonemptyHamiltonian h n (registerNonemptyProduct n g) =
+      ((∑ j, E j : ℝ) : ℂ) • registerNonemptyProduct n g := by
+  induction n with
+  | zero =>
+    change h (g 0) = ((∑ j : Fin 1, E j : ℝ) : ℂ) • g 0
+    simpa using he 0
+  | succ n ih =>
+    change (registerLeft (β := RegisterNonemptyCoordinates α n) h +
+      registerRight (α := α) (registerNonemptyHamiltonian h n))
+      (registerProduct (g 0) (registerNonemptyProduct n (fun j => g j.succ))) =
+        ((∑ j, E j : ℝ) : ℂ) •
+          registerProduct (g 0) (registerNonemptyProduct n (fun j => g j.succ))
+    rw [registerMixedHamiltonian_product, he 0,
+      ih (fun j => g j.succ) (fun j => E j.succ) (fun j => he j.succ),
+      registerProduct_smul_left, registerProduct_smul_right,
+      Fin.sum_univ_succ, Complex.ofReal_add, add_smul]
+
+@[expose] def parallelPairCenters {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
+    (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool)
+    (j : Fin (n + 1)) : Vertex :=
+  f.center (e j).1 (e j).2
+
+@[expose] def parallelPairBits {N n : ℕ}
+    (e : Fin (n + 1) ≃ Fin N × Bool) (b : Fin (n + 1) → Bool)
+    (i : Fin N) : Bool × Bool :=
+  (b (e.symm (i,false)), b (e.symm (i,true)))
+
+@[expose] def parallelPairTotalEnergy {N n : ℕ}
+    (s : Bool → Vertex) (e : Fin (n + 1) ≃ Fin N × Bool)
+    (J : ℝ) (b : Fin (n + 1) → Bool) : ℝ :=
+  ∑ i, radialLogicalEnergy J (s false) (s true) (parallelPairBits e b i)
+
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 4096 in
+theorem parallelRegisterInteraction_basis {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) (b : Fin (n + 1) → Bool) :
+    parallelRegisterInteraction n J (radialCellRange (s false) (s true))
+      (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) =
+      ((∑ i, radialLogicalWeight J (s false) (s true) (parallelPairBits e b i) : ℝ) : ℂ) •
+        registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b := by
+  classical
+  let B := registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b
+  apply lp.ext
+  funext x
+  rw [parallelRegisterInteraction_apply]
+  change (parallelRegisterWeight n J (radialCellRange (s false) (s true)) x : ℂ) * B x =
+    ((∑ i, radialLogicalWeight J (s false) (s true) (parallelPairBits e b i) : ℝ) : ℂ) * B x
+  by_cases hz : B x = 0
+  · rw [hz,mul_zero,mul_zero]
+  · have hn (j : Fin (n + 1)) :
+        naturalRegisterRing (parallelPairCenters f e j) (b j) (registerCoordinates n x j) ≠ 0 := by
+      intro hj
+      apply hz
+      unfold B registerFiniteBasis
+      rw [registerNonemptyProduct_apply]
+      exact Finset.prod_eq_zero (Finset.mem_univ j) hj
+    have hh (i : Fin N) (k : Bool) : naturalRegisterRing (f.center i k)
+        (b (e.symm (i,k))) (registerCoordinates n x (e.symm (i,k))) ≠ 0 := by
+      have h := hn (e.symm (i,k))
+      simpa only [parallelPairCenters, Equiv.apply_symm_apply] using h
+    have hw := parallelPairFamily_weight_on_support f J
+      (fun i k => b (e.symm (i,k))) (fun p => registerCoordinates n x (e.symm p)) hh
+    unfold parallelRegisterWeight
+    rw [← parallelRadialWeight_relabel e.symm J (radialCellRange (s false) (s true))
+      (registerCoordinates n x), hw]
+    rfl
+
+theorem parallelPair_energy_sum {N n : ℕ} (s : Bool → Vertex)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) (b : Fin (n + 1) → Bool) :
+    (∑ j, radialRingEnergy (b j)) +
+      (∑ i, radialLogicalWeight J (s false) (s true) (parallelPairBits e b i)) =
+      parallelPairTotalEnergy s e J b := by
+  have h : (∑ j, radialRingEnergy (b j)) =
+      ∑ p : Fin N × Bool, radialRingEnergy (b (e.symm p)) := by
+    apply Fintype.sum_equiv e
+    intro j
+    rw [Equiv.symm_apply_apply]
+  rw [h,Fintype.sum_prod_type]
+  simp only [parallelSum_bool]
+  unfold parallelPairTotalEnergy radialLogicalEnergy
+  rw [← Finset.sum_add_distrib]
+  rfl
+
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 4096 in
+theorem naturalParallelRadialHamiltonian_basis {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) (b : Fin (n + 1) → Bool) :
+    naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))
+      (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) =
+      (parallelPairTotalEnergy s e J b : ℂ) •
+        registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b := by
+  let h := naturalComplexFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0)
+  let B := registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b
+  have he (j : Fin (n + 1)) :
+      h (naturalRegisterRing (parallelPairCenters f e j) (b j)) =
+        (radialRingEnergy (b j) : ℂ) • naturalRegisterRing (parallelPairCenters f e j) (b j) :=
+    radialRegisterRing_eigen _ (f.remote (e j).1 (e j).2)
+      (f.recurrence (e j).1 (e j).2) (b j)
+  have hfree : registerNonemptyHamiltonian h n B =
+      ((∑ j, radialRingEnergy (b j) : ℝ) : ℂ) • B :=
+    parallelRegister_free_eigen h n _ _ he
+  change registerNonemptyHamiltonian h n B +
+    parallelRegisterInteraction n J (radialCellRange (s false) (s true)) B = _
+  rw [hfree, parallelRegisterInteraction_basis f e J b, ← add_smul,
+    ← Complex.ofReal_add, parallelPair_energy_sum s e J b]
+
+theorem naturalParallelRadialHamiltonian_invariant {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j))) :
+    naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)) g ∈
+      registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)) := by
+  let K := registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j))
+  let H := naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))
+  have hk : K ≤ K.comap H.toLinearMap := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨b,rfl⟩
+    change H (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) ∈ K
+    rw [show H = naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)) from rfl,
+      naturalParallelRadialHamiltonian_basis f e J b]
+    exact K.smul_mem _ (registerFiniteBasis_mem n _ _)
+  exact hk hg
+
+theorem naturalParallelRadialPropagator_basis {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) (b : Fin (n + 1) → Bool) :
+    registerPropagator (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t
+      (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) =
+      radialEnergyPhase (parallelPairTotalEnergy s e J b) t •
+        registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b :=
+  registerPropagator_eigen _ _ _ (naturalParallelRadialHamiltonian_basis f e J b) t
+
+theorem parallelEnergyPhase_sum {ι : Type*} [Fintype ι] (E : ι → ℝ) (t : ℝ) :
+    radialEnergyPhase (∑ i, E i) t = ∏ i, radialEnergyPhase (E i) t := by
+  classical
+  have h (S : Finset ι) :
+      radialEnergyPhase (∑ i ∈ S, E i) t = ∏ i ∈ S, radialEnergyPhase (E i) t := by
+    induction S using Finset.induction_on with
+    | empty => simp [radialEnergyPhase]
+    | insert i S hi ih =>
+      rw [Finset.sum_insert hi, Finset.prod_insert hi, radialEnergyPhase_add, ih]
+  exact h Finset.univ
+
+theorem naturalParallelRadialPropagator_factorizedPhase {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J t : ℝ) (b : Fin (n + 1) → Bool) :
+    registerPropagator (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true))) t
+      (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b) =
+      (∏ i, radialEnergyPhase (radialLogicalEnergy J (s false) (s true)
+        (parallelPairBits e b i)) t) •
+        registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b := by
+  rw [naturalParallelRadialPropagator_basis f e J t b]
+  unfold parallelPairTotalEnergy
+  rw [parallelEnergyPhase_sum]
 
 end
 end SpectralGeometry.AmmannBeenker
