@@ -142,7 +142,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the main results of this ongoing research project, some of which have been registered in the Palomar Registry.
+The following sections present the sixteen main results of this ongoing research project, thirteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -731,6 +731,8 @@ It vanishes for a product and equals one for a maximally entangled pair. The two
 ![Exact concurrence and invariant measurement probabilities during one pulse](docs/figures/theorem-16-phase-pulse.svg)
 
 *Figure 3 — Analytic evolution on the first increasing branch, with horizontal axis J t. At J t = 0 the state is a product; at J t = π / 4 it is maximally entangled. All four ring-basis probabilities coincide at 1/4, while the leakage probability is zero. An intermediate target fixes the switch-off time by the inverse sine formula. The curves are exact expressions, not simulation data.*
+
+**Palomar registration.** The sixteenth result was registered on 6 December 2026 as [PALOMAR-2026-12-06-000024 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000024&version=1). The executive summary is preserved verbatim from the submitted package, including its historical pre-registration wording. Registration does not establish independent human peer review, scientific novelty or experimental feasibility.
 
 The fact that the joint ring probabilities remain equal does not contradict entanglement. Those probabilities alone do not characterize a pure quantum state. The phases determine the nonzero determinant, so correlations can be revealed in other local measurement bases. The theorem does not require either particle to leave its cell or the two particles to exchange positions.
 

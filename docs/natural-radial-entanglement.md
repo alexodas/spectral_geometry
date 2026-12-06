@@ -2,6 +2,8 @@
 
 [↑ Back to §1.16](../README.md#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) · [Table of contents](../README.md#table-of-contents)
 
+The executive summary below is preserved verbatim from the submitted package, including its historical pre-registration wording. See [current registration and verification status](#verification-and-reproducibility).
+
 ## Executive summary
 
 **Can two spatially separated qubits become entangled without changing their occupation probabilities or allowing their states to spread through the network?** The sixteenth theorem gives an exact affirmative answer for a specified interaction on the infinite Ammann–Beenker graph.
@@ -185,6 +187,8 @@ All 54 statements below passed independent Comparator comparison using the Lean 
 - [Comparator configuration](../palomar/natural-radial-entanglement/comparator.json) and [metadata snapshot](../palomar/natural-radial-entanglement/formalization.yaml).
 - [Canonical module catalogue and verification commands](building-and-verification.md#4-building-and-verification).
 
-The full 200-module library passed Lean/Mathlib verification. The 54 selected statements passed independent comparison. No registration, peer review, physical implementation or scientific priority is asserted.
+The full 200-module library passed Lean/Mathlib verification. The 54 selected statements passed independent comparison.
+
+**Palomar registration.** The sixteenth result was registered on 6 December 2026 as [PALOMAR-2026-12-06-000024 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000024&version=1). The executive summary is preserved verbatim from the submitted package, including its historical pre-registration wording. Registration does not establish independent human peer review, scientific novelty or experimental feasibility.
 
 [↑ Back to §1.16](../README.md#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph)

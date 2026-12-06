@@ -249,7 +249,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The sixteen results are listed in the same order as in Chapter 1. The first nine and the twelfth through fourteenth are registered in the Palomar Registry. The tenth, eleventh, fifteenth and sixteenth are formally proved and independently compared but not registered. Twelve of the sixteen results are registered.
+The sixteen results are listed in the same order as in Chapter 1. The first nine, the twelfth through fourteenth and the sixteenth are registered in the Palomar Registry. The tenth, eleventh and fifteenth are formally proved and independently compared but not registered. Thirteen of the sixteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -313,7 +313,7 @@ The sixteen results are listed in the same order as in Chapter 1. The first nine
 
 #### 4.3.16. Exact radial phase-controlled entanglement
 
-[Verification package](../palomar/natural-radial-entanglement/) · [Selected statements and proof details](natural-radial-entanglement.md#selected-statements) — formally proved and independently compared; not registered. All 200 substantive modules and 54 selected statements passed Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar16Challenge` and `Palomar16Solution`.
+[Verification package](../palomar/natural-radial-entanglement/) · [Selected statements and proof details](natural-radial-entanglement.md#selected-statements) · [PALOMAR-2026-12-06-000024 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000024&version=1) — formally proved, independently compared and registered. All 200 substantive modules and 54 selected statements passed Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar16Challenge` and `Palomar16Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
