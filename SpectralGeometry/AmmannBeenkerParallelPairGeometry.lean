@@ -596,7 +596,10 @@ theorem parallelRegister_free_eigen {α : Type*}
     rw [registerMixedHamiltonian_product, he 0,
       ih (fun j => g j.succ) (fun j => E j.succ) (fun j => he j.succ),
       registerProduct_smul_left, registerProduct_smul_right,
-      Fin.sum_univ_succ, Complex.ofReal_add, add_smul]
+      ← add_smul, ← Complex.ofReal_add]
+    exact congrArg (fun q : ℝ => (q : ℂ) •
+      registerProduct (g 0) (registerNonemptyProduct n (fun j => g j.succ)))
+      (Fin.sum_univ_succ E).symm
 
 @[expose] def parallelPairCenters {s : Bool → Vertex} {D : ℝ} {N n : ℕ}
     (f : ParallelPairFamily s D N) (e : Fin (n + 1) ≃ Fin N × Bool)
