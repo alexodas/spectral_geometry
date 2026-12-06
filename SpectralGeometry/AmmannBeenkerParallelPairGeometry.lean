@@ -1105,5 +1105,181 @@ theorem parallelPairCommonConcurrence (s : Bool → Vertex) (J c : ℝ)
     (radialEncodedCoefficient_concurrence J (s false) (s true) _).trans
       (radialPulseDuration_exact hJ hc0 hc1)⟩
 
+/-! ## Assembled B11 statement
+
+A single fixed seed determines the range for every positive finite
+pair count. The cells can be selected before the strength and target
+concurrence. The certificate concerns the actual full-space
+propagator from the compact dark product, in all three statistics.
+-/
+
+theorem parallelPairBits_surjective {N n : ℕ}
+    (e : Fin (n + 1) ≃ Fin N × Bool) :
+    Function.Surjective (parallelPairBits e) := by
+  intro p
+  refine ⟨fun j => if (e j).2 then (p (e j).1).2 else (p (e j).1).1,?_⟩
+  funext i
+  simp [parallelPairBits]
+
+theorem parallelPairBits_injective {N n : ℕ}
+    (e : Fin (n + 1) ≃ Fin N × Bool) :
+    Function.Injective (parallelPairBits e) := by
+  intro b d h
+  funext j
+  have hj : e.symm (e j) = j := e.symm_apply_apply j
+  have hi := congrFun h (e j).1
+  cases hk : (e j).2
+  · have he : ((e j).1,false) = e j := Prod.ext rfl hk.symm
+    have hh := congrArg Prod.fst hi
+    change b (e.symm ((e j).1,false)) = d (e.symm ((e j).1,false)) at hh
+    rwa [he,hj] at hh
+  · have he : ((e j).1,true) = e j := Prod.ext rfl hk.symm
+    have hh := congrArg Prod.snd hi
+    change b (e.symm ((e j).1,true)) = d (e.symm ((e j).1,true)) at hh
+    rwa [he,hj] at hh
+
+open scoped InnerProductSpace in
+theorem naturalParallelRadialHamiltonian_orthogonal_invariant {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ (registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)))ᗮ) :
+    naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)) g ∈
+      (registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)))ᗮ :=
+  registerInvariant_orthogonal _
+    (fun x y => (naturalParallelRadialHamiltonian_selfAdjoint n J _).isSymmetric x y) _
+    (naturalParallelRadialHamiltonian_invariant f e J) g hg
+
+open scoped InnerProductSpace in
+theorem parallelPairFamily_orderedAmplitude {s : Bool → Vertex} {D : ℝ} {N : ℕ}
+    (f : ParallelPairFamily s D N) (J t : ℝ) (i : Fin N) (p : Bool × Bool) :
+    inner ℂ (naturalPairBasis (f.center i false) (f.center i true) p)
+      (radialOrderedPath J (f.center i false) (f.center i true) t) =
+        radialEncodedCoefficient J (s false) (s true) t p := by
+  rw [radialOrderedPath_amplitude J _ _ (f.remote i false) (f.remote i true)
+    (f.recurrence i false) (f.recurrence i true)]
+  unfold radialEncodedCoefficient
+  rw [parallelPairFamily_energy f i J p]
+
+open scoped InnerProductSpace in
+/-- The properties of the actual simultaneous radial pulse, for a
+certified family of translated pairs. All assertions about the paths
+hold for every real time, hence on every admissible pulse interval. -/
+structure ParallelPairPreparationCertificate {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) : Prop where
+  wordBijection : Function.Bijective (parallelPairBits e)
+  selfAdjoint : IsSelfAdjoint
+    (naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)))
+  expansion : ∀ t : ℝ, naturalParallelRadialPath f e J t =
+    ∑ b : Fin (n + 1) → Bool,
+      (∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i)) •
+        registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b
+  reducing : ∀ g : NaturalFiniteRegisterHilbert n,
+    (g ∈ registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)) →
+      naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)) g ∈
+        registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j))) ∧
+    (g ∈ (registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)))ᗮ →
+      naturalParallelRadialHamiltonian n J (radialCellRange (s false) (s true)) g ∈
+        (registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)))ᗮ)
+  ordered : ∀ t : ℝ,
+    ‖naturalParallelRadialPath f e J t‖ = 1 ∧
+    naturalParallelRadialPath f e J t ∈
+      registerFinitePlane n (fun j => naturalRegisterRing (parallelPairCenters f e j)) ∧
+    (∀ b : Fin (n + 1) → Bool,
+      inner ℂ (registerFiniteBasis n (fun j => naturalRegisterRing (parallelPairCenters f e j)) b)
+        (naturalParallelRadialPath f e J t) =
+        ∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i)) ∧
+    (∀ x : RegisterNonemptyCoordinates Vertex n, naturalParallelRadialPath f e J t x ≠ 0 →
+      ∀ j, ∃! k, naturalRegisterCell (parallelPairCenters f e j) (registerCoordinates n x k))
+  exchange : ∀ (fermionic : Bool) (t : ℝ),
+    naturalParallelExchangePath f e fermionic J t =
+      registerFiniteExchange fermionic n (naturalParallelRadialPath f e J t) ∧
+    ‖naturalParallelExchangePath f e fermionic J t‖ = 1 ∧
+    naturalParallelExchangePath f e fermionic J t ∈
+      naturalFiniteExchangePlane fermionic n (parallelPairCenters f e) ∧
+    (∀ b : Fin (n + 1) → Bool,
+      inner ℂ (naturalFiniteExchangeBasis fermionic n (parallelPairCenters f e) b)
+        (naturalParallelExchangePath f e fermionic J t) =
+        ∏ i, radialEncodedCoefficient J (s false) (s true) t (parallelPairBits e b i)) ∧
+    (∀ x : RegisterNonemptyCoordinates Vertex n, naturalParallelExchangePath f e fermionic J t x ≠ 0 →
+      ∀ j, ∃! k, naturalRegisterCell (parallelPairCenters f e j) (registerCoordinates n x k))
+  isolatedAmplitude : ∀ (t : ℝ) (i : Fin N) (p : Bool × Bool),
+    inner ℂ (naturalPairBasis (f.center i false) (f.center i true) p)
+      (radialOrderedPath J (f.center i false) (f.center i true) t) =
+      radialEncodedCoefficient J (s false) (s true) t p
+  target : ∀ c : ℝ, 0 ≤ c → c ≤ 1 →
+    0 ≤ radialPulseDuration J c ∧
+    radialPulseDuration J c ≤ Real.pi / (4 * J) ∧
+    radialLogicalConcurrence
+      (radialEncodedCoefficient J (s false) (s true) (radialPulseDuration J c)) = c ∧
+    (∀ i : Fin N,
+      radialOrderedConcurrence (f.center i false) (f.center i true)
+        (radialOrderedPath J (f.center i false) (f.center i true) (radialPulseDuration J c)) = c)
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4096 in
+theorem naturalParallelPairPreparation_certificate {s : Bool → Vertex} {N n : ℕ}
+    (f : ParallelPairFamily s
+      (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N)
+    (e : Fin (n + 1) ≃ Fin N × Bool) (J : ℝ) (hJ : 0 < J) :
+    ParallelPairPreparationCertificate f e J := by
+  refine ⟨⟨parallelPairBits_injective e,parallelPairBits_surjective e⟩,
+    naturalParallelRadialHamiltonian_selfAdjoint n J _,
+    naturalParallelRadialPath_expansion f e J,?_,?_,?_,
+    parallelPairFamily_orderedAmplitude f J,?_⟩
+  · intro g
+    exact ⟨naturalParallelRadialHamiltonian_invariant f e J g,
+      naturalParallelRadialHamiltonian_orthogonal_invariant f e J g⟩
+  · intro t
+    exact ⟨naturalParallelRadialPath_norm f e J t,
+      naturalParallelRadialPath_mem f e J t,
+      naturalParallelRadialPath_amplitude f e J t,
+      naturalParallelRadialPath_occupation f e J t⟩
+  · intro fermionic t
+    exact ⟨naturalParallelExchangePath_eq f e fermionic J t,
+      naturalParallelExchangePath_norm f e fermionic J t,
+      naturalParallelExchangePath_mem f e fermionic J t,
+      naturalParallelExchangePath_amplitude f e fermionic J t,
+      naturalParallelExchangePath_occupation f e fermionic J t⟩
+  · intro c hc0 hc1
+    obtain ⟨ht0,ht1,hc⟩ := parallelPairCommonConcurrence s J c hJ hc0 hc1
+    refine ⟨ht0,ht1,hc,?_⟩
+    intro i
+    exact radialOrderedPath_reaches J _ _ (f.remote i false) (f.remote i true)
+      (f.recurrence i false) (f.recurrence i true) hJ c hc0 hc1
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4096 in
+/-- Exact simultaneous preparation of arbitrarily many independent
+identical entangled pairs without leakage. A single certified seed
+on the canonical infinite Ammann–Beenker graph fixes the radial
+profile range before the positive finite pair count is specified.
+The same cells work for every positive strength and every target
+concurrence in the unit interval; no collective gap is assumed. -/
+theorem naturalParallelPairs_exact_preparation :
+    ∃ s : Bool → Vertex, Function.Injective s ∧
+      (∀ k, 4 < ‖position (s k)‖ ∧
+        ∀ m ∈ centralRecurrenceLifts, Admitted (m + (s k).val) ↔ Admitted m) ∧
+      (∀ k l, k ≠ l → ∀ a ∈ centralRecurrenceLifts, ∀ b ∈ centralRecurrenceLifts,
+        a + (s k).val ≠ b + (s l).val) ∧
+      ∀ N : ℕ, 0 < N →
+        ∃ n : ℕ, n + 1 = 2 * N ∧
+        ∃ f : ParallelPairFamily s
+          (Real.sqrt (radialCellRange (s false) (s true) ^ 2 + 1)) N,
+        ∃ e : Fin (n + 1) ≃ Fin N × Bool,
+        ∀ J : ℝ, 0 < J → ParallelPairPreparationCertificate f e J := by
+  obtain ⟨s,hs,hrec,hdis,hfamily⟩ := naturalParallelPairFamily_exists
+  refine ⟨s,hs,hrec,hdis,?_⟩
+  intro N hN
+  cases N with
+  | zero => omega
+  | succ N =>
+    obtain ⟨f⟩ := hfamily (N + 1)
+    obtain ⟨e⟩ := parallelPairEnumeration N
+    exact ⟨2 * N + 1,by omega,f,e,fun J hJ => naturalParallelPairPreparation_certificate f e J hJ⟩
+
 end
 end SpectralGeometry.AmmannBeenker
