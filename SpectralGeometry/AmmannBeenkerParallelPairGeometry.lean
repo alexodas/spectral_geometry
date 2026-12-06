@@ -443,9 +443,13 @@ theorem naturalParallelRadialHamiltonian_selfAdjoint (n : ℕ) (J R : ℝ) :
     IsSelfAdjoint (naturalParallelRadialHamiltonian n J R) := by
   apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
   intro f g
-  unfold naturalParallelRadialHamiltonian
-  rw [ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply,
-    inner_add_left, inner_add_right]
+  change inner ℂ
+      (registerNonemptyHamiltonian (naturalComplexFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0)) n f +
+        parallelRegisterInteraction n J R f) g =
+    inner ℂ f
+      (registerNonemptyHamiltonian (naturalComplexFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0)) n g +
+        parallelRegisterInteraction n J R g)
+  rw [inner_add_left, inner_add_right]
   exact congrArg₂ (· + ·)
     ((registerNonemptyHamiltonian_selfAdjoint _
       (naturalComplexFamilyHamiltonian_selfAdjoint ∅ (fun _ => 0) (fun _ => 0)) n).isSymmetric f g)
