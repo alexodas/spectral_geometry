@@ -10,7 +10,7 @@
 
 - [ ] Construct the complex shifted inverse on that natural domain.
 - [ ] Prove the resolvent identities, analyticity and compression facts
-  needed to define $G_S(z)$. The real completeness theorem is not by
+  needed to define Gₛ(z). The real completeness theorem is not by
   itself this complex-resolvent interface.
 
 #### A2 — Quantitative spectral-product and zero certificates
@@ -29,27 +29,20 @@ The full products and zero-counting results are documented in the [canonical mod
 
 The relative determinant and its geometric application remain open. The target uses A1 and C1.
 
-Suppose the self-adjoint operators $H$ and
-```math
-H'=H+\iota_S K\iota_S^*
-```
+Suppose the self-adjoint operators H and
+H′ = H + ιₛ K ιₛ*
 have a strictly positive spectral gap, compact resolvent and inverse-square-summable
-ordered spectra. Here $S$ is finite, $\iota_S$ is coordinate insertion and
-$K$ is a finite Hermitian matrix (real symmetric in the real model).
+ordered spectra. Here S is finite, ιₛ is coordinate insertion and
+K is a finite Hermitian matrix (real symmetric in the real model).
 
 After constructing the necessary complex resolvent interface, define the
 finite Green matrix and perturbation determinant
-```math
-G_S(z)=\iota_S^*(H-zI)^{-1}\iota_S,
-\qquad
-\Delta_S(z)=\det(I+K G_S(z)).
-```
+Gₛ(z) = ιₛ* (H − z I)⁻¹ ιₛ,
+
+Δₛ(z) = det(I + K Gₛ(z)).
 
 The proposed identity to establish is
-```math
-\frac{F_{H'}(z)}{F_H(z)}
-=\frac{\Delta_S(z)\Delta_S(-z)}{\Delta_S(0)^2}.
-```
+F(H′; z) / F(H; z) = [Δₛ(z) Δₛ(−z)] / Δₛ(0)².
 
 It must be stated away from the original spectrum, with nonvanishing
 normalization at zero and a meromorphic interpretation accounting for common
@@ -110,7 +103,7 @@ The objective is a certified approximation to the infinite operator, not merely 
   spectral zero-cluster certificate is available only after a compatible error bound
   has been proved; it does not identify a finite matrix with the infinite
   operator. The scalar approximation and disk zero-count theorems supply local location estimates with
-  exponent $1/m$ and exact counts with multiplicities on disks under a
+  exponent 1 / m and exact counts with multiplicities on disks under a
   strict scalar boundary error. A finite-patch application must still
   construct that error certificate and its boundary margins. Counts on
   noncircular contours and the required finite-patch error bounds remain

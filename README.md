@@ -407,13 +407,13 @@ Now add a fixed bounded real symmetric perturbation P. It acts on both real and 
 
 Only the part QPΠ of the perturbation couples the selected subspace to its complement. Its operator norm ε = ‖QPΠ‖ is the effective coupling strength, which is no larger than ‖P‖. By constructing the actual full-space evolution and controlling its leakage derivative on every control interval, the proof establishes
 
-    L(t) ≤ sin²(εt),    retained weight ≥ cos²(εt),    when 0 ≤ εt ≤ π/2.
+L(t) ≤ sin²(ε t),    retained weight ≥ cos²(ε t),    when 0 ≤ ε t ≤ π / 2.
 
-These bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε²t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.
+These bounds hold throughout the finite protocol, including switching times. At every elapsed time in that protocol, leakage is at most min(1, ε² t²). If ε is zero, no leakage occurs, even if the perturbation changes the state within the selected subspace. No positive spectral gap is needed.
 
 The final part establishes exact attainability on the infinite graph itself. For any certified remote cell, recurrence supplies another cell beyond any prescribed separation, with disjoint complete candidate neighborhoods. Choose their normalized first-ring modes a and b, which have exactly the same energy C + 3/16, where C = 4 + 2√2. Select only the first cell's two-state subspace. A static symmetric exchange of strength ε > 0 maps a to εb and b to εa, vanishing on their common orthogonal complement. It has rank two, and both its full operator norm and its effective leakage coupling equal ε.
 
-Starting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(εt) and retained weight exactly cos²(εt) for every t ≥ 0. At π/(2ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.
+Starting from a, the actual infinite-space evolution under this exchange and the original Hamiltonian has escaped weight exactly sin²(ε t) and retained weight exactly cos²(ε t) for every t ≥ 0. At π / (2 ε), the state is entirely in b, up to a phase. Thus no smaller universal leakage bound is possible on the stated first-quarter-period interval, and complete escape cannot occur sooner at the same effective coupling strength.
 
 The exchange is nonlocal: it directly couples distant modes, rather than representing a nearest-neighbor bond defect. The theorem concerns subspace leakage, not fidelity to a particular target, arbitrary complex self-adjoint perturbations or experimental feasibility. General subspace speed limits have precedents in the literature; the contribution studied here is their exact realization and formal certification on this particular infinite graph.
 
@@ -443,7 +443,7 @@ The new theorem proves that, for any finite number N, we can select N certified 
 
 Write Π for the projection onto the selected two-state spaces together. The perturbation annihilates this entire space: PΠ = 0. Consequently, the tenth theorem's effective leakage coupling is zero. More strongly, for any initially supported state and any finite piecewise-constant ideal control protocol of the ninth theorem's type, the full perturbed and ideal trajectories agree:
 
-    ψ_P(t) = ψ_0(t),    L(t) = 0.
+ψ(P; t) = ψ₀(t),    L(t) = 0.
 
 This holds throughout the protocol, including switching times, without a positive spectral gap or additional static wells. For normalized states, retention is exactly one and the ideal preparation and storage, including phases, are unchanged.
 
@@ -461,7 +461,7 @@ The result does not cover distributed defects, guarantee a supply of protected c
 
 ### 1.12. Quantitative availability of protected cells on an infinite Ammann–Beenker graph
 
-**Registration status:** Registered in the Palomar Registry on 30 November 2026 — [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+**Registration status:** Registered in the Palomar Registry on 30 November 2026 — [PALOMAR-2026-11-30-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000037&version=1). The scientific description below preserves the deposited mathematical content and historical pre-registration wording, with notation-only editorial updates. The original description remains verbatim in its Palomar package. Registration does not imply independent human peer review or a priority claim.
 
 The eleventh theorem showed that arbitrarily many protected cells can be found on the infinite Ammann–Beenker graph, away from any finite set of defects. It did not tell us how large a region must be searched. The twelfth theorem answers this quantitative question: how many cells can we guarantee inside a prescribed finite region, even when defects occur throughout that region?
 
@@ -471,19 +471,15 @@ The same graph, bounded plateau Hamiltonian and ideal controls are used. Each ce
 
 **The quantitative guarantee.** Let R ≥ 145 be the radius of a closed disk about the origin, and D ≥ 0 the required minimum center separation. Let m(R) count a finite set of defective onsite vertices inside the disk, and e(R) count a finite set of defective graph edges with at least one endpoint inside it. The theorem guarantees a selectable family T satisfying
 
-$
-|T|\geq\max\left(0,\left\lfloor\frac{R-145}{2(145+D)}\right\rfloor^2-m(R)-e(R)\right).
-$
+|T| ≥ max(0, ⌊(R − 145) / [2 (145 + D)]⌋² − m(R) − e(R)).
 
 Every complete candidate neighborhood lies inside the disk; centers are separated by more than D. Each defective vertex can invalidate at most one selected cell. The neighborhood geometry also prevents a graph edge from joining two distinct selected cells, so each defective edge costs at most one cell, not two. Overlapping defects may cost less.
 
 For a finite support of m vertices, a sufficient search radius for N protected cells is at most
 
-$
-145+2(145+D)(\sqrt{N+m}+1).
-$
+145 + 2 (145 + D) (√(N + m) + 1).
 
-For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R²/672800 guarantees at least R²/672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
+For example, when D = 0 and R ≥ 870, a local vertex-defect count at most R² / 672800 guarantees at least R² / 672800 protected cells. These conservative bounds establish quadratic growth in the available count and a positive lower density under a sufficiently small adversarial defect budget; no statistical independence is assumed.
 
 **Exact protection.** The perturbation is fixed, bounded and real symmetric, and supported on the union of the specified onsite vertices and edge endpoints. On the selected space it vanishes. For any initially supported state and any allowed finite piecewise-constant ideal control, the perturbed trajectory equals the ideal one, including phases, with zero leakage. There is no prescribed strength bound on the perturbation and no additional spectral-gap requirement.
 
@@ -503,23 +499,23 @@ The six new substantive modules and the complete 163-module build passed Lean/Ma
 
 ### 1.13. Exact leakage coupling and local cancellation on an infinite Ammann–Beenker graph
 
-**Registration status:** Registered in the Palomar Registry on 3 December 2026 — [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1). The scientific description below is preserved verbatim from the deposited package, including its historical pre-registration wording. Registration does not imply independent human peer review or a priority claim.
+**Registration status:** Registered in the Palomar Registry on 3 December 2026 — [PALOMAR-2026-12-03-000037 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037&version=1). The scientific description below preserves the deposited mathematical content and historical pre-registration wording, with notation-only editorial updates. The original description remains verbatim in its Palomar package. Registration does not imply independent human peer review or a priority claim.
 
 What happens when a perturbation acts directly on a localized quantum state, rather than being avoided by choosing a distant cell? On the infinite Ammann–Beenker graph studied here, the strength of the resulting coupling to unwanted states can be calculated exactly.
 
-We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r_A = QPa and r_B = QPb for the two residual waves. If U = ‖r_A‖², V = ‖r_B‖² and W = ⟨r_A,r_B⟩, then
+We use the unchanged bounded plateau Hamiltonian and any certified remote recurrent cell. Its two compact modes, a and b, occupy disjoint rings of eight vertices each, with alternating signs and absolute amplitude 1/√8. Let Π project onto their two-dimensional space and Q = I − Π project onto everything orthogonal to it. For a fixed bounded real perturbation P, the leakage coupling is ε = ‖QPΠ‖. Write r(A) = QPa and r(B) = QPb for the two residual waves. If U = ‖r(A)‖², V = ‖r(B)‖² and W = ⟨r(A), r(B)⟩, then
 
-    ε² = (U + V + √((U − V)² + 4W²))/2.
+ε² = (U + V + √((U − V)² + 4 W²)) / 2.
 
 This identity holds for any bounded real linear map P. For real symmetric perturbations it supplies the effective coupling in the tenth theorem's gap-free dynamical bound.
 
 First consider a bounded onsite change p, which changes the energy assigned to each vertex. The coupling is exactly the larger of the two population standard deviations of p on the rings. It vanishes precisely when p is constant on each ring separately; the constants may differ, and p may take arbitrary bounded values elsewhere. Even a perturbation that acts throughout the infinite graph can therefore have zero coupling on a particular cell.
 
-Next consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign s_i = (−1)^i. Write u_i for the center-to-A edge; v_i and w_i for the edges from B_i to A_i and A_(i+1); and x_i and y_i for the edges from the exterior vertex X_i to B_i and B_(i+1). For pure hopping, zero coupling requires the alternating sum of the u_i to vanish, the v_i to be constant, the w_i to be constant independently, and x_i = y_i for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The u_i must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.
+Next consider signed symmetric changes to nearest-neighbor edge weights. The exact neighborhood relevant to the two modes contains 25 vertices and 40 incident edges. Number the ring vertices cyclically by i modulo eight, with sign sᵢ = (−1)ⁱ. Write uᵢ for the center-to-A edge; vᵢ and wᵢ for the edges from Bᵢ to Aᵢ and Aᵢ₊₁; and xᵢ and yᵢ for the edges from the exterior vertex Xᵢ to Bᵢ and Bᵢ₊₁. For pure hopping, zero coupling requires the alternating sum of the uᵢ to vanish, the vᵢ to be constant, the wᵢ to be constant independently, and xᵢ = yᵢ for each i. These constraints leave **17 independent real parameters out of 40**. For a weighted Laplacian, changing an edge also changes its endpoint diagonal energies. The uᵢ must additionally be constant and the common exterior weights must alternate between two values. Exactly **5 independent parameters out of 40** remain. Every local array is realizable by a bounded symmetric edge function on the actual infinite graph.
 
-For simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √max(U,V) and √(U+V); a further bound separates the diagonal standard deviations from the hopping residual norms.
+For simultaneous onsite and edge changes the theorem also gives the exact residuals and Gram entries in terms of these forty weights and the sixteen effective onsite values. In the Laplacian convention the effective onsite value includes the signed weighted degree. The two effective diagonals must be constant separately for zero coupling, together with the hopping cancellation conditions above. Onsite compensation can correct those diagonal conditions, but cannot eliminate a failed center, cross-ring or exterior cancellation. The exact coupling lies between √(max(U, V)) and √(U + V); a further bound separates the diagonal standard deviations from the hopping residual norms.
 
-**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(εt) for 0 ≤ εt ≤ π/2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.
+**Why this matters.** Rather than requiring the perturbation to be small everywhere or absent from the cell, this theorem identifies which local variations actually cause leakage and which cancel exactly. It turns a norm on an infinite state space into an explicit calculation on a certified finite neighborhood, without truncating the operator or assuming a spectral gap. In combination with the tenth theorem, the computed ε bounds leakage by sin²(ε t) for 0 ≤ ε t ≤ π / 2 under its finite switched-protocol hypotheses. This provides a concrete basis for selecting cells under distributed perturbations and designing compensating changes. The rank-two identity and variance calculation are general mathematics; the complete 40-edge characterization and the distinct 17- and 5-dimensional cancellation spaces concern the particular Ammann–Beenker geometry.
 
 **Intended scientific audience.** Researchers in spectral graph theory and discrete Schrödinger operators can use the explicit local kernel classification to study invariant compact subspaces. Researchers on quasicrystals and compact localized states can compare cancellation under hopping disorder with cancellation under weighted Laplacian changes. Mathematical physicists studying subspace leakage and coherent control can use the exact coupling as an input to finite-time bounds, rather than a global perturbation norm. These are plausible research uses, not evidence of experimental feasibility or independent scientific endorsement.
 
@@ -547,15 +543,11 @@ One excitation is placed in each cell. The two local two-dimensional spaces now 
 
 **The result.** Starting with both cells in their normalized dark states, three common control intervals prepare any prescribed normalized product state:
 
-$
-(a|0\rangle+b|1\rangle)\otimes(c|0\rangle+d|1\rangle),
-$
+(a |0⟩ + b |1⟩) ⊗ (c |0⟩ + d |1⟩),
 
 up to a single global phase, where the coefficients are complex and satisfy
 
-$
-|a|^2+|b|^2=|c|^2+|d|^2=1.
-$
+|a|² + |b|² = |c|² + |d|² = 1.
 
 Throughout the evolution, the state remains normalized and entirely within the four-dimensional computational space. Leakage is exactly zero, including at the switching times. The evolution is that generated by the actual Hamiltonian on the full infinite state space, not by an independently assumed four-dimensional matrix.
 
@@ -589,17 +581,15 @@ Can the two-qubit register of the fourteenth theorem be extended to a hundred qu
 
 The Ammann–Beenker graph contains repeated local patterns. For any positive integer N, we can choose N remote cells with the same certified local geometry and with any prescribed minimum separation. Each cell has two compact modes on rings of eight vertices. Together they define one logical qubit. The cells can be selected before we decide which quantum states to prepare.
 
-Place one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2^N. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.
+Place one excitation in each cell. The N local two-dimensional spaces combine to form a computational space of dimension 2ᴺ. The actual Hamiltonian acts on the full infinite state space of N particles and is the sum of the same controlled one-particle Hamiltonian on each particle coordinate. There are no interactions between particles and no new permanent confining potentials.
 
 **The result.** Starting with every cell in its dark state, we can prepare any independently prescribed normalized product of local qubit states, up to one global phase:
 
-$
-e^{i\phi}\bigotimes_{j=1}^{N}(a_j|0\rangle+b_j|1\rangle),\qquad |a_j|^2+|b_j|^2=1.
-$
+exp(i φ) ⊗[j = 1,…,N] (aⱼ |0⟩ + bⱼ |1⟩),    |aⱼ|² + |bⱼ|² = 1.
 
 Here the logical basis is the normalized dark and bright pair in each cell. The same three unit-duration control intervals work for every finite N; the control strengths are chosen separately for each cell. Throughout the evolution, including the switching times, the state remains normalized and entirely in the computational space. Leakage is exactly zero. The result requires no collective spectral gap and is not obtained by replacing the infinite graph with a finite matrix.
 
-The theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2^N, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.
+The theorem applies to distinguishable particles, identical bosons and identical fermions, using the appropriate exchange symmetry. In all three cases the computational space has dimension 2ᴺ, and exactly one excitation remains in each selected cell. The logical qubits belong to the occupied cell modes, not to individual particle labels. For product inputs, joint ring-measurement probabilities factor into local probabilities.
 
 **Why this may be useful.** The result shows that exact spatially selective preparation is not limited to two cells. It gives a mathematical model of a distributed quantum register in one connected quasiperiodic network, where many local states can be prepared at once without spreading into unwanted modes. This may help researchers investigate localized quantum memories, parallel state initialization and future interactions between encoded qubits. The general noninteracting tensor and exchange constructions are standard; the specific contribution is their exact realization through the certified recurring modes and controls of this graph.
 
@@ -619,7 +609,7 @@ All 194 substantive Lean modules have passed Lean/Mathlib verification. All 46 s
 
 ![Three common control intervals for arbitrary finite product preparation](docs/figures/theorem-15-common-pulses.svg)
 
-*Figure 2 — All cells share three time intervals with independently selected local settings. The ordered, bosonic and fermionic encodings retain unit norm, dimension 2^N and one excitation per cell. The protocol prepares product states, not entangling gates.*
+*Figure 2 — All cells share three time intervals with independently selected local settings. The ordered, bosonic and fermionic encodings retain unit norm, dimension 2ᴺ and one excitation per cell. The protocol prepares product states, not entangling gates.*
 
 [↑ Back to table of contents](#table-of-contents)
 

@@ -349,6 +349,160 @@ for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "compa
 protection_cfg = json.loads((protection / "comparator.json").read_text())
 if protection_cfg.get("theorem_names", []) != list(previous_sources)[:-4]:
     errors.append("Registered spectral-protection theorem selection must be preserved")
+# Notation-only editorial revisions authorized by the project lead.
+# Historical candidate metadata and detailed descriptions remain verbatim. Compare the
+# visible README against the exact historic description after these explicit substitutions;
+# no general whitespace normalization or fuzzy comparison is permitted.
+HISTORICAL_FORMULA_DISPLAY = {
+    "10": [
+        [
+            "    L(t) ≤ sin²(εt),    retained weight ≥ cos²(εt),    when 0 ≤ εt ≤ π/2.",
+            "L(t) ≤ sin²(ε t),    retained weight ≥ cos²(ε t),    when 0 ≤ ε t ≤ π / 2."
+        ],
+        [
+            "min(1, ε²t²)",
+            "min(1, ε² t²)"
+        ],
+        [
+            "sin²(εt)",
+            "sin²(ε t)"
+        ],
+        [
+            "cos²(εt)",
+            "cos²(ε t)"
+        ],
+        [
+            "π/(2ε)",
+            "π / (2 ε)"
+        ]
+    ],
+    "11": [
+        [
+            "    ψ_P(t) = ψ_0(t),    L(t) = 0.",
+            "ψ(P; t) = ψ₀(t),    L(t) = 0."
+        ]
+    ],
+    "12": [
+        [
+            "$\n|T|\\geq\\max\\left(0,\\left\\lfloor\\frac{R-145}{2(145+D)}\\right\\rfloor^2-m(R)-e(R)\\right).\n$",
+            "|T| ≥ max(0, ⌊(R − 145) / [2 (145 + D)]⌋² − m(R) − e(R))."
+        ],
+        [
+            "$\n145+2(145+D)(\\sqrt{N+m}+1).\n$",
+            "145 + 2 (145 + D) (√(N + m) + 1)."
+        ],
+        [
+            "R²/672800",
+            "R² / 672800"
+        ]
+    ],
+    "13": [
+        [
+            "r_A",
+            "r(A)"
+        ],
+        [
+            "r_B",
+            "r(B)"
+        ],
+        [
+            "⟨r(A),r(B)⟩",
+            "⟨r(A), r(B)⟩"
+        ],
+        [
+            "    ε² = (U + V + √((U − V)² + 4W²))/2.",
+            "ε² = (U + V + √((U − V)² + 4 W²)) / 2."
+        ],
+        [
+            "s_i = (−1)^i",
+            "sᵢ = (−1)ⁱ"
+        ],
+        [
+            "u_i",
+            "uᵢ"
+        ],
+        [
+            "v_i",
+            "vᵢ"
+        ],
+        [
+            "w_i",
+            "wᵢ"
+        ],
+        [
+            "B_i",
+            "Bᵢ"
+        ],
+        [
+            "A_i",
+            "Aᵢ"
+        ],
+        [
+            "A_(i+1)",
+            "Aᵢ₊₁"
+        ],
+        [
+            "x_i",
+            "xᵢ"
+        ],
+        [
+            "y_i",
+            "yᵢ"
+        ],
+        [
+            "X_i",
+            "Xᵢ"
+        ],
+        [
+            "B_(i+1)",
+            "Bᵢ₊₁"
+        ],
+        [
+            "√max(U,V)",
+            "√(max(U, V))"
+        ],
+        [
+            "√(U+V)",
+            "√(U + V)"
+        ],
+        [
+            "sin²(εt)",
+            "sin²(ε t)"
+        ],
+        [
+            "0 ≤ εt ≤ π/2",
+            "0 ≤ ε t ≤ π / 2"
+        ]
+    ],
+    "14": [
+        [
+            "$\n(a|0\\rangle+b|1\\rangle)\\otimes(c|0\\rangle+d|1\\rangle),\n$",
+            "(a |0⟩ + b |1⟩) ⊗ (c |0⟩ + d |1⟩),"
+        ],
+        [
+            "$\n|a|^2+|b|^2=|c|^2+|d|^2=1.\n$",
+            "|a|² + |b|² = |c|² + |d|² = 1."
+        ]
+    ],
+    "15": [
+        [
+            "2^N",
+            "2ᴺ"
+        ],
+        [
+            "$\ne^{i\\phi}\\bigotimes_{j=1}^{N}(a_j|0\\rangle+b_j|1\\rangle),\\qquad |a_j|^2+|b_j|^2=1.\n$",
+            "exp(i φ) ⊗[j = 1,…,N] (aⱼ |0⟩ + bⱼ |1⟩),    |aⱼ|² + |bⱼ|² = 1."
+        ]
+    ]
+}
+
+def historical_formula_display(number, description):
+    for old, new in HISTORICAL_FORMULA_DISPLAY[str(number)]:
+        if old not in description:
+            errors.append(f"Theorem {number}: historical formula source differs from the authorized notation revision")
+        description = description.replace(old, new)
+    return description
+
 readme = (root / "README.md").read_text(encoding="utf-8")
 previous_summary = readme.split("### 1.4. Spectral protection during coordinated control\n\n", 1)[1].split("\n\nThe research direction was conceived", 1)[0]
 if previous_summary != json.loads((protection / "formalization.yaml").read_text())["project"]["description"]:
@@ -471,7 +625,7 @@ summary_header = "### 1.10. Sharp gap-free leakage bounds and exact saturation o
 summary_end = "\n\n#### 1.10.1. Visual summary of the tenth theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Tenth executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != tenth_metadata["project"]["description"]:
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != historical_formula_display(10, tenth_metadata["project"]["description"]):
     errors.append("Tenth executive summary and metadata description differ")
 eleventh = root / "palomar/natural-local-defect-protection"
 for filename in ("Palomar11Challenge.lean", "Palomar11Solution.lean", "formalization.yaml", "comparator.json"):
@@ -493,7 +647,7 @@ summary_header = "### 1.11. Exact protection against localized defects on an inf
 summary_end = "\n\n#### 1.11.1. Visual summary of the eleventh theorem"
 if summary_header not in readme or summary_end not in readme:
     errors.append("Eleventh executive summary or figure heading missing")
-elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != eleventh_metadata["project"]["description"]:
+elif readme.split(summary_header, 1)[1].split(summary_end, 1)[0] != historical_formula_display(11, eleventh_metadata["project"]["description"]):
     errors.append("Eleventh executive summary and metadata description differ")
 twelfth = root / "palomar/natural-quantitative-protected-cells"
 for filename in ("Challenge.lean", "Solution.lean", "formalization.yaml", "comparator.json"):
@@ -517,7 +671,7 @@ else:
         _, separator, executive_summary = executive_summary.partition("\n\n")
         if not separator or not executive_summary:
             errors.append("Twelfth executive summary missing after registration note")
-    if executive_summary != twelfth_metadata["project"]["description"]:
+    if executive_summary != historical_formula_display(12, twelfth_metadata["project"]["description"]):
         errors.append("Twelfth executive summary and metadata description differ")
 thirteenth_page = (root / "docs/natural-exact-leakage-coupling.md").read_text(encoding="utf-8")
 summary = extract_registered_description(thirteenth_page, ("4.3.13. Exact leakage coupling and local cancellation",), "Thirteenth document")
@@ -533,7 +687,7 @@ else:
         _, separator, executive_summary = executive_summary.partition("\n\n")
         if not separator or not executive_summary:
             errors.append("Thirteenth executive summary missing after registration note")
-    if executive_summary != metadata["project"]["description"]:
+    if executive_summary != historical_formula_display(13, metadata["project"]["description"]):
         errors.append("Thirteenth executive summary and metadata description differ")
 names = config.get("theorem_names")
 if names != list(expected_sources):
@@ -659,7 +813,7 @@ for qualified in fourteenth_names:
         errors.append("Theorem 14 missing Challenge declaration: " + qualified)
 fourteenth_summary = readme.split("### 1.14. Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
 fourteenth_proof = (root / "docs/natural-two-qubit-preparation.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical assumptions", 1)[0]
-if fourteenth_summary != fourteenth_metadata["project"]["description"] or fourteenth_proof != fourteenth_summary:
+if fourteenth_summary != historical_formula_display(14, fourteenth_metadata["project"]["description"]) or fourteenth_proof != fourteenth_metadata["project"]["description"]:
     errors.append("Theorem 14 descriptions differ")
 
 # Independently audit the active B10.3 candidate without changing the historical snapshots.
@@ -735,7 +889,7 @@ finite_summary = (root / "docs/natural-finite-register-preparation.md").read_tex
 if finite_summary != finite_meta["project"]["description"]:
     errors.append("Theorem 15 executive summary and metadata differ")
 fifteenth_summary = readme.split("### 1.15. Exact Product-State Preparation of Arbitrarily Large Finite Quantum Registers on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n[↑ Back to table of contents]", 1)[0]
-if fifteenth_summary != finite_summary:
+if fifteenth_summary != historical_formula_display(15, finite_summary):
     errors.append("Theorem 15 README executive summary and metadata differ")
 
 # Audit the new candidate independently; preserve the preceding snapshots.
