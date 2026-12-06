@@ -775,16 +775,17 @@ theorem parallelOrthonormal_expansion {α ι : Type*} [Fintype ι]
     obtain ⟨p,rfl⟩ := hg
     symm
     rw [Finset.sum_eq_single p]
-    · simp [ho]
+    · rw [ho, if_pos rfl, one_smul]
     · intro q _ hne
-      simp [ho,hne]
+      rw [ho, if_neg hne, zero_smul]
     · simp
   | zero => simp
   | add g h hg hh ig ih =>
     simp only [inner_add_right, add_smul, Finset.sum_add_distrib]
     exact congrArg₂ (· + ·) ig ih
   | smul z g hg ig =>
-    simp only [inner_smul_right, ← smul_smul, Finset.smul_sum]
+    simp only [inner_smul_right, ← smul_smul]
+    rw [← Finset.smul_sum]
     exact congrArg (fun w => z • w) ig
 
 @[expose] def parallelDarkCoefficient : ℂ := ((Real.sqrt 8 / 4 : ℝ) : ℂ)
@@ -822,7 +823,8 @@ theorem parallelDark_amplitude (v : Vertex)
       parallelDarkCoefficient := by
   have ho := orthonormal_iff_ite.mp (naturalRegisterRing_orthonormal v hrec)
   rw [parallelDark_ring, inner_add_right, inner_smul_right, inner_smul_right]
-  cases b <;> simp [ho]
+  simp only [ho]
+  cases b <;> simp
 
 theorem parallelProd_bool {A : Type*} [CommMonoid A] (g : Bool → A) :
     (∏ k : Bool, g k) = g false * g true := by
