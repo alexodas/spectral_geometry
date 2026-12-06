@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated baseline contains **200 Lean/Mathlib-verified modules**, including ten modules for theorem 15 and six modules for consolidated theorem 16. The research branch imports **201 Lean modules** in total, including one new B11 module whose initial geometric lemmas passed Lean/Mathlib verification; the subsequent family-existence extension awaits verification. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated baseline contains **200 Lean/Mathlib-verified modules**, including ten modules for theorem 15 and six modules for consolidated theorem 16. The research branch imports **201 Lean modules** in total, including one new B11 module whose geometric family-existence theorem and radial separation consequences passed Lean/Mathlib verification. Its subsequent full-space Hamiltonian extension awaits verification. All 46 selected statements of theorem 15 and all 54 selected statements of theorem 16 passed independent comparison. The historical verification counts in Chapter 1 are unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -228,7 +228,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerRadialEntanglement.lean`](../SpectralGeometry/AmmannBeenkerRadialEntanglement.lean) — interacting exchange-sector evolution, nonproduct witness and combined exact entanglement theorem; Lean/Mathlib verified, selected statements independently compared.
 
 - **Parallel identical entangled pairs (1; B11 work in progress):**
-  - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, separation and parity (Lean/Mathlib verified in the initial version); indexed family existence, fixed cutoff and cross-pair vanishing (extension pending verification). See [Chapter 2](work-in-progress.md#22-intermediate-steps).
+  - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (extension pending verification). See [Chapter 2](work-in-progress.md#22-intermediate-steps).
 
 ### 4.2. Lean toolchain and build commands
 
