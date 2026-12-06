@@ -1160,7 +1160,7 @@ theorem parallelPairFamily_orderedAmplitude {s : Bool → Vertex} {D : ℝ} {N :
   rw [radialOrderedPath_amplitude J _ _ (f.remote i false) (f.remote i true)
     (f.recurrence i false) (f.recurrence i true)]
   unfold radialEncodedCoefficient
-  rw [parallelPairFamily_energy f i J p]
+  rw [parallelPairFamily_energy f J i p]
 
 open scoped InnerProductSpace in
 /-- The properties of the actual simultaneous radial pulse, for a
