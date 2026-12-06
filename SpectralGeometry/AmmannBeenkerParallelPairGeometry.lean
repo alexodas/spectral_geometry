@@ -89,9 +89,9 @@ theorem parallelPairPattern_right (a b : Vertex) (n : Lattice)
   exact Finset.mem_insert_of_mem
     (Finset.mem_insert_of_mem (Finset.mem_union_right _ hm))
 
+set_option maxRecDepth 4096 in
 /-- Composition of recurrence certificates through translation of a
 whole absolute candidate motif. -/
-set_option maxRecDepth 4096 in
 theorem parallelPair_translate_left (a b t : Vertex)
     (ha : ∀ n ∈ centralRecurrenceLifts, Admitted (n + a.val) ↔ Admitted n)
     (ht : ∀ n ∈ parallelPairPattern a b, Admitted (n + t.val) ↔ Admitted n) :
