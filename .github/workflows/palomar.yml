@@ -115,6 +115,23 @@ jobs:
               if exists:
                   reuse = subprocess.run(["git", "diff", "--quiet", verified, os.environ["HEAD_SHA"],
                                           "--", *proof_inputs]).returncode == 0
+          # The full Lean job of run 47930485933 succeeded on this immutable
+          # B11.1 baseline, including the updated Lake configuration.
+          # Reuse it only on the designated research branch and only when
+          # every input to the full proof check remains byte-identical.
+          if changed and event == "push" and os.environ["HEAD_REF"] == "refs/heads/research/b11-1-local-unitary-control":
+              verified = "80b8c81efcaf3354c2493026165df812d00063b2"
+              proof_inputs = ["SpectralGeometry.lean", "SpectralGeometry", "Challenge.lean",
+                              "Solution.lean", "lean-toolchain", "lakefile.toml",
+                              "lake-manifest.json", ".github/workflows/lean.yml",
+                              "scripts/check-lean-sources.py",
+                              "scripts/check-full-proof-coverage.py",
+                              "scripts/check-no-proof-holes.py"]
+              exists = subprocess.run(["git", "cat-file", "-e", verified + "^{commit}"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+              if exists:
+                  reuse = subprocess.run(["git", "diff", "--quiet", verified, os.environ["HEAD_SHA"],
+                                          "--", *proof_inputs]).returncode == 0
           print("Reuse previously verified proof inputs:", reuse)
           print("Comparator requested:", changed)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:

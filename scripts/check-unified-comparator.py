@@ -44,6 +44,7 @@ if per_theorem_configs != [
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
     "palomar/natural-radial-entanglement/comparator.json",
+    "palomar/natural-single-qubit-unitary-control/comparator.json",
     "palomar/natural-two-qubit-preparation/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
