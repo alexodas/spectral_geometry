@@ -18,7 +18,7 @@ The controls address one cell, at most eight onsite sites and eight matched grap
 
 ## Selected statements
 
-The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 44 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The source library has passed Lean/Mathlib checking; independent comparison is pending.
+The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 49 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The source library has passed Lean/Mathlib checking; independent comparison is pending.
 
 | Lean declaration | Source module |
 | --- | --- |
@@ -46,11 +46,16 @@ The standalone Challenge imports only Mathlib and contains concrete definitions 
 | `registerRe_smul` | `AmmannBeenkerTensorRegisterComplexification` |
 | `registerIm_smul` | `AmmannBeenkerTensorRegisterComplexification` |
 | `registerComplexLinear_bound` | `AmmannBeenkerTensorRegisterComplexification` |
+| `registerNonemptyHamiltonian_bound` | `AmmannBeenkerFiniteRegisterInduction` |
 | `registerNonemptyHamiltonian_selfAdjoint` | `AmmannBeenkerFiniteRegisterInduction` |
+| `registerNonemptyProduct_inner` | `AmmannBeenkerFiniteRegisterBasis` |
 | `naturalFiniteRegisterPlane_dimension` | `AmmannBeenkerFiniteRegisterBasis` |
 | `registerCoordinates_leftInverse` | `AmmannBeenkerFiniteRegisterOccupation` |
 | `registerCoordinates_rightInverse` | `AmmannBeenkerFiniteRegisterOccupation` |
+| `registerNonemptyProduct_apply` | `AmmannBeenkerFiniteRegisterOccupation` |
 | `registerRelabel_mem` | `AmmannBeenkerFiniteRegisterPermutations` |
+| `registerRelabel_apply` | `AmmannBeenkerFiniteRegisterPermutations` |
+| `registerRelabel_norm` | `AmmannBeenkerFiniteRegisterPermutations` |
 | `registerRelabel_add` | `AmmannBeenkerFiniteRegisterPermutations` |
 | `registerRelabel_smul` | `AmmannBeenkerFiniteRegisterPermutations` |
 | `registerRelabelLinear_bound` | `AmmannBeenkerFiniteRegisterPermutations` |

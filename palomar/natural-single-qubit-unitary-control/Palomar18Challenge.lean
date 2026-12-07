@@ -314,6 +314,15 @@ end
 
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
+@[expose] def coordinatedEigenCoeff (E : ℝ) (z : ℂ) (τ : ℝ) : ℂ :=
+  coordinatedPhase (-E * τ) * z
+end
+
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
 open scoped Classical
 @[expose] def naturalRemoteFirstRing (t : Lattice) (i : Fin 8) : Vertex :=
   patchTranslateVertex t (firstRingVertex i)
@@ -344,6 +353,16 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalPairReal (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).re • x +
+    (coordinatedEigenCoeff F b τ).re • y
+
+@[expose] def naturalPairImag (x y : TileHilbert Vertex)
+    (E F : ℝ) (a b : ℂ) (τ : ℝ) : TileHilbert Vertex :=
+  (coordinatedEigenCoeff E a τ).im • x +
+    (coordinatedEigenCoeff F b τ).im • y
+
 @[expose] def naturalRemoteDark (t : Lattice) : TileHilbert Vertex :=
   (1 / 4 : ℝ) • (translatedCompactA t + translatedCompactB t)
 @[expose] def naturalRemoteBright (t : Lattice) : TileHilbert Vertex :=
@@ -510,6 +529,10 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) :
+    TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
+  ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+
 @[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
   (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
 end
@@ -574,6 +597,10 @@ universe u
       RegisterL2 (RegisterNonemptyCoordinates α n)
   | 0 => h
   | n + 1 => registerLeft h + registerRight (registerNonemptyHamiltonian h n)
+theorem registerNonemptyHamiltonian_bound {α : Type u}
+    (h : RegisterL2 α →L[ℂ] RegisterL2 α) (n : ℕ) :
+    ‖registerNonemptyHamiltonian h n‖ ≤ ((n : ℝ) + 1) * ‖h‖ := by
+  sorry
 theorem registerNonemptyHamiltonian_selfAdjoint {α : Type u}
     (h : RegisterL2 α →L[ℂ] RegisterL2 α) (hh : IsSelfAdjoint h) (n : ℕ) :
     IsSelfAdjoint (registerNonemptyHamiltonian h n) := by
@@ -588,6 +615,11 @@ run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _
 section
 open scoped Classical BigOperators
 universe u
+theorem registerNonemptyProduct_inner {α : Type u} (n : ℕ)
+    (f g : Fin (n + 1) → RegisterL2 α) :
+    inner ℂ (registerNonemptyProduct n f) (registerNonemptyProduct n g) =
+      ∏ j, inner ℂ (f j) (g j) := by
+  sorry
 @[expose] def registerFiniteBasis {α : Type u} (n : ℕ)
     (e : Fin (n + 1) → Bool → RegisterL2 α) (b : Fin (n + 1) → Bool) :
     RegisterL2 (RegisterNonemptyCoordinates α n) :=
@@ -608,6 +640,18 @@ section
 open scoped Classical BigOperators InnerProductSpace
 @[expose] abbrev NaturalFiniteRegisterHilbert (n : ℕ) :=
   RegisterL2 (RegisterNonemptyCoordinates Vertex n)
+@[expose] def naturalFiniteRegisterInitial (n : ℕ) (v : Fin (n + 1) → Vertex) :
+    NaturalFiniteRegisterHilbert n :=
+  registerNonemptyProduct n (fun j => registerRealEmbed (naturalRemoteDark (v j).val))
+@[expose] def naturalFiniteRegisterProtocol (n : ℕ) (S : Finset Vertex)
+    (p θ q : Vertex → ℝ) (f : NaturalFiniteRegisterHilbert n) (t : ℝ) :
+    NaturalFiniteRegisterHilbert n :=
+  registerThreePulse
+    (registerNonemptyHamiltonian (naturalComplexFamilyHamiltonian S (fun _ => 1 / 16) p) n)
+    (registerNonemptyHamiltonian
+      (naturalComplexFamilyHamiltonian S (fun u => 1 / 16 + -2 * θ u) (fun _ => 0)) n)
+    (registerNonemptyHamiltonian (naturalComplexFamilyHamiltonian S (fun _ => 1 / 16) q) n)
+    f t
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -628,6 +672,10 @@ theorem registerCoordinates_leftInverse {α : Type u} (n : ℕ)
 theorem registerCoordinates_rightInverse {α : Type u} (n : ℕ)
     (x : Fin (n + 1) → α) :
     registerCoordinates n (registerCoordinatesOf n x) = x := by
+  sorry
+theorem registerNonemptyProduct_apply {α : Type u} (n : ℕ)
+    (f : Fin (n + 1) → RegisterL2 α) (x : RegisterNonemptyCoordinates α n) :
+    registerNonemptyProduct n f x = ∏ j, f j (registerCoordinates n x j) := by
   sorry
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
@@ -655,6 +703,12 @@ theorem registerRelabel_mem {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) 
 @[expose] def registerRelabel {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) :
     RegisterL2 α :=
   ⟨fun x => f (e x),registerRelabel_mem e f⟩
+theorem registerRelabel_apply {α β : Type*} (e : α ≃ β)
+    (f : RegisterL2 β) (x : α) : registerRelabel e f x = f (e x) := by
+  sorry
+theorem registerRelabel_norm {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) :
+    ‖registerRelabel e f‖ = ‖f‖ := by
+  sorry
 theorem registerRelabel_add {α β : Type*} (e : α ≃ β) (f g : RegisterL2 β) :
     registerRelabel e (f + g) = registerRelabel e f + registerRelabel e g := by
   sorry

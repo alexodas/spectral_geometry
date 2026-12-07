@@ -334,10 +334,24 @@
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
+        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "note": "registerNonemptyHamiltonian bound"
+      },
+      {
+        "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
         "note": "registerNonemptyHamiltonian selfAdjoint",
         "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
+        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "note": "registerNonemptyProduct inner"
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
@@ -362,10 +376,31 @@
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "note": "registerNonemptyProduct apply"
+      },
+      {
+        "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "note": "registerRelabel mem",
         "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+      },
+      {
+        "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "note": "registerRelabel apply"
+      },
+      {
+        "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "note": "registerRelabel norm"
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
