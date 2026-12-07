@@ -234,7 +234,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerNaturalUnitaryEuler.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryEuler.lean) — special-unitary matrix synthesis and physical pulse-matrix identity verified with the 202-module research library; general unitary extension also verified with the 202-module research library.
   - [`AmmannBeenkerNaturalUnitaryDrift.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryDrift.lean) — zero-control free evolution and relative-unitary endpoint verified with the 203-module research library.
   - [`AmmannBeenkerFiniteRegisterUnitaryControl.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterUnitaryControl.lean) — all-input factorization and selective ordered-register evolution verified with the 204-module research library.
-  - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs; proof candidate pending checking. The 201-module consolidated verified baseline is unchanged.
+  - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
+  - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint; proof candidate pending checking. The 201-module consolidated verified baseline is unchanged.
 
 ### 4.2. Lean toolchain and build commands
 
