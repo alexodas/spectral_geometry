@@ -230,14 +230,14 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
 - **Parallel identical entangled pairs (1; consolidated theorem 17):**
   - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (Lean/Mathlib verified); additive encoded energies, invariance and factorized basis phases (Lean/Mathlib verified); dark-input state expansion, measured amplitudes, exact occupation and exchange evolution (Lean/Mathlib verified); assembled `naturalParallelPairs_exact_preparation` and its certificate (Lean/Mathlib verified; selected statements independently compared). See the [mathematical proof record](natural-parallel-entangled-pairs.md#proof-development).
 
-- **B11.1 — Local unitary control (research in progress; partial verification):**
+- **B11.1 — Local unitary control (core verified; unconsolidated research):**
   - [`AmmannBeenkerNaturalUnitaryEuler.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryEuler.lean) — special-unitary matrix synthesis and physical pulse-matrix identity verified with the 202-module research library; general unitary extension also verified with the 202-module research library.
   - [`AmmannBeenkerNaturalUnitaryDrift.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryDrift.lean) — zero-control free evolution and relative-unitary endpoint verified with the 203-module research library.
   - [`AmmannBeenkerFiniteRegisterUnitaryControl.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterUnitaryControl.lean) — all-input factorization and selective ordered-register evolution verified with the 204-module research library.
   - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
   - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint verified with the 206-module research library.
   - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
-  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources; proof candidate pending checking. The 201-module consolidated verified baseline is unchanged.
+  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module research library. The 201-module consolidated verified baseline is unchanged.
 
 ### 4.2. Lean toolchain and build commands
 
