@@ -214,6 +214,20 @@ public import SpectralGeometry.AmmannBeenkerRadialConcurrence
 public import SpectralGeometry.AmmannBeenkerRadialEntanglement
 public import SpectralGeometry.AmmannBeenkerParallelPairGeometry
 
+public import SpectralGeometry.AmmannBeenkerNaturalUnitaryEuler
+
+public import SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift
+
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterUnitaryControl
+
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterGate
+
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame
+
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate
+
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources
+
 public section
 
 /-!

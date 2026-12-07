@@ -44,6 +44,7 @@ if per_theorem_configs != [
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
     "palomar/natural-radial-entanglement/comparator.json",
+    "palomar/natural-single-qubit-unitary-control/comparator.json",
     "palomar/natural-two-qubit-preparation/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
     "palomar/protected-exact-preparation/comparator.json",
@@ -1047,8 +1048,6 @@ for qualified in parallel_names:
 parallel_summary = (parallel / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
 parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
 parallel_proof = (root / "docs/natural-parallel-entangled-pairs.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
-if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml").read_bytes():
-    errors.append("Active root metadata must match theorem 17 candidate")
 if parallel_summary != parallel_meta["project"]["description"] or parallel_readme != parallel_summary or parallel_proof != parallel_summary:
     errors.append("Theorem 17 executive summary, proof record, package and metadata differ")
 # A registered result must not reference its own registry ID as a predecessor.
@@ -1062,6 +1061,92 @@ if parallel_registry_id not in parallel_section.split("\n## 7. References", 1)[0
 related_ids = [item.get("id") for item in parallel_meta.get("related_formalizations", [])]
 if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids or parallel_registry_id in related_ids:
     errors.append("Theorem 17 metadata must reference every prior registry ID exactly once")
+
+# Theorem 18 is the active candidate; every predecessor snapshot is preserved.
+local_gate = root / "palomar/natural-single-qubit-unitary-control"
+if local_gate.exists():
+    gate_cfg = json.loads((local_gate / "comparator.json").read_text(encoding="utf-8"))
+    gate_meta = json.loads((local_gate / "formalization.yaml").read_text(encoding="utf-8"))
+    gate_challenge = (local_gate / "Palomar18Challenge.lean").read_text(encoding="utf-8")
+    gate_solution = (local_gate / "Palomar18Solution.lean").read_text(encoding="utf-8")
+    gate_names = [
+        "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
+        "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
+        "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
+        "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
+        "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+        "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+        "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
+        "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+        "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
+        "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
+        "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+        "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
+        "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
+        "SpectralGeometry.AmmannBeenker.naturalFreeMatrix_unitary",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedGateFactor_spectator",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedGateVector_mem",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedRegister_allStatistics_gate_bounded",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedExchangeProtocol_occupation",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedRegisterProtocol_occupation",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound",
+        "SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds"
+    ]
+    if (gate_cfg.get("challenge_module"), gate_cfg.get("solution_module")) != ("Palomar18Challenge", "Palomar18Solution"):
+        errors.append("B11.1 module names differ")
+    if gate_cfg.get("theorem_names") != gate_names or [s.get("lean") for s in gate_meta.get("alignment", {}).get("statements", [])] != gate_names:
+        errors.append("B11.1 statement selection or metadata alignment differs")
+    if gate_cfg.get("definition_names") != [] or gate_cfg.get("permitted_axioms") != ["propext", "Quot.sound", "Classical.choice"] or gate_cfg.get("permitted_axioms") != gate_meta.get("status", {}).get("axioms"):
+        errors.append("B11.1 definition selection or permitted axioms differ")
+    if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", gate_challenge, re.MULTILINE) != ["Mathlib"]:
+        errors.append("B11.1 Challenge must import exactly Mathlib")
+    if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", gate_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources"]:
+        errors.append("B11.1 Solution import differs")
+    if len(gate_challenge.splitlines()) > 1000 or len(gate_challenge.encode("utf-8")) > 100 * 1024:
+        errors.append("B11.1 Challenge exceeds source limits")
+    for qualified in gate_names:
+        if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", gate_challenge, re.MULTILINE):
+            errors.append("B11.1 missing Challenge declaration: " + qualified)
+    gate_summary = (local_gate / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+    gate_readme = readme.split("### 1.18. Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph\n\n", 1)[1].split("\n\n#### 1.18.1.", 1)[0]
+    gate_proof = (root / "docs/natural-single-qubit-unitary-control.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope", 1)[0]
+    if (root / "formalization.yaml").read_bytes() != (local_gate / "formalization.yaml").read_bytes():
+        errors.append("Active root metadata must match theorem 18 candidate")
+    if gate_summary != gate_meta["project"]["description"] or gate_readme != gate_summary or gate_proof != gate_summary:
+        errors.append("B11.1 executive summary, proof record, package and metadata differ")
+    gate_predecessor_readme = readme.split("### 1.18. ", 1)[0]
+    gate_prior_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", gate_predecessor_readme))
+    gate_related_ids = [item.get("id") for item in gate_meta.get("related_formalizations", [])]
+    if len(gate_related_ids) != len(set(gate_related_ids)) or set(gate_related_ids) != gate_prior_ids:
+        errors.append("B11.1 metadata must reference every prior registry ID exactly once")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

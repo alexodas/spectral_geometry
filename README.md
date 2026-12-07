@@ -55,6 +55,12 @@ Select a chapter or section to open its heading.
     - [1.17.3. Identical states, not just identical entanglement](#1173-identical-states-not-just-identical-entanglement)
     - [1.17.4. No leakage and identical-particle encodings](#1174-no-leakage-and-identical-particle-encodings)
     - [1.17.5. Why this result matters](#1175-why-this-result-matters)
+  - [1.18. Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph](#118-exact-independent-single-qubit-unitary-control-in-arbitrarily-large-quantum-registers-including-entangled-states-without-leakage-on-an-infinite-ammannbeenker-graph)
+    - [1.18.1. From state preparation to a quantum gate](#1181-from-state-preparation-to-a-quantum-gate)
+    - [1.18.2. Three local pulses on the actual graph](#1182-three-local-pulses-on-the-actual-graph)
+    - [1.18.3. An exact gate on every input](#1183-an-exact-gate-on-every-input)
+    - [1.18.4. No leakage, including entangled states](#1184-no-leakage-including-entangled-states)
+    - [1.18.5. Resources, significance and limits](#1185-resources-significance-and-limits)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -87,6 +93,7 @@ Select a chapter or section to open its heading.
     - [4.3.15. Exact finite-register product-state preparation](docs/building-and-verification.md#4315-exact-finite-register-product-state-preparation)
     - [4.3.16. Exact radial phase-controlled entanglement](docs/building-and-verification.md#4316-exact-radial-phase-controlled-entanglement)
     - [4.3.17. Exact simultaneous preparation of identical entangled pairs](docs/building-and-verification.md#4317-exact-simultaneous-preparation-of-identical-entangled-pairs)
+    - [4.3.18. Exact independent single-qubit unitary control](docs/building-and-verification.md#4318-exact-independent-single-qubit-unitary-control)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -149,7 +156,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the seventeen main results of this ongoing research project, fourteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
+The following sections present the eighteen main results of this ongoing research project, fourteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -874,6 +881,129 @@ The strength J, the cutoff L and T(c) are independent of N for a fixed seed and 
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-parallel-entangled-pairs.md) · [Independent verification package](palomar/natural-parallel-entangled-pairs/)
 
+### 1.18. Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph
+
+**Choose one qubit, perform any desired quantum gate on it, and leave the rest of the register undisturbed relative to its natural evolution.** The eighteenth theorem proves that this is possible exactly, on the same connected infinite Ammann–Beenker graph, for a register containing any finite number of qubits. It works even when the qubits are already entangled and their joint state is unknown.
+
+Each qubit is stored in two compact wave patterns in a small cell, with one particle per cell. The cells are certified translated copies of the same local geometry, with disjoint complete neighborhoods. Earlier theorems established how to prepare known quantum states and generate entanglement. The new result is about controlling information that is already present: the same chosen operation works for every possible input state.
+
+To act on one selected qubit, switch off the interaction between particles and apply three successive local control pulses of equal unit duration. The controls change onsite energies and the weights of eight matched edges only in the chosen cell. They need no adjustment elsewhere. The other qubits continue their known free evolution. When that evolution is factored out, the result is precisely the desired single-qubit unitary operation and identity on all other qubits, up to one common global phase. At every instant, including the switches between pulses, the state stays inside the logical space: leakage is exactly zero, the norm is conserved, and each occupied cell still contains exactly one particle. This holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.
+
+**Why it matters.** A quantum computer must manipulate an unknown state, not just prepare a known one. This result supplies the complete single-qubit part of that capability in our geometric model. The number of addressed sites (at most eight), matched edges (at most eight), control channels (two), pulse intervals (three), total duration and sufficient local control strengths are independent of register size. Exact invariance of the logical space, not an assumed collective spectral gap, prevents leakage. The result uses ideal signed controls on the unchanged bounded plateau; it does not establish robustness to control errors, hardware feasibility, an infinite-particle register or universal quantum computation. Selective entangling gates on a connected logical interaction graph remain a separate objective.
+
+#### 1.18.1. From state preparation to a quantum gate
+
+[↑ Back to table of contents](#table-of-contents)
+
+A quantum bit, or qubit, can be in a combination of two orthogonal states, with complex coefficients that contain both probabilities and phases. A register of N qubits can also be entangled: its joint state need not be a product of N separate states. The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) prepares arbitrary finite product states. The [sixteenth](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) and [seventeenth](#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage-on-an-infinite-ammannbeenker-graph) theorems generate entanglement. None of these preparation results alone guarantees that a chosen gate acts correctly on every unknown, already occupied register state.
+
+The new theorem starts with the same natural bounded Hamiltonian on the infinite connected graph. Its remote onsite plateau has energy C = 4 + 2√2 in the model's normalized units. There are no additional permanent wells. The earlier exact recurrence theorem supplies as many certified remote cells as desired, with centers at physical distance greater than four from the origin in unit-edge coordinates and mutually disjoint complete candidate neighborhoods. The recurrence certificate checks both admitted and excluded lattice lifts in the neighborhoods, not only the visible rings.
+
+Each cell has two normalized compact modes A and B on its two separate eight-vertex rings. Their amplitudes vanish outside those supports. Write D = (A + B)/√2 and Bᵣ = (A − B)/√2 for the dark and bright modes, respectively. These form another orthonormal basis of the same two-dimensional logical space. The gate matrix below uses this dark/bright basis; a change of basis to A/B is just a fixed change of logical coordinates.
+
+![Selective control of one certified cell](docs/figures/theorem-18-selective-cell.svg)
+
+*Figure 1 — Schematic placement, not a numerically certified set of cell centers. Only the selected cell receives onsite and matched-edge controls. The other occupied cells remain part of the same connected infinite graph. The enlarged ring diagram identifies the two control channels; exterior vertices and unmodified edges are omitted from the enlargement.*
+
+The theorem applies to every positive finite N and any selected cell in any such certified family. No assumption is made that the initial logical state is a product, that its coefficients are known, or that its entanglement has a particular form. The interaction between particles used in the earlier radial entanglement theorems is set to zero throughout this gate.
+
+#### 1.18.2. Three local pulses on the actual graph
+
+[↑ Back to table of contents](#table-of-contents)
+
+A gate must arise from the actual physical model, not an arbitrary two-by-two matrix simply declared to act inside a cell. In each certified cell, the free energies of A and B are C + 3/16 and C + 1/4. The difference is 1/16. Let E₀ = C + 1/4, δ be the signed change of onsite energy on the first ring, and η be the signed change of the eight matched edge weights. The exact restriction of the real one-particle Hamiltonian to the normalized A/B basis is
+
+h(δ, η) = [[E₀ − 1/16 + δ + η, −η], [−η, E₀ + η]].
+
+Each bracketed pair is a row of this matrix. The exterior coupling vanishes exactly for these controls. Other cells' controls have no effect on this plane. In the dark/bright basis, introduce the two Pauli matrices X = [[0, 1], [1, 0]] and Z = [[1, 0], [0, −1]], and let I be the two-dimensional identity matrix. With d = δ − 1/16, the same restriction is
+
+h(δ, η) = (E₀ + d/2 + η) I + (d/2) X − η Z.
+
+The scalar term is retained in the phase of the physical evolution. The free logical Hamiltonian is h₀ = h(0, 0) = (E₀ − 1/32) I − X/32. The two controls therefore provide rotations about two different axes, not merely a change of one relative phase.
+
+Use units with the reduced Planck constant ℏ = 1. Choose three real numbers p, θ and q, and apply the following settings only to the selected cell:
+
+| Elapsed time | Onsite strength δ | Matching strength η |
+| --- | --- | --- |
+| 0–1 | 1/16 | p |
+| 1–2 | 1/16 − 2θ | 0 |
+| 2–3 | 1/16 | q |
+
+![Three successive local pulses](docs/figures/theorem-18-three-pulses.svg)
+
+*Figure 2 — The signed control settings in the three consecutive unit-duration intervals. The target's exact rotation axes are Z, X and Z, in this order; the scalar energy phases are accounted for separately. Every spectator has zero control settings throughout.*
+
+Let i denote the imaginary unit. The rotations are Rₓ(θ) = exp(iθX) and R_z(s) = exp(isZ) for real s, where exp is the matrix exponential. The physical endpoint on the target plane is exactly
+
+L = exp(iφ) R_z(q) Rₓ(θ) R_z(p),    φ = −3E₀ + θ − p − q.
+
+Here L is the two-dimensional target propagator and φ is its real scalar phase angle. The rightmost factor acts first. This is the usual two-axis Euler construction with a signed half-angle convention. The new step is to realize it by the actual finite-support onsite and edge operators of the infinite graph.
+
+For every two-dimensional unitary matrix W, its determinant has modulus one. Removing a scalar phase gives a determinant-one unitary matrix. Its first column determines its second column uniquely, and the three rotations can realize that first column exactly. Thus they realize the whole matrix W up to one scalar of modulus one, not only its effect on a particular starting vector. The proof constructs angles satisfying |p| ≤ π, |q| ≤ π and 0 ≤ θ ≤ π/2, where |·| is absolute value for real numbers.
+
+#### 1.18.3. An exact gate on every input
+
+[↑ Back to table of contents](#table-of-contents)
+
+Let U be the desired unitary gate, so U†U = I, where † means conjugate transpose. Let j be the selected cell. Write Uⱼ for the tensor product operator that applies U to factor j and identity to every other factor. A tensor product acts on all factors of the joint register, even when the input is entangled. Define F(t) = exp(−it h₀) for the free evolution of one logical qubit at time t. Let Fₙ(t) be the tensor product of N copies of F(t); the subscript refers to the register size N.
+
+All spectators evolve according to F(t), not according to identity in the laboratory frame. To implement U relative to the free evolution, synthesize W = F(3)U by the preceding three pulses. The order of these matrices matters: the resulting target matrix is z F(3)U, with a complex scalar z of modulus one. The other factors have their unmodified free evolution F(3).
+
+Let K = (ℂ²)⊗ᴺ be the logical space, of dimension 2ᴺ, where ℂ denotes the complex numbers. Let E be its isometric encoding into the full N-particle Hilbert space, so it preserves inner products and norms. For distinguishable particles the full space is ℓ²(Vᴺ; ℂ), the square-summable complex amplitudes on ordered N-tuples of vertices of the infinite graph V. For identical particles use the corresponding normalized symmetric or antisymmetric encoding. Let G(t) denote the actual switched full-space unitary propagator generated by the sum of the same controlled one-particle Hamiltonian in every particle coordinate.
+
+**The exact operator identity is**
+
+G(3) E = z E Fₙ(3) Uⱼ,    |z| = 1.
+
+The equality holds as a map on every vector of K. The numbers p, θ, q and z are chosen before the input is specified; they depend on the target gate, not on the unknown state. Multiplying the logical endpoint on the left by Fₙ(3)† gives precisely z Uⱼ. This is called the interaction picture: it compares the actual evolution with the known natural free evolution. A common global phase has no effect on the probabilities of measurements on this register. This does not imply that a controlled version of U is insensitive to relative phases.
+
+The equation is an operator identity, rather than a statement about one desired output. Its proof identifies the product of local trajectories with the canonical full-space propagator, then uses linearity on the full ring-product basis. There is no assumption of independent input coefficients or independent measurements.
+
+#### 1.18.4. No leakage, including entangled states
+
+[↑ Back to table of contents](#table-of-contents)
+
+For a simple example, take two qubits, and use 0 and 1 to denote the dark and bright modes. Consider the entangled state (|00⟩ + |11⟩)/√2. Here |ab⟩ denotes the product of mode a in the first cell and mode b in the second. The logical X gate exchanges 0 and 1 on the first qubit. In the interaction picture the output is (|10⟩ + |01⟩)/√2, up to the common global phase. Both amplitudes are changed coherently by the same operation. The second qubit has not been separately driven, and the state is still entangled. The example is an illustration of the general identity, not an extra assumption about the input.
+
+![Local gate acting coherently on an entangled state](docs/figures/theorem-18-entangled-input.svg)
+
+*Figure 3 — A local X gate on the first qubit changes the joint correlations while leaving the second qubit's logical operation equal to identity, in the interaction picture. The displayed example is maximally entangled before and after the gate. The theorem covers every complex superposition, not just these two states.*
+
+Leakage means amplitude outside the encoded logical space. For every time t in the interval [0, 3], the actual evolution maps E(K) into E(K), and preserves the physical norm of every input. Hence the leakage probability is exactly zero, even during each pulse and at both switching times, not merely at the endpoint. Moreover, every particle configuration with nonzero amplitude has exactly one particle in each selected cell. This is stronger than conservation of an average particle number.
+
+For identical particles, the qubits are labelled by cells rather than by particle identities. The Hamiltonian commutes with particle permutations. The normalized symmetric sum for bosons and antisymmetric sum for fermions give isometric encodings because the occupied cell sectors are disjoint. The same full-space evolution intertwines with these encodings, so the operator identity, norm preservation and occupation property hold in all three cases, using the same pulse settings and the same common phase.
+
+Local unitary operations preserve the entanglement across any partition of cells, although they may change the joint state, its phases and the correlations seen by a particular measurement. The present gate is not an entangling gate: the radial interaction is off.
+
+#### 1.18.5. Resources, significance and limits
+
+[↑ Back to table of contents](#table-of-contents)
+
+The local resource bounds are explicit and independent of N:
+
+| Resource for one gate | Sufficient bound |
+| --- | --- |
+| Addressed cells | 1 |
+| Onsite vertices | At most 8 |
+| Matched graph edges | At most 8 |
+| Independent signed control channels | 2 |
+| Pulse intervals and total duration | 3 intervals, 3 time units |
+| Onsite magnitude | 1/16 + π |
+| Matching magnitude | π |
+| Real one-particle perturbation norm | 1/16 + 2π |
+
+The last row bounds the operator norm, meaning the greatest amplification of a unit vector by the added real one-particle operator. The unscaled onsite and matching operators have norms one and two, respectively. The middle pulse has zero matching strength, while the first and third have onsite strength 1/16. These sufficient bounds follow for the very same pulse parameters that realize the requested gate. They are not optimality claims.
+
+The result separates local gate cost from register construction. A larger register requires more particles, more occupied space and the ability to select any of its cells. A fixed-size apparatus, a uniform bound on the total N-particle Hamiltonian, arbitrarily weak remote controls or a particular experimental switching technology do not follow. Exact invariance does not itself guarantee stability against imprecise controls, residual interactions, noise, decoherence or loss. Spectators are undisturbed relative to their free evolution, not stationary in the laboratory frame. An optional fixed free waiting interval to obtain laboratory-frame ray return is a separate, not yet formally verified extension.
+
+The mathematical significance is not that arbitrary one-qubit gates exist in abstract quantum mechanics. Euler synthesis and finite-dimensional controllability are standard; see [Barenco et al. (1995)](https://doi.org/10.1103/PhysRevA.52.3457) and [Altafini (2002)](https://arxiv.org/abs/quant-ph/0110147). [Oktel (2021)](https://doi.org/10.1103/PhysRevB.104.014204) studies compact localization in a different octagonal tight-binding model. [Röntgen et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.080504) develop compact-state generation, storage and transfer in networks, and [An Exact Approach to Elimination of Leakage in a Qubit Embedded in a Three-level System (2019)](https://doi.org/10.1038/s41598-019-47479-9) studies exact leakage elimination in a different control setting. The contribution here is the concrete full-space realization of a selective all-input local gate on the unchanged connected infinite Ammann–Beenker graph, with exact all-time invariance, arbitrary finite register sizes, all three statistics and uniform local resources. The targeted literature comparison does not establish scientific priority or superiority over periodic or disconnected architectures.
+
+This marks the transition from preparing quantum information to manipulating it. Together with theorem 15 it supplies initialization and arbitrary single-qubit gates. The radial results provide entangling resources, but do not yet establish independently selectable entangling gates on a connected logical graph. That is the next major objective in the roadmap, followed by circuit composition and readout. Universal quantum computation, fault tolerance and experimental realization remain distinct open questions.
+
+**Formal verification and registration status.** The full 208-module Lean/Mathlib library has passed proof checking without proof holes in the substantive source. All 49 selected statements have passed independent Comparator verification using Lean default, NanoDa and con-ron. The Mathlib-only Challenge includes the concrete graph, controls, full propagators and logical encodings. The main gate declaration is `naturalSelectedRegister_allStatistics_gate_bounded`; separate verified declarations establish occupation, single-cell reduction and resource bounds. The result is consolidated here on the author's authorization. Palomar registration and independent human scientific assessment have not yet been completed.
+
+[↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-single-qubit-unitary-control.md) · [Independent verification package](palomar/natural-single-qubit-unitary-control/)
+
 ## 7. References
 
 [↑ Back to table of contents](#table-of-contents)
@@ -893,6 +1023,10 @@ These references provide scientific and formalization context.
 - K. Barkan, M. Engel, R. Lifshitz. [Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals](https://doi.org/10.1103/PhysRevLett.113.098304).
 - H. Levine et al. [Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms](https://doi.org/10.1103/PhysRevLett.123.170503).
 - S. J. Evered et al. [High-fidelity parallel entangling gates on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-023-06481-y).
+- A. Barenco et al. [Elementary gates for quantum computation](https://doi.org/10.1103/PhysRevA.52.3457).
+- C. Altafini. [Controllability of quantum mechanical systems by root space decomposition of su(N)](https://arxiv.org/abs/quant-ph/0110147).
+- M. Röntgen et al. [Quantum Network Transfer and Storage with Compact Localized States Induced by Local Symmetries](https://doi.org/10.1103/PhysRevLett.123.080504).
+- [An Exact Approach to Elimination of Leakage in a Qubit Embedded in a Three-level System](https://doi.org/10.1038/s41598-019-47479-9).
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)

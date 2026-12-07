@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph",
-    "description": "**One pulse, arbitrarily many identical entangled pairs, and no leakage.** On the same infinite Ammann–Beenker graph, the seventeenth theorem proves that any positive finite number N of mutually independent two-qubit pairs can be prepared simultaneously by a single distance-dependent interaction.\n\nEach qubit is stored in two compact wave patterns, A and B, in a small cell. Start with one particle in each of 2N cells, in the equal positive superposition of its two modes. Choose one certified pair of cells and repeat its entire geometry by translation. The copies are far enough apart that the interaction between different pairs is exactly zero. The interaction acts on every particle pair, not just on the intended partners.\n\nA single continuous, bounded radial interaction from theorem 16 is used everywhere. Its positive strength J and its finite range are fixed independently of N. In units where the reduced Planck constant ℏ = 1, each pair has the same concurrence (a measure of pure two-qubit entanglement) at elapsed time t:\n\nC(t) = |sin(2 J t)|.\n\nFor any desired concurrence c between zero and one, use the common pulse duration\n\nT(c) = arcsin(c) / (2 J).\n\nThis duration is independent of N. At every time, the full logical state is the tensor product of N identical pure pair states. Each pair has the same complex amplitudes and relative phases as an isolated pair; equality of concurrence alone is not the result. Each of its four logical probabilities remains 1/4. The state stays normalized, with exactly one particle in every cell and zero leakage. The result holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.\n\n**Why it matters.** The geometry provides an exact mechanism for preparing redundant copies of a known entangled quantum resource without individual pair control, unwanted coupling between copies or an assumed collective spectral gap. This is not cloning an unknown state, quantum error correction or a guarantee of experimental robustness. The occupied physical region and particle count must grow; the theorem does not prove hardware feasibility or superiority over periodic architectures.",
+    "name": "Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph",
+    "description": "**Choose one qubit, perform any desired quantum gate on it, and leave the rest of the register undisturbed relative to its natural evolution.** The eighteenth theorem proves that this is possible exactly, on the same connected infinite Ammann–Beenker graph, for a register containing any finite number of qubits. It works even when the qubits are already entangled and their joint state is unknown.\n\nEach qubit is stored in two compact wave patterns in a small cell, with one particle per cell. The cells are certified translated copies of the same local geometry, with disjoint complete neighborhoods. Earlier theorems established how to prepare known quantum states and generate entanglement. The new result is about controlling information that is already present: the same chosen operation works for every possible input state.\n\nTo act on one selected qubit, switch off the interaction between particles and apply three successive local control pulses of equal unit duration. The controls change onsite energies and the weights of eight matched edges only in the chosen cell. They need no adjustment elsewhere. The other qubits continue their known free evolution. When that evolution is factored out, the result is precisely the desired single-qubit unitary operation and identity on all other qubits, up to one common global phase. At every instant, including the switches between pulses, the state stays inside the logical space: leakage is exactly zero, the norm is conserved, and each occupied cell still contains exactly one particle. This holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.\n\n**Why it matters.** A quantum computer must manipulate an unknown state, not just prepare a known one. This result supplies the complete single-qubit part of that capability in our geometric model. The number of addressed sites (at most eight), matched edges (at most eight), control channels (two), pulse intervals (three), total duration and sufficient local control strengths are independent of register size. Exact invariance of the logical space, not an assumed collective spectral gap, prevents leakage. The result uses ideal signed controls on the unchanged bounded plateau; it does not establish robustness to control errors, hardware feasibility, an infinite-particle register or universal quantum computation. Selective entangling gates on a connected logical interaction graph remain a separate objective.",
     "authors": [
       "Alessandro Odasso"
     ],
@@ -26,11 +26,11 @@
   },
   "sources": [
     {
-      "title": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph",
+      "title": "Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph",
       "type": "original-proof",
       "relationship": "other",
       "id": "https://github.com/alexodas/spectral_geometry",
-      "note": "AI-generated proof development under the maintainer's direction. The contribution is the exact simultaneous realization of a finite logical matching by replicated certified cell motifs and a fixed distance-only radial interaction; no novelty claim for tensor factorization or controlled-phase gates.",
+      "note": "AI-generated proof development under the maintainer's direction. The contribution is the exact full-space local gate on the concrete infinite graph for arbitrary encoded inputs and all three statistics, with uniform local bounds; no novelty claim for Euler decomposition, unitary synthesis or tensor lifting.",
       "contributors": [
         {
           "name": "Alessandro Odasso",
@@ -89,54 +89,6 @@
       "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
     },
     {
-      "title": "Entanglement of Formation of an Arbitrary State of Two Qubits",
-      "authors": [
-        "William K. Wootters"
-      ],
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1103/PhysRevLett.80.2245",
-      "note": "Standard pure-state concurrence; not a claim of novelty for the concurrence formula."
-    },
-    {
-      "title": "Stability of quasicrystals composed of soft isotropic particles",
-      "authors": [
-        "Kobi Barkan",
-        "Haim Diamant",
-        "Ron Lifshitz"
-      ],
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1103/PhysRevB.83.172201",
-      "note": "Designed isotropic pair potentials in soft matter, not this quantum interaction."
-    },
-    {
-      "title": "Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals",
-      "authors": [
-        "Kobi Barkan",
-        "Michael Engel",
-        "Ron Lifshitz"
-      ],
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1103/PhysRevLett.113.098304",
-      "note": "Context for isotropic potential design; not a realization of the radial parity decoder."
-    },
-    {
-      "title": "Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms",
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1103/PhysRevLett.123.170503",
-      "note": "Experimental precedent for parallel gates, not this exact graph Hamiltonian."
-    },
-    {
-      "title": "High-fidelity parallel entangling gates on a neutral-atom quantum computer",
-      "type": "paper",
-      "relationship": "background",
-      "id": "https://doi.org/10.1038/s41586-023-06481-y",
-      "note": "Experimental parallel entangling gates; not a realization of this radial law."
-    },
-    {
       "title": "Cut and project sets with polytopal window II: Linear repetitivity",
       "authors": [
         "Henna Koivusalo",
@@ -146,10 +98,52 @@
       "relationship": "background",
       "id": "https://doi.org/10.1090/tran/8633",
       "note": "Repetitivity context; the actual certificate uses the repository's exact finite-pattern recurrence."
+    },
+    {
+      "title": "Elementary gates for quantum computation",
+      "authors": [
+        "A. Barenco",
+        "C. H. Bennett",
+        "R. Cleve",
+        "D. P. DiVincenzo",
+        "N. Margolus",
+        "P. Shor",
+        "T. Sleator",
+        "J. A. Smolin",
+        "H. Weinfurter"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevA.52.3457",
+      "note": "Standard single-qubit gates and universal gate synthesis; not the graph-specific realization."
+    },
+    {
+      "title": "Controllability of quantum mechanical systems by root space decomposition of su(N)",
+      "authors": [
+        "Claudio Altafini"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/quant-ph/0110147",
+      "note": "Finite-dimensional quantum controllability background."
+    },
+    {
+      "title": "Quantum Network Transfer and Storage with Compact Localized States Induced by Local Symmetries",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.123.080504",
+      "note": "Compact-state generation, storage and transfer by local symmetry and modulation; not the all-input selective U(2) identity of this specific infinite-graph register."
+    },
+    {
+      "title": "An Exact Approach to Elimination of Leakage in a Qubit Embedded in a Three-level System",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1038/s41598-019-47479-9",
+      "note": "Exact leakage elimination using gate sequences in a three-level model; distinguishes prior exact leakage-control methods from the present all-time invariant many-particle construction."
     }
   ],
   "status": {
-    "scope": "Arbitrary positive finite N, 2N certified compact cells, fixed seed and cutoff, common radial strength and target concurrence, exact full-space ordered and exchange-encoded dynamics, no leakage and exact single occupation.",
+    "scope": "Every positive finite N and certified family of distinct remote cells, arbitrary U(2), one selected cell, three unit-duration signed pulses, zero radial interaction, arbitrary encoded input, ordered and both exchange encodings, exact invariance and occupation, and uniform local control bounds.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -174,330 +168,358 @@
     "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
   },
   "fidelity": {
-    "divergences": "Exact ideal signed radial interaction, initial compact dark product, finite particle number and unbounded available graph. No arbitrary entangled-state synthesis, robustness, hardware synthesis, collective spectral gap, fixed control region or priority claim."
+    "divergences": "Ideal signed onsite and matched-edge controls, certified remote cells, radial interaction identically off, and free interaction-frame identity up to a single scalar. No optional laboratory-frame waiting theorem, weak-control guarantee, robustness, arbitrary entangling gate, hardware synthesis, universal computation or priority claim."
   },
   "review": {
-    "status": "All 201 substantive Lean modules and all 45 selected statements passed full Lean/Mathlib checking and independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment have not been completed.",
+    "status": "All 208 substantive Lean modules passed full Lean/Mathlib proof checking, and all 49 selected statements passed independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment have not been completed.",
     "reviewers": [],
-    "notes": "Standard tensor factorization and controlled-phase concurrence are not priority claims. Independent scientific assessment of the graph-specific realization remains open."
+    "notes": "A targeted AI-assisted scientific and bibliographic assessment supports treating this model-specific construction as a separate result. Standard Euler synthesis, single-qubit universality and tensor lifting are not priority claims. Prior work includes compact-state network control and exact leakage elimination in a three-level model. Independent human scientific assessment, priority and physical feasibility remain open."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",
     "statements": [
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
-        "note": "The zero lift lies in the acceptance window.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "admitted zero",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
         "module": "SpectralGeometry.AmmannBeenkerGraph",
-        "note": "Every graph matching reverses itself.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "mate involutive",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "note": "The canonical plateau height is at least five.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "canonicalPlateauHeight ge five",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
-        "note": "The normalized onsite potential is bounded by one.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "plateauPotential normalized norm le",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
-        "note": "All seventeen central cell lifts are admitted.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "centralLift admitted",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "note": "exact recurrent natural plateau pairs",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Square norms of a register state are summable.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerL2 summable sq",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Square summability gives register Hilbert-space membership.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerL2 mem of sq",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Coordinate slices preserve addition.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerSlice add",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Coordinate slices preserve scalar multiplication.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerSlice smul",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Square-summable slices assemble into a square-summable state.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerAssemble mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "The coordinate product of square-summable states is square summable.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerProduct summable",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "A bounded operator acting on each right slice preserves square summability.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRight summable",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "The lifted right-coordinate linear operator obeys its norm bound.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRightLinear bound",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
-        "note": "Swapping two coordinates preserves square summability.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerSwap mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
-        "note": "Swapping two coordinates preserves norm.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerSwap norm",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "The real part of a complex register state is square summable.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRe mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "The imaginary part of a complex register state is square summable.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerIm mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "Joining square-summable real and imaginary parts gives a complex register state.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerJoin mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "Taking real parts preserves addition.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRe add",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "Taking imaginary parts preserves addition.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerIm add",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "The real part of scalar multiplication has the usual complex formula.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRe smul",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "The imaginary part of scalar multiplication has the usual complex formula.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerIm smul",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
-        "note": "The complexification of a bounded real operator obeys its norm bound.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerComplexLinear bound",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
-        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
-        "note": "The concrete radial decoder exactly recovers the product of lift parities at every actual vertex pair.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
+        "note": "registerNonemptyHamiltonian bound"
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
-        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
-        "note": "A bounded real coordinate weight preserves square summability.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
+        "note": "registerNonemptyHamiltonian selfAdjoint",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
-        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
-        "note": "The diagonal multiplication operator obeys its stated bound.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
+        "note": "registerNonemptyProduct inner"
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
-        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
-        "note": "The radial interaction profile is continuous.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
+        "note": "naturalFiniteRegisterPlane dimension",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
-        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
-        "note": "The profile vanishes at and beyond its exact squared-distance cutoff.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
-      },
-      {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
-        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
-        "note": "The magnitude of the interaction energy is at most the absolute strength.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
-      },
-      {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "note": "Converting nested coordinates to an indexed word and back is the identity.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerCoordinates leftInverse",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "note": "Converting an indexed word to nested coordinates and back is the identity.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerCoordinates rightInverse",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
+        "note": "registerNonemptyProduct apply"
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "note": "An equivalence of configuration sets preserves square summability.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerRelabel mem",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
+        "note": "registerRelabel apply"
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
+        "note": "registerRelabel norm"
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "note": "Configuration relabelling preserves addition.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "note": "Configuration relabelling preserves scalar multiplication.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "note": "Configuration relabelling is norm bounded by one.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
-        "note": "The exchange encoding transforms by the trivial or sign character under any coordinate permutation.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "note": "registerFiniteExchange eigen",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.parallelFinitePattern_separated",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "Arbitrarily many translated copies of a finite candidate pattern can be made remote and separated at every candidate lift while preserving admission.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "naturalFiniteExchange inner",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_crossWeight_zero",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "The radial interaction between any two occupied cells in different copies is exactly zero.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "naturalFiniteExchangePlane dimension",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairFamily_exists",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "One fixed certified seed determines a family of arbitrarily many translated pairs at a fixed cutoff.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFreeMatrix_unitary",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift",
+        "note": "The actual natural free matrix is unitary at every time.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.parallelRadialWeight_relabel",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "The sum of radial energies over every unordered coordinate pair is invariant under relabelling.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateFactor_spectator",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
+        "note": "The gate-only action is identity on every non-addressed cell.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "The full register radial weight has a finite quadratic-in-particle-count bound.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateVector_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
+        "note": "The ideal gate-only output lies in the encoded plane.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_weight_on_support",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "On every nonzero compact ring-product configuration the total radial weight equals the sum of seed logical pair weights.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegister_allStatistics_gate_bounded",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "All-input gate identity, bounded pulse parameters, invariant encoded planes and norm conservation in all three particle statistics.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialHamiltonian_basis",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "Each encoded basis word is an exact eigenstate of the full Hamiltonian, with the sum of the seed pair energies.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedExchangeProtocol_occupation",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
+        "note": "Every nonzero exchange-encoded configuration has exactly one particle per cell throughout the protocol.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialPropagator_factorizedPhase",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "The full operator exponential acts on a basis word by the product of the individual pair phases.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegisterProtocol_occupation",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
+        "note": "Every nonzero ordered-register configuration has exactly one particle per cell throughout the protocol.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
-        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
-        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairs_exact_preparation",
-        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
-        "note": "One fixed seed works for every positive finite count; the full dynamical certificate includes the exact product amplitudes, reducing plane, normalized ordered and exchange paths, single occupancy, isolated-pair amplitudes and every common target concurrence.",
-        "status": "Lean/Mathlib verified; independent comparison passed."
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "All spectator controls vanish as operators; the family Hamiltonian is the unchanged plateau plus a single cell perturbation.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "At most eight onsite vertices and eight indexed actual matched graph edges.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
+      },
+      {
+        "source": "README §1.18; docs/natural-single-qubit-unitary-control.md; palomar/natural-single-qubit-unitary-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "Explicit uniform signed amplitude and real one-particle operator norm bounds.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       }
     ]
   },
@@ -506,67 +528,72 @@
     {
       "id": "PALOMAR-2026-11-06-000012",
       "relationship": "other",
-      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry underlying the present cell construction."
+      "note": "Version 1: the confined central crossing establishes two localized modes underlying the compact-cell geometry."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
       "relationship": "other",
-      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model; related context for geometric control, not a prerequisite for the parallel radial pulse."
+      "note": "Version 1: single-edge bright-level splitting is an earlier geometric-control result."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
-      "relationship": "other",
-      "note": "Version 1: coordinated exact preparation in a localized two-state plane; an earlier result in the development of localized qubit preparation."
+      "relationship": "builds-on",
+      "note": "Version 1: exact coordinated localized-state preparation supplies precursor pulse-control mathematics."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
       "relationship": "other",
-      "note": "Version 1: spectral protection under weak coordinated controls in the confined model. In contrast, the present parallel entanglement theorem requires no collective spectral gap."
+      "note": "Version 1: confined spectral protection under weak coordinated controls; no collective gap is assumed here."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
       "relationship": "other",
-      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model. The present theorem does not establish an analogous weak-control protection guarantee for interacting registers."
+      "note": "Version 1: arbitrarily weak protected preparation in the confined model; this remote-cell gate makes no such weak-control claim."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
       "relationship": "builds-on",
-      "note": "Version 1: the canonical bounded plateau and its central correction provide the one-particle Hamiltonian used in the present many-particle construction."
+      "note": "Version 1: the canonical bounded plateau and central correction are the unchanged physical Hamiltonian."
     },
     {
       "id": "PALOMAR-2026-11-27-000067",
       "relationship": "builds-on",
-      "note": "Version 1: exact spatial recurrence and compact-mode replication provide the geometric foundation for repeating certified two-cell motifs."
+      "note": "Version 1: exact recurrence of compact cells gives the geometric basis of arbitrary finite certified registers."
     },
     {
       "id": "PALOMAR-2026-11-28-000052",
       "relationship": "builds-on",
-      "note": "Version 1: compact natural plateau modes and infinite multiplicity provide the localized spectral foundation of the replicated cells."
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity supply the localized spectral foundation."
     },
     {
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
-      "note": "Version 1: exact simultaneous single-particle direct-sum preparation is a precursor to the finite tensor registers and localized control architecture used here. It does not by itself establish many-particle entanglement."
+      "note": "Version 1: independent direct-sum localized control is a precursor to local tensor-register gates."
     },
     {
       "id": "PALOMAR-2026-11-30-000037",
       "relationship": "other",
-      "note": "Version 1: quantitative availability of protected cells under finite defects provides related geometric selection results. The present parallel entanglement theorem does not prove robustness under defects."
+      "note": "Version 1: quantitative availability of protected cells is related geometric context, not a perturbation guarantee for this gate."
     },
     {
       "id": "PALOMAR-2026-12-03-000037",
-      "relationship": "other",
-      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane provide related context and normalized ring-mode definitions. The present result does not establish protection against arbitrary many-particle perturbations."
+      "relationship": "builds-on",
+      "note": "Version 1: exact local leakage coupling and cancellation provide the normalized ring-mode definitions and selectivity context."
     },
     {
       "id": "PALOMAR-2026-12-04-000089",
       "relationship": "builds-on",
-      "note": "Version 1: exact two-qubit noninteracting product-state preparation supplies the two-cell tensor and exchange-encoding foundations, subsequently extended to arbitrary finite registers in theorem 15."
+      "note": "Version 1: two-qubit product preparation supplies tensor and exchange-encoding foundations, extended in theorem 15."
     },
     {
       "id": "PALOMAR-2026-12-06-000024",
-      "relationship": "builds-on",
-      "note": "Version 1: the concrete continuous, bounded, finite-range radial parity decoder and exact two-cell entangling dynamics are the direct basis of the present parallel construction. Repeating the complete certified pair motif preserves the logical interaction energies and makes cross-pair coupling vanish exactly on the encoded supports."
+      "relationship": "other",
+      "note": "Version 1: the exact radial two-cell entangling pulse is a complementary operation, switched off during the present gate."
+    },
+    {
+      "id": "PALOMAR-2026-12-07-000025",
+      "relationship": "other",
+      "note": "Version 1: simultaneous preparation of arbitrarily many independent identical entangled pairs motivates gates on already entangled inputs; its radial pulse is not used in the present local gate."
     }
   ]
 }
