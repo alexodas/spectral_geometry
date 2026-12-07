@@ -501,72 +501,72 @@
       }
     ]
   },
-  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; No independent human mathematical peer review is claimed.",
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; no independent human mathematical peer review is claimed.",
   "related_formalizations": [
     {
       "id": "PALOMAR-2026-11-06-000012",
       "relationship": "other",
-      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry."
+      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry underlying the present cell construction."
     },
     {
       "id": "PALOMAR-2026-11-23-000017",
       "relationship": "other",
-      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model, an earlier result on local control."
+      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model; related context for geometric control, not a prerequisite for the parallel radial pulse."
     },
     {
       "id": "PALOMAR-2026-11-25-000001",
       "relationship": "other",
-      "note": "Version 1: coordinated exact preparation in a localized two-state plane, a predecessor of the present product-state protocol."
+      "note": "Version 1: coordinated exact preparation in a localized two-state plane; an earlier result in the development of localized qubit preparation."
     },
     {
       "id": "PALOMAR-2026-11-26-000015",
       "relationship": "other",
-      "note": "Version 1: spectral protection under weak coordinated controls in the confined model; a contrasting mechanism, since theorem 14 assumes no collective spectral gap."
+      "note": "Version 1: spectral protection under weak coordinated controls in the confined model. In contrast, the present parallel entanglement theorem requires no collective spectral gap."
     },
     {
       "id": "PALOMAR-2026-11-27-000003",
       "relationship": "other",
-      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model; no analogous weak-control guarantee is claimed for the present remote register."
+      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model. The present theorem does not establish an analogous weak-control protection guarantee for interacting registers."
     },
     {
       "id": "PALOMAR-2026-11-27-000042",
       "relationship": "builds-on",
-      "note": "Version 1: the canonical bounded plateau and its central correction."
+      "note": "Version 1: the canonical bounded plateau and its central correction provide the one-particle Hamiltonian used in the present many-particle construction."
     },
     {
       "id": "PALOMAR-2026-11-27-000067",
       "relationship": "builds-on",
-      "note": "Version 1: exact spatial recurrence and compact-mode replication."
+      "note": "Version 1: exact spatial recurrence and compact-mode replication provide the geometric foundation for repeating certified two-cell motifs."
     },
     {
       "id": "PALOMAR-2026-11-28-000052",
       "relationship": "builds-on",
-      "note": "Version 1: compact natural plateau modes and infinite multiplicity."
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity provide the localized spectral foundation of the replicated cells."
     },
     {
       "id": "PALOMAR-2026-11-28-000078",
       "relationship": "builds-on",
-      "note": "Version 1: exact simultaneous single-particle direct-sum preparation supplies the local trajectories and controls lifted here to a genuine two-excitation register."
+      "note": "Version 1: exact simultaneous single-particle direct-sum preparation is a precursor to the finite tensor registers and localized control architecture used here. It does not by itself establish many-particle entanglement."
     },
     {
       "id": "PALOMAR-2026-11-30-000037",
       "relationship": "other",
-      "note": "Version 1: quantitative availability of protected cells under finite defects; related geometric selection results, not a proof of two-particle perturbation protection."
+      "note": "Version 1: quantitative availability of protected cells under finite defects provides related geometric selection results. The present parallel entanglement theorem does not prove robustness under defects."
     },
     {
       "id": "PALOMAR-2026-12-03-000037",
       "relationship": "other",
-      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane; provides related context and the normalized ring-mode definitions. The present interacting result does not establish stability under arbitrary perturbations."
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane provide related context and normalized ring-mode definitions. The present result does not establish protection against arbitrary many-particle perturbations."
     },
     {
       "id": "PALOMAR-2026-12-04-000089",
       "relationship": "builds-on",
-      "note": "Version 1: the two-qubit noninteracting register, including both exchange encodings, provides the previously certified two-cell tensor and exchange encodings."
+      "note": "Version 1: exact two-qubit noninteracting product-state preparation supplies the two-cell tensor and exchange-encoding foundations, subsequently extended to arbitrary finite registers in theorem 15."
     },
     {
       "id": "PALOMAR-2026-12-06-000024",
       "relationship": "builds-on",
-      "note": "Version 1: the concrete bounded radial parity decoder and exact two-cell entangling dynamics."
+      "note": "Version 1: the concrete continuous, bounded, finite-range radial parity decoder and exact two-cell entangling dynamics are the direct basis of the present parallel construction. Repeating the complete certified pair motif preserves the logical interaction energies and makes cross-pair coupling vanish exactly on the encoded supports."
     }
   ]
 }
