@@ -1048,8 +1048,6 @@ for qualified in parallel_names:
 parallel_summary = (parallel / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
 parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
 parallel_proof = (root / "docs/natural-parallel-entangled-pairs.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
-if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml").read_bytes():
-    errors.append("Active root metadata must match theorem 17 candidate")
 if parallel_summary != parallel_meta["project"]["description"] or parallel_readme != parallel_summary or parallel_proof != parallel_summary:
     errors.append("Theorem 17 executive summary, proof record, package and metadata differ")
 # A registered result must not reference its own registry ID as a predecessor.
@@ -1064,7 +1062,7 @@ related_ids = [item.get("id") for item in parallel_meta.get("related_formalizati
 if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids or parallel_registry_id in related_ids:
     errors.append("Theorem 17 metadata must reference every prior registry ID exactly once")
 
-# Candidate 18 is separate from the consolidated root metadata and historical packages.
+# Theorem 18 is the active candidate; every predecessor snapshot is preserved.
 local_gate = root / "palomar/natural-single-qubit-unitary-control"
 if local_gate.exists():
     gate_cfg = json.loads((local_gate / "comparator.json").read_text(encoding="utf-8"))
@@ -1138,8 +1136,12 @@ if local_gate.exists():
         if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", gate_challenge, re.MULTILINE):
             errors.append("B11.1 missing Challenge declaration: " + qualified)
     gate_summary = (local_gate / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-    if gate_summary != gate_meta["project"]["description"]:
-        errors.append("B11.1 executive summary and metadata differ")
+    gate_readme = readme.split("### 1.18. Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph\n\n", 1)[1].split("\n\n#### 1.18.1.", 1)[0]
+    gate_proof = (root / "docs/natural-single-qubit-unitary-control.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope", 1)[0]
+    if (root / "formalization.yaml").read_bytes() != (local_gate / "formalization.yaml").read_bytes():
+        errors.append("Active root metadata must match theorem 18 candidate")
+    if gate_summary != gate_meta["project"]["description"] or gate_readme != gate_summary or gate_proof != gate_summary:
+        errors.append("B11.1 executive summary, proof record, package and metadata differ")
     gate_predecessor_readme = readme.split("### 1.18. ", 1)[0]
     gate_prior_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", gate_predecessor_readme))
     gate_related_ids = [item.get("id") for item in gate_meta.get("related_formalizations", [])]

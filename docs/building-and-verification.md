@@ -4,7 +4,7 @@
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated library contains **201 Lean/Mathlib-verified modules**, including ten for theorem 15, six for theorem 16 and one for theorem 17. All 46, 54 and 45 selected statements of those three results, respectively, passed independent Comparator verification. Historical verification counts remain unchanged.
+The canonical import list is maintained in [`SpectralGeometry.lean`](../SpectralGeometry.lean). The consolidated library contains **208 Lean/Mathlib-verified modules**, including ten for theorem 15, six for theorem 16, one for theorem 17 and seven for theorem 18. All 46, 54, 45 and 49 selected statements of those four results, respectively, passed independent Comparator verification. Historical verification counts remain unchanged.
 
 - **Analytic core, indexed points and certified windows (11):**
   - [`CanonicalProduct.lean`](../SpectralGeometry/CanonicalProduct.lean)
@@ -230,14 +230,14 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
 - **Parallel identical entangled pairs (1; consolidated theorem 17):**
   - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (Lean/Mathlib verified); additive encoded energies, invariance and factorized basis phases (Lean/Mathlib verified); dark-input state expansion, measured amplitudes, exact occupation and exchange evolution (Lean/Mathlib verified); assembled `naturalParallelPairs_exact_preparation` and its certificate (Lean/Mathlib verified; selected statements independently compared). See the [mathematical proof record](natural-parallel-entangled-pairs.md#proof-development).
 
-- **B11.1 — Local unitary control (core verified; unconsolidated research):**
+- **Theorem 18 (B11.1) — Exact independent single-qubit unitary control:**
   - [`AmmannBeenkerNaturalUnitaryEuler.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryEuler.lean) — special-unitary matrix synthesis and physical pulse-matrix identity verified with the 202-module research library; general unitary extension also verified with the 202-module research library.
   - [`AmmannBeenkerNaturalUnitaryDrift.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryDrift.lean) — zero-control free evolution and relative-unitary endpoint verified with the 203-module research library.
   - [`AmmannBeenkerFiniteRegisterUnitaryControl.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterUnitaryControl.lean) — all-input factorization and selective ordered-register evolution verified with the 204-module research library.
   - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
   - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint verified with the 206-module research library.
   - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
-  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module research library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; not yet registered or consolidated. The 201-module consolidated verified baseline is unchanged.
+  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module consolidated library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; consolidated in Chapter 1; not yet registered.
 
 ### 4.2. Lean toolchain and build commands
 
@@ -247,12 +247,12 @@ The project uses Lean 4 `v4.35.0` with its corresponding Mathlib version. Every 
 
 ```bash
 lake exe cache get
-lake build SpectralGeometry Palomar17Challenge Palomar17Solution
+lake build SpectralGeometry Palomar18Challenge Palomar18Solution
 ```
 
 The Lean and Mathlib versions are pinned by `lean-toolchain` and
 `lake-manifest.json`. Run `lake update` only when intentionally updating
-dependencies, not as part of routine verification. The active `Palomar17Challenge.lean`
+dependencies, not as part of routine verification. The active `Palomar18Challenge.lean`
 contains deliberate statement placeholders (`sorry`), and is judged
 against the substantive proof modules by Comparator rather than being
 treated as an independently proved library.
@@ -305,7 +305,7 @@ The seventeen results are listed in the same order as in Chapter 1. The first ni
 
 #### 4.3.11. Exact protection against localized defects
 
-[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 17; theorem 16 and earlier packages remain preserved.
+[Palomar candidate package](../palomar/natural-local-defect-protection/) · [Selected statements and proof details](natural-local-defect-protection.md#selected-statements) — formally proved and independently compared; not registered in the Palomar Registry. The historical package's Lake targets are `Palomar11Challenge` and `Palomar11Solution`. Use the package's `comparator.json` and `formalization.yaml` paths from the repository root. These historical packages remain available for explicit manual comparison; the current automated Comparator selection is theorem 18; all earlier packages remain preserved.
 
 #### 4.3.12. Quantitative availability of protected cells
 
@@ -330,6 +330,10 @@ The seventeen results are listed in the same order as in Chapter 1. The first ni
 #### 4.3.17. Exact simultaneous preparation of identical entangled pairs
 
 [Verification package](../palomar/natural-parallel-entangled-pairs/) · [Selected statements and proof details](natural-parallel-entangled-pairs.md#selected-statements) · [PALOMAR-2026-12-07-000025 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000025&version=1) — formally proved, independently compared and registered. All 201 substantive modules and 45 selected statements passed Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar17Challenge` and `Palomar17Solution`.
+
+#### 4.3.18. Exact independent single-qubit unitary control
+
+[Verification package](../palomar/natural-single-qubit-unitary-control/) · [Selected statements and proof details](natural-single-qubit-unitary-control.md#selected-statements) — formally proved and independently compared; not yet registered. All 208 substantive modules and 49 selected statements passed full Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar18Challenge` and `Palomar18Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 
@@ -357,10 +361,10 @@ with Bubblewrap configured, execute:
 
 ```bash
 python3 scripts/check-unified-comparator.py
-bash scripts/verify-comparator.sh palomar/natural-parallel-entangled-pairs/comparator.json
+bash scripts/verify-comparator.sh palomar/natural-single-qubit-unitary-control/comparator.json
 ```
 
-The automated verification workflow checks the complete Lean library and performs packaging, metadata and independent Lean, NanoDa and con-ron comparison of the **selected theorem 17** Challenge statements. Comparator-only iterations on the dedicated research branch can reuse a previous successful proof check only when the complete proof inputs are unchanged.
+The automated verification workflow checks the complete Lean library and performs packaging, metadata and independent Lean, NanoDa and con-ron comparison of the **selected theorem 18** Challenge statements. Comparator-only iterations on the dedicated research branch can reuse a previous successful proof check only when the complete proof inputs are unchanged.
 Historical comparison packages are preserved for explicit manual use.
 Cached pinned dependencies and compiled artifacts speed up verification
 without replacing verification of changed proof inputs or independent comparison. The workflow
