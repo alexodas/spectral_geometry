@@ -31,21 +31,39 @@ theorem coordinatedEuler_second_column (p t q : ℝ) :
   dsimp only
   rw [(coordinatedEuler_dark_column p t q).1,
     (coordinatedEuler_dark_column p t q).2]
+  have hs : star (Real.sin t : ℂ) = (Real.sin t : ℂ) := by
+    apply Complex.ext <;> simp [Complex.star_def]
+  have hc : star (Real.cos t : ℂ) = (Real.cos t : ℂ) := by
+    apply Complex.ext <;> simp [Complex.star_def]
+  have hi : star Complex.I = -Complex.I := by
+    apply Complex.ext <;> simp [Complex.star_def]
   constructor
   · have h : coordinatedPhase (-(p - q)) =
         coordinatedPhase q * coordinatedPhase (-p) := by
       rw [← coordinatedPhase_add]
       congr 1
       ring
-    simp [star_mul, unitaryEuler_phase_star, h, coordinatedRotationZ,
-      coordinatedRotationX, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    have hm : (coordinatedRotationZ q * coordinatedRotationX t *
+        coordinatedRotationZ p) 0 1 =
+        coordinatedPhase q * (Complex.I * (Real.sin t : ℂ)) *
+          coordinatedPhase (-p) := by
+      simp [coordinatedRotationZ, coordinatedRotationX, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [hm]
+    simp only [star_mul, unitaryEuler_phase_star, h, hs, hi]
+    ring
   · have h : coordinatedPhase (-(p + q)) =
         coordinatedPhase (-q) * coordinatedPhase (-p) := by
       rw [← coordinatedPhase_add]
       congr 1
       ring
-    simp [star_mul, unitaryEuler_phase_star, h, coordinatedRotationZ,
-      coordinatedRotationX, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    have hm : (coordinatedRotationZ q * coordinatedRotationX t *
+        coordinatedRotationZ p) 1 1 =
+        coordinatedPhase (-q) * (Real.cos t : ℂ) *
+          coordinatedPhase (-p) := by
+      simp [coordinatedRotationZ, coordinatedRotationX, Matrix.mul_apply, Fin.sum_univ_two]
+    rw [hm]
+    simp only [star_mul, unitaryEuler_phase_star, h, hc]
+    ring
 
 /-- A special-unitary two-by-two matrix has a normalized first column,
 and its second column is fixed by the determinant-one condition. -/
@@ -95,9 +113,9 @@ theorem coordinatedEuler_reaches_specialUnitary
   ext i j
   fin_cases i <;> fin_cases j
   · exact ha
-  · rw [h01, hb, hc]
+  · exact h01.trans (by rw [hb, hc])
   · exact hb
-  · rw [h11, ha, hD]
+  · exact h11.trans (by rw [ha, hD])
 
 /-- The physical unit-duration pulse matrices realize every special-unitary
 matrix up to the explicitly retained scalar phase. -/
