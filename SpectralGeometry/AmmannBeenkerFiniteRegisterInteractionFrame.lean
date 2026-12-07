@@ -141,6 +141,7 @@ theorem naturalSelectedGateVector_free (n : ℕ) (S : Finset Vertex)
   rw [registerNonemptyPropagator_product _
     (naturalComplexFamilyHamiltonian_selfAdjoint _ _ _) n _ 3 (by norm_num)]
   congr 1
+  apply congrArg (registerNonemptyProduct n)
   funext k
   unfold naturalSelectedGateFactor naturalSelectedIdealFactor
   rw [naturalFreePropagator_local S hp hd (v k) (hv k) _ 3 (by norm_num),
