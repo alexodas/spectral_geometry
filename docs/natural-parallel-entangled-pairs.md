@@ -20,8 +20,6 @@ This duration is independent of N. At every time, the full logical state is the 
 
 **Why it matters.** The geometry provides an exact mechanism for preparing redundant copies of a known entangled quantum resource without individual pair control, unwanted coupling between copies or an assumed collective spectral gap. This is not cloning an unknown state, quantum error correction or a guarantee of experimental robustness. The occupied physical region and particle count must grow; the theorem does not prove hardware feasibility or superiority over periodic architectures.
 
-All 201 substantive Lean modules and all 45 selected statements passed full Lean/Mathlib and independent Comparator verification, respectively, including Lean default, NanoDa and con-ron. Registry registration and independent human scientific assessment remain separate.
-
 ## Mathematical scope and dependencies
 
 **Original author-designated B11 target — now consolidated.**
