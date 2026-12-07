@@ -67,3 +67,13 @@ roots = ["Palomar16Challenge"]
 name = "Palomar16Solution"
 srcDir = "palomar/natural-radial-entanglement"
 roots = ["Palomar16Solution"]
+
+[[lean_lib]]
+name = "Palomar17Challenge"
+srcDir = "palomar/natural-parallel-entangled-pairs"
+roots = ["Palomar17Challenge"]
+
+[[lean_lib]]
+name = "Palomar17Solution"
+srcDir = "palomar/natural-parallel-entangled-pairs"
+roots = ["Palomar17Solution"]

@@ -1,0 +1,572 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph",
+    "description": "**One pulse, arbitrarily many identical entangled pairs, and no leakage.** On the same infinite Ammann–Beenker graph, the seventeenth theorem proves that any positive finite number N of mutually independent two-qubit pairs can be prepared simultaneously by a single distance-dependent interaction.\n\nEach qubit is stored in two compact wave patterns, A and B, in a small cell. Start with one particle in each of 2N cells, in the equal positive superposition of its two modes. Choose one certified pair of cells and repeat its entire geometry by translation. The copies are far enough apart that the interaction between different pairs is exactly zero. The interaction acts on every particle pair, not just on the intended partners.\n\nA single continuous, bounded radial interaction from theorem 16 is used everywhere. Its positive strength J and its finite range are fixed independently of N. In units where the reduced Planck constant ℏ = 1, each pair has the same concurrence (a measure of pure two-qubit entanglement) at elapsed time t:\n\nC(t) = |sin(2 J t)|.\n\nFor any desired concurrence c between zero and one, use the common pulse duration\n\nT(c) = arcsin(c) / (2 J).\n\nThis duration is independent of N. At every time, the full logical state is the tensor product of N identical pure pair states. Each pair has the same complex amplitudes and relative phases as an isolated pair; equality of concurrence alone is not the result. Each of its four logical probabilities remains 1/4. The state stays normalized, with exactly one particle in every cell and zero leakage. The result holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.\n\n**Why it matters.** The geometry provides an exact mechanism for preparing redundant copies of a known entangled quantum resource without individual pair control, unwanted coupling between copies or an assumed collective spectral gap. This is not cloning an unknown state, quantum error correction or a guarantee of experimental robustness. The occupied physical region and particle count must grow; the theorem does not prove hardware feasibility or superiority over periodic architectures.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.SP"
+    ],
+    "msc2020": [
+      "81P68",
+      "81Q10",
+      "47B36",
+      "05C50",
+      "52C23"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated proof development under the maintainer's direction. The contribution is the exact simultaneous realization of a finite logical matching by replicated certified cell motifs and a fixed distance-only radial interaction; no novelty claim for tensor factorization or controlled-phase gates.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    },
+    {
+      "title": "Entanglement of indistinguishable particles shared between two parties",
+      "authors": [
+        "H. M. Wiseman",
+        "J. A. Vaccaro"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
+      "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
+    },
+    {
+      "title": "Entanglement of Formation of an Arbitrary State of Two Qubits",
+      "authors": [
+        "William K. Wootters"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.80.2245",
+      "note": "Standard pure-state concurrence; not a claim of novelty for the concurrence formula."
+    },
+    {
+      "title": "Stability of quasicrystals composed of soft isotropic particles",
+      "authors": [
+        "Kobi Barkan",
+        "Haim Diamant",
+        "Ron Lifshitz"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.83.172201",
+      "note": "Designed isotropic pair potentials in soft matter, not this quantum interaction."
+    },
+    {
+      "title": "Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals",
+      "authors": [
+        "Kobi Barkan",
+        "Michael Engel",
+        "Ron Lifshitz"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.113.098304",
+      "note": "Context for isotropic potential design; not a realization of the radial parity decoder."
+    },
+    {
+      "title": "Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.123.170503",
+      "note": "Experimental precedent for parallel gates, not this exact graph Hamiltonian."
+    },
+    {
+      "title": "High-fidelity parallel entangling gates on a neutral-atom quantum computer",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1038/s41586-023-06481-y",
+      "note": "Experimental parallel entangling gates; not a realization of this radial law."
+    },
+    {
+      "title": "Cut and project sets with polytopal window II: Linear repetitivity",
+      "authors": [
+        "Henna Koivusalo",
+        "James J. Walton"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1090/tran/8633",
+      "note": "Repetitivity context; the actual certificate uses the repository's exact finite-pattern recurrence."
+    }
+  ],
+  "status": {
+    "scope": "Arbitrary positive finite N, 2N certified compact cells, fixed seed and cutoff, common radial strength and target concurrence, exact full-space ordered and exchange-encoded dynamics, no leakage and exact single occupation.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "Exact ideal signed radial interaction, initial compact dark product, finite particle number and unbounded available graph. No arbitrary entangled-state synthesis, robustness, hardware synthesis, collective spectral gap, fixed control region or priority claim."
+  },
+  "review": {
+    "status": "All 201 substantive Lean modules and all 45 selected statements passed full Lean/Mathlib checking and independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment have not been completed.",
+    "reviewers": [],
+    "notes": "Standard tensor factorization and controlled-phase concurrence are not priority claims. Independent scientific assessment of the graph-specific realization remains open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "note": "The zero lift lies in the acceptance window.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "note": "Every graph matching reverses itself.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "The canonical plateau height is at least five.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "The normalized onsite potential is bounded by one.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "note": "All seventeen central cell lifts are admitted.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Square norms of a register state are summable.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Square summability gives register Hilbert-space membership.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Coordinate slices preserve addition.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Coordinate slices preserve scalar multiplication.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Square-summable slices assemble into a square-summable state.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "The coordinate product of square-summable states is square summable.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "A bounded operator acting on each right slice preserves square summability.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "The lifted right-coordinate linear operator obeys its norm bound.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "Swapping two coordinates preserves square summability.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "Swapping two coordinates preserves norm.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The real part of a complex register state is square summable.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The imaginary part of a complex register state is square summable.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Joining square-summable real and imaginary parts gives a complex register state.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Taking real parts preserves addition.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Taking imaginary parts preserves addition.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The real part of scalar multiplication has the usual complex formula.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The imaginary part of scalar multiplication has the usual complex formula.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The complexification of a bounded real operator obeys its norm bound.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "The concrete radial decoder exactly recovers the product of lift parities at every actual vertex pair.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "A bounded real coordinate weight preserves square summability.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "The diagonal multiplication operator obeys its stated bound.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "The radial interaction profile is continuous.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "The profile vanishes at and beyond its exact squared-distance cutoff.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "The magnitude of the interaction energy is at most the absolute strength.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "Converting nested coordinates to an indexed word and back is the identity.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "Converting an indexed word to nested coordinates and back is the identity.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "An equivalence of configuration sets preserves square summability.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Configuration relabelling preserves addition.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Configuration relabelling preserves scalar multiplication.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Configuration relabelling is norm bounded by one.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "The exchange encoding transforms by the trivial or sign character under any coordinate permutation.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelFinitePattern_separated",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "Arbitrarily many translated copies of a finite candidate pattern can be made remote and separated at every candidate lift while preserving admission.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_crossWeight_zero",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "The radial interaction between any two occupied cells in different copies is exactly zero.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairFamily_exists",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "One fixed certified seed determines a family of arbitrarily many translated pairs at a fixed cutoff.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRadialWeight_relabel",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "The sum of radial energies over every unordered coordinate pair is invariant under relabelling.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "The full register radial weight has a finite quadratic-in-particle-count bound.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelPairFamily_weight_on_support",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "On every nonzero compact ring-product configuration the total radial weight equals the sum of seed logical pair weights.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialHamiltonian_basis",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "Each encoded basis word is an exact eigenstate of the full Hamiltonian, with the sum of the seed pair energies.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelRadialPropagator_factorizedPhase",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "The full operator exponential acts on a basis word by the product of the individual pair phases.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      },
+      {
+        "source": "README §1.17; docs/natural-parallel-entangled-pairs.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalParallelPairs_exact_preparation",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "One fixed seed works for every positive finite count; the full dynamical certificate includes the exact product amplitudes, reducing plane, normalized ordered and exchange paths, single occupancy, isolated-pair amplitudes and every common target concurrence.",
+        "status": "Lean/Mathlib verified; independent comparison passed."
+      }
+    ]
+  },
+  "acknowledgements": "Alessandro Odasso, who is not a mathematician, conceived and directs this research to explore the scientific capabilities of large language models. The theorem statements and Lean proof development were generated with OpenAI ChatGPT under his direction, according to his account. Lean and Mathlib provide machine-checked formal proofs; no independent human mathematical peer review is claimed.",
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing establishes exactly two independent localized eigenstates and introduces the compact-mode geometry underlying the present cell construction."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "other",
+      "note": "Version 1: signed bright-level splitting under a single changed edge in the confined model; related context for geometric control, not a prerequisite for the parallel radial pulse."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "other",
+      "note": "Version 1: coordinated exact preparation in a localized two-state plane; an earlier result in the development of localized qubit preparation."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "other",
+      "note": "Version 1: spectral protection under weak coordinated controls in the confined model. In contrast, the present parallel entanglement theorem requires no collective spectral gap."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "other",
+      "note": "Version 1: protected exact preparation with arbitrarily weak controls in the confined model. The present theorem does not establish an analogous weak-control protection guarantee for interacting registers."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: the canonical bounded plateau and its central correction provide the one-particle Hamiltonian used in the present many-particle construction."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact spatial recurrence and compact-mode replication provide the geometric foundation for repeating certified two-cell motifs."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity provide the localized spectral foundation of the replicated cells."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: exact simultaneous single-particle direct-sum preparation is a precursor to the finite tensor registers and localized control architecture used here. It does not by itself establish many-particle entanglement."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells under finite defects provides related geometric selection results. The present parallel entanglement theorem does not prove robustness under defects."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "other",
+      "note": "Version 1: exact local leakage coupling and cancellation for the one-particle compact plane provide related context and normalized ring-mode definitions. The present result does not establish protection against arbitrary many-particle perturbations."
+    },
+    {
+      "id": "PALOMAR-2026-12-04-000089",
+      "relationship": "builds-on",
+      "note": "Version 1: exact two-qubit noninteracting product-state preparation supplies the two-cell tensor and exchange-encoding foundations, subsequently extended to arbitrary finite registers in theorem 15."
+    },
+    {
+      "id": "PALOMAR-2026-12-06-000024",
+      "relationship": "builds-on",
+      "note": "Version 1: the concrete continuous, bounded, finite-range radial parity decoder and exact two-cell entangling dynamics are the direct basis of the present parallel construction. Repeating the complete certified pair motif preserves the logical interaction energies and makes cross-pair coupling vanish exactly on the encoded supports."
+    }
+  ]
+}

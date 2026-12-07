@@ -40,6 +40,7 @@ if per_theorem_configs != [
     "palomar/natural-finite-register-preparation/comparator.json",
     "palomar/natural-local-defect-protection/comparator.json",
     "palomar/natural-optimal-leakage/comparator.json",
+    "palomar/natural-parallel-entangled-pairs/comparator.json",
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
     "palomar/natural-radial-entanglement/comparator.json",
@@ -954,8 +955,6 @@ radial_names = [
     "SpectralGeometry.AmmannBeenker.radialExchangePath_concurrence",
     "SpectralGeometry.AmmannBeenker.naturalRadialPair_exact_entanglement"
 ]
-if (root / "formalization.yaml").read_bytes() != (radial / "formalization.yaml").read_bytes():
-    errors.append("Active metadata must match theorem 16 candidate")
 if (radial_cfg.get("challenge_module"), radial_cfg.get("solution_module")) != ("Palomar16Challenge", "Palomar16Solution"):
     errors.append("Theorem 16 module names differ")
 if radial_cfg.get("theorem_names") != radial_names or [s.get("lean") for s in radial_meta.get("alignment", {}).get("statements", [])] != radial_names:
@@ -975,6 +974,87 @@ radial_summary = (root / "docs/natural-radial-entanglement.md").read_text(encodi
 radial_readme_summary = readme.split("### 1.16. Exact Phase-Controlled Entanglement through Radial Interactions on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.16.1.", 1)[0]
 if radial_summary != radial_meta["project"]["description"] or radial_readme_summary != radial_summary:
     errors.append("Theorem 16 executive summary, README and metadata differ")
+
+
+# The consolidated theorem 17 candidate is independent of every historical snapshot.
+parallel = root / "palomar/natural-parallel-entangled-pairs"
+parallel_cfg = json.loads((parallel / "comparator.json").read_text(encoding="utf-8"))
+parallel_meta = json.loads((parallel / "formalization.yaml").read_text(encoding="utf-8"))
+parallel_challenge = (parallel / "Palomar17Challenge.lean").read_text(encoding="utf-8")
+parallel_solution = (parallel / "Palomar17Solution.lean").read_text(encoding="utf-8")
+parallel_names = [
+    "SpectralGeometry.AmmannBeenker.admitted_zero",
+    "SpectralGeometry.AmmannBeenker.mate_involutive",
+    "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+    "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+    "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+    "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+    "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+    "SpectralGeometry.AmmannBeenker.registerSlice_add",
+    "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+    "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+    "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+    "SpectralGeometry.AmmannBeenker.registerRight_summable",
+    "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+    "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+    "SpectralGeometry.AmmannBeenker.registerRe_mem",
+    "SpectralGeometry.AmmannBeenker.registerIm_mem",
+    "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+    "SpectralGeometry.AmmannBeenker.registerRe_add",
+    "SpectralGeometry.AmmannBeenker.registerIm_add",
+    "SpectralGeometry.AmmannBeenker.registerRe_smul",
+    "SpectralGeometry.AmmannBeenker.registerIm_smul",
+    "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+    "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+    "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+    "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+    "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+    "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+    "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+    "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+    "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+    "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+    "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+    "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+    "SpectralGeometry.AmmannBeenker.parallelFinitePattern_separated",
+    "SpectralGeometry.AmmannBeenker.parallelPairFamily_crossWeight_zero",
+    "SpectralGeometry.AmmannBeenker.naturalParallelPairFamily_exists",
+    "SpectralGeometry.AmmannBeenker.parallelRadialWeight_relabel",
+    "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
+    "SpectralGeometry.AmmannBeenker.parallelPairFamily_weight_on_support",
+    "SpectralGeometry.AmmannBeenker.naturalParallelRadialHamiltonian_basis",
+    "SpectralGeometry.AmmannBeenker.naturalParallelRadialPropagator_factorizedPhase",
+    "SpectralGeometry.AmmannBeenker.naturalParallelPairs_exact_preparation"
+]
+if (parallel_cfg.get("challenge_module"), parallel_cfg.get("solution_module")) != ("Palomar17Challenge", "Palomar17Solution"):
+    errors.append("B11 must use separate Lake modules")
+if parallel_cfg.get("theorem_names") != parallel_names or [s.get("lean") for s in parallel_meta.get("alignment", {}).get("statements", [])] != parallel_names:
+    errors.append("B11 selected statements or metadata alignment differs")
+if parallel_cfg.get("definition_names") != [] or parallel_cfg.get("permitted_axioms") != ["propext", "Quot.sound", "Classical.choice"] or parallel_cfg.get("permitted_axioms") != parallel_meta.get("status", {}).get("axioms"):
+    errors.append("B11 definitions or permitted axioms differ")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", parallel_challenge, re.MULTILINE) != ["Mathlib"]:
+    errors.append("B11 Challenge must import exactly Mathlib")
+if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", parallel_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerParallelPairGeometry"]:
+    errors.append("B11 Solution import differs")
+if len(parallel_challenge.splitlines()) > 1000 or len(parallel_challenge.encode("utf-8")) > 100 * 1024:
+    errors.append("B11 Challenge exceeds source limits")
+for qualified in parallel_names:
+    if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", parallel_challenge, re.MULTILINE):
+        errors.append("B11 missing Challenge declaration: " + qualified)
+parallel_summary = (parallel / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
+parallel_proof = (root / "docs/natural-parallel-entangled-pairs.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
+if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml").read_bytes():
+    errors.append("Active root metadata must match theorem 17 candidate")
+if parallel_summary != parallel_meta["project"]["description"] or parallel_readme != parallel_summary or parallel_proof != parallel_summary:
+    errors.append("Theorem 17 executive summary, proof record, package and metadata differ")
+registered_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", readme))
+related_ids = [item.get("id") for item in parallel_meta.get("related_formalizations", [])]
+if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids:
+    errors.append("Theorem 17 metadata must reference every prior registry ID exactly once")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

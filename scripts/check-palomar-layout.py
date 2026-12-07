@@ -48,6 +48,8 @@ for name in (
     "palomar/natural-finite-register-preparation/formalization.yaml",
     "palomar/natural-radial-entanglement/comparator.json",
     "palomar/natural-radial-entanglement/formalization.yaml",
+    "palomar/natural-parallel-entangled-pairs/comparator.json",
+    "palomar/natural-parallel-entangled-pairs/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))
