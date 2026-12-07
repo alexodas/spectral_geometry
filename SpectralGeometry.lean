@@ -224,6 +224,8 @@ public import SpectralGeometry.AmmannBeenkerFiniteRegisterGate
 
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame
 
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate
+
 public section
 
 /-!
