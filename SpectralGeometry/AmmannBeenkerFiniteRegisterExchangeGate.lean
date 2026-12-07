@@ -57,7 +57,9 @@ theorem naturalSelectedExchangeProtocol_mem_norm (fermionic : Bool) (n : ℕ)
   constructor
   · rw [← naturalFiniteExchangePlane_map] at hf
     obtain ⟨g,hg,rfl⟩ := hf
-    rw [naturalSelectedRegisterProtocol_exchange]
+    change naturalSelectedRegisterProtocol n S target p θ q
+      (registerFiniteExchange fermionic n g) t ∈ naturalFiniteExchangePlane fermionic n v
+    rw [naturalSelectedRegisterProtocol_exchange fermionic n S target p θ q g t]
     exact naturalFiniteExchange_mem fermionic n v _
       (naturalSelectedRegisterProtocol_mem n S hp hd v hv target p θ q g hg t)
   · exact registerThreePulse_norm _ _ _
