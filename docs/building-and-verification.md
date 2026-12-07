@@ -230,6 +230,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
 - **Parallel identical entangled pairs (1; consolidated theorem 17):**
   - [`AmmannBeenkerParallelPairGeometry.lean`](../SpectralGeometry/AmmannBeenkerParallelPairGeometry.lean) — paired finite-pattern recurrence, indexed family existence, fixed cutoff, identical logical energies and cross-pair vanishing (Lean/Mathlib verified); full finite-particle radial Hamiltonian, bounded self-adjointness and exchange intertwining (Lean/Mathlib verified); additive encoded energies, invariance and factorized basis phases (Lean/Mathlib verified); dark-input state expansion, measured amplitudes, exact occupation and exchange evolution (Lean/Mathlib verified); assembled `naturalParallelPairs_exact_preparation` and its certificate (Lean/Mathlib verified; selected statements independently compared). See the [mathematical proof record](natural-parallel-entangled-pairs.md#proof-development).
 
+- **B11.1 — Local unitary control (research in progress; not yet verified):**
+  - [`AmmannBeenkerNaturalUnitaryEuler.lean`](../SpectralGeometry/AmmannBeenkerNaturalUnitaryEuler.lean) — special-unitary matrix synthesis and physical pulse-matrix identity; first formal proof candidate. The 201-module consolidated verified baseline is unchanged.
+
 ### 4.2. Lean toolchain and build commands
 
 [↑ Back to table of contents](../README.md#table-of-contents)
