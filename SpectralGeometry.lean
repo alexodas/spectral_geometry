@@ -218,6 +218,8 @@ public import SpectralGeometry.AmmannBeenkerNaturalUnitaryEuler
 
 public import SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift
 
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterUnitaryControl
+
 public section
 
 /-!
