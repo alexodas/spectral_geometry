@@ -216,6 +216,8 @@ public import SpectralGeometry.AmmannBeenkerParallelPairGeometry
 
 public import SpectralGeometry.AmmannBeenkerNaturalUnitaryEuler
 
+public import SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift
+
 public section
 
 /-!
