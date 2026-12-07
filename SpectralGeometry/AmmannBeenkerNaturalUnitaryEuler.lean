@@ -113,9 +113,9 @@ theorem coordinatedEuler_reaches_specialUnitary
   ext i j
   fin_cases i <;> fin_cases j
   · exact ha
-  · exact h01.trans (by rw [hb, hc])
+  · exact h01.trans ((congrArg (fun z : ℂ => -star z) hb).trans hc.symm)
   · exact hb
-  · exact h11.trans (by rw [ha, hD])
+  · exact h11.trans ((congrArg (fun z : ℂ => star z) ha).trans hD.symm)
 
 /-- The physical unit-duration pulse matrices realize every special-unitary
 matrix up to the explicitly retained scalar phase. -/
