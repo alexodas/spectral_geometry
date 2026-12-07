@@ -163,6 +163,9 @@ jobs:
           ruby scripts/validate-formalization.rb palomar/natural-finite-register-preparation/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-radial-entanglement/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-parallel-entangled-pairs/formalization.yaml
+          if test -f palomar/natural-single-qubit-unitary-control/formalization.yaml; then
+            ruby scripts/validate-formalization.rb palomar/natural-single-qubit-unitary-control/formalization.yaml
+          fi
           python3 scripts/check-full-proof-coverage.py
           python3 scripts/check-no-proof-holes.py
       # The full Lean job is the sole cache writer. Restore its entire
@@ -189,17 +192,27 @@ jobs:
             lake exe cache get
           fi
       - name: Build Comparator modules (reuse unchanged verified dependencies)
-        run: lake build Palomar17Challenge Palomar17Solution
+        run: |
+          if test -f palomar/natural-single-qubit-unitary-control/comparator.json; then
+            lake build Palomar18Challenge Palomar18Solution
+          else
+            lake build Palomar17Challenge Palomar17Solution
+          fi
       - name: Prepare disposable Comparator sandbox
         run: |
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           # PalomarTemplate's AppArmor adjustment is confined to this disposable runner.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Compare B11 parallel entangled pairs with bundled kernels
-        id: comparator17
+      - name: Compare selected candidate with bundled kernels
+        id: comparator_candidate
         run: |
-          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh palomar/natural-parallel-entangled-pairs/comparator.json
+          config=palomar/natural-parallel-entangled-pairs/comparator.json
+          if test -f palomar/natural-single-qubit-unitary-control/comparator.json; then config=palomar/natural-single-qubit-unitary-control/comparator.json; fi
+          timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh "$config"
       - name: Diagnose declaration differences after comparison failure
-        if: failure() && steps.comparator17.outcome == 'failure'
-        run: python3 scripts/diagnose-comparator.py palomar/natural-parallel-entangled-pairs/comparator.json
+        if: failure() && steps.comparator_candidate.outcome == 'failure'
+        run: |
+          config=palomar/natural-parallel-entangled-pairs/comparator.json
+          if test -f palomar/natural-single-qubit-unitary-control/comparator.json; then config=palomar/natural-single-qubit-unitary-control/comparator.json; fi
+          python3 scripts/diagnose-comparator.py "$config"

@@ -50,6 +50,8 @@ for name in (
     "palomar/natural-radial-entanglement/formalization.yaml",
     "palomar/natural-parallel-entangled-pairs/comparator.json",
     "palomar/natural-parallel-entangled-pairs/formalization.yaml",
+    "palomar/natural-single-qubit-unitary-control/comparator.json",
+    "palomar/natural-single-qubit-unitary-control/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))
