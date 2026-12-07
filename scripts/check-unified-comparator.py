@@ -1051,9 +1051,16 @@ if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml
     errors.append("Active root metadata must match theorem 17 candidate")
 if parallel_summary != parallel_meta["project"]["description"] or parallel_readme != parallel_summary or parallel_proof != parallel_summary:
     errors.append("Theorem 17 executive summary, proof record, package and metadata differ")
-registered_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", readme))
+# A registered result must not reference its own registry ID as a predecessor.
+# Restrict predecessor IDs to Chapter 1 before theorem 17, preserving the
+# submitted metadata even when later registrations are added.
+prior_readme, parallel_section = readme.split("### 1.17. ", 1)
+registered_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", prior_readme))
+parallel_registry_id = "PALOMAR-2026-12-07-000025"
+if parallel_registry_id not in parallel_section.split("\n## 7. References", 1)[0]:
+    errors.append("Theorem 17 registration note is missing")
 related_ids = [item.get("id") for item in parallel_meta.get("related_formalizations", [])]
-if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids:
+if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids or parallel_registry_id in related_ids:
     errors.append("Theorem 17 metadata must reference every prior registry ID exactly once")
 
 for error in errors:

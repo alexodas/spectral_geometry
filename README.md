@@ -149,7 +149,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the seventeen main results of this ongoing research project, thirteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
+The following sections present the seventeen main results of this ongoing research project, fourteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -865,6 +865,8 @@ The same radial law and free Hamiltonian commute with particle permutations. The
 ![Resource scaling and redundancy of independent pair states](docs/figures/theorem-17-redundancy.svg)
 
 *Figure 3 — Increasing N increases particle number and spatial coverage, not the strength, range or duration of the specified radial pulse. The repeated states are independent copies of a known quantum resource; they do not form an error-correcting code.*
+
+**Palomar registration.** The seventeenth result was registered on 7 December 2026 as [PALOMAR-2026-12-07-000025 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000025&version=1). Registration does not establish independent human peer review, scientific novelty or experimental feasibility.
 
 The theorem supplies an exact redundancy mechanism: rather than preparing one known entangled pair and then repeating the operation serially, one can prepare any finite number of identical, mutually independent resources at once. The repeated geometry makes the same radial law act in the same way on every intended pair, without individual pair controls during the entangling interval. This may provide a mathematical starting point for distributed entangled-resource preparation and for studying the use of spare copies. Standard parallel controlled-phase gates are known, including [Levine et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.170503) and [Evered et al. (2023)](https://doi.org/10.1038/s41586-023-06481-y). The specific contribution here is an exact realization on the connected infinite cut-and-project graph, using complete motif recurrence, one finite-range radial decoder and full-space invariant dynamics.
 

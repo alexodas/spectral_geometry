@@ -252,7 +252,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The seventeen results are listed in the same order as in Chapter 1. The first nine, the twelfth through fourteenth and the sixteenth are registered in the Palomar Registry. The tenth, eleventh, fifteenth and seventeenth are formally proved and independently compared but not registered. Thirteen of the seventeen results are registered.
+The seventeen results are listed in the same order as in Chapter 1. The first nine, the twelfth through fourteenth, the sixteenth and the seventeenth are registered in the Palomar Registry. The tenth, eleventh and fifteenth are formally proved and independently compared but not registered. Fourteen of the seventeen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -320,7 +320,7 @@ The seventeen results are listed in the same order as in Chapter 1. The first ni
 
 #### 4.3.17. Exact simultaneous preparation of identical entangled pairs
 
-[Verification package](../palomar/natural-parallel-entangled-pairs/) · [Selected statements and proof details](natural-parallel-entangled-pairs.md#selected-statements) — formally proved and independently compared; not registered. All 201 substantive modules and 45 selected statements passed Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar17Challenge` and `Palomar17Solution`.
+[Verification package](../palomar/natural-parallel-entangled-pairs/) · [Selected statements and proof details](natural-parallel-entangled-pairs.md#selected-statements) · [PALOMAR-2026-12-07-000025 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000025&version=1) — formally proved, independently compared and registered. All 201 substantive modules and 45 selected statements passed Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar17Challenge` and `Palomar17Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 

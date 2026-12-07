@@ -1,6 +1,6 @@
 # Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
 
-Consolidated theorem 17; formally proved and independently compared. Not submitted to the Palomar Registry.
+Consolidated theorem 17; formally proved, independently compared and registered on 7 December 2026 as [PALOMAR-2026-12-07-000025 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000025&version=1). The submitted executive summary and metadata are preserved verbatim.
 
 ## Executive summary
 
