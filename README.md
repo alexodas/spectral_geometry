@@ -49,7 +49,7 @@ Select a chapter or section to open its heading.
     - [1.16.2. Why physical distance reveals parity](#1162-why-physical-distance-reveals-parity)
     - [1.16.3. Changing entanglement without changing probabilities](#1163-changing-entanglement-without-changing-probabilities)
     - [1.16.4. Why this result matters](#1164-why-this-result-matters)
-  - [1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage](#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage)
+  - [1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph](#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage-on-an-infinite-ammannbeenker-graph)
     - [1.17.1. From one entangled pair to many](#1171-from-one-entangled-pair-to-many)
     - [1.17.2. One radial law, fixed before the number of pairs](#1172-one-radial-law-fixed-before-the-number-of-pairs)
     - [1.17.3. Identical states, not just identical entanglement](#1173-identical-states-not-just-identical-entanglement)
@@ -757,7 +757,7 @@ There are substantial limits. Increasing the separation requires increasing the 
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
 
-### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage
+### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
 
 **One pulse, arbitrarily many identical entangled pairs, and no leakage.** On the same infinite Ammann–Beenker graph, the seventeenth theorem proves that any positive finite number N of mutually independent two-qubit pairs can be prepared simultaneously by a single distance-dependent interaction.
 

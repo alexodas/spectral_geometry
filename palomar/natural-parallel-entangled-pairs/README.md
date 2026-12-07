@@ -1,4 +1,4 @@
-# Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage
+# Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
 
 Consolidated theorem 17; formally proved and independently compared. Not submitted to the Palomar Registry.
 

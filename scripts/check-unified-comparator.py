@@ -1045,7 +1045,7 @@ for qualified in parallel_names:
     if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", parallel_challenge, re.MULTILINE):
         errors.append("B11 missing Challenge declaration: " + qualified)
 parallel_summary = (parallel / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
+parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
 parallel_proof = (root / "docs/natural-parallel-entangled-pairs.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
 if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml").read_bytes():
     errors.append("Active root metadata must match theorem 17 candidate")

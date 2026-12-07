@@ -1,6 +1,6 @@
-# Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage
+# Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
 
-[↑ Back to table of contents](../README.md#table-of-contents) · [Consolidated theorem](../README.md#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage)
+[↑ Back to table of contents](../README.md#table-of-contents) · [Consolidated theorem](../README.md#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage-on-an-infinite-ammannbeenker-graph)
 
 ## Executive summary
 
