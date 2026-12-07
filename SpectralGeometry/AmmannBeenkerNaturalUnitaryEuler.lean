@@ -131,5 +131,78 @@ theorem naturalProtocolMatrix_reaches_specialUnitary
   refine ⟨p, t, q, h0, h1, naturalProtocolPhase_norm p t q, ?_⟩
   rw [naturalProtocolMatrix_rotation, hU]
 
+/-- A unitary matrix has a determinant of unit modulus. -/
+theorem coordinatedUnitary_det_norm
+    (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (hu : U.conjTranspose * U = 1) : ‖U.det‖ = 1 := by
+  have hs : U.conjTranspose.det = star U.det := by
+    simp only [Matrix.det_fin_two, Matrix.conjTranspose_apply, star_sub, star_mul]
+    ring
+  have h := congrArg Matrix.det hu
+  rw [Matrix.det_mul, hs, Matrix.det_one] at h
+  have hr := congrArg Complex.re h
+  simp [Complex.star_def, Complex.mul_re] at hr
+  have hsq : ‖U.det‖ ^ 2 = 1 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    nlinarith
+  nlinarith [norm_nonneg U.det]
+
+/-- Every unitary logical matrix can be made special-unitary by removing
+a scalar phase of modulus one. The choice depends on the matrix alone. -/
+theorem coordinatedUnitary_phase_normalization
+    (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (hu : U.conjTranspose * U = 1) :
+    ∃ z : ℂ, ‖z‖ = 1 ∧
+      (z • U).conjTranspose * (z • U) = 1 ∧ (z • U).det = 1 := by
+  have hn := coordinatedUnitary_det_norm U hu
+  let r := Complex.arg U.det / 2
+  let z := coordinatedPhase (-r)
+  have hz : ‖z‖ = 1 := coordinatedPhase_norm _
+  have hpos : coordinatedPhase r * coordinatedPhase r = U.det := by
+    rw [← coordinatedPhase_add]
+    change coordinatedPhase (Complex.arg U.det / 2 + Complex.arg U.det / 2) = U.det
+    rw [show Complex.arg U.det / 2 + Complex.arg U.det / 2 = Complex.arg U.det by ring]
+    have h := Complex.norm_mul_exp_arg_mul_I U.det
+    simpa only [hn, Complex.ofReal_one, one_mul, coordinatedPhase] using h
+  have hpair : coordinatedPhase r * z = 1 := by
+    dsimp only [z]
+    rw [← coordinatedPhase_add, add_neg_cancel]
+    simp [coordinatedPhase]
+  have hstar : star z = coordinatedPhase r := by
+    dsimp only [z]
+    rw [unitaryEuler_phase_star, neg_neg]
+  have hcancel : star z * z = 1 := by rw [hstar, hpair]
+  have hdet : z * z * U.det = 1 := by
+    calc
+      z * z * U.det = (coordinatedPhase r * z) * (coordinatedPhase r * z) := by
+        rw [← hpos]
+        ring
+      _ = 1 := by rw [hpair, one_mul]
+  refine ⟨z, hz, ?_, ?_⟩
+  · rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul,
+      smul_smul, hcancel, one_smul, hu]
+  · simp only [Matrix.det_fin_two, Matrix.smul_apply, smul_eq_mul]
+    rw [Matrix.det_fin_two] at hdet
+    calc
+      z * U 0 0 * (z * U 1 1) - z * U 0 1 * (z * U 1 0) =
+          z * z * (U 0 0 * U 1 1 - U 0 1 * U 1 0) := by ring
+      _ = 1 := hdet
+
+/-- All two-dimensional unitaries are realized by the physical pulse
+matrices, up to a single input-independent scalar of modulus one. -/
+theorem naturalProtocolMatrix_reaches_unitary
+    (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (hu : U.conjTranspose * U = 1) :
+    ∃ p t q : ℝ, ∃ z : ℂ, 0 ≤ t ∧ t ≤ Real.pi / 2 ∧ ‖z‖ = 1 ∧
+      naturalZAxisMatrix q 1 * naturalXAxisMatrix (-2*t) 1 *
+        naturalZAxisMatrix p 1 = z • U := by
+  obtain ⟨z, hz, hu', hd'⟩ := coordinatedUnitary_phase_normalization U hu
+  obtain ⟨p, t, q, ht0, ht1, hp, hM⟩ :=
+    naturalProtocolMatrix_reaches_specialUnitary (z • U) hu' hd'
+  refine ⟨p, t, q, coordinatedPhase (naturalProtocolAngle p t q) * z,
+    ht0, ht1, ?_, ?_⟩
+  · rw [norm_mul, hp, hz, one_mul]
+  · rw [hM, smul_smul]
+
 end
 end SpectralGeometry.AmmannBeenker
