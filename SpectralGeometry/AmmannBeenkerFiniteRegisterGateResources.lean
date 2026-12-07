@@ -264,7 +264,7 @@ theorem naturalSelectedFamily_single (S : Finset Vertex) (target : Vertex)
   · intro w hw hne
     rw [naturalSelectedControl_other target w δ hne,
       naturalSelectedControl_other target w η hne]
-    simp [naturalRemotePerturbation]
+    simp only [naturalRemotePerturbation, zero_smul, add_zero]
 
 /-- At most eight onsite sites and eight actual matched graph edges.
 The edge family is indexed by Fin 8, not by the size of the register. -/
