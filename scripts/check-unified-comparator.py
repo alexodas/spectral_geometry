@@ -955,8 +955,6 @@ radial_names = [
     "SpectralGeometry.AmmannBeenker.radialExchangePath_concurrence",
     "SpectralGeometry.AmmannBeenker.naturalRadialPair_exact_entanglement"
 ]
-if (root / "formalization.yaml").read_bytes() != (radial / "formalization.yaml").read_bytes():
-    errors.append("Active metadata must match theorem 16 candidate")
 if (radial_cfg.get("challenge_module"), radial_cfg.get("solution_module")) != ("Palomar16Challenge", "Palomar16Solution"):
     errors.append("Theorem 16 module names differ")
 if radial_cfg.get("theorem_names") != radial_names or [s.get("lean") for s in radial_meta.get("alignment", {}).get("statements", [])] != radial_names:
@@ -978,7 +976,7 @@ if radial_summary != radial_meta["project"]["description"] or radial_readme_summ
     errors.append("Theorem 16 executive summary, README and metadata differ")
 
 
-# The active B11 research candidate is independent of every historical snapshot.
+# The consolidated theorem 17 candidate is independent of every historical snapshot.
 parallel = root / "palomar/natural-parallel-entangled-pairs"
 parallel_cfg = json.loads((parallel / "comparator.json").read_text(encoding="utf-8"))
 parallel_meta = json.loads((parallel / "formalization.yaml").read_text(encoding="utf-8"))
@@ -1047,9 +1045,16 @@ for qualified in parallel_names:
     if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", parallel_challenge, re.MULTILINE):
         errors.append("B11 missing Challenge declaration: " + qualified)
 parallel_summary = (parallel / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-parallel_wip = (root / "docs/work-in-progress.md").read_text(encoding="utf-8").split("#### B11 candidate executive summary\n\n", 1)[1].split("\n\n### 2.2.", 1)[0]
-if parallel_summary != parallel_meta["project"]["description"] or parallel_wip != parallel_summary:
-    errors.append("B11 candidate description, Chapter 2 executive summary and metadata differ")
+parallel_readme = readme.split("### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage\n\n", 1)[1].split("\n\n#### 1.17.1.", 1)[0]
+parallel_proof = (root / "docs/natural-parallel-entangled-pairs.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope and dependencies", 1)[0]
+if (root / "formalization.yaml").read_bytes() != (parallel / "formalization.yaml").read_bytes():
+    errors.append("Active root metadata must match theorem 17 candidate")
+if parallel_summary != parallel_meta["project"]["description"] or parallel_readme != parallel_summary or parallel_proof != parallel_summary:
+    errors.append("Theorem 17 executive summary, proof record, package and metadata differ")
+registered_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", readme))
+related_ids = [item.get("id") for item in parallel_meta.get("related_formalizations", [])]
+if len(related_ids) != len(set(related_ids)) or set(related_ids) != registered_ids:
+    errors.append("Theorem 17 metadata must reference every prior registry ID exactly once")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

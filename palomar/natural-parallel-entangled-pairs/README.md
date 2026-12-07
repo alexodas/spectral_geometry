@@ -1,28 +1,26 @@
 # Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage
 
-Research candidate B11; no consolidation or registry submission is asserted.
+Consolidated theorem 17; formally proved and independently compared. Not submitted to the Palomar Registry.
 
 ## Executive summary
 
-**Can a single radial interaction prepare any positive finite number of identical, mutually independent entangled pairs on the same infinite Ammann–Beenker graph, without leakage?** Fix one certified ordered pair of remote cells on the canonical graph. Let N be any positive integer. Exact recurrence of the complete two-cell motif gives N translated copies with 2N distinct cells, disjoint complete candidate neighborhoods and no radial coupling between different copies.
+**One pulse, arbitrarily many identical entangled pairs, and no leakage.** On the same infinite Ammann–Beenker graph, the seventeenth theorem proves that any positive finite number N of mutually independent two-qubit pairs can be prepared simultaneously by a single distance-dependent interaction.
 
-Let D₀ be the physical distance between the seed cell centers in unit-edge coordinates, R = D₀ + 4 and L = √(R² + 1). The interaction W is the continuous bounded radial law of the preceding two-cell result. For distance d, put s = d², λ = 1 + √2, κ = πλ²/2 and θ = 2π/λ². Its energy is
+Each qubit is stored in two compact wave patterns, A and B, in a small cell. Start with one particle in each of 2N cells, in the equal positive superposition of its two modes. Choose one certified pair of cells and repeat its entire geometry by translation. The copies are far enough apart that the interaction between different pairs is exactly zero. The interaction acts on every particle pair, not just on the intended partners.
 
-W(d) = J max(0, min(1, R² + 1 − s)) max(−1, min(1, 3 cos(κs + θ))),
+A single continuous, bounded radial interaction from theorem 16 is used everywhere. Its positive strength J and its finite range are fixed independently of N. In units where the reduced Planck constant ℏ = 1, each pair has the same concurrence (a measure of pure two-qubit entanglement) at elapsed time t:
 
-where J > 0 is the strength. W vanishes for d ≥ L. The seed fixes R and L before N is specified, and the cells can be chosen before J and the desired concurrence c ∈ [0,1].
+C(t) = |sin(2 J t)|.
 
-For m = 2N particles, the full bounded self-adjoint Hamiltonian on the square-summable complex configuration space ℓ²(Vᵐ), where V is the admitted vertex set, is the sum of the same canonical one-particle Hamiltonian in each coordinate and the radial energy for every unordered pair of distinct coordinates. No cross-pair term is deleted by hand. The initial state is the normalized product of the compact dark modes, one per cell. Each pair starts in an equal positive superposition of the four normalized logical ring products AA, AB, BA and BB.
+For any desired concurrence c between zero and one, use the common pulse duration
 
-For a logical word b, let bᵢ be its two-mode label in pair i and E(bᵢ) the sum of its two free ring energies and the seed's signed radial logical weight. On every encoded basis vector the total energy is Σᵢ E(bᵢ). At every real time t the actual full-space propagator has the coefficient array
+T(c) = arcsin(c) / (2 J).
 
-A(b,t) = ∏ᵢ [exp(−itE(bᵢ))/2].
+This duration is independent of N. At every time, the full logical state is the tensor product of N identical pure pair states. Each pair has the same complex amplitudes and relative phases as an isolated pair; equality of concurrence alone is not the result. Each of its four logical probabilities remains 1/4. The state stays normalized, with exactly one particle in every cell and zero leakage. The result holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.
 
-Thus in the cell-labelled logical factors the state is the tensor product of N identical pure pair states. Each isolated physical pair has exactly those same complex coefficients, including the free phases. The normalized bosonic and fermionic exchange encodings have identical measured coefficients. The paths stay normalized in their encoded spaces with exactly one particle in each cell throughout. The ordered encoded plane and its orthogonal complement are invariant under the Hamiltonian.
+**Why it matters.** The geometry provides an exact mechanism for preparing redundant copies of a known entangled quantum resource without individual pair control, unwanted coupling between copies or an assumed collective spectral gap. This is not cloning an unknown state, quantum error correction or a guarantee of experimental robustness. The occupied physical region and particle count must grow; the theorem does not prove hardware feasibility or superiority over periodic architectures.
 
-The common pure-state logical concurrence is |sin(2Jt)|. For any prescribed c ∈ [0,1], choose the single global pulse duration T(c) = arcsin(c)/(2J), using units ℏ = 1. This lies between zero and π/(4J). The strength, range and duration do not grow with N, although the occupied physical region and particle count do. No collective spectral gap is assumed.
-
-The result concerns the specified dark initial state and exact model, not preparation from arbitrary initial states, arbitrary entangled-state synthesis, noise robustness, physical implementation, a fixed finite apparatus, or a priority claim. Independence concerns cell-mode logical factors, not identical-particle labels. The substantive proof is the repository's Lean development. The assembled theorem has passed full Lean/Mathlib verification; independent Comparator checking and independent human scientific assessment are separate.
+All 201 substantive Lean modules and all 45 selected statements passed full Lean/Mathlib and independent Comparator verification, respectively, including Lean default, NanoDa and con-ron. Registry registration and independent human scientific assessment remain separate.
 
 ## Selected statements
 
@@ -76,4 +74,4 @@ The standalone Challenge uses concrete definitions and imports only Mathlib. The
 | `naturalParallelRadialPropagator_factorizedPhase` | `AmmannBeenkerParallelPairGeometry` |
 | `naturalParallelPairs_exact_preparation` | `AmmannBeenkerParallelPairGeometry` |
 
-Independent comparison is pending. See [Chapter 2](../../docs/work-in-progress.md) and [verification instructions](../../docs/building-and-verification.md).
+All 45 selected statements passed independent comparison using Lean default, NanoDa and con-ron. See [Complete mathematical proof record](../../docs/natural-parallel-entangled-pairs.md) and [verification instructions](../../docs/building-and-verification.md).

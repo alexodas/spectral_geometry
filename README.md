@@ -49,6 +49,12 @@ Select a chapter or section to open its heading.
     - [1.16.2. Why physical distance reveals parity](#1162-why-physical-distance-reveals-parity)
     - [1.16.3. Changing entanglement without changing probabilities](#1163-changing-entanglement-without-changing-probabilities)
     - [1.16.4. Why this result matters](#1164-why-this-result-matters)
+  - [1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage](#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage)
+    - [1.17.1. From one entangled pair to many](#1171-from-one-entangled-pair-to-many)
+    - [1.17.2. One radial law, fixed before the number of pairs](#1172-one-radial-law-fixed-before-the-number-of-pairs)
+    - [1.17.3. Identical states, not just identical entanglement](#1173-identical-states-not-just-identical-entanglement)
+    - [1.17.4. No leakage and identical-particle encodings](#1174-no-leakage-and-identical-particle-encodings)
+    - [1.17.5. Why this result matters](#1175-why-this-result-matters)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -80,6 +86,7 @@ Select a chapter or section to open its heading.
     - [4.3.14. Exact two-qubit product-state preparation](docs/building-and-verification.md#4314-exact-two-qubit-product-state-preparation)
     - [4.3.15. Exact finite-register product-state preparation](docs/building-and-verification.md#4315-exact-finite-register-product-state-preparation)
     - [4.3.16. Exact radial phase-controlled entanglement](docs/building-and-verification.md#4316-exact-radial-phase-controlled-entanglement)
+    - [4.3.17. Exact simultaneous preparation of identical entangled pairs](docs/building-and-verification.md#4317-exact-simultaneous-preparation-of-identical-entangled-pairs)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -142,7 +149,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the sixteen main results of this ongoing research project, thirteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
+The following sections present the seventeen main results of this ongoing research project, thirteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -750,6 +757,123 @@ There are substantial limits. Increasing the separation requires increasing the 
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
 
+### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage
+
+**One pulse, arbitrarily many identical entangled pairs, and no leakage.** On the same infinite Ammann–Beenker graph, the seventeenth theorem proves that any positive finite number N of mutually independent two-qubit pairs can be prepared simultaneously by a single distance-dependent interaction.
+
+Each qubit is stored in two compact wave patterns, A and B, in a small cell. Start with one particle in each of 2N cells, in the equal positive superposition of its two modes. Choose one certified pair of cells and repeat its entire geometry by translation. The copies are far enough apart that the interaction between different pairs is exactly zero. The interaction acts on every particle pair, not just on the intended partners.
+
+A single continuous, bounded radial interaction from theorem 16 is used everywhere. Its positive strength J and its finite range are fixed independently of N. In units where the reduced Planck constant ℏ = 1, each pair has the same concurrence (a measure of pure two-qubit entanglement) at elapsed time t:
+
+C(t) = |sin(2 J t)|.
+
+For any desired concurrence c between zero and one, use the common pulse duration
+
+T(c) = arcsin(c) / (2 J).
+
+This duration is independent of N. At every time, the full logical state is the tensor product of N identical pure pair states. Each pair has the same complex amplitudes and relative phases as an isolated pair; equality of concurrence alone is not the result. Each of its four logical probabilities remains 1/4. The state stays normalized, with exactly one particle in every cell and zero leakage. The result holds for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.
+
+**Why it matters.** The geometry provides an exact mechanism for preparing redundant copies of a known entangled quantum resource without individual pair control, unwanted coupling between copies or an assumed collective spectral gap. This is not cloning an unknown state, quantum error correction or a guarantee of experimental robustness. The occupied physical region and particle count must grow; the theorem does not prove hardware feasibility or superiority over periodic architectures.
+
+All 201 substantive Lean modules and all 45 selected statements passed full Lean/Mathlib and independent Comparator verification, respectively, including Lean default, NanoDa and con-ron. Registry registration and independent human scientific assessment remain separate.
+
+#### 1.17.1. From one entangled pair to many
+
+[↑ Back to table of contents](#table-of-contents)
+
+The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) gives a register containing as many independently preparable compact qubits as desired. The [sixteenth theorem](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) adds an interaction that entangles two such qubits. The new problem is different: can one interaction act on many pairs at once without disturbing one pair through another?
+
+A cell is a certified translated copy of the central compact-mode pattern. It contains two orthogonal normalized states A and B, each supported on a separate eight-vertex ring. Their dark superposition, (A + B)/√2, is a specified normalized starting state. Outside those rings the amplitudes vanish exactly. All cells used here are remote, meaning their centers have physical norm greater than four in unit-edge coordinates, and their full candidate neighborhoods obey the earlier exact recurrence certificate.
+
+Choose two distinct certified cells as a reference pair, or seed. Both centers and every candidate site in their complete neighborhoods form one finite motif. A candidate site may be admitted to the graph or excluded by the internal-space acceptance window. Translating only the visible rings would not guarantee that the surrounding hopping geometry remains unchanged. The proof therefore repeats the entire candidate motif, preserving both admission and exclusion.
+
+The exact finite-pattern recurrence theorem supplies any finite number N of such translations. They may be chosen so that all copied cells are remote, all 2N complete candidate neighborhoods are disjoint, and the distance between any two candidate sites in different pairs exceeds a fixed cutoff L. The two cells of each copy are translated by the same displacement. Their relative integer lift, their physical separation and the product of their parity signs remain identical to those of the seed.
+
+![Repeated certified two-cell motifs and exact cross-pair separation](docs/figures/theorem-17-pair-replication.svg)
+
+*Figure 1 — Schematic geometry, not a numerically certified placement. Each pair is a translated copy of the same two-cell motif. Inside a copy the interaction is active; every cross-copy candidate distance exceeds L. The surrounding graph remains one connected infinite graph. No boundary or new confining well separates the copies.*
+
+#### 1.17.2. One radial law, fixed before the number of pairs
+
+[↑ Back to table of contents](#table-of-contents)
+
+Let D₀ be the distance between the two seed centers, measured in units of the edge length. Every occupied ring site is at distance at most two from its center. Therefore any two particles in the intended pair are at distance at most D₀ + 4. Set
+
+R = D₀ + 4,    L = √(R² + 1).
+
+Here R is the radius through which the radial cutoff is one; L is the radius at and beyond which it is zero. Both are fixed by the seed, before N is specified.
+
+Reuse the exact interaction from theorem 16. For a distance d, let s = d², λ = 1 + √2, κ = πλ²/2 and θ = 2π/λ². Let sat(x) = max(−1, min(1, x)) clip a real number x to the interval [−1,1]. Define the cutoff χ(s) = max(0, min(1, R² + 1 − s)). For positive energy scale J the interaction energy is
+
+W(d) = J χ(d²) sat(3 cos(κd² + θ)).
+
+The magnitude of W never exceeds J, and W(d) is zero for d ≥ L. The exact parity decoder of theorem 16 means that for actual vertex pairs with d ≤ R the energy is precisely J or −J. Which sign occurs depends on the product of their lift parities, not on any separate cell addressing. Each copy of the seed has the same relative parity. Thus every intended pair receives the same logical energies, while the interaction between particles belonging to distinct copies is exactly zero on the encoded supports.
+
+This statement concerns the actual interaction law, not an instruction to switch off selected entries of an effective logical Hamiltonian. All particles are subject to the same law everywhere.
+
+Let V denote the graph's vertex set, m = 2N the particle number, and H₀ the canonical bounded one-particle Hamiltonian on complex square-summable vertex states. Write x = (x₁,…,xₘ) for a configuration of m vertices. The full Hamiltonian H on complex square-summable functions of x is
+
+H = Σᵢ H₀⁽ⁱ⁾ + M_g,    g(x) = Σ_{i<j} W(d(xᵢ,xⱼ)).
+
+The first sum runs over the m particles, with H₀⁽ⁱ⁾ acting on coordinate i. The second runs over every unordered pair of different coordinate indices, with d the physical distance; M_g multiplies the configuration amplitude by the real number g(x). The operator is bounded and self-adjoint for each finite m. A direct bound is m‖H₀‖ + m(m−1)J/2, where ‖H₀‖ is its operator norm. The formal certificate also supplies the slightly looser bound m‖H₀‖ + m²J/2. Neither bound is independent of N.
+
+#### 1.17.3. Identical states, not just identical entanglement
+
+[↑ Back to table of contents](#table-of-contents)
+
+For each pair the four normalized logical states are AA, AB, BA and BB, naming the selected modes in its first and second cell. The initial dark product has coefficient 1/2 on each of these four states. This is the actual compact dark input, not a separately assumed logical state. No additional preparation pulse is required from that input.
+
+Let C₀ = 4 + 2√2 be the canonical plateau energy. The free ring energies are ε_A = C₀ + 3/16 and ε_B = C₀ + 1/4. Write u = ±J for the common signed interaction coefficient determined by the product of the seed center parities. The total energy E(q) of a logical pair basis state q is:
+
+| Pair state q | Total energy E(q) |
+| --- | --- |
+| AA | 2ε_A + u |
+| AB | ε_A + ε_B − u |
+| BA | ε_A + ε_B − u |
+| BB | 2ε_B + u |
+
+For every logical word b specifying a mode in each of the 2N cells, write qᵢ for its two mode labels in pair i. The corresponding full ring-product basis state is an exact eigenstate of H with energy Σᵢ E(qᵢ). This is because all the one-particle terms are additive, the interaction is constant on each compact ring-product support, and every interpair term vanishes there.
+
+The finite computational space is the span of these 4ᴺ orthonormal basis states. It is invariant under H, as is its orthogonal complement. Consequently the full exponential evolution, exp(−itH) in units ℏ = 1, preserves the computational space. The complex coefficient of a pair state q at elapsed time t is
+
+a(q,t) = exp(−it E(q))/2.
+
+If ψ(t) denotes the normalized two-qubit state with those four coefficients, then the joint logical state Ψ_N(t) is exactly
+
+**Ψ_N(t) = ψ(t) ⊗ ψ(t) ⊗ … ⊗ ψ(t) (N factors).**
+
+The tensor product means that the coefficient for any word b is the product ∏ᵢ a(qᵢ,t). A bijection between the 2N Boolean mode labels and the N ordered two-mode labels is part of the formal certificate. All pair amplitudes, including their free phases, agree with the corresponding isolated-pair trajectory. There is no additional interpair phase or entanglement. Within each pair, the phases generally cannot be split into two independent one-qubit phases.
+
+![Identical phase trajectories and a shared pulse](docs/figures/theorem-17-parallel-pulse.svg)
+
+*Figure 2 — The same global pulse produces the same two-qubit state in every copy. The curves are the exact common concurrence C(t) = sin(2Jt) on the first increasing branch, not simulation data. The four logical probabilities stay at 1/4 and the leakage probability is zero.*
+
+For a normalized pure two-qubit state the concurrence is twice the absolute value of the determinant of its two-by-two coefficient array. Substitution of the four coefficients above gives C(t) = |sin(2Jt)|. Thus any specified c in [0,1] is obtained with T(c) = arcsin(c)/(2J), where arcsin is the inverse sine on [0,π/2] for inputs in [0,1]. T(0) = 0 leaves a product state; T(1) = π/(4J) yields maximal entanglement. Every pair reaches the same target at the same time. The result is exact for every real time during the constant Hamiltonian evolution; the preparation pulse uses the indicated nonnegative interval.
+
+#### 1.17.4. No leakage and identical-particle encodings
+
+[↑ Back to table of contents](#table-of-contents)
+
+Leakage means amplitude outside the chosen logical space. Exact invariance and unitary evolution imply that its probability is zero at all times. Every nonzero configuration has exactly one particle in each selected cell. This is stronger than conservation of the expected particle count in a cell.
+
+For identical particles, the labels of coordinates do not label physically distinguishable qubits. The logical labels are the occupied cells. The ordered description has one coordinate assigned to each cell. The bosonic and fermionic descriptions are obtained by summing all m! coordinate permutations with equal coefficients 1/√(m!) for bosons, or with each coefficient multiplied by the permutation sign for fermions. The disjoint cell supports make the ordered sectors orthogonal. Therefore this map preserves inner products on the encoded space.
+
+The same radial law and free Hamiltonian commute with particle permutations. Their exponential commutes with the exchange encoding too. Consequently the actual normalized bosonic and fermionic paths retain exactly the same cell-labelled logical amplitudes, the same tensor factorization and one particle per cell. The entanglement measured here concerns the two occupied cell-mode factors; it is not merely the correlation introduced by identical-particle exchange symmetry.
+
+#### 1.17.5. Why this result matters
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Resource scaling and redundancy of independent pair states](docs/figures/theorem-17-redundancy.svg)
+
+*Figure 3 — Increasing N increases particle number and spatial coverage, not the strength, range or duration of the specified radial pulse. The repeated states are independent copies of a known quantum resource; they do not form an error-correcting code.*
+
+The theorem supplies an exact redundancy mechanism: rather than preparing one known entangled pair and then repeating the operation serially, one can prepare any finite number of identical, mutually independent resources at once. The repeated geometry makes the same radial law act in the same way on every intended pair, without individual pair controls during the entangling interval. This may provide a mathematical starting point for distributed entangled-resource preparation and for studying the use of spare copies. Standard parallel controlled-phase gates are known, including [Levine et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.170503) and [Evered et al. (2023)](https://doi.org/10.1038/s41586-023-06481-y). The specific contribution here is an exact realization on the connected infinite cut-and-project graph, using complete motif recurrence, one finite-range radial decoder and full-space invariant dynamics.
+
+The strength J, the cutoff L and T(c) are independent of N for a fixed seed and target c. This does not imply a fixed apparatus or constant total energy cost. At least 2N particles must be supplied, the region occupied by the cells grows, and the global control must cover it. The theorem establishes only arbitrary finite N, not an infinite-particle evolution. It assumes the specified compact initial states and the ideal radial interaction. No collective spectral gap, noise immunity, fault tolerance, cloning of unknown states, arbitrary two-qubit state synthesis or superiority to periodic lattices follows. Quantitative placement, microscopic interaction design and independent scientific assessment remain open.
+
+[↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-parallel-entangled-pairs.md) · [Independent verification package](palomar/natural-parallel-entangled-pairs/)
+
 ## 7. References
 
 [↑ Back to table of contents](#table-of-contents)
@@ -767,6 +891,8 @@ These references provide scientific and formalization context.
 - W. K. Wootters. [Entanglement of Formation of an Arbitrary State of Two Qubits](https://doi.org/10.1103/PhysRevLett.80.2245). DOI: `10.1103/PhysRevLett.80.2245`.
 - K. Barkan, H. Diamant, R. Lifshitz. [Stability of quasicrystals composed of soft isotropic particles](https://doi.org/10.1103/PhysRevB.83.172201).
 - K. Barkan, M. Engel, R. Lifshitz. [Controlled Self-Assembly of Periodic and Aperiodic Cluster Crystals](https://doi.org/10.1103/PhysRevLett.113.098304).
+- H. Levine et al. [Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms](https://doi.org/10.1103/PhysRevLett.123.170503).
+- S. J. Evered et al. [High-fidelity parallel entangling gates on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-023-06481-y).
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)
