@@ -220,6 +220,8 @@ public import SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift
 
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterUnitaryControl
 
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterGate
+
 public section
 
 /-!
