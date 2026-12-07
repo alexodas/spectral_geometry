@@ -237,7 +237,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
   - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint verified with the 206-module research library.
   - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
-  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module research library. The 201-module consolidated verified baseline is unchanged.
+  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module research library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; not yet registered or consolidated. The 201-module consolidated verified baseline is unchanged.
 
 ### 4.2. Lean toolchain and build commands
 

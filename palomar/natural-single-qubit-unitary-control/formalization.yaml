@@ -157,7 +157,7 @@
     "divergences": "Ideal signed onsite and matched-edge controls, certified remote cells, radial interaction identically off, and free interaction-frame identity up to a single scalar. No optional laboratory-frame waiting theorem, weak-control guarantee, robustness, arbitrary entangling gate, hardware synthesis, universal computation or priority claim."
   },
   "review": {
-    "status": "All 208 substantive Lean modules passed full Lean/Mathlib proof checking. Independent Comparator checking of the selected candidate statements is pending. Registry review and independent human scientific assessment have not been completed.",
+    "status": "All 208 substantive Lean modules passed full Lean/Mathlib proof checking, and all 49 selected statements passed independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment have not been completed.",
     "reviewers": [],
     "notes": "Standard Euler synthesis and tensor lifting are not priority claims. Independent scientific assessment of the graph-specific realization remains open."
   },
@@ -169,174 +169,174 @@
         "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
         "module": "SpectralGeometry.AmmannBeenkerCutProject",
         "note": "admitted zero",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
         "module": "SpectralGeometry.AmmannBeenkerGraph",
         "note": "mate involutive",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
         "note": "canonicalPlateauHeight ge five",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
         "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
         "note": "plateauPotential normalized norm le",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
         "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
         "note": "centralLift admitted",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
         "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
         "note": "exact recurrent natural plateau pairs",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerL2 summable sq",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerL2 mem of sq",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerSlice add",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerSlice smul",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerAssemble mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerProduct summable",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerRight summable",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
         "note": "registerRightLinear bound",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
         "note": "registerSwap mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
         "note": "registerSwap norm",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerRe mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerIm mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerJoin mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerRe add",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerIm add",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerRe smul",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerIm smul",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
         "note": "registerComplexLinear bound",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
         "note": "registerNonemptyHamiltonian bound"
       },
       {
@@ -344,13 +344,13 @@
         "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
         "note": "registerNonemptyHamiltonian selfAdjoint",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
         "note": "registerNonemptyProduct inner"
       },
       {
@@ -358,27 +358,27 @@
         "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
         "note": "naturalFiniteRegisterPlane dimension",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
         "note": "registerCoordinates leftInverse",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
         "note": "registerCoordinates rightInverse",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
         "note": "registerNonemptyProduct apply"
       },
       {
@@ -386,20 +386,20 @@
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "note": "registerRelabel mem",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
         "note": "registerRelabel apply"
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending.",
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed.",
         "note": "registerRelabel norm"
       },
       {
@@ -407,105 +407,105 @@
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
         "note": "Named linearity or boundedness certificate of the full-space relabeling operator.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
         "note": "registerFiniteExchange eigen",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
         "note": "naturalFiniteExchange inner",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
         "note": "naturalFiniteExchangePlane dimension",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalFreeMatrix_unitary",
         "module": "SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift",
         "note": "The actual natural free matrix is unitary at every time.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateFactor_spectator",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
         "note": "The gate-only action is identity on every non-addressed cell.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateVector_mem",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
         "note": "The ideal gate-only output lies in the encoded plane.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegister_allStatistics_gate_bounded",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
         "note": "All-input gate identity, bounded pulse parameters, invariant encoded planes and norm conservation in all three particle statistics.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedExchangeProtocol_occupation",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
         "note": "Every nonzero exchange-encoded configuration has exactly one particle per cell throughout the protocol.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegisterProtocol_occupation",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
         "note": "Every nonzero ordered-register configuration has exactly one particle per cell throughout the protocol.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
         "note": "All spectator controls vanish as operators; the family Hamiltonian is the unchanged plateau plus a single cell perturbation.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
         "note": "At most eight onsite vertices and eight indexed actual matched graph edges.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       },
       {
         "source": "Chapter 2; palomar/natural-single-qubit-unitary-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds",
         "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
         "note": "Explicit uniform signed amplitude and real one-particle operator norm bounds.",
-        "status": "Lean/Mathlib verified in substantive library; independent comparison pending."
+        "status": "Lean/Mathlib verified; independent Comparator comparison passed."
       }
     ]
   },

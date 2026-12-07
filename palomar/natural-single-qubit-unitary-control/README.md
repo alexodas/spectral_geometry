@@ -18,7 +18,7 @@ The controls address one cell, at most eight onsite sites and eight matched grap
 
 ## Selected statements
 
-The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 49 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The source library has passed Lean/Mathlib checking; independent comparison is pending.
+The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 49 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The full 208-module source library has passed Lean/Mathlib checking, and all 49 selected statements passed independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment remain outstanding.
 
 | Lean declaration | Source module |
 | --- | --- |
