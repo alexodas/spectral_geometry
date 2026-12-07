@@ -49,8 +49,8 @@ theorem naturalRegisterState_solvesAt_pair (S : Finset Vertex)
 
 theorem naturalFreePair_initial (w : ℂ × ℂ) :
     coordinatedApplyPair (naturalFreeMatrix 0) w.1 w.2 = w := by
-  rw [← naturalPulseX_eq_matrix (-1 / 16) 0 w]
-  exact naturalPulseX_initial _ _
+  change coordinatedApplyPair (naturalXAxisMatrix (-1 / 16) 0) w.1 w.2 = w
+  exact (naturalPulseX_eq_matrix (-1 / 16) 0 w).symm.trans (naturalPulseX_initial _ _)
 
 theorem naturalFreePair_continuous (w : ℂ × ℂ) :
     Continuous (fun s => coordinatedApplyPair (naturalFreeMatrix s) w.1 w.2) := by
@@ -155,7 +155,8 @@ theorem naturalRingCoefficients_state (v : Vertex) (b : Bool) :
     have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8)
     have h : (Real.sqrt 8 / 4) * (Real.sqrt 8 / 4 + Real.sqrt 8 / 4) = 1 := by
       nlinarith
-    exact_mod_cast h
+    have hc := congrArg (fun x : ℝ => (x : ℂ)) h
+    simpa only [Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_one, ← show r = ((Real.sqrt 8 / 4 : ℝ) : ℂ) from rfl] using hc
   have hz : r * (r - r) = 0 := by ring
   cases b
   · change naturalRegisterState v (r,r) = naturalRegisterRing v false
