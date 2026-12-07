@@ -236,7 +236,8 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterUnitaryControl.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterUnitaryControl.lean) — all-input factorization and selective ordered-register evolution verified with the 204-module research library.
   - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
   - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint verified with the 206-module research library.
-  - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation; proof candidate pending checking. The 201-module consolidated verified baseline is unchanged.
+  - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
+  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources; proof candidate pending checking. The 201-module consolidated verified baseline is unchanged.
 
 ### 4.2. Lean toolchain and build commands
 
