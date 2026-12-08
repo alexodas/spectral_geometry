@@ -434,5 +434,123 @@ theorem finiteRegisterEchoResidual_globalPhase (n : ℕ)
   · simp [hij, radialEnergyPhase]
 
 
+/-! ## Exact selective phase of the four radial intervals -/
+
+@[expose] def finiteRegisterEchoAccumulatedEnergy (n : ℕ) (J τ Q : ℝ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) : ℝ :=
+  τ * finiteRegisterLogicalRadialWeight n J v w +
+    (Q - τ) * finiteRegisterLogicalRadialWeight n J v
+      (finiteRegisterEchoFlip n a w) +
+    τ * finiteRegisterLogicalRadialWeight n J v
+      (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w)) +
+    (Q - τ) * finiteRegisterLogicalRadialWeight n J v
+      (finiteRegisterEchoFlip n b w)
+
+theorem finiteRegisterEcho_selectedSum (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) (x : ℝ) :
+    (∑ i : Fin (n + 1), ∑ j : Fin (n + 1),
+      if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then x else 0) = 2 * x := by
+  classical
+  have he (i j : Fin (n + 1)) :
+      (if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then x else 0) =
+      (if i = a then (if j = b then x else 0) else 0) +
+      (if i = b then (if j = a then x else 0) else 0) := by
+    by_cases hia : i = a <;> by_cases hib : i = b <;>
+      by_cases hja : j = a <;> by_cases hjb : j = b <;>
+      simp_all
+  simp_rw [he, Finset.sum_add_distrib]
+  have hsingle (c d : Fin (n + 1)) :
+      (∑ i : Fin (n + 1), ∑ j : Fin (n + 1),
+        if i = c then (if j = d then x else 0) else 0) = x := by
+    calc
+      _ = ∑ j : Fin (n + 1), ∑ i : Fin (n + 1),
+          if i = c then (if j = d then x else 0) else 0 := Finset.sum_comm
+      _ = x := by simp
+  rw [hsingle a b, hsingle b a]
+  ring
+
+theorem finiteRegisterEcho_energy_short (n : ℕ) (J τ : ℝ) (hJ : J ≠ 0)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoAccumulatedEnergy n J τ (Real.pi / (2 * J)) v a b w =
+      4 * τ * radialLogicalWeight J (v a) (v b) (w a,w b) +
+        Real.pi * ((∑ i, ∑ j, finiteRegisterEchoResidual n v a b w i j) / 2) := by
+  classical
+  unfold finiteRegisterEchoAccumulatedEnergy
+  rw [finiteRegisterEcho_energy n J τ (Real.pi / (2 * J)) v a b hab w]
+  have hp : 2 * (Real.pi / (2 * J)) * J = Real.pi := by
+    field_simp
+  let x := 4 * τ * radialLogicalWeight J (v a) (v b) (w a,w b)
+  have he (i j : Fin (n + 1)) :
+      (if i = j then 0 else
+        (if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then
+          4 * τ - 2 * (Real.pi / (2 * J))
+        else if i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b then
+          2 * (Real.pi / (2 * J)) else 0) *
+          radialLogicalWeight J (v i) (v j) (w i,w j)) =
+      (if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then x else 0) +
+        Real.pi * finiteRegisterEchoResidual n v a b w i j := by
+    by_cases hij : i = j
+    · subst j
+      simp [finiteRegisterEchoResidual, hab, Ne.symm hab]
+    · by_cases hsel : (i = a ∧ j = b) ∨ (i = b ∧ j = a)
+      · rcases hsel with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+        · simp [finiteRegisterEchoResidual, hab, x, radialLogicalWeight]
+          linear_combination
+            (-radialParity (v a).val * radialParity (v b).val *
+              radialRingSign (w a) * radialRingSign (w b)) * hp
+        · simp [finiteRegisterEchoResidual, hab, Ne.symm hab, x, radialLogicalWeight]
+          linear_combination
+            (-radialParity (v a).val * radialParity (v b).val *
+              radialRingSign (w a) * radialRingSign (w b)) * hp
+      · by_cases hs : i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b
+        · simp [hij, hsel, hs, finiteRegisterEchoResidual, radialLogicalWeight]
+          linear_combination
+            (radialParity (v i).val * radialParity (v j).val *
+              radialRingSign (w i) * radialRingSign (w j)) * hp
+        · simp [hij, hsel, hs, finiteRegisterEchoResidual]
+  simp_rw [he, Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [finiteRegisterEcho_selectedSum n a b hab x]
+  dsimp [x]
+  ring
+
+/-- A fixed unit-modulus residual phase, defined using one reference
+word. The verified pair product shows it is independent of that word. -/
+@[expose] def finiteRegisterEchoScalar (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) : ℂ :=
+  radialEnergyPhase (Real.pi *
+    ((∑ i, ∑ j, finiteRegisterEchoResidual n v a b (fun _ => false) i j) / 2)) 1
+
+theorem finiteRegisterEchoScalar_norm (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) :
+    ‖finiteRegisterEchoScalar n v a b‖ = 1 :=
+  radialEnergyPhase_norm _ _
+
+theorem finiteRegisterEchoScalar_eq (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    radialEnergyPhase (Real.pi *
+      ((∑ i, ∑ j, finiteRegisterEchoResidual n v a b w i j) / 2)) 1 =
+      finiteRegisterEchoScalar n v a b := by
+  unfold finiteRegisterEchoScalar
+  rw [finiteRegisterEchoResidual_globalPhase, finiteRegisterEchoResidual_globalPhase]
+
+/-- At the shorter complementary duration, the four radial
+interaction phases implement exactly the selected ZZ phase up to a
+single unit-modulus scalar. This is a word-level interaction-picture
+identity, not yet the full switched physical control theorem. -/
+theorem finiteRegisterEcho_selectivePhase (n : ℕ) (J τ : ℝ) (hJ : J ≠ 0)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (w : Fin (n + 1) → Bool) :
+    radialEnergyPhase
+      (finiteRegisterEchoAccumulatedEnergy n J τ (Real.pi / (2 * J)) v a b w) 1 =
+      finiteRegisterEchoScalar n v a b *
+        radialEnergyPhase (4 * τ * radialLogicalWeight J (v a) (v b) (w a,w b)) 1 := by
+  rw [finiteRegisterEcho_energy_short n J τ hJ v a b hab w,
+    finiteRegisterEcho_phase_add, finiteRegisterEchoScalar_eq]
+  exact mul_comm _ _
+
+
 end
 end SpectralGeometry.AmmannBeenker
