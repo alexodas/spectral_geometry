@@ -818,5 +818,116 @@ theorem naturalFiniteRadialPropagator_relative (n : ℕ) (J t : ℝ)
   ring
 
 
+/-! ## Common clock for finite-duration local inversions -/
+
+/-- The zero-control reference is independent of the set of occupied
+centers, even on the full physical Hilbert space. -/
+theorem naturalFiniteFreePropagator_centerSet (n : ℕ) (S : Finset Vertex) (t : ℝ) :
+    naturalFreeRegisterPropagator n S t = naturalFreeRegisterPropagator n ∅ t := by
+  have he : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
+      naturalFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0) := by
+    simp [naturalFamilyHamiltonian, naturalRemotePerturbation]
+  unfold naturalFreeRegisterPropagator naturalComplexFamilyHamiltonian
+  rw [he]
+
+theorem finiteRegisterEcho_phase_coordinated (E t : ℝ) :
+    radialEnergyPhase E t = coordinatedPhase (-E * t) := by
+  simp only [radialEnergyPhase, coordinatedPhase, ← Complex.exp_eq_exp_ℂ]
+  congr 1
+  push_cast
+  ring
+
+/-- The free matrix in theorem 18 and the radial energy phases in
+the ring basis have exactly the same common energy convention. -/
+theorem finiteRegisterEcho_freeMatrix_ring (t : ℝ) (b : Bool) :
+    coordinatedApplyPair (naturalFreeMatrix t)
+      (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+    (radialEnergyPhase (radialRingEnergy b) t * (naturalRingCoefficients b).1,
+      radialEnergyPhase (radialRingEnergy b) t * (naturalRingCoefficients b).2) := by
+  have h : naturalPulseEnergy + (-1 / 16) = radialRingEnergy false := by
+    simp [naturalPulseEnergy, radialRingEnergy] <;> ring
+  have h' : naturalPulseEnergy = radialRingEnergy true := by
+    simp [naturalPulseEnergy, radialRingEnergy]
+  unfold naturalFreeMatrix naturalXAxisMatrix
+  dsimp only
+  rw [h,h']
+  cases b <;> apply Prod.ext <;>
+    simp [coordinatedApplyPair, naturalRingCoefficients,
+      finiteRegisterEcho_phase_coordinated] <;> ring
+
+/-- A ring-basis X is diagonal in the dark/bright coefficient basis. -/
+@[expose] def finiteRegisterEchoFlipMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![1, 0; 0, -1]
+
+theorem finiteRegisterEchoFlipMatrix_unitary :
+    finiteRegisterEchoFlipMatrix.conjTranspose * finiteRegisterEchoFlipMatrix = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [finiteRegisterEchoFlipMatrix, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.conjTranspose_apply]
+
+theorem finiteRegisterEchoFlipMatrix_ring (b : Bool) :
+    coordinatedApplyPair finiteRegisterEchoFlipMatrix
+      (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+      naturalRingCoefficients (!b) := by
+  cases b <;> apply Prod.ext <;>
+    simp [finiteRegisterEchoFlipMatrix, coordinatedApplyPair, naturalRingCoefficients]
+
+/-- At elapsed clock time s, request F(s) U F(s)† from the existing
+three-pulse local gate. The radial intervals themselves are diagonal
+and require no conjugation. -/
+@[expose] def finiteRegisterEchoClockMatrix (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  naturalFreeMatrix s * U * (naturalFreeMatrix s).conjTranspose
+
+theorem finiteRegisterEchoClockMatrix_unitary (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) (hu : U.conjTranspose * U = 1) :
+    (finiteRegisterEchoClockMatrix s U).conjTranspose *
+      finiteRegisterEchoClockMatrix s U = 1 := by
+  have hf := naturalFreeMatrix_unitary s
+  have hf' : naturalFreeMatrix s * (naturalFreeMatrix s).conjTranspose = 1 :=
+    Matrix.mul_eq_one_comm.mp hf
+  unfold finiteRegisterEchoClockMatrix
+  rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+  calc
+    _ = naturalFreeMatrix s * (U.conjTranspose *
+        (((naturalFreeMatrix s).conjTranspose * naturalFreeMatrix s) * U)) *
+          (naturalFreeMatrix s).conjTranspose := by noncomm_ring
+    _ = 1 := by rw [hf, one_mul, hu, mul_one, hf']
+
+theorem finiteRegisterEchoClockMatrix_intertwine (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) :
+    finiteRegisterEchoClockMatrix s U * naturalFreeMatrix s =
+      naturalFreeMatrix s * U := by
+  unfold finiteRegisterEchoClockMatrix
+  rw [mul_assoc, naturalFreeMatrix_unitary, mul_one]
+
+/-- The requested local inversion maps the already freely evolved
+ring coefficients to those of the flipped word at the same clock. -/
+theorem finiteRegisterEchoClockFlip_ring (s : ℝ) (b : Bool) :
+    coordinatedApplyPair (finiteRegisterEchoClockMatrix s finiteRegisterEchoFlipMatrix)
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).1
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).2 =
+    coordinatedApplyPair (naturalFreeMatrix s)
+      (naturalRingCoefficients (!b)).1 (naturalRingCoefficients (!b)).2 := by
+  rw [coordinatedApplyPair_mul, finiteRegisterEchoClockMatrix_intertwine,
+    ← coordinatedApplyPair_mul, finiteRegisterEchoFlipMatrix_ring]
+
+/-- Full-space free evolution on the ring words uses the same phase
+for any certified family and for any elapsed time, not just at 3. -/
+theorem naturalFiniteFreePropagator_basis_family (n : ℕ) (S : Finset Vertex) (t : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (w : Fin (n + 1) → Bool) :
+    naturalFreeRegisterPropagator n S t
+      (registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w) =
+      radialEnergyPhase (∑ j, radialRingEnergy (w j)) t •
+        registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w := by
+  rw [naturalFiniteFreePropagator_centerSet, naturalFiniteFreePropagator_basis n t v hr hv]
+
+
 end
 end SpectralGeometry.AmmannBeenker
