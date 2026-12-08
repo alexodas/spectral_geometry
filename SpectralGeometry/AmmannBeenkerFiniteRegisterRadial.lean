@@ -289,5 +289,150 @@ theorem finiteRegisterEcho_energy (n : ℕ) (J τ Q : ℝ)
         ring
 
 
+/-! ## Word-independent complementary phase -/
+
+/-- A symmetric off-diagonal kernel is counted once by the strict
+upper triangle. This avoids assigning a half phase to an ordered pair. -/
+theorem finiteRegisterEcho_halfSum (n : ℕ)
+    (f : Fin (n + 1) → Fin (n + 1) → ℝ)
+    (hs : ∀ i j, f i j = f j i) (hd : ∀ i, f i i = 0) :
+    (∑ i, ∑ j, f i j) / 2 =
+      ∑ i, ∑ j, if i < j then f i j else 0 := by
+  classical
+  have he (i j : Fin (n + 1)) :
+      f i j = (if i < j then f i j else 0) +
+        (if j < i then f i j else 0) := by
+    rcases lt_trichotomy i j with h | h | h
+    · simp [h, not_lt_of_ge h.le]
+    · subst j
+      simp [hd]
+    · simp [h, not_lt_of_ge h.le]
+  have hsplit : (∑ i, ∑ j, f i j) =
+      (∑ i, ∑ j, if i < j then f i j else 0) +
+        (∑ i, ∑ j, if j < i then f i j else 0) := by
+    simp only [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    exact he i j
+  have hswap : (∑ i, ∑ j, if j < i then f i j else 0) =
+      (∑ i, ∑ j, if i < j then f i j else 0) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [hs j i]
+  rw [hsplit, hswap]
+  ring
+
+theorem finiteRegisterEcho_phase_add (x y : ℝ) :
+    radialEnergyPhase (x + y) 1 =
+      radialEnergyPhase x 1 * radialEnergyPhase y 1 := by
+  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_add]
+  rw [← Complex.exp_add]
+  congr 1
+  ring
+
+theorem finiteRegisterEcho_phase_sum {α : Type*} (s : Finset α) (f : α → ℝ) :
+    radialEnergyPhase (∑ i ∈ s, f i) 1 =
+      ∏ i ∈ s, radialEnergyPhase (f i) 1 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [radialEnergyPhase]
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi, finiteRegisterEcho_phase_add, ih, Finset.prod_insert hi]
+
+theorem finiteRegisterEcho_phase_pi :
+    radialEnergyPhase Real.pi 1 = -1 := by
+  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_one]
+  rw [show (1 : ℂ) * (-Complex.I) * (Real.pi : ℂ) =
+    -((Real.pi : ℂ) * Complex.I) by ring, Complex.exp_neg_pi_mul_I]
+
+theorem finiteRegisterEcho_phase_neg_pi :
+    radialEnergyPhase (-Real.pi) 1 = -1 := by
+  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_one,
+    Complex.ofReal_neg]
+  rw [show (1 : ℂ) * (-Complex.I) * (-(Real.pi : ℂ)) =
+    (Real.pi : ℂ) * Complex.I by ring, Complex.exp_pi_mul_I]
+
+theorem finiteRegisterEcho_unitWeight_cases (v w : Vertex) (b c : Bool) :
+    radialLogicalWeight 1 v w (b,c) = 1 ∨
+      radialLogicalWeight 1 v w (b,c) = -1 := by
+  rcases radialParity_cases v.val with hv | hv <;>
+    rcases radialParity_cases w.val with hw | hw <;>
+    cases b <;> cases c <;> norm_num [radialLogicalWeight, radialRingSign, hv, hw]
+
+/-- At Q = π/(2J), each unordered complementary contribution is π
+times this kernel. The selected pair contributes a negative sign,
+spectator pairs a positive sign, and mixed pairs zero. -/
+@[expose] def finiteRegisterEchoResidual (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (i j : Fin (n + 1)) : ℝ :=
+  if i = j then 0 else
+    if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then
+      -radialLogicalWeight 1 (v i) (v j) (w i,w j)
+    else if i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b then
+      radialLogicalWeight 1 (v i) (v j) (w i,w j)
+    else 0
+
+theorem finiteRegisterEchoResidual_symm (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (i j : Fin (n + 1)) :
+    finiteRegisterEchoResidual n v a b w i j =
+      finiteRegisterEchoResidual n v a b w j i := by
+  by_cases hij : i = j
+  · subst j
+    rfl
+  · by_cases hia : i = a <;> by_cases hja : j = a <;>
+      by_cases hib : i = b <;> by_cases hjb : j = b <;>
+      simp_all [finiteRegisterEchoResidual, Ne.symm hij, radialLogicalWeight] <;> ring
+
+theorem finiteRegisterEchoResidual_pairPhase (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (i j : Fin (n + 1)) :
+    radialEnergyPhase (Real.pi * finiteRegisterEchoResidual n v a b w i j) 1 =
+      if i = j then 1 else
+        if ((i = a ∧ j = b) ∨ (i = b ∧ j = a)) ∨
+          (i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b) then -1 else 1 := by
+  by_cases hij : i = j
+  · simp [finiteRegisterEchoResidual, hij, radialEnergyPhase]
+  · by_cases hp : (i = a ∧ j = b) ∨ (i = b ∧ j = a)
+    · rcases finiteRegisterEcho_unitWeight_cases (v i) (v j) (w i) (w j) with h | h <;>
+        simp [finiteRegisterEchoResidual, hij, hp, h, finiteRegisterEcho_phase_pi,
+          finiteRegisterEcho_phase_neg_pi]
+    · by_cases hs : i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b
+      · rcases finiteRegisterEcho_unitWeight_cases (v i) (v j) (w i) (w j) with h | h <;>
+          simp [finiteRegisterEchoResidual, hij, hp, hs, h, finiteRegisterEcho_phase_pi,
+            finiteRegisterEcho_phase_neg_pi]
+      · simp [finiteRegisterEchoResidual, hij, hp, hs, radialEnergyPhase]
+
+/-- The residual phase is independent of every bit of the input word,
+including all spectator bits. It is a product of scalar signs over
+unordered pairs, rather than a pairwise cancellation of half phases. -/
+theorem finiteRegisterEchoResidual_globalPhase (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    radialEnergyPhase (Real.pi *
+      ((∑ i, ∑ j, finiteRegisterEchoResidual n v a b w i j) / 2)) 1 =
+      ∏ i, ∏ j, if i < j then
+        if ((i = a ∧ j = b) ∨ (i = b ∧ j = a)) ∨
+          (i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b) then -1 else 1
+        else 1 := by
+  classical
+  rw [finiteRegisterEcho_halfSum n (finiteRegisterEchoResidual n v a b w)
+    (finiteRegisterEchoResidual_symm n v a b w)
+    (fun i => by simp [finiteRegisterEchoResidual])]
+  simp only [Finset.mul_sum, finiteRegisterEcho_phase_sum]
+  apply Finset.prod_congr rfl
+  intro i _
+  apply Finset.prod_congr rfl
+  intro j _
+  by_cases hij : i < j
+  · simp [hij, ne_of_lt hij, finiteRegisterEchoResidual_pairPhase]
+  · simp [hij, radialEnergyPhase]
+
+
 end
 end SpectralGeometry.AmmannBeenker
