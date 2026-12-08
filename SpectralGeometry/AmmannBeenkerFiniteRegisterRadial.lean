@@ -826,7 +826,10 @@ theorem naturalFiniteFreePropagator_centerSet (n : ℕ) (S : Finset Vertex) (t :
     naturalFreeRegisterPropagator n S t = naturalFreeRegisterPropagator n ∅ t := by
   have he : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
       naturalFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0) := by
-    simp [naturalFamilyHamiltonian, naturalRemotePerturbation]
+    have hz (v : Vertex) : naturalRemotePerturbation v.val 0 0 = 0 := by
+      unfold naturalRemotePerturbation
+      rw [zero_smul, zero_smul, add_zero]
+    simp only [naturalFamilyHamiltonian, hz, Finset.sum_const_zero, add_zero]
   unfold naturalFreeRegisterPropagator naturalComplexFamilyHamiltonian
   rw [he]
 
@@ -885,8 +888,16 @@ theorem finiteRegisterEchoClockMatrix_unitary (s : ℝ)
     (finiteRegisterEchoClockMatrix s U).conjTranspose *
       finiteRegisterEchoClockMatrix s U = 1 := by
   have hf := naturalFreeMatrix_unitary s
-  have hf' : naturalFreeMatrix s * (naturalFreeMatrix s).conjTranspose = 1 :=
-    Matrix.mul_eq_one_comm.mp hf
+  have hf' : naturalFreeMatrix s * (naturalFreeMatrix s).conjTranspose = 1 := by
+    have ht : (naturalFreeMatrix s).transpose = naturalFreeMatrix s := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> rfl
+    have hct : ((naturalFreeMatrix s).conjTranspose).transpose =
+        (naturalFreeMatrix s).conjTranspose := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> rfl
+    have h := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M.transpose) hf
+    simpa only [Matrix.transpose_mul, ht, hct, Matrix.transpose_one] using h
   unfold finiteRegisterEchoClockMatrix
   rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
   calc
