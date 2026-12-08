@@ -1410,5 +1410,201 @@ theorem naturalFiniteEcho_programmableEndpoint (n : ℕ) (S : Finset Vertex)
     naturalFreeRegisterPropagator_exchange]
 
 
+/-! ## Complete switched trajectory and no leakage -/
+
+/-- The eight chronological blocks evaluated at a common elapsed
+time. Each block runs only up to its own duration; the next begins
+with its actual endpoint. This definition also handles τ = 0. -/
+@[expose] def finiteRegisterEchoProgramPath (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) (t : ℝ) : NaturalFiniteRegisterHilbert n :=
+  let R := registerPropagator (naturalParallelRadialHamiltonian n J
+    (finiteRegisterRadialRange n v))
+  let L₁ := naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q
+  let L₂ := naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q
+  let L₃ := naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q
+  let L₄ := naturalSelectedRegisterProtocol n S (v b) P.A₄.p P.A₄.θ P.A₄.q
+  let s₁ := P.τ
+  let s₂ := s₁ + 3
+  let s₃ := s₂ + (Q - P.τ)
+  let s₄ := s₃ + 3
+  let s₅ := s₄ + P.τ
+  let s₆ := s₅ + 3
+  let s₇ := s₆ + (Q - P.τ)
+  let g₁ := R P.τ g
+  let g₂ := L₁ g₁ 3
+  let g₃ := R (Q - P.τ) g₂
+  let g₄ := L₂ g₃ 3
+  let g₅ := R P.τ g₄
+  let g₆ := L₃ g₅ 3
+  let g₇ := R (Q - P.τ) g₆
+  if t ≤ s₁ then R t g
+  else if t ≤ s₂ then L₁ g₁ (t - s₁)
+  else if t ≤ s₃ then R (t - s₂) g₂
+  else if t ≤ s₄ then L₂ g₃ (t - s₃)
+  else if t ≤ s₅ then R (t - s₄) g₄
+  else if t ≤ s₆ then L₃ g₅ (t - s₅)
+  else if t ≤ s₇ then R (t - s₆) g₆
+  else L₄ g₇ (t - s₇)
+
+theorem finiteRegisterEchoProgramPath_initial (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoProgramPath n S J Q v a b P g 0 = g := by
+  simp only [finiteRegisterEchoProgramPath, if_pos P.tauNonneg, registerPropagator_zero]
+
+theorem finiteRegisterEchoProgramPath_final (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoProgramPath n S J Q v a b P g (12 + 2 * Q) =
+      finiteRegisterEchoProgramEndpoint n S J Q v a b P g := by
+  have hτ := P.tauNonneg
+  have hcomp := P.complementNonneg
+  have h₁ : ¬ 12 + 2 * Q ≤ P.τ := by linarith
+  have h₂ : ¬ 12 + 2 * Q ≤ P.τ + 3 := by linarith
+  have h₃ : ¬ 12 + 2 * Q ≤ P.τ + 3 + (Q - P.τ) := by linarith
+  have h₄ : ¬ 12 + 2 * Q ≤ P.τ + 3 + (Q - P.τ) + 3 := by linarith
+  have h₅ : ¬ 12 + 2 * Q ≤ P.τ + 3 + (Q - P.τ) + 3 + P.τ := by linarith
+  have h₆ : ¬ 12 + 2 * Q ≤ P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 := by linarith
+  have h₇ : ¬ 12 + 2 * Q ≤ P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) := by linarith
+  have ht : 12 + 2 * Q - (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ)) = 3 := by ring
+  simp only [finiteRegisterEchoProgramPath, h₁, h₂, h₃, h₄, h₅, h₆, h₇, ht,
+    if_false, finiteRegisterEchoProgramEndpoint, finiteRegisterEchoSequence,
+    ContinuousLinearMap.comp_apply, finiteRegisterEchoLocalEndpoint_apply]
+
+/-- Every part of the actual chronological path commutes with the
+normalized exchange maps, not just the final operator. -/
+theorem finiteRegisterEchoProgramPath_exchange (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) (t : ℝ) :
+    finiteRegisterEchoProgramPath n S J Q v a b P
+      (registerFiniteExchange fermionic n g) t =
+    registerFiniteExchange fermionic n
+      (finiteRegisterEchoProgramPath n S J Q v a b P g t) := by
+  unfold finiteRegisterEchoProgramPath
+  dsimp only
+  split_ifs <;> simp only [naturalParallelRadialPropagator_exchange,
+    naturalSelectedRegisterProtocol_exchange]
+
+/-- A shared invariant-plane argument for all eight stages.
+Only the two verified types of block are used. -/
+private theorem finiteRegisterEchoProgramPath_mem_norm_aux (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (K : Submodule ℂ (NaturalFiniteRegisterHilbert n))
+    (hR : ∀ (u : ℝ) (f : NaturalFiniteRegisterHilbert n), f ∈ K →
+      registerPropagator (naturalParallelRadialHamiltonian n J
+        (finiteRegisterRadialRange n v)) u f ∈ K ∧
+      ‖registerPropagator (naturalParallelRadialHamiltonian n J
+        (finiteRegisterRadialRange n v)) u f‖ = ‖f‖)
+    (h₁ : ∀ f : NaturalFiniteRegisterHilbert n, f ∈ K → ∀ u : ℝ,
+      naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q f u ∈ K ∧
+      ‖naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q f u‖ = ‖f‖)
+    (h₂ : ∀ f : NaturalFiniteRegisterHilbert n, f ∈ K → ∀ u : ℝ,
+      naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q f u ∈ K ∧
+      ‖naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q f u‖ = ‖f‖)
+    (h₃ : ∀ f : NaturalFiniteRegisterHilbert n, f ∈ K → ∀ u : ℝ,
+      naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q f u ∈ K ∧
+      ‖naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q f u‖ = ‖f‖)
+    (h₄ : ∀ f : NaturalFiniteRegisterHilbert n, f ∈ K → ∀ u : ℝ,
+      naturalSelectedRegisterProtocol n S (v b) P.A₄.p P.A₄.θ P.A₄.q f u ∈ K ∧
+      ‖naturalSelectedRegisterProtocol n S (v b) P.A₄.p P.A₄.θ P.A₄.q f u‖ = ‖f‖)
+    (g : NaturalFiniteRegisterHilbert n) (hg : g ∈ K) (t : ℝ) :
+    finiteRegisterEchoProgramPath n S J Q v a b P g t ∈ K ∧
+      ‖finiteRegisterEchoProgramPath n S J Q v a b P g t‖ = ‖g‖ := by
+  have m₁ := hR P.τ g hg
+  have m₂ := h₁ _ m₁.1 3
+  have m₃ := hR (Q - P.τ) _ m₂.1
+  have m₄ := h₂ _ m₃.1 3
+  have m₅ := hR P.τ _ m₄.1
+  have m₆ := h₃ _ m₅.1 3
+  have m₇ := hR (Q - P.τ) _ m₆.1
+  unfold finiteRegisterEchoProgramPath
+  dsimp only
+  split_ifs
+  · exact hR _ _ hg
+  · exact ⟨(h₁ _ m₁.1 _).1, (h₁ _ m₁.1 _).2.trans m₁.2⟩
+  · exact ⟨(hR _ _ m₂.1).1, (hR _ _ m₂.1).2.trans (m₂.2.trans m₁.2)⟩
+  · exact ⟨(h₂ _ m₃.1 _).1, (h₂ _ m₃.1 _).2.trans (m₃.2.trans (m₂.2.trans m₁.2))⟩
+  · exact ⟨(hR _ _ m₄.1).1, (hR _ _ m₄.1).2.trans
+      (m₄.2.trans (m₃.2.trans (m₂.2.trans m₁.2)))⟩
+  · exact ⟨(h₃ _ m₅.1 _).1, (h₃ _ m₅.1 _).2.trans
+      (m₅.2.trans (m₄.2.trans (m₃.2.trans (m₂.2.trans m₁.2))))⟩
+  · exact ⟨(hR _ _ m₆.1).1, (hR _ _ m₆.1).2.trans
+      (m₆.2.trans (m₅.2.trans (m₄.2.trans (m₃.2.trans (m₂.2.trans m₁.2)))))⟩
+  · exact ⟨(h₄ _ m₇.1 _).1, (h₄ _ m₇.1 _).2.trans
+      (m₇.2.trans (m₆.2.trans (m₅.2.trans (m₄.2.trans (m₃.2.trans
+        (m₂.2.trans m₁.2))))))⟩
+
+theorem finiteRegisterEchoProgramPath_mem_norm (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k))) (t : ℝ) :
+    finiteRegisterEchoProgramPath n S J Q v a b P g t ∈
+      registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+    ‖finiteRegisterEchoProgramPath n S J Q v a b P g t‖ = ‖g‖ :=
+  finiteRegisterEchoProgramPath_mem_norm_aux n S J Q v a b P _
+    (fun u f hf => naturalFiniteRadialPropagator_mem_norm n J u v hr hv f hf)
+    P.A₁.orderedMemNorm P.A₂.orderedMemNorm P.A₃.orderedMemNorm P.A₄.orderedMemNorm g hg t
+
+theorem finiteRegisterEchoProgramPath_exchange_mem_norm (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v) (t : ℝ) :
+    finiteRegisterEchoProgramPath n S J Q v a b P g t ∈
+      naturalFiniteExchangePlane fermionic n v ∧
+    ‖finiteRegisterEchoProgramPath n S J Q v a b P g t‖ = ‖g‖ :=
+  finiteRegisterEchoProgramPath_mem_norm_aux n S J Q v a b P _
+    (fun u f hf => naturalFiniteRadialExchange_mem_norm fermionic n J u v hr hv f hf)
+    (P.A₁.exchangeMemNorm fermionic) (P.A₂.exchangeMemNorm fermionic)
+    (P.A₃.exchangeMemNorm fermionic) (P.A₄.exchangeMemNorm fermionic) g hg t
+
+theorem finiteRegisterEchoProgramPath_occupation (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)))
+    (t : ℝ) (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : finiteRegisterEchoProgramPath n S J Q v a b P g t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFinitePlane_occupation n S hd v hS hinj _
+    (finiteRegisterEchoProgramPath_mem_norm n S J Q v a b P hr hv g hg t).1 x hx
+
+theorem finiteRegisterEchoProgramPath_exchange_occupation (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v)
+    (t : ℝ) (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : finiteRegisterEchoProgramPath n S J Q v a b P g t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFiniteExchange_occupation fermionic n S hd v hS hinj _
+    (finiteRegisterEchoProgramPath_exchange_mem_norm fermionic n S J Q v a b P hr hv g hg t).1 x hx
+
+
 end
 end SpectralGeometry.AmmannBeenker
