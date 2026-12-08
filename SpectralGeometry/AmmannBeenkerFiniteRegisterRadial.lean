@@ -1756,6 +1756,9 @@ private theorem finiteRegisterEchoShift_deriv
   have hd := h.scomp t ((hasDerivAt_id t).sub_const s)
   simpa only [Function.comp_def, id_eq, one_smul] using hd
 
+open scoped Topology
+open Filter
+
 private theorem finiteRegisterEchoDeriv_transfer
     (n : ℕ) (F G : ℝ → NaturalFiniteRegisterHilbert n)
     (H : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n)
@@ -1808,7 +1811,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
           finiteRegisterEchoLocalHamiltonian n S (v a) P.A₁.p P.A₁.θ P.A₁.q (t - (P.τ)) by
         simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_pos h2.le]]
       apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-      apply finiteRegisterEchoShift_deriv n _ _ (P.τ) t
+      apply finiteRegisterEchoShift_deriv n
+        (fun u : ℝ => naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) u) _ (P.τ) t
       apply finiteRegisterEchoLocal_deriv
       · intro h
         have ht : t = P.τ + 1 := by linarith
@@ -1830,7 +1834,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
             (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) by
           simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_pos h3.le]]
         apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-        apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3) t
+        apply finiteRegisterEchoShift_deriv n
+          (fun u : ℝ => registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) u (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) _ (P.τ + 3) t
         exact registerPropagator_deriv _ _ _
       · have gt3 : P.τ + 3 + (Q - P.τ) < t := lt_of_le_of_ne (le_of_not_gt h3) (Ne.symm ne3)
         by_cases h4 : t < P.τ + 3 + (Q - P.τ) + 3
@@ -1848,7 +1853,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
               finiteRegisterEchoLocalHamiltonian n S (v b) P.A₂.p P.A₂.θ P.A₂.q (t - (P.τ + 3 + (Q - P.τ))) by
             simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_neg et3, if_pos h4.le]]
           apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-          apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3 + (Q - P.τ)) t
+          apply finiteRegisterEchoShift_deriv n
+            (fun u : ℝ => naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) u) _ (P.τ + 3 + (Q - P.τ)) t
           apply finiteRegisterEchoLocal_deriv
           · intro h
             have ht : t = P.τ + 3 + (Q - P.τ) + 1 := by linarith
@@ -1874,7 +1880,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
                 (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) by
               simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_neg et3, if_neg et4, if_pos h5.le]]
             apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-            apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3 + (Q - P.τ) + 3) t
+            apply finiteRegisterEchoShift_deriv n
+              (fun u : ℝ => registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) u (naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) 3)) _ (P.τ + 3 + (Q - P.τ) + 3) t
             exact registerPropagator_deriv _ _ _
           · have gt5 : P.τ + 3 + (Q - P.τ) + 3 + P.τ < t := lt_of_le_of_ne (le_of_not_gt h5) (Ne.symm ne5)
             by_cases h6 : t < P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3
@@ -1896,7 +1903,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
                   finiteRegisterEchoLocalHamiltonian n S (v a) P.A₃.p P.A₃.θ P.A₃.q (t - (P.τ + 3 + (Q - P.τ) + 3 + P.τ)) by
                 simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_neg et3, if_neg et4, if_neg et5, if_pos h6.le]]
               apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-              apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ) t
+              apply finiteRegisterEchoShift_deriv n
+                (fun u : ℝ => naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ (naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) 3)) u) _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ) t
               apply finiteRegisterEchoLocal_deriv
               · intro h
                 have ht : t = P.τ + 3 + (Q - P.τ) + 3 + P.τ + 1 := by linarith
@@ -1926,7 +1934,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
                     (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) by
                   simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_neg et3, if_neg et4, if_neg et5, if_neg et6, if_pos h7.le]]
                 apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-                apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3) t
+                apply finiteRegisterEchoShift_deriv n
+                  (fun u : ℝ => registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) u (naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ (naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) 3)) 3)) _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3) t
                 exact registerPropagator_deriv _ _ _
               · have gt7 : P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) < t := lt_of_le_of_ne (le_of_not_gt h7) (Ne.symm ne7)
                 have he : (finiteRegisterEchoProgramPath n S J Q v a b P g) =ᶠ[𝓝 t]
@@ -1951,7 +1960,8 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
                     finiteRegisterEchoLocalHamiltonian n S (v b) P.A₄.p P.A₄.θ P.A₄.q (t - (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ))) by
                   simp only [finiteRegisterEchoProgramHamiltonian, if_neg et1, if_neg et2, if_neg et3, if_neg et4, if_neg et5, if_neg et6, if_neg et7]]
                 apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
-                apply finiteRegisterEchoShift_deriv n _ _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ)) t
+                apply finiteRegisterEchoShift_deriv n
+                  (fun u : ℝ => naturalSelectedRegisterProtocol n S (v b) P.A₄.p P.A₄.θ P.A₄.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₃.p P.A₃.θ P.A₃.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ (naturalSelectedRegisterProtocol n S (v b) P.A₂.p P.A₂.θ P.A₂.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) (Q - P.τ) (naturalSelectedRegisterProtocol n S (v a) P.A₁.p P.A₁.θ P.A₁.q (registerPropagator (naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v)) P.τ g) 3)) 3)) 3)) u) _ (P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ)) t
                 apply finiteRegisterEchoLocal_deriv
                 · intro h
                   have ht : t = P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 1 := by linarith
