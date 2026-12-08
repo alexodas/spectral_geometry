@@ -560,5 +560,120 @@ theorem finiteRegisterEcho_selectivePhase (n : ℕ) (J τ : ℝ) (hJ : J ≠ 0)
   exact mul_comm _ _
 
 
+/-! ## Arbitrary-angle programming with nonnegative durations -/
+
+/-- Reduce any signed angle modulo π, using only a nonnegative
+radial duration strictly below π/(4J). -/
+theorem finiteRegisterEcho_angleReduction (J θ : ℝ) (hJ : 0 < J) :
+    ∃ (τ : ℝ) (k : ℤ), 0 ≤ τ ∧ τ < Real.pi / (4 * J) ∧
+      4 * J * τ = θ - (k : ℝ) * Real.pi := by
+  let k : ℤ := Int.floor (θ / Real.pi)
+  let τ : ℝ := (θ - (k : ℝ) * Real.pi) / (4 * J)
+  have hlo : (k : ℝ) ≤ θ / Real.pi := Int.floor_le _
+  have hhi : θ / Real.pi < (k : ℝ) + 1 := Int.lt_floor_add_one _
+  have hl := (le_div_iff₀ Real.pi_pos).mp hlo
+  have hh := (div_lt_iff₀ Real.pi_pos).mp hhi
+  have hd : 0 < 4 * J := by positivity
+  refine ⟨τ,k,?_,?_,?_⟩
+  · exact div_nonneg (sub_nonneg.mpr hl) hd.le
+  · change (θ - (k : ℝ) * Real.pi) / (4 * J) < Real.pi / (4 * J)
+    apply (div_lt_div_iff_of_pos_right hd).2
+    linarith
+  · dsimp [τ]
+    field_simp
+
+theorem finiteRegisterEcho_integerPeriod (k : ℤ) :
+    radialEnergyPhase (2 * (k : ℝ) * Real.pi) 1 = 1 := by
+  simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ,
+    Complex.ofReal_one]
+  push_cast
+  rw [show (1 : ℂ) * (-Complex.I) * (2 * (k : ℂ) * (Real.pi : ℂ)) =
+    ((-k : ℤ) : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) by push_cast; ring]
+  exact Complex.exp_int_mul_two_pi_mul_I (-k)
+
+theorem finiteRegisterEcho_integerHalfPeriod (k : ℤ) :
+    radialEnergyPhase ((k : ℝ) * Real.pi) 1 =
+      radialEnergyPhase (-(k : ℝ) * Real.pi) 1 := by
+  calc
+    _ = radialEnergyPhase (-(k : ℝ) * Real.pi +
+          2 * (k : ℝ) * Real.pi) 1 := by congr 1; ring
+    _ = _ := by
+      rw [finiteRegisterEcho_phase_add, finiteRegisterEcho_integerPeriod, mul_one]
+
+/-- Every sign of an integer multiple of π produces the same scalar. -/
+theorem finiteRegisterEcho_integerSignedPhase (k : ℤ) (s : ℝ)
+    (hs : s = 1 ∨ s = -1) :
+    radialEnergyPhase (-(k : ℝ) * Real.pi * s) 1 =
+      radialEnergyPhase (-(k : ℝ) * Real.pi) 1 := by
+  rcases hs with h | h
+  · rw [h, mul_one]
+  · rw [h, show -(k : ℝ) * Real.pi * (-1) = (k : ℝ) * Real.pi by ring]
+    exact finiteRegisterEcho_integerHalfPeriod k
+
+theorem finiteRegisterEcho_ringProduct_cases (b c : Bool) :
+    radialRingSign b * radialRingSign c = 1 ∨
+      radialRingSign b * radialRingSign c = -1 := by
+  cases b <;> cases c <;> norm_num [radialRingSign]
+
+theorem finiteRegisterEcho_centerProduct_cases (v w : Vertex) :
+    radialParity v.val * radialParity w.val = 1 ∨
+      radialParity v.val * radialParity w.val = -1 := by
+  rcases radialParity_cases v.val with hv | hv <;>
+    rcases radialParity_cases w.val with hw | hw <;> norm_num [hv,hw]
+
+/-- The selected angle is programmable for every real φ. The same
+duration and scalar apply to all words, with no negative intervals.
+The four radial intervals sum to π/J. The finite local gate clock
+and exchange encodings are handled separately. -/
+theorem finiteRegisterEcho_arbitraryAngle (n : ℕ) (J φ : ℝ) (hJ : 0 < J)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (hab : a ≠ b) :
+    ∃ (τ : ℝ) (z : ℂ), 0 ≤ τ ∧ τ < Real.pi / (4 * J) ∧
+      0 ≤ Real.pi / (2 * J) - τ ∧
+      τ + (Real.pi / (2 * J) - τ) + τ + (Real.pi / (2 * J) - τ) =
+        Real.pi / J ∧ ‖z‖ = 1 ∧
+      ∀ w : Fin (n + 1) → Bool,
+        radialEnergyPhase
+          (finiteRegisterEchoAccumulatedEnergy n J τ (Real.pi / (2 * J)) v a b w) 1 =
+          z * radialEnergyPhase (φ * radialRingSign (w a) * radialRingSign (w b)) 1 := by
+  let p := radialParity (v a).val * radialParity (v b).val
+  have hp : p = 1 ∨ p = -1 := finiteRegisterEcho_centerProduct_cases (v a) (v b)
+  obtain ⟨τ,k,hτ,hlt,ha⟩ := finiteRegisterEcho_angleReduction J (p * φ) hJ
+  let z := finiteRegisterEchoScalar n v a b *
+    radialEnergyPhase (-(k : ℝ) * Real.pi) 1
+  have hbound : Real.pi / (4 * J) ≤ Real.pi / (2 * J) := by
+    have h : Real.pi / (2 * J) = 2 * (Real.pi / (4 * J)) := by
+      field_simp
+      <;> ring
+    rw [h]
+    have hn : 0 ≤ Real.pi / (4 * J) := by positivity
+    linarith
+  refine ⟨τ,z,hτ,hlt,sub_nonneg.mpr (hlt.le.trans hbound),?_,?_,?_⟩
+  · field_simp
+    <;> ring
+  · dsimp [z]
+    rw [norm_mul, finiteRegisterEchoScalar_norm, radialEnergyPhase_norm, mul_one]
+  · intro w
+    let s := radialRingSign (w a) * radialRingSign (w b)
+    have hs : s = 1 ∨ s = -1 := finiteRegisterEcho_ringProduct_cases (w a) (w b)
+    have hps : p * s = 1 ∨ p * s = -1 := by
+      rcases hp with h | h <;> rcases hs with h' | h' <;> norm_num [h,h']
+    have he : 4 * τ * radialLogicalWeight J (v a) (v b) (w a,w b) =
+        φ * s + (-(k : ℝ) * Real.pi * (p * s)) := by
+      calc
+        _ = (4 * J * τ) * (p * s) := by
+          dsimp [p,s]
+          unfold radialLogicalWeight
+          ring
+        _ = _ := by
+          rw [ha]
+          rcases hp with h | h <;> rw [h] <;> ring
+    rw [finiteRegisterEcho_selectivePhase n J τ hJ.ne' v a b hab w, he,
+      finiteRegisterEcho_phase_add, finiteRegisterEcho_integerSignedPhase k (p * s) hps]
+    dsimp [z,s]
+    rw [show φ * (radialRingSign (w a) * radialRingSign (w b)) =
+      φ * radialRingSign (w a) * radialRingSign (w b) by ring]
+    ring
+
+
 end
 end SpectralGeometry.AmmannBeenker
