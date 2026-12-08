@@ -493,14 +493,22 @@ theorem finiteRegisterEcho_energy_short (n : ℕ) (J τ : ℝ) (hJ : J ≠ 0)
         Real.pi * finiteRegisterEchoResidual n v a b w i j := by
     by_cases hij : i = j
     · subst j
-      simp [finiteRegisterEchoResidual, hab, Ne.symm hab]
+      have hn : ¬ ((i = a ∧ i = b) ∨ (i = b ∧ i = a)) := by
+        rintro (⟨ha,hb⟩ | ⟨hb,ha⟩)
+        · exact hab (ha.symm.trans hb)
+        · exact hab (ha.symm.trans hb)
+      simp [finiteRegisterEchoResidual, hn]
     · by_cases hsel : (i = a ∧ j = b) ∨ (i = b ∧ j = a)
-      · rcases hsel with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-        · simp [finiteRegisterEchoResidual, hab, x, radialLogicalWeight]
+      · rcases hsel with ⟨hi,hj⟩ | ⟨hi,hj⟩
+        · subst i
+          subst j
+          simp [finiteRegisterEchoResidual, hab, x, radialLogicalWeight]
           linear_combination
             (-radialParity (v a).val * radialParity (v b).val *
               radialRingSign (w a) * radialRingSign (w b)) * hp
-        · simp [finiteRegisterEchoResidual, hab, Ne.symm hab, x, radialLogicalWeight]
+        · subst i
+          subst j
+          simp [finiteRegisterEchoResidual, hab, Ne.symm hab, x, radialLogicalWeight]
           linear_combination
             (-radialParity (v a).val * radialParity (v b).val *
               radialRingSign (w a) * radialRingSign (w b)) * hp
