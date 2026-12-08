@@ -201,8 +201,9 @@ theorem finiteRegisterEchoFlip_sign (n : ℕ) (a i : Fin (n + 1))
     radialRingSign (finiteRegisterEchoFlip n a w i) =
       finiteRegisterEchoSign n a i * radialRingSign (w i) := by
   by_cases h : i = a
-  · cases hw : w i <;> norm_num [finiteRegisterEchoFlip, finiteRegisterEchoSign,
-      radialRingSign, h, hw]
+  · subst i
+    cases hw : w a <;> norm_num [finiteRegisterEchoFlip, finiteRegisterEchoSign,
+      radialRingSign, hw]
   · simp [finiteRegisterEchoFlip, finiteRegisterEchoSign, h]
 
 theorem finiteRegisterEchoFlip_pair (n : ℕ) (J : ℝ)
