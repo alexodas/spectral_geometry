@@ -956,8 +956,8 @@ theorem finiteRegisterEchoFlip_commute (n : ℕ) (a b : Fin (n + 1))
     finiteRegisterEchoFlip n a (finiteRegisterEchoFlip n b w) =
       finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) := by
   funext k
-  by_cases ha : k = a <;> by_cases hb : k = b <;>
-    simp [finiteRegisterEchoFlip, ha, hb]
+  unfold finiteRegisterEchoFlip
+  split_ifs <;> simp
 
 /-- At the target cell the old free phase times the requested gate
 factor is the new free phase times the flipped ring mode. -/
@@ -974,7 +974,7 @@ theorem finiteRegisterEchoClockFlip_factor (v : Vertex) (s : ℝ) (b : Bool) :
   have he := congrArg (naturalRegisterState v) h
   rw [naturalRegisterState_phase, naturalRegisterState_phase,
     naturalRingCoefficients_state v (!b)] at he
-  simpa only [naturalSelectedGateFactor, if_pos rfl] using he
+  simpa [naturalSelectedGateFactor] using he
 
 /-- The gate-only vector on clock-evolved coefficients is the
 clock-evolved flipped register, including all spectator phases. -/
