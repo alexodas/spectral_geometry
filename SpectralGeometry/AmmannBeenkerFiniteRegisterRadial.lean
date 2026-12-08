@@ -29,7 +29,9 @@ theorem finiteRegisterRadialRange_ge (n : ℕ) (v : Fin (n + 1) → Vertex)
     (i j : Fin (n + 1)) :
     radialCellRange (v i) (v j) ≤ finiteRegisterRadialRange n v := by
   unfold finiteRegisterRadialRange
-  exact Finset.le_sup' _ (Finset.mem_univ (i,j))
+  exact Finset.le_sup' (s := (Finset.univ : Finset (Fin (n + 1) × Fin (n + 1))))
+    (fun p : Fin (n + 1) × Fin (n + 1) => radialCellRange (v p.1) (v p.2))
+    (Finset.mem_univ (i,j))
 
 /-- The diagonal interaction energy of a logical word. Half the ordered
 off-diagonal sum counts each unordered particle pair exactly once. -/
