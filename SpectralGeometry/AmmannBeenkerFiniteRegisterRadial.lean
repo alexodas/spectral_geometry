@@ -2133,5 +2133,208 @@ theorem naturalFiniteEcho_programmableSpectatorEndpoint (n : ℕ) (S : Finset Ve
     exact he fermionic c
 
 
+/-! ## Fusing the CZ phase corrections into the local inversions -/
+
+/-- S† in the ring basis: false has phase one, true has phase -i. -/
+@[expose] def finiteRegisterEchoCZBitPhase (b : Bool) : ℂ :=
+  if b then -Complex.I else 1
+
+theorem finiteRegisterEchoCZBitPhase_norm (b : Bool) :
+    ‖finiteRegisterEchoCZBitPhase b‖ = 1 := by
+  cases b <;> simp [finiteRegisterEchoCZBitPhase]
+
+/-- S† X in the existing dark/bright coefficient basis. This is one
+unitary request, not two consecutive local control blocks. -/
+@[expose] def finiteRegisterEchoCZFlipMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(1 - Complex.I) / 2, -(1 + Complex.I) / 2;
+     (1 + Complex.I) / 2, -(1 - Complex.I) / 2]
+
+theorem finiteRegisterEchoCZFlipMatrix_unitary :
+    finiteRegisterEchoCZFlipMatrix.conjTranspose * finiteRegisterEchoCZFlipMatrix = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [finiteRegisterEchoCZFlipMatrix, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.conjTranspose_apply, Complex.star_def] <;>
+    ring_nf <;> simp [Complex.I_sq] <;> ring
+
+theorem finiteRegisterEchoCZFlipMatrix_ring (b : Bool) :
+    coordinatedApplyPair finiteRegisterEchoCZFlipMatrix
+      (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+    (finiteRegisterEchoCZBitPhase (!b) * (naturalRingCoefficients (!b)).1,
+      finiteRegisterEchoCZBitPhase (!b) * (naturalRingCoefficients (!b)).2) := by
+  cases b <;> apply Prod.ext <;>
+    simp [finiteRegisterEchoCZFlipMatrix, coordinatedApplyPair, naturalRingCoefficients,
+      finiteRegisterEchoCZBitPhase] <;> ring
+
+theorem finiteRegisterEchoClockCZFlip_ring (s : ℝ) (b : Bool) :
+    coordinatedApplyPair (finiteRegisterEchoClockMatrix s finiteRegisterEchoCZFlipMatrix)
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).1
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).2 =
+    (finiteRegisterEchoCZBitPhase (!b) *
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients (!b)).1 (naturalRingCoefficients (!b)).2).1,
+     finiteRegisterEchoCZBitPhase (!b) *
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients (!b)).1 (naturalRingCoefficients (!b)).2).2) := by
+  rw [coordinatedApplyPair_mul, finiteRegisterEchoClockMatrix_intertwine,
+    ← coordinatedApplyPair_mul, finiteRegisterEchoCZFlipMatrix_ring,
+    coordinatedApplyPair_scale_input]
+
+theorem finiteRegisterEchoClockCZFlip_factor (v : Vertex) (s : ℝ) (b : Bool) :
+    radialEnergyPhase (radialRingEnergy b) s •
+      naturalSelectedGateFactor v v
+        (finiteRegisterEchoClockMatrix s finiteRegisterEchoCZFlipMatrix)
+        (naturalRingCoefficients b) =
+    finiteRegisterEchoCZBitPhase (!b) •
+      (radialEnergyPhase (radialRingEnergy (!b)) s • naturalRegisterRing v (!b)) := by
+  have h := finiteRegisterEchoClockCZFlip_ring s b
+  rw [finiteRegisterEcho_freeMatrix_ring s b,
+    finiteRegisterEcho_freeMatrix_ring s (!b)] at h
+  simp only [coordinatedApplyPair_scale_input] at h
+  have he := congrArg (naturalRegisterState v) h
+  rw [naturalRegisterState_phase, naturalRegisterState_phase, naturalRegisterState_phase,
+    naturalRingCoefficients_state v (!b)] at he
+  simpa [naturalSelectedGateFactor] using he
+
+/-- An arbitrary coherent input receives the phase on the flipped
+selected bit while all spectator free phases are retained. -/
+theorem finiteRegisterEchoClockCZFlip_vector (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (hinj : Function.Injective v)
+    (a : Fin (n + 1)) (s : ℝ) (c : (Fin (n + 1) → Bool) → ℂ) :
+    naturalSelectedGateVector n v (v a)
+      (finiteRegisterEchoClockMatrix s finiteRegisterEchoCZFlipMatrix)
+      (fun w => c w * radialEnergyPhase (∑ k, radialRingEnergy (w k)) s) =
+    ∑ w, (c w * radialEnergyPhase
+      (∑ k, radialRingEnergy (finiteRegisterEchoFlip n a w k)) s) •
+      (finiteRegisterEchoCZBitPhase (!(w a)) •
+        registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+          (finiteRegisterEchoFlip n a w)) := by
+  classical
+  unfold naturalSelectedGateVector
+  apply Finset.sum_congr rfl
+  intro w _
+  rw [← smul_smul, ← smul_smul, parallelEnergyPhase_sum, parallelEnergyPhase_sum,
+    ← registerNonemptyProduct_phase]
+  unfold registerFiniteBasis
+  let d := finiteRegisterEchoCZBitPhase (!(w a))
+  let f : Fin (n + 1) → RegisterL2 Vertex := fun k =>
+    radialEnergyPhase (radialRingEnergy (finiteRegisterEchoFlip n a w k)) s •
+      naturalRegisterRing (v k) (finiteRegisterEchoFlip n a w k)
+  have he : (fun k => radialEnergyPhase (radialRingEnergy (w k)) s •
+      naturalSelectedGateFactor (v a) (v k)
+        (finiteRegisterEchoClockMatrix s finiteRegisterEchoCZFlipMatrix)
+        (naturalRingCoefficients (w k))) =
+      fun k => (if v k = v a then d else 1) • f k := by
+    funext k
+    by_cases h : k = a
+    · subst k
+      simp only [d, f, finiteRegisterEchoFlip, if_pos rfl]
+      simpa using finiteRegisterEchoClockCZFlip_factor (v a) s (w a)
+    · have hne : v k ≠ v a := fun e => h (hinj e)
+      rw [naturalSelectedGateFactor_spectator _ _ _ _ hne,
+        naturalRingCoefficients_state]
+      simp [f, finiteRegisterEchoFlip, h, hne]
+  rw [he, registerNonemptyProduct_phase, naturalSelectedPhase_product n v hinj a d]
+  dsimp only [f,d]
+  rw [registerNonemptyProduct_phase]
+  simp only [smul_smul]
+  congr 1
+  ring
+
+/-- One bounded physical local block of length three implements S†X
+in the common interaction frame, including its nonconstant bit phase.
+Its trajectory preserves the encoded plane and norm in all statistics. -/
+theorem naturalFiniteEchoClockCZFlip_block (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ) :
+    ∃ p θ q : ℝ, ∃ z : ℂ, |p| ≤ Real.pi ∧ |q| ≤ Real.pi ∧
+      0 ≤ θ ∧ θ ≤ Real.pi / 2 ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        naturalSelectedRegisterProtocol n S (v a) p θ q
+          (naturalFreeRegisterPropagator n S s
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) 3 =
+        z • naturalFreeRegisterPropagator n S (s + 3)
+          (∑ w, c w • (finiteRegisterEchoCZBitPhase (!(w a)) •
+            registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+              (finiteRegisterEchoFlip n a w)))) ∧
+      (∀ f : NaturalFiniteRegisterHilbert n,
+        f ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)) →
+        ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+          registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+          ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖) ∧
+      (∀ fermionic : Bool, ∀ f : NaturalFiniteRegisterHilbert n,
+        f ∈ naturalFiniteExchangePlane fermionic n v →
+        ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+          naturalFiniteExchangePlane fermionic n v ∧
+          ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖) := by
+  classical
+  let U := finiteRegisterEchoClockMatrix s finiteRegisterEchoCZFlipMatrix
+  have hu : U.conjTranspose * U = 1 :=
+    finiteRegisterEchoClockMatrix_unitary s _ finiteRegisterEchoCZFlipMatrix_unitary
+  obtain ⟨p, θ, q, z, hpB, hqB, hθ0, hθ1, hz, he, hm, _, hxm⟩ :=
+    naturalSelectedRegister_allStatistics_gate_bounded n S hp hd v hv hinj a U hu
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  refine ⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,?_,hm,hxm⟩
+  intro c
+  have hinput : naturalFreeRegisterPropagator n S s
+      (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+      ∑ w, (c w * radialEnergyPhase (∑ k, radialRingEnergy (w k)) s) •
+        registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w := by
+    simp only [map_sum, map_smul,
+      naturalFiniteFreePropagator_basis_family n S s v hr hrec, smul_smul]
+  rw [hinput, he]
+  dsimp only [U]
+  rw [finiteRegisterEchoClockCZFlip_vector n v hinj a s c]
+  congr 1
+  simp only [map_sum, map_smul,
+    naturalFiniteFreePropagator_basis_family n S 3 v hr hrec,
+    naturalFiniteFreePropagator_basis_family n S (s + 3) v hr hrec,
+    smul_smul, finiteRegisterEcho_phase_add_time]
+  apply Finset.sum_congr rfl
+  intro w _
+  congr 1
+  ring
+
+theorem finiteRegisterEcho_phase_half_pi :
+    radialEnergyPhase (Real.pi / 2) 1 = -Complex.I := by
+  simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_one,
+    Complex.ofReal_div, Complex.ofReal_ofNat]
+  rw [show (1 : ℂ) * (-Complex.I) * ((Real.pi : ℂ) / 2) =
+    -((Real.pi : ℂ) / 2) * Complex.I by ring, Complex.exp_neg_pi_div_two_mul_I]
+
+/-- The diagonal sign of CZ on the logical pair. -/
+@[expose] def finiteRegisterEchoCZSign (a b : Bool) : ℂ :=
+  if a && b then -1 else 1
+
+/-- The two fused S† corrections and the programmed π/4 ZZ
+interaction give CZ up to one state-independent phase. -/
+theorem finiteRegisterEchoCZ_phase_identity (a b : Bool) :
+    finiteRegisterEchoCZBitPhase a * finiteRegisterEchoCZBitPhase b *
+      radialEnergyPhase (Real.pi / 4 * radialRingSign a * radialRingSign b) 1 =
+    radialEnergyPhase (Real.pi / 4) 1 * finiteRegisterEchoCZSign a b := by
+  have h : radialEnergyPhase (-Real.pi / 4) 1 * (-Complex.I) =
+      radialEnergyPhase (Real.pi / 4) 1 := by
+    rw [← finiteRegisterEcho_phase_half_pi, ← finiteRegisterEcho_phase_add]
+    congr 1
+    ring
+  cases a <;> cases b
+  · simp [finiteRegisterEchoCZBitPhase, finiteRegisterEchoCZSign, radialRingSign]
+  · simpa [finiteRegisterEchoCZBitPhase, finiteRegisterEchoCZSign, radialRingSign,
+      mul_comm, neg_div] using h
+  · simpa [finiteRegisterEchoCZBitPhase, finiteRegisterEchoCZSign, radialRingSign,
+      mul_comm, neg_div] using h
+  · simp [finiteRegisterEchoCZBitPhase, finiteRegisterEchoCZSign, radialRingSign,
+      Complex.I_mul_I]
+
+
 end
 end SpectralGeometry.AmmannBeenker
