@@ -239,6 +239,9 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
   - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module consolidated library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; consolidated in Chapter 1 and registered as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1).
 
+- **B13 — Work in progress (not consolidated):**
+  - [`AmmannBeenkerFiniteRegisterRadial.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterRadial.lean) — fixed covering range, exact global radial action on ring words and arbitrary coherent phase law; initial source awaiting full Lean/Mathlib proof checking. See [Chapter 2](work-in-progress.md#22-intermediate-steps). The consolidated verification counts above are unchanged.
+
 ### 4.2. Lean toolchain and build commands
 
 [↑ Back to table of contents](../README.md#table-of-contents)

@@ -34,13 +34,23 @@ with one input-independent complex phase z. The same schedule must work in all t
 
 ### 2.2. Intermediate steps
 
-**Status: preliminary mathematical strategy; no new Lean proof or verified result yet.** The following steps define the active proof program. Earlier verified theorems are dependencies; the new claims below remain proof obligations.
+**Status: first mathematical reduction established; initial Lean development awaiting full proof checking.** The following steps define the active proof program. The new source is not yet a verified result. Earlier verified theorems are dependencies; the selective gate itself remains a proof obligation.
 
 **Step 1 — Global radial interaction on the complete finite register.** Let D be the maximum distance between occupied cell centers in unit-edge coordinates. The support radius bound of two from theorem 16 suggests the cutoff parameter R = D + 4 and the zero cutoff L = √(R² + 1). The interaction is the same bounded real symmetric distance multiplication term for every unordered pair of particle coordinates. Extend the full-space construction of theorem 17 to any certified occupied family, without its independent-pair separation hypothesis. Prove bounded self-adjointness, diagonal action on each logical ring-basis vector, exact reducing-space invariance, and exchange symmetry. Theorem 16's parity identity suggests the logical interaction
 
 H = J Σₐ<ᵦ σₐσᵦ ZₐZᵦ,
 
 where the sum is over all unordered pairs of distinct cell indices, and σₐ is the center's integer-lift parity sign (+1 or −1). The known free logical Hamiltonian is diagonal in the A/B basis and hence commutes with H. Show that this is the actual restriction of the full physical interaction, not a separately postulated logical model.
+
+**Mathematical reduction (first intermediate result).** For a nonempty finite family of centers, take R to be the maximum of the pair ranges ‖position(vᵢ) − position(vⱼ)‖ + 4, including i = j. This equals D + 4. Every occupied ring site is at distance at most two from its center, so the triangle inequality gives distance at most R for every pair of occupied coordinates. The cutoff is therefore one on the support of every ring word. Theorem 16 gives radial weight J σᵢσⱼ ζ(bᵢ)ζ(bⱼ) there, where b is the Boolean ring word and ζ(0) = −1, ζ(1) = +1. Since ζ is the negative of the Z eigenvalue, both minus signs cancel in each pair product.
+
+Use the actual operator `naturalParallelRadialHamiltonian` of theorem 17, not a new effective Hamiltonian. Its real bounded multiplier is half the sum over ordered unequal coordinates. On a nonzero configuration of the ring-word product, every individual ring amplitude is nonzero, so each summand is exactly its logical weight. On a zero configuration the multiplier equation holds trivially. Thus the product is an eigenvector with energy
+
+E(b) = Σᵢ ε(bᵢ) + (J/2) Σᵢ Σⱼ≠ᵢ σᵢσⱼ ζ(bᵢ)ζ(bⱼ),
+
+where ε(0) = C + 3/16 and ε(1) = C + 1/4 are the established free energies. Each unordered pair is counted exactly once. The existing bounded self-adjointness and permutation identities of theorem 17 apply unchanged, regardless of pair isolation. The finite ring span is invariant; self-adjointness makes its orthogonal complement invariant. The canonical exponential multiplies each basis word by exp(−it E(b)), and linearity gives this same phase law for arbitrary coherent coefficients. In particular no product-input assumption is needed.
+
+The new source [AmmannBeenkerFiniteRegisterRadial.lean](../SpectralGeometry/AmmannBeenkerFiniteRegisterRadial.lean) encodes the maximum range, configuration-level equality, physical interaction eigenvector identity, total Hamiltonian eigenvector identity, ordered-span invariance and superposition phase law. These declarations are awaiting Lean/Mathlib verification. The existing permutation and occupation lemmas will be combined explicitly with the new basis law in the next development; the sharper JM full-space norm estimate and the switched selective gate are still to be formalized. No independent statement comparison or registry submission is claimed for B13.
 
 **Step 2 — Exact cancellation algebra.** Let X be the matrix exchanging A and B. Its local versions Xₐ and Xᵦ reverse the sign of Z on their respective factors. Define Hₐ = Xₐ H Xₐ, Hᵦ = Xᵦ H Xᵦ, and Hₐᵦ = XₐXᵦ H XᵦXₐ. These candidate operators are diagonal and commute. The preliminary algebra gives
 
