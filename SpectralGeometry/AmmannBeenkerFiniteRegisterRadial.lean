@@ -1087,5 +1087,202 @@ theorem naturalFiniteEchoClockFlip_block (n : ℕ) (S : Finset Vertex)
   rw [naturalSelectedRegisterProtocol_exchange, ho c, map_smul]
 
 
+/-! ## Composition of the eight physical blocks -/
+
+/-- The endpoint of one existing three-pulse local protocol, as an
+actual full-space continuous linear operator. -/
+@[expose] def finiteRegisterEchoLocalEndpoint (n : ℕ) (S : Finset Vertex)
+    (target : Vertex) (p θ q : ℝ) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  (registerPropagator (registerNonemptyHamiltonian (naturalSelectedThird S target q) n) 1).comp
+    ((registerPropagator (registerNonemptyHamiltonian (naturalSelectedSecond S target θ) n) 1).comp
+      (registerPropagator (registerNonemptyHamiltonian (naturalSelectedFirst S target p) n) 1))
+
+theorem finiteRegisterEchoLocalEndpoint_apply (n : ℕ) (S : Finset Vertex)
+    (target : Vertex) (p θ q : ℝ) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoLocalEndpoint n S target p θ q g =
+      naturalSelectedRegisterProtocol n S target p θ q g 3 := by
+  unfold naturalSelectedRegisterProtocol registerThreePulse
+  rw [if_neg (by norm_num : ¬ (3 : ℝ) ≤ 1),
+    if_neg (by norm_num : ¬ (3 : ℝ) ≤ 2), show (3 : ℝ) - 2 = 1 by norm_num]
+  rfl
+
+@[expose] def finiteRegisterEchoWord (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (s : ℝ) (w : Fin (n + 1) → Bool) :
+    NaturalFiniteRegisterHilbert n :=
+  naturalFreeRegisterPropagator n S s
+    (registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)
+
+theorem finiteRegisterEchoWord_zero (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoWord n S v 0 w =
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w := by
+  unfold finiteRegisterEchoWord naturalFreeRegisterPropagator
+  exact registerPropagator_zero _ _
+
+/-- A radial interval advances the common clock and multiplies the
+interaction-picture word by precisely its interaction phase. -/
+theorem naturalFiniteEcho_radial_step (n : ℕ) (S : Finset Vertex) (J : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (s t : ℝ) (w : Fin (n + 1) → Bool) :
+    registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t (finiteRegisterEchoWord n S v s w) =
+    radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v w) t •
+      finiteRegisterEchoWord n S v (s + t) w := by
+  unfold finiteRegisterEchoWord
+  rw [naturalFiniteFreePropagator_basis_family n S s v hr hv,
+    map_smul, naturalFiniteRadialPropagator_basis n J t v hr hv,
+    naturalFiniteFreePropagator_basis_family n S (s + t) v hr hv]
+  simp only [finiteRegisterRadialEnergy, radialEnergyPhase_add,
+    finiteRegisterEcho_phase_add_time, smul_smul]
+  congr 1
+  ring
+
+/-- A bounded local block and its clock-corrected endpoint, with the
+same parameters for all inputs and all three statistics. -/
+structure FiniteRegisterEchoLocalBlock (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a : Fin (n + 1)) (s : ℝ) where
+  p : ℝ
+  θ : ℝ
+  q : ℝ
+  z : ℂ
+  pBound : |p| ≤ Real.pi
+  qBound : |q| ≤ Real.pi
+  thetaNonneg : 0 ≤ θ
+  thetaBound : θ ≤ Real.pi / 2
+  phaseNorm : ‖z‖ = 1
+  endpoint : ∀ w : Fin (n + 1) → Bool,
+    finiteRegisterEchoLocalEndpoint n S (v a) p θ q
+      (finiteRegisterEchoWord n S v s w) =
+    z • finiteRegisterEchoWord n S v (s + 3) (finiteRegisterEchoFlip n a w)
+  orderedMemNorm : ∀ f : NaturalFiniteRegisterHilbert n,
+    f ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)) →
+    ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+      registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+      ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖
+  exchangeMemNorm : ∀ fermionic : Bool, ∀ f : NaturalFiniteRegisterHilbert n,
+    f ∈ naturalFiniteExchangePlane fermionic n v →
+    ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+      naturalFiniteExchangePlane fermionic n v ∧
+      ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖
+
+theorem finiteRegisterEchoLocalBlock_exists (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ) :
+    Nonempty (FiniteRegisterEchoLocalBlock n S v a s) := by
+  classical
+  obtain ⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,he,_,hm,hxm⟩ :=
+    naturalFiniteEchoClockFlip_block n S hp hd v hv hinj a s
+  refine ⟨⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,?_,hm,hxm⟩⟩
+  intro w
+  have hsum (g : (Fin (n + 1) → Bool) → NaturalFiniteRegisterHilbert n) :
+      (∑ u, (if u = w then (1 : ℂ) else 0) • g u) = g w := by
+    rw [Finset.sum_eq_single w]
+    · simp
+    · intro u _ hu
+      simp [hu]
+    · simp
+  rw [finiteRegisterEchoLocalEndpoint_apply]
+  unfold finiteRegisterEchoWord
+  have h := he (fun u => if u = w then 1 else 0)
+  rw [hsum, hsum] at h
+  exact h
+
+/-- Chronological sequence: radial τ, local a, radial Q-τ,
+local b, radial τ, local a, radial Q-τ, local b. All maps act on the
+full physical Hilbert space, and each local block lasts three units. -/
+@[expose] def finiteRegisterEchoSequence (n : ℕ) (S : Finset Vertex)
+    (J τ Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (A₁ : FiniteRegisterEchoLocalBlock n S v a τ)
+    (A₂ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ)))
+    (A₃ : FiniteRegisterEchoLocalBlock n S v a (τ + 3 + (Q - τ) + 3 + τ))
+    (A₄ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ))) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  let R := registerPropagator (naturalParallelRadialHamiltonian n J
+    (finiteRegisterRadialRange n v))
+  let L₁ := finiteRegisterEchoLocalEndpoint n S (v a) A₁.p A₁.θ A₁.q
+  let L₂ := finiteRegisterEchoLocalEndpoint n S (v b) A₂.p A₂.θ A₂.q
+  let L₃ := finiteRegisterEchoLocalEndpoint n S (v a) A₃.p A₃.θ A₃.q
+  let L₄ := finiteRegisterEchoLocalEndpoint n S (v b) A₄.p A₄.θ A₄.q
+  L₄.comp ((R (Q - τ)).comp (L₃.comp ((R τ).comp
+    (L₂.comp ((R (Q - τ)).comp (L₁.comp (R τ)))))))
+
+theorem finiteRegisterEchoAccumulatedEnergy_phase (n : ℕ) (J τ Q : ℝ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1 =
+      radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v w) τ *
+      radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n a w)) (Q - τ) *
+      radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w))) τ *
+      radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n b w)) (Q - τ) := by
+  unfold finiteRegisterEchoAccumulatedEnergy
+  simp only [finiteRegisterEcho_phase_add, ← finiteRegisterEcho_phase_time]
+
+set_option maxHeartbeats 1000000 in
+/-- Exact physical endpoint on every word, before choosing the angle.
+The four local scalar phases and the accumulated interaction phase
+are tracked independently of the common free evolution. -/
+theorem finiteRegisterEchoSequence_basis (n : ℕ) (S : Finset Vertex)
+    (J τ Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (A₁ : FiniteRegisterEchoLocalBlock n S v a τ)
+    (A₂ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ)))
+    (A₃ : FiniteRegisterEchoLocalBlock n S v a (τ + 3 + (Q - τ) + 3 + τ))
+    (A₄ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ)))
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoSequence n S J τ Q v a b A₁ A₂ A₃ A₄
+      (registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+    (A₁.z * A₂.z * A₃.z * A₄.z *
+      radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1) •
+      finiteRegisterEchoWord n S v (12 + 2 * Q) w := by
+  have hw : finiteRegisterEchoFlip n a
+      (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w)) =
+      finiteRegisterEchoFlip n b w := by
+    rw [finiteRegisterEchoFlip_commute n a b,
+      finiteRegisterEchoFlip_involutive n a w]
+  have hw' : finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n b w) = w :=
+    finiteRegisterEchoFlip_involutive n b w
+  have ht : τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ) + 3 = 12 + 2 * Q := by ring
+  simp only [finiteRegisterEchoSequence, ContinuousLinearMap.comp_apply]
+  rw [← finiteRegisterEchoWord_zero n S v w]
+  simp only [naturalFiniteEcho_radial_step n S J v hr hv, zero_add, map_smul,
+    A₁.endpoint, A₂.endpoint, A₃.endpoint, A₄.endpoint, hw, hw', ht, smul_smul]
+  rw [finiteRegisterEchoAccumulatedEnergy_phase]
+  congr 1
+  ring
+
+/-- The basis identity extends by actual full-space linearity to every
+coherent superposition, without a separability hypothesis. -/
+theorem finiteRegisterEchoSequence_superposition (n : ℕ) (S : Finset Vertex)
+    (J τ Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (A₁ : FiniteRegisterEchoLocalBlock n S v a τ)
+    (A₂ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ)))
+    (A₃ : FiniteRegisterEchoLocalBlock n S v a (τ + 3 + (Q - τ) + 3 + τ))
+    (A₄ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ)))
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    finiteRegisterEchoSequence n S J τ Q v a b A₁ A₂ A₃ A₄
+      (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+    ∑ w, c w • ((A₁.z * A₂.z * A₃.z * A₄.z *
+      radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1) •
+      finiteRegisterEchoWord n S v (12 + 2 * Q) w) := by
+  simp only [map_sum, map_smul,
+    finiteRegisterEchoSequence_basis n S J τ Q v a b hr hv A₁ A₂ A₃ A₄]
+
+
 end
 end SpectralGeometry.AmmannBeenker
