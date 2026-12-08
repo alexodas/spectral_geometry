@@ -827,8 +827,11 @@ theorem naturalFiniteFreePropagator_centerSet (n : ℕ) (S : Finset Vertex) (t :
   have he : naturalFamilyHamiltonian S (fun _ => 0) (fun _ => 0) =
       naturalFamilyHamiltonian ∅ (fun _ => 0) (fun _ => 0) := by
     have hz (v : Vertex) : naturalRemotePerturbation v.val 0 0 = 0 := by
-      unfold naturalRemotePerturbation
-      rw [zero_smul, zero_smul, add_zero]
+      apply ContinuousLinearMap.ext
+      intro x
+      change (0 : ℝ) • (naturalRemoteOnsiteControl v.val x) +
+        (0 : ℝ) • (naturalRemoteMatchingControl v.val x) = (0 : TileHilbert Vertex)
+      simp only [zero_smul, add_zero]
     simp only [naturalFamilyHamiltonian, hz, Finset.sum_const_zero, add_zero]
   unfold naturalFreeRegisterPropagator naturalComplexFamilyHamiltonian
   rw [he]
