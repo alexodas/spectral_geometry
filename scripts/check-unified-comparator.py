@@ -1142,10 +1142,13 @@ if local_gate.exists():
         errors.append("Active root metadata must match theorem 18 candidate")
     if gate_summary != gate_meta["project"]["description"] or gate_readme != gate_summary or gate_proof != gate_summary:
         errors.append("B11.1 executive summary, proof record, package and metadata differ")
-    gate_predecessor_readme = readme.split("### 1.18. ", 1)[0]
+    gate_predecessor_readme, gate_section = readme.split("### 1.18. ", 1)
+    gate_registry_id = "PALOMAR-2026-12-08-000027"
+    if gate_registry_id not in gate_section.split("\n## 7. References", 1)[0]:
+        errors.append("Theorem 18 registration note is missing")
     gate_prior_ids = set(re.findall(r"PALOMAR-\d{4}-\d{2}-\d{2}-\d+", gate_predecessor_readme))
     gate_related_ids = [item.get("id") for item in gate_meta.get("related_formalizations", [])]
-    if len(gate_related_ids) != len(set(gate_related_ids)) or set(gate_related_ids) != gate_prior_ids:
+    if len(gate_related_ids) != len(set(gate_related_ids)) or set(gate_related_ids) != gate_prior_ids or gate_registry_id in gate_related_ids:
         errors.append("B11.1 metadata must reference every prior registry ID exactly once")
 
 for error in errors:

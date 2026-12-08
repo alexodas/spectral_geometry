@@ -237,7 +237,7 @@ The canonical import list is maintained in [`SpectralGeometry.lean`](../Spectral
   - [`AmmannBeenkerFiniteRegisterGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGate.lean) — local canonical trajectories and ordered-register endpoint on arbitrary coherent inputs verified with the 205-module research library.
   - [`AmmannBeenkerFiniteRegisterInteractionFrame.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterInteractionFrame.lean) — physical free reference and compact ordered endpoint verified with the 206-module research library.
   - [`AmmannBeenkerFiniteRegisterExchangeGate.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterExchangeGate.lean) — common selective gate for all three particle statistics and occupation preservation verified with the 207-module research library.
-  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module consolidated library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; consolidated in Chapter 1; not yet registered.
+  - [`AmmannBeenkerFiniteRegisterGateResources.lean`](../SpectralGeometry/AmmannBeenkerFiniteRegisterGateResources.lean) — bounded synthesis for all three statistics and uniform local control resources verified with the 208-module consolidated library. The [standalone B11.1 Palomar candidate](../palomar/natural-single-qubit-unitary-control/README.md) has also passed independent Comparator verification of all 49 selected statements with Lean default, NanoDa and con-ron; consolidated in Chapter 1 and registered as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1).
 
 ### 4.2. Lean toolchain and build commands
 
@@ -261,7 +261,7 @@ treated as an independently proved library.
 
 [↑ Back to table of contents](../README.md#table-of-contents)
 
-The seventeen results are listed in the same order as in Chapter 1. The first nine, the twelfth through fourteenth, the sixteenth and the seventeenth are registered in the Palomar Registry. The tenth, eleventh and fifteenth are formally proved and independently compared but not registered. Fourteen of the seventeen results are registered.
+The eighteen results are listed in the same order as in Chapter 1. The first nine, the twelfth through fourteenth, and the sixteenth through eighteenth are registered in the Palomar Registry. The tenth, eleventh and fifteenth are formally proved and independently compared but not registered. Fifteen of the eighteen results are registered.
 
 #### 4.3.1. Exact multiplicity of the confined crossing
 
@@ -333,7 +333,7 @@ The seventeen results are listed in the same order as in Chapter 1. The first ni
 
 #### 4.3.18. Exact independent single-qubit unitary control
 
-[Verification package](../palomar/natural-single-qubit-unitary-control/) · [Selected statements and proof details](natural-single-qubit-unitary-control.md#selected-statements) — formally proved and independently compared; not yet registered. All 208 substantive modules and 49 selected statements passed full Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar18Challenge` and `Palomar18Solution`.
+[Verification package](../palomar/natural-single-qubit-unitary-control/) · [Selected statements and proof details](natural-single-qubit-unitary-control.md#selected-statements) · [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1) — formally proved, independently compared and registered. All 208 substantive modules and 49 selected statements passed full Lean/Mathlib and independent comparison using Lean default, NanoDa and con-ron. The separate Lake modules are `Palomar18Challenge` and `Palomar18Solution`.
 
 ### 4.4. Human direction and AI-generated mathematics
 

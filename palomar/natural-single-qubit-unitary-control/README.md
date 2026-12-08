@@ -1,6 +1,6 @@
 # Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph
 
-Consolidated theorem 18 (B11.1). Not yet registered.
+Consolidated theorem 18 (B11.1); formally proved, independently compared and registered on 8 December 2026 as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1). The submitted executive summary and metadata are preserved verbatim.
 
 ## Executive summary
 
@@ -14,7 +14,7 @@ To act on one selected qubit, switch off the interaction between particles and a
 
 ## Selected statements
 
-The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 49 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The full 208-module source library has passed Lean/Mathlib checking, and all 49 selected statements passed independent Comparator verification using Lean default, NanoDa and con-ron. Registry review and independent human scientific assessment remain outstanding.
+The standalone Challenge imports only Mathlib and contains concrete definitions of the infinite graph, local controls, physical propagator, register encodings and gate action. The Solution imports the substantive verified library. The 49 selected declarations cover auxiliary propositions, certified recurrence and register dimensions, the exact all-input gate, single occupation and local resource bounds. The full 208-module source library has passed Lean/Mathlib checking, and all 49 selected statements passed independent Comparator verification using Lean default, NanoDa and con-ron. The result is registered; independent human scientific assessment remains outstanding. The metadata records the historical submission state.
 
 | Lean declaration | Source module |
 | --- | --- |

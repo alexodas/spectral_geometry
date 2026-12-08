@@ -156,7 +156,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the eighteen main results of this ongoing research project, fourteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
+The following sections present the eighteen main results of this ongoing research project, fifteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -1000,7 +1000,9 @@ The mathematical significance is not that arbitrary one-qubit gates exist in abs
 
 This marks the transition from preparing quantum information to manipulating it. Together with theorem 15 it supplies initialization and arbitrary single-qubit gates. The radial results provide entangling resources, but do not yet establish independently selectable entangling gates on a connected logical graph. That is the next major objective in the roadmap, followed by circuit composition and readout. Universal quantum computation, fault tolerance and experimental realization remain distinct open questions.
 
-**Formal verification and registration status.** The full 208-module Lean/Mathlib library has passed proof checking without proof holes in the substantive source. All 49 selected statements have passed independent Comparator verification using Lean default, NanoDa and con-ron. The Mathlib-only Challenge includes the concrete graph, controls, full propagators and logical encodings. The main gate declaration is `naturalSelectedRegister_allStatistics_gate_bounded`; separate verified declarations establish occupation, single-cell reduction and resource bounds. The result is consolidated here on the author's authorization. Palomar registration and independent human scientific assessment have not yet been completed.
+**Formal verification and registration status.** The full 208-module Lean/Mathlib library has passed proof checking without proof holes in the substantive source. All 49 selected statements have passed independent Comparator verification using Lean default, NanoDa and con-ron. The Mathlib-only Challenge includes the concrete graph, controls, full propagators and logical encodings. The main gate declaration is `naturalSelectedRegister_allStatistics_gate_bounded`; separate verified declarations establish occupation, single-cell reduction and resource bounds. The result is consolidated here on the author's authorization. Independent human scientific assessment has not yet been completed.
+
+**Palomar registration.** The eighteenth result was registered on 8 December 2026 as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1). Registration does not establish independent human peer review, scientific novelty or experimental feasibility. The submitted executive summary and metadata are preserved verbatim.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-single-qubit-unitary-control.md) · [Independent verification package](palomar/natural-single-qubit-unitary-control/)
 
