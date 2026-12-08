@@ -330,7 +330,7 @@ theorem finiteRegisterEcho_halfSum (n : ℕ)
 theorem finiteRegisterEcho_phase_add (x y : ℝ) :
     radialEnergyPhase (x + y) 1 =
       radialEnergyPhase x 1 * radialEnergyPhase y 1 := by
-  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_add]
+  simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_add]
   rw [← Complex.exp_add]
   congr 1
   ring
@@ -346,13 +346,13 @@ theorem finiteRegisterEcho_phase_sum {α : Type*} (s : Finset α) (f : α → �
 
 theorem finiteRegisterEcho_phase_pi :
     radialEnergyPhase Real.pi 1 = -1 := by
-  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_one]
+  simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_one]
   rw [show (1 : ℂ) * (-Complex.I) * (Real.pi : ℂ) =
     -((Real.pi : ℂ) * Complex.I) by ring, Complex.exp_neg_pi_mul_I]
 
 theorem finiteRegisterEcho_phase_neg_pi :
     radialEnergyPhase (-Real.pi) 1 = -1 := by
-  simp only [radialEnergyPhase, Complex.exp_eq_exp_ℂ, Complex.ofReal_one,
+  simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_one,
     Complex.ofReal_neg]
   rw [show (1 : ℂ) * (-Complex.I) * (-(Real.pi : ℂ)) =
     (Real.pi : ℂ) * Complex.I by ring, Complex.exp_pi_mul_I]
