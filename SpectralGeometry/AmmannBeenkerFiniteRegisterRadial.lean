@@ -719,7 +719,11 @@ theorem naturalFiniteRadialExchange_mem_norm (fermionic : Bool) (n : ℕ) (J t :
   constructor
   · rw [← naturalFiniteExchangePlane_map] at hg
     obtain ⟨f,hf,rfl⟩ := hg
-    rw [naturalParallelRadialPropagator_exchange]
+    change registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t (registerFiniteExchange fermionic n f) ∈
+        naturalFiniteExchangePlane fermionic n v
+    rw [naturalParallelRadialPropagator_exchange fermionic n J
+      (finiteRegisterRadialRange n v) f t]
     exact naturalFiniteExchange_mem fermionic n v _
       (naturalFiniteRadialPropagator_mem_norm n J t v hr hv f hf).1
   · rw [registerPropagator_norm _ (naturalParallelRadialHamiltonian_selfAdjoint n J _)]
