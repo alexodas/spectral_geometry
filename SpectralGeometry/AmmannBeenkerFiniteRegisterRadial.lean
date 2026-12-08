@@ -1970,5 +1970,168 @@ theorem finiteRegisterEchoProgramPath_deriv (n : ℕ) (S : Finset Vertex) (J Q :
                   have ht : t = P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 2 := by linarith
                   exact hne (by simp [finiteRegisterEchoProgramSwitches, ht])
 
+/-! ## Reduced spectator density in the common interaction frame -/
+
+/-- The spectator register consists of every logical cell except a and b. -/
+@[expose] def finiteRegisterEchoSpectatorWord (n : ℕ) (a b : Fin (n + 1)) :=
+  {k : Fin (n + 1) // k ≠ a ∧ k ≠ b} → Bool
+
+/-- Reassemble a full logical word from the selected pair and a
+spectator word. This is the computational-basis tensor splitting. -/
+@[expose] def finiteRegisterEchoJoinWord (n : ℕ) (a b : Fin (n + 1))
+    (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b) :
+    Fin (n + 1) → Bool :=
+  fun k => if ha : k = a then p.1 else if hb : k = b then p.2
+    else u ⟨k,ha,hb⟩
+
+theorem finiteRegisterEchoJoinWord_left (n : ℕ) (a b : Fin (n + 1))
+    (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b) :
+    finiteRegisterEchoJoinWord n a b p u a = p.1 := by
+  simp [finiteRegisterEchoJoinWord]
+
+theorem finiteRegisterEchoJoinWord_right (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b) :
+    finiteRegisterEchoJoinWord n a b p u b = p.2 := by
+  simp [finiteRegisterEchoJoinWord, Ne.symm hab]
+
+theorem finiteRegisterEchoJoinWord_spectator (n : ℕ) (a b : Fin (n + 1))
+    (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b)
+    (k : {k : Fin (n + 1) // k ≠ a ∧ k ≠ b}) :
+    finiteRegisterEchoJoinWord n a b p u k.val = u k := by
+  simp [finiteRegisterEchoJoinWord, k.property.1, k.property.2]
+
+/-- Every full word is recovered from its two selected bits and its
+spectator restriction. -/
+theorem finiteRegisterEchoJoinWord_reconstruct (n : ℕ) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoJoinWord n a b (w a,w b) (fun k => w k.val) = w := by
+  funext k
+  by_cases ha : k = a
+  · subst k
+    simp [finiteRegisterEchoJoinWord]
+  · by_cases hb : k = b
+    · subst k
+      simp [finiteRegisterEchoJoinWord, ha]
+    · simp [finiteRegisterEchoJoinWord, ha, hb]
+
+/-- The entire reduced density matrix of the spectator subsystem,
+obtained by tracing over the two selected computational bits.
+The input need not be normalized or separable. -/
+@[expose] def finiteRegisterEchoSpectatorDensity (n : ℕ) (a b : Fin (n + 1))
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    Matrix (finiteRegisterEchoSpectatorWord n a b)
+      (finiteRegisterEchoSpectatorWord n a b) ℂ :=
+  fun u v => ∑ p : Bool × Bool,
+    c (finiteRegisterEchoJoinWord n a b p u) *
+      star (c (finiteRegisterEchoJoinWord n a b p v))
+
+/-- The interaction-frame output coefficients, including the single
+physical scalar phase. -/
+@[expose] def finiteRegisterEchoZZCoefficients (n : ℕ) (a b : Fin (n + 1))
+    (φ : ℝ) (z : ℂ) (c : (Fin (n + 1) → Bool) → ℂ) :
+    (Fin (n + 1) → Bool) → ℂ :=
+  fun w => z * (c w * radialEnergyPhase
+    (φ * radialRingSign (w a) * radialRingSign (w b)) 1)
+
+theorem finiteRegisterEcho_unitPhase_mul_star (z : ℂ) (hz : ‖z‖ = 1) :
+    z * star z = 1 := by
+  rw [Complex.star_def, Complex.mul_conj', hz]
+  norm_num
+
+/-- Equality of every entry of the entire spectator reduced density,
+including all coherences and correlations between spectator cells.
+This holds for arbitrary coherent inputs, even when entangled across
+the selected-pair/spectator cut. -/
+theorem finiteRegisterEchoZZ_spectatorDensity (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) (φ : ℝ) (z : ℂ) (hz : ‖z‖ = 1)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoZZCoefficients n a b φ z c) =
+    finiteRegisterEchoSpectatorDensity n a b c := by
+  apply Matrix.ext
+  intro u v
+  unfold finiteRegisterEchoSpectatorDensity
+  apply Finset.sum_congr rfl
+  intro p _
+  simp only [finiteRegisterEchoZZCoefficients, finiteRegisterEchoJoinWord_left,
+    finiteRegisterEchoJoinWord_right n a b hab]
+  let q := radialEnergyPhase (φ * radialRingSign p.1 * radialRingSign p.2) 1
+  let x := c (finiteRegisterEchoJoinWord n a b p u)
+  let y := c (finiteRegisterEchoJoinWord n a b p v)
+  change z * (x * q) * (star (z * (y * q))) = x * star y
+  rw [star_mul, star_mul]
+  have hq : q * star q = 1 :=
+    finiteRegisterEcho_unitPhase_mul_star q (radialEnergyPhase_norm _ _)
+  calc
+    _ = (z * star z) * (q * star q) * (x * star y) := by ring
+    _ = x * star y := by simp only [finiteRegisterEcho_unitPhase_mul_star z hz, hq, one_mul]
+
+/-- The output density statement applies also to finite mixtures of
+arbitrary pure inputs, with the same physical scalar and gate. -/
+theorem finiteRegisterEchoZZ_spectatorDensity_mixture {ι : Type*} [Fintype ι]
+    (n : ℕ) (a b : Fin (n + 1)) (hab : a ≠ b) (φ : ℝ)
+    (z : ℂ) (hz : ‖z‖ = 1) (r : ι → ℂ)
+    (c : ι → (Fin (n + 1) → Bool) → ℂ) :
+    (∑ j, r j • finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoZZCoefficients n a b φ z (c j))) =
+    ∑ j, r j • finiteRegisterEchoSpectatorDensity n a b (c j) := by
+  simp only [finiteRegisterEchoZZ_spectatorDensity n a b hab φ z hz]
+
+/-- The coefficient description includes exactly the phase of the
+verified physical endpoint, with no input-dependent rephasing. -/
+theorem finiteRegisterEchoZZCoefficients_vector (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (φ : ℝ) (z : ℂ)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    (∑ w, finiteRegisterEchoZZCoefficients n a b φ z c w •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+    z • finiteRegisterEchoZZVector n v a b φ c := by
+  simp only [finiteRegisterEchoZZCoefficients, finiteRegisterEchoZZVector,
+    Finset.smul_sum, smul_smul]
+
+/-- The same actual programmable endpoint has a spectator-preserving
+interaction-frame coefficient representation in every statistics
+sector. The lab-frame free evolution is retained explicitly. -/
+theorem naturalFiniteEcho_programmableSpectatorEndpoint (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (J φ : ℝ) (hJ : 0 < J) :
+    ∃ (P : FiniteRegisterEchoProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+      P.τ < Real.pi / (4 * J) ∧
+      P.τ + (Real.pi / (2 * J) - P.τ) + P.τ + (Real.pi / (2 * J) - P.τ) =
+        Real.pi / J ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (∑ w, finiteRegisterEchoZZCoefficients n a b φ z c w •
+            registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (registerFiniteExchange fermionic n
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+        naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (registerFiniteExchange fermionic n
+            (∑ w, finiteRegisterEchoZZCoefficients n a b φ z c w •
+              registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w))) ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoSpectatorDensity n a b
+          (finiteRegisterEchoZZCoefficients n a b φ z c) =
+        finiteRegisterEchoSpectatorDensity n a b c) := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he⟩ :=
+    naturalFiniteEcho_programmableEndpoint n S hp hd v hv hinj a b hab J φ hJ
+  refine ⟨P,z,hτ,ht,hz,?_,?_,finiteRegisterEchoZZ_spectatorDensity n a b hab φ z hz⟩
+  · intro c
+    rw [finiteRegisterEchoZZCoefficients_vector, map_smul]
+    exact ho c
+  · intro fermionic c
+    rw [finiteRegisterEchoZZCoefficients_vector, map_smul, map_smul]
+    exact he fermionic c
+
+
 end
 end SpectralGeometry.AmmannBeenker
