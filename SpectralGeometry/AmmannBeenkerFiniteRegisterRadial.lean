@@ -1284,5 +1284,131 @@ theorem finiteRegisterEchoSequence_superposition (n : ℕ) (S : Finset Vertex)
     finiteRegisterEchoSequence_basis n S J τ Q v a b hr hv A₁ A₂ A₃ A₄]
 
 
+/-! ## Programmable physical endpoint in all statistics sectors -/
+
+theorem finiteRegisterEchoSequence_exchange (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J τ Q : ℝ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1))
+    (A₁ : FiniteRegisterEchoLocalBlock n S v a τ)
+    (A₂ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ)))
+    (A₃ : FiniteRegisterEchoLocalBlock n S v a (τ + 3 + (Q - τ) + 3 + τ))
+    (A₄ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ)))
+    (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoSequence n S J τ Q v a b A₁ A₂ A₃ A₄
+      (registerFiniteExchange fermionic n g) =
+    registerFiniteExchange fermionic n
+      (finiteRegisterEchoSequence n S J τ Q v a b A₁ A₂ A₃ A₄ g) := by
+  simp only [finiteRegisterEchoSequence, ContinuousLinearMap.comp_apply,
+    finiteRegisterEchoLocalEndpoint_apply, naturalParallelRadialPropagator_exchange,
+    naturalSelectedRegisterProtocol_exchange]
+
+/-- The selected ZZ gate on arbitrary coherent coefficients. In the
+ring convention the sign on false is -1, but the two-cell product
+agrees with the usual Pauli ZZ convention. -/
+@[expose] def finiteRegisterEchoZZVector (n : ℕ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1)) (φ : ℝ) (c : (Fin (n + 1) → Bool) → ℂ) :
+    NaturalFiniteRegisterHilbert n :=
+  ∑ w, (c w * radialEnergyPhase (φ * radialRingSign (w a) * radialRingSign (w b)) 1) •
+    registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w
+
+/-- Four physical radial intervals and four bounded three-unit local
+blocks, with a single common clock and nonnegative radial durations. -/
+structure FiniteRegisterEchoProgram (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (Q : ℝ) where
+  τ : ℝ
+  tauNonneg : 0 ≤ τ
+  complementNonneg : 0 ≤ Q - τ
+  A₁ : FiniteRegisterEchoLocalBlock n S v a τ
+  A₂ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ))
+  A₃ : FiniteRegisterEchoLocalBlock n S v a (τ + 3 + (Q - τ) + 3 + τ)
+  A₄ : FiniteRegisterEchoLocalBlock n S v b (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ))
+
+@[expose] def finiteRegisterEchoProgramEndpoint (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  finiteRegisterEchoSequence n S J P.τ Q v a b P.A₁ P.A₂ P.A₃ P.A₄
+
+theorem finiteRegisterEchoProgramEndpoint_exchange (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoProgramEndpoint n S J Q v a b P (registerFiniteExchange fermionic n g) =
+    registerFiniteExchange fermionic n (finiteRegisterEchoProgramEndpoint n S J Q v a b P g) :=
+  finiteRegisterEchoSequence_exchange fermionic n S J P.τ Q v a b P.A₁ P.A₂ P.A₃ P.A₄ g
+
+set_option maxHeartbeats 1000000 in
+/-- Exact programmable all-to-all ZZ endpoint for every certified
+finite register and every real angle, using the same physical
+sequence and input-independent scalar in all three statistics.
+The full switched trajectory is certified separately. -/
+theorem naturalFiniteEcho_programmableEndpoint (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (J φ : ℝ) (hJ : 0 < J) :
+    ∃ (P : FiniteRegisterEchoProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+      P.τ < Real.pi / (4 * J) ∧
+      P.τ + (Real.pi / (2 * J) - P.τ) + P.τ + (Real.pi / (2 * J) - P.τ) =
+        Real.pi / J ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        z • naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (finiteRegisterEchoZZVector n v a b φ c)) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (registerFiniteExchange fermionic n
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+        z • naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (registerFiniteExchange fermionic n (finiteRegisterEchoZZVector n v a b φ c))) := by
+  classical
+  let Q : ℝ := Real.pi / (2 * J)
+  obtain ⟨τ, zR, hτ, hlt, hcomp, htime, hzR, hphase⟩ :=
+    finiteRegisterEcho_arbitraryAngle n J φ hJ v a b hab
+  obtain ⟨A₁⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj a τ
+  obtain ⟨A₂⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj b (τ + 3 + (Q - τ))
+  obtain ⟨A₃⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj a
+    (τ + 3 + (Q - τ) + 3 + τ)
+  obtain ⟨A₄⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj b
+    (τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ))
+  let P : FiniteRegisterEchoProgram n S v a b Q := ⟨τ,hτ,hcomp,A₁,A₂,A₃,A₄⟩
+  let z := A₁.z * A₂.z * A₃.z * A₄.z * zR
+  have hz : ‖z‖ = 1 := by
+    simp [z, norm_mul, A₁.phaseNorm, A₂.phaseNorm, A₃.phaseNorm, A₄.phaseNorm, hzR]
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have ht : 12 + 2 * Q = 12 + Real.pi / J := by
+    dsimp [Q]
+    field_simp
+    <;> ring
+  have ho (c : (Fin (n + 1) → Bool) → ℂ) :
+      finiteRegisterEchoProgramEndpoint n S J Q v a b P
+        (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+      z • naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+        (finiteRegisterEchoZZVector n v a b φ c) := by
+    change finiteRegisterEchoSequence n S J τ Q v a b A₁ A₂ A₃ A₄ _ = _
+    rw [finiteRegisterEchoSequence_superposition n S J τ Q v a b hr hrec A₁ A₂ A₃ A₄ c]
+    simp only [finiteRegisterEchoWord, ht, finiteRegisterEchoZZVector, map_sum, map_smul,
+      Finset.smul_sum, smul_smul]
+    apply Finset.sum_congr rfl
+    intro w _
+    have h := hphase w
+    change radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1 =
+      zR * radialEnergyPhase (φ * radialRingSign (w a) * radialRingSign (w b)) 1 at h
+    rw [h]
+    dsimp [z]
+    congr 1
+    ring
+  refine ⟨P,z,hlt,htime,hz,ho,?_⟩
+  intro fermionic c
+  rw [finiteRegisterEchoProgramEndpoint_exchange, ho c, map_smul,
+    naturalFreeRegisterPropagator_exchange]
+
+
 end
 end SpectralGeometry.AmmannBeenker
