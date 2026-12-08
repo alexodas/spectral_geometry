@@ -182,5 +182,111 @@ theorem naturalFiniteRadialPropagator_superposition (n : ℕ) (J t : ℝ)
         registerFiniteBasis n (fun j => naturalRegisterRing (v j)) b) := by
   simp only [map_sum, map_smul, naturalFiniteRadialPropagator_basis n J t v hr hv]
 
+/-! ## Four-interval selective echo
+
+The following identities are on the exact ring-word interaction
+energies, before putting the finite-duration local gates and the
+free clock together. They distinguish selected and spectator pairs.
+-/
+
+@[expose] def finiteRegisterEchoFlip (n : ℕ) (a : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool :=
+  fun i => if i = a then !(w i) else w i
+
+@[expose] def finiteRegisterEchoSign (n : ℕ) (a i : Fin (n + 1)) : ℝ :=
+  if i = a then -1 else 1
+
+theorem finiteRegisterEchoFlip_sign (n : ℕ) (a i : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    radialRingSign (finiteRegisterEchoFlip n a w i) =
+      finiteRegisterEchoSign n a i * radialRingSign (w i) := by
+  by_cases h : i = a
+  · cases hw : w i <;> norm_num [finiteRegisterEchoFlip, finiteRegisterEchoSign,
+      radialRingSign, h, hw]
+  · simp [finiteRegisterEchoFlip, finiteRegisterEchoSign, h]
+
+theorem finiteRegisterEchoFlip_pair (n : ℕ) (J : ℝ)
+    (v : Fin (n + 1) → Vertex) (a i j : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    radialLogicalWeight J (v i) (v j)
+      (finiteRegisterEchoFlip n a w i, finiteRegisterEchoFlip n a w j) =
+      (finiteRegisterEchoSign n a i * finiteRegisterEchoSign n a j) *
+        radialLogicalWeight J (v i) (v j) (w i, w j) := by
+  unfold radialLogicalWeight
+  simp only [finiteRegisterEchoFlip_sign]
+  ring
+
+@[expose] def finiteRegisterEchoCoefficient (n : ℕ)
+    (a b i j : Fin (n + 1)) (τ Q : ℝ) : ℝ :=
+  τ + (Q - τ) * (finiteRegisterEchoSign n a i * finiteRegisterEchoSign n a j) +
+    τ * ((finiteRegisterEchoSign n b i * finiteRegisterEchoSign n b j) *
+      (finiteRegisterEchoSign n a i * finiteRegisterEchoSign n a j)) +
+    (Q - τ) * (finiteRegisterEchoSign n b i * finiteRegisterEchoSign n b j)
+
+/-- The four signed conjugate terms retain only the selected unordered pair. -/
+theorem finiteRegisterEcho_signedCoefficient (n : ℕ)
+    (a b i j : Fin (n + 1)) (hab : a ≠ b) (hij : i ≠ j) :
+    finiteRegisterEchoCoefficient n a b i j 1 0 =
+      if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then 4 else 0 := by
+  by_cases hia : i = a <;> by_cases hja : j = a <;>
+    by_cases hib : i = b <;> by_cases hjb : j = b <;>
+    simp_all [finiteRegisterEchoCoefficient, finiteRegisterEchoSign] <;> norm_num
+
+/-- With complementary durations, mixed selected-spectator terms
+cancel exactly, and spectator-spectator terms receive duration 2Q. -/
+theorem finiteRegisterEcho_durationCoefficient (n : ℕ)
+    (a b i j : Fin (n + 1)) (hab : a ≠ b) (hij : i ≠ j) (τ Q : ℝ) :
+    finiteRegisterEchoCoefficient n a b i j τ Q =
+      if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then 4 * τ - 2 * Q
+      else if i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b then 2 * Q else 0 := by
+  by_cases hia : i = a <;> by_cases hja : j = a <;>
+    by_cases hib : i = b <;> by_cases hjb : j = b <;>
+    simp_all [finiteRegisterEchoCoefficient, finiteRegisterEchoSign] <;> ring
+
+/-- Exact accumulated interaction energy of a word under the four
+toggling configurations. The physical clock and the exponentiation
+of the remaining terms are separate proof obligations. -/
+theorem finiteRegisterEcho_energy (n : ℕ) (J τ Q : ℝ)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (w : Fin (n + 1) → Bool) :
+    τ * finiteRegisterLogicalRadialWeight n J v w +
+      (Q - τ) * finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n a w) +
+      τ * finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w)) +
+      (Q - τ) * finiteRegisterLogicalRadialWeight n J v
+        (finiteRegisterEchoFlip n b w) =
+    (∑ i, ∑ j, if i = j then 0 else
+      (if (i = a ∧ j = b) ∨ (i = b ∧ j = a) then 4 * τ - 2 * Q
+        else if i ≠ a ∧ i ≠ b ∧ j ≠ a ∧ j ≠ b then 2 * Q else 0) *
+          radialLogicalWeight J (v i) (v j) (w i, w j)) / 2 := by
+  classical
+  unfold finiteRegisterLogicalRadialWeight
+  calc
+    _ = (∑ i, ∑ j,
+      (τ * (if i = j then 0 else radialLogicalWeight J (v i) (v j) (w i, w j)) +
+        (Q - τ) * (if i = j then 0 else radialLogicalWeight J (v i) (v j)
+          (finiteRegisterEchoFlip n a w i, finiteRegisterEchoFlip n a w j)) +
+        τ * (if i = j then 0 else radialLogicalWeight J (v i) (v j)
+          (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) i,
+            finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) j)) +
+        (Q - τ) * (if i = j then 0 else radialLogicalWeight J (v i) (v j)
+          (finiteRegisterEchoFlip n b w i, finiteRegisterEchoFlip n b w j)))) / 2 := by
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+      ring
+    _ = _ := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases hij : i = j
+      · simp [hij]
+      · simp only [if_neg hij, finiteRegisterEchoFlip_pair]
+        rw [← finiteRegisterEcho_durationCoefficient n a b i j hab hij τ Q]
+        unfold finiteRegisterEchoCoefficient
+        ring
+
+
 end
 end SpectralGeometry.AmmannBeenker
