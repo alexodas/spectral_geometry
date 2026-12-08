@@ -1,7 +1,7 @@
 module
 
 public import SpectralGeometry.AmmannBeenkerParallelPairGeometry
-public import SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources
 
 public section
 
@@ -941,6 +941,150 @@ theorem naturalFiniteFreePropagator_basis_family (n : ℕ) (S : Finset Vertex) (
       radialEnergyPhase (∑ j, radialRingEnergy (w j)) t •
         registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w := by
   rw [naturalFiniteFreePropagator_centerSet, naturalFiniteFreePropagator_basis n t v hr hv]
+
+
+/-! ## Physical clock-corrected local blocks -/
+
+theorem finiteRegisterEchoFlip_involutive (n : ℕ) (a : Fin (n + 1)) :
+    Function.Involutive (finiteRegisterEchoFlip n a) := by
+  intro w
+  funext k
+  by_cases h : k = a <;> simp [finiteRegisterEchoFlip, h]
+
+theorem finiteRegisterEchoFlip_commute (n : ℕ) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoFlip n a (finiteRegisterEchoFlip n b w) =
+      finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) := by
+  funext k
+  by_cases ha : k = a <;> by_cases hb : k = b <;>
+    simp [finiteRegisterEchoFlip, ha, hb]
+
+/-- At the target cell the old free phase times the requested gate
+factor is the new free phase times the flipped ring mode. -/
+theorem finiteRegisterEchoClockFlip_factor (v : Vertex) (s : ℝ) (b : Bool) :
+    radialEnergyPhase (radialRingEnergy b) s •
+      naturalSelectedGateFactor v v
+        (finiteRegisterEchoClockMatrix s finiteRegisterEchoFlipMatrix)
+        (naturalRingCoefficients b) =
+    radialEnergyPhase (radialRingEnergy (!b)) s • naturalRegisterRing v (!b) := by
+  have h := finiteRegisterEchoClockFlip_ring s b
+  rw [finiteRegisterEcho_freeMatrix_ring s b,
+    finiteRegisterEcho_freeMatrix_ring s (!b)] at h
+  simp only [coordinatedApplyPair_scale_input] at h
+  have he := congrArg (naturalRegisterState v) h
+  rw [naturalRegisterState_phase, naturalRegisterState_phase,
+    naturalRingCoefficients_state v (!b)] at he
+  simpa only [naturalSelectedGateFactor, if_pos rfl] using he
+
+/-- The gate-only vector on clock-evolved coefficients is the
+clock-evolved flipped register, including all spectator phases. -/
+theorem finiteRegisterEchoClockFlip_vector (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (hinj : Function.Injective v)
+    (a : Fin (n + 1)) (s : ℝ) (c : (Fin (n + 1) → Bool) → ℂ) :
+    naturalSelectedGateVector n v (v a)
+      (finiteRegisterEchoClockMatrix s finiteRegisterEchoFlipMatrix)
+      (fun w => c w * radialEnergyPhase (∑ k, radialRingEnergy (w k)) s) =
+    ∑ w, (c w * radialEnergyPhase
+      (∑ k, radialRingEnergy (finiteRegisterEchoFlip n a w k)) s) •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+        (finiteRegisterEchoFlip n a w) := by
+  classical
+  unfold naturalSelectedGateVector
+  apply Finset.sum_congr rfl
+  intro w _
+  rw [← smul_smul, ← smul_smul, parallelEnergyPhase_sum, parallelEnergyPhase_sum,
+    ← registerNonemptyProduct_phase]
+  unfold registerFiniteBasis
+  rw [← registerNonemptyProduct_phase]
+  apply congrArg (fun g : NaturalFiniteRegisterHilbert n => c w • g)
+  apply congrArg (registerNonemptyProduct n)
+  funext k
+  by_cases h : k = a
+  · subst k
+    simp only [finiteRegisterEchoFlip, if_pos rfl]
+    exact finiteRegisterEchoClockFlip_factor (v a) s (w a)
+  · have hne : v k ≠ v a := fun e => h (hinj e)
+    rw [naturalSelectedGateFactor_spectator _ _ _ _ hne,
+      naturalRingCoefficients_state]
+    simp [finiteRegisterEchoFlip, h]
+
+/-- One actual bounded local block of length three effects the
+interaction-picture bit inversion at any elapsed clock time.
+Parameters and the scalar are independent of every coherent input.
+The same physical pulse also acts on the two exchange encodings. -/
+theorem naturalFiniteEchoClockFlip_block (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ) :
+    ∃ p θ q : ℝ, ∃ z : ℂ, |p| ≤ Real.pi ∧ |q| ≤ Real.pi ∧
+      0 ≤ θ ∧ θ ≤ Real.pi / 2 ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        naturalSelectedRegisterProtocol n S (v a) p θ q
+          (naturalFreeRegisterPropagator n S s
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) 3 =
+        z • naturalFreeRegisterPropagator n S (s + 3)
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+            (finiteRegisterEchoFlip n a w))) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        naturalSelectedRegisterProtocol n S (v a) p θ q
+          (registerFiniteExchange fermionic n
+            (naturalFreeRegisterPropagator n S s
+              (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w))) 3 =
+        z • registerFiniteExchange fermionic n
+          (naturalFreeRegisterPropagator n S (s + 3)
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+              (finiteRegisterEchoFlip n a w)))) ∧
+      (∀ f : NaturalFiniteRegisterHilbert n,
+        f ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)) →
+        ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+          registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+          ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖) ∧
+      (∀ fermionic : Bool, ∀ f : NaturalFiniteRegisterHilbert n,
+        f ∈ naturalFiniteExchangePlane fermionic n v →
+        ∀ t : ℝ, naturalSelectedRegisterProtocol n S (v a) p θ q f t ∈
+          naturalFiniteExchangePlane fermionic n v ∧
+          ‖naturalSelectedRegisterProtocol n S (v a) p θ q f t‖ = ‖f‖) := by
+  classical
+  let U := finiteRegisterEchoClockMatrix s finiteRegisterEchoFlipMatrix
+  have hu : U.conjTranspose * U = 1 :=
+    finiteRegisterEchoClockMatrix_unitary s _ finiteRegisterEchoFlipMatrix_unitary
+  obtain ⟨p, θ, q, z, hpB, hqB, hθ0, hθ1, hz, he, hm, _, hxm⟩ :=
+    naturalSelectedRegister_allStatistics_gate_bounded n S hp hd v hv hinj a U hu
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have ho (c : (Fin (n + 1) → Bool) → ℂ) :
+      naturalSelectedRegisterProtocol n S (v a) p θ q
+        (naturalFreeRegisterPropagator n S s
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) 3 =
+      z • naturalFreeRegisterPropagator n S (s + 3)
+        (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+          (finiteRegisterEchoFlip n a w)) := by
+    have hinput : naturalFreeRegisterPropagator n S s
+        (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        ∑ w, (c w * radialEnergyPhase (∑ k, radialRingEnergy (w k)) s) •
+          registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w := by
+      simp only [map_sum, map_smul,
+        naturalFiniteFreePropagator_basis_family n S s v hr hrec, smul_smul]
+    rw [hinput, he]
+    dsimp only [U]
+    rw [finiteRegisterEchoClockFlip_vector n v hinj a s c]
+    congr 1
+    simp only [map_sum, map_smul,
+      naturalFiniteFreePropagator_basis_family n S 3 v hr hrec,
+      naturalFiniteFreePropagator_basis_family n S (s + 3) v hr hrec,
+      smul_smul, finiteRegisterEcho_phase_add_time]
+    apply Finset.sum_congr rfl
+    intro w _
+    congr 1
+    ring
+  refine ⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,ho,?_,hm,hxm⟩
+  intro fermionic c
+  rw [naturalSelectedRegisterProtocol_exchange, ho c, map_smul]
 
 
 end
