@@ -1,6 +1,7 @@
 module
 
 public import SpectralGeometry.AmmannBeenkerParallelPairGeometry
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame
 
 public section
 
@@ -673,6 +674,144 @@ theorem finiteRegisterEcho_arbitraryAngle (n : ℕ) (J φ : ℝ) (hJ : 0 < J)
     rw [show φ * (radialRingSign (w a) * radialRingSign (w b)) =
       φ * radialRingSign (w a) * radialRingSign (w b) by ring]
     ring
+
+
+/-! ## Physical radial intervals in every statistics sector -/
+
+theorem naturalFiniteRadialHamiltonian_orthogonal_invariant (n : ℕ) (J : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ (registerFinitePlane n (fun j => naturalRegisterRing (v j)))ᗮ) :
+    naturalParallelRadialHamiltonian n J (finiteRegisterRadialRange n v) g ∈
+      (registerFinitePlane n (fun j => naturalRegisterRing (v j)))ᗮ :=
+  registerInvariant_orthogonal _
+    (fun x y => (naturalParallelRadialHamiltonian_selfAdjoint n J _).isSymmetric x y) _
+    (naturalFiniteRadialHamiltonian_invariant n J v hr hv) g hg
+
+theorem naturalFiniteRadialPropagator_mem_norm (n : ℕ) (J t : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun j => naturalRegisterRing (v j))) :
+    registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g ∈
+      registerFinitePlane n (fun j => naturalRegisterRing (v j)) ∧
+    ‖registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g‖ = ‖g‖ := by
+  constructor
+  · exact registerPropagator_mem _ _ (registerFinitePlane_closed n _)
+      (naturalFiniteRadialHamiltonian_invariant n J v hr hv) _ hg t
+  · rw [registerPropagator_norm _ (naturalParallelRadialHamiltonian_selfAdjoint n J _)]
+
+theorem naturalFiniteRadialExchange_mem_norm (fermionic : Bool) (n : ℕ) (J t : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v) :
+    registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g ∈ naturalFiniteExchangePlane fermionic n v ∧
+    ‖registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g‖ = ‖g‖ := by
+  constructor
+  · rw [← naturalFiniteExchangePlane_map] at hg
+    obtain ⟨f,hf,rfl⟩ := hg
+    rw [naturalParallelRadialPropagator_exchange]
+    exact naturalFiniteExchange_mem fermionic n v _
+      (naturalFiniteRadialPropagator_mem_norm n J t v hr hv f hf).1
+  · rw [registerPropagator_norm _ (naturalParallelRadialHamiltonian_selfAdjoint n J _)]
+
+theorem naturalFiniteRadialPropagator_occupation (n : ℕ) (J t : ℝ)
+    (S : Finset Vertex)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hS : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun j => naturalRegisterRing (v j)))
+    (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFinitePlane_occupation n S hd v hS hinj _
+    (naturalFiniteRadialPropagator_mem_norm n J t v hr hv g hg).1 x hx
+
+theorem naturalFiniteRadialExchange_occupation (fermionic : Bool) (n : ℕ) (J t : ℝ)
+    (S : Finset Vertex)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hS : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v)
+    (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t g x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFiniteExchange_occupation fermionic n S hd v hS hinj _
+    (naturalFiniteRadialExchange_mem_norm fermionic n J t v hr hv g hg).1 x hx
+
+/-! ## Physical free reference and radial interaction phase -/
+
+theorem finiteRegisterEcho_phase_time (E t : ℝ) :
+    radialEnergyPhase E t = radialEnergyPhase (t * E) 1 := by
+  unfold radialEnergyPhase
+  congr 1
+  push_cast
+  ring
+
+theorem finiteRegisterEcho_phase_add_time (E s t : ℝ) :
+    radialEnergyPhase E (s + t) = radialEnergyPhase E s * radialEnergyPhase E t := by
+  rw [finiteRegisterEcho_phase_time E (s + t), finiteRegisterEcho_phase_time E s,
+    finiteRegisterEcho_phase_time E t, add_mul, finiteRegisterEcho_phase_add]
+
+theorem naturalFiniteFreePropagator_basis (n : ℕ) (t : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (w : Fin (n + 1) → Bool) :
+    naturalFreeRegisterPropagator n ∅ t
+      (registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w) =
+      radialEnergyPhase (∑ j, radialRingEnergy (w j)) t •
+        registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w := by
+  unfold naturalFreeRegisterPropagator
+  apply registerPropagator_eigen
+  exact parallelRegister_free_eigen _ n _ _ (fun j =>
+    radialRegisterRing_eigen _ (hr j) (hv j) (w j))
+
+/-- The actual radial interval equals free evolution times the
+diagonal interaction on every coherent encoded input. -/
+theorem naturalFiniteRadialPropagator_relative (n : ℕ) (J t : ℝ)
+    (v : Fin (n + 1) → Vertex) (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    registerPropagator (naturalParallelRadialHamiltonian n J
+      (finiteRegisterRadialRange n v)) t
+      (∑ w, c w • registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w) =
+    naturalFreeRegisterPropagator n ∅ t
+      (∑ w, (c w * radialEnergyPhase (finiteRegisterLogicalRadialWeight n J v w) t) •
+        registerFiniteBasis n (fun j => naturalRegisterRing (v j)) w) := by
+  rw [naturalFiniteRadialPropagator_superposition n J t v hr hv]
+  simp only [map_sum, map_smul, naturalFiniteFreePropagator_basis n t v hr hv]
+  apply Finset.sum_congr rfl
+  intro w _
+  simp only [smul_smul, finiteRegisterRadialEnergy]
+  rw [finiteRegisterEcho_phase_time ( (∑ j, radialRingEnergy (w j)) +
+      finiteRegisterLogicalRadialWeight n J v w) t,
+    mul_add, finiteRegisterEcho_phase_add,
+    ← finiteRegisterEcho_phase_time, ← finiteRegisterEcho_phase_time]
+  congr 1
+  ring
 
 
 end
