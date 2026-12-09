@@ -58,7 +58,7 @@ Before selecting a target theorem in either track, identify the scientific quest
 
 When applying a general theorem to the Ammann–Beenker graph, investigate whether the application reveals a substantive geometric, spectral or dynamical consequence specific to the model, or a broader mathematically significant distinction. Identify the assumptions and limitations of the proposed contribution; distinguish a new mathematical consequence from a new formalization or a direct application of known results. Treat anticipated contributions as research objectives, not established claims.
 
-Formal verification establishes mathematical correctness within the formalized scope, but does not by itself establish novelty or scientific significance. Reassess the contribution as the research develops and compare established results with the relevant literature under [C3](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
+Formal verification establishes mathematical correctness within the formalized scope, but does not by itself establish novelty or scientific significance. Reassess the contribution as the research develops and compare established results with the relevant literature under [independent verification and scientific assessment](research-roadmap.md#c3--independent-verification-and-scientific-assessment).
 
 ### 6.6. Research workflow
 
