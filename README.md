@@ -773,6 +773,8 @@ There are substantial limits. Increasing the separation requires increasing the 
 
 **Entanglement control at a glance**
 
+**Operation and target: preparation of one pair.** Starts with two qubits in a specified separable (non-entangled) product state and generates entanglement by a joint interaction. It is not an arbitrary-input gate theorem.
+
 To compare the entanglement results, distinguish the probabilities of the four fixed ring-basis outcomes AA, AB, BA and BB from the two Schmidt probabilities of an independent pure pair. In suitable orthonormal local bases a pure pair can be written as α|00⟩ + β|11⟩, where the complex amplitudes α and β satisfy |α|² + |β|² = 1. Its concurrence is C = 2|αβ|. The Schmidt probabilities |α|² and |β|² are determined by C up to interchange. Their relative phase can be absorbed into the local basis; the phase-control entries below concern actual relative phases in specified logical bases, not a phase convention.
 
 | Property | Control established by this theorem |
@@ -899,6 +901,8 @@ The theorem supplies an exact redundancy mechanism: rather than preparing one kn
 The strength J, the cutoff L and T(c) are independent of N for a fixed seed and target c. This does not imply a fixed apparatus or constant total energy cost. At least 2N particles must be supplied, the region occupied by the cells grows, and the global control must cover it. The theorem establishes only arbitrary finite N, not an infinite-particle evolution. It assumes the specified compact initial states and the ideal radial interaction. No collective spectral gap, noise immunity, fault tolerance, cloning of unknown states, arbitrary two-qubit state synthesis or superiority to periodic lattices follows. Quantitative placement, microscopic interaction design and independent scientific assessment remain open.
 
 **Entanglement control at a glance**
+
+**Operation and target: parallel preparation of many pairs.** Starts with a specified separable product of all qubits and generates identical entangled pairs simultaneously, independently of one another.
 
 | Property | Control established by this theorem |
 | --- | --- |
@@ -1034,6 +1038,8 @@ This marks the transition from preparing quantum information to manipulating it.
 **Palomar registration.** The eighteenth result was registered on 8 December 2026 as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1). Registration does not establish independent human peer review, scientific novelty or experimental feasibility. The submitted executive summary and metadata are preserved verbatim.
 
 **Entanglement control at a glance**
+
+**Operation and target: arbitrary local control of ONE selected qubit.** The selected qubit may belong to a pair or be correlated with a larger register. The input may be arbitrary, unknown, separable or already entangled. The gate acts on that qubit alone; every other qubit, including its partner in a pair, receives the identity operation relative to its free evolution at the endpoint.
 
 | Property | Control established by this theorem |
 | --- | --- |
@@ -1191,6 +1197,8 @@ Selective recoupling, Hadamard identities and abstract universality are establis
 *Figure 6 — The physical path stays in the encoded subspace at every time and preserves unique occupation. At the endpoint the entire spectator reduced density matrix is unchanged in the free interaction frame; intermediate spectator evolution need not be stationary.*
 
 **Entanglement control at a glance**
+
+**Operation and target: joint control of TWO selected qubits.** Select any two distinct qubits in the occupied register, whether initially separable or already entangled. The gate acts on both logical factors jointly (programmable ZZ, CZ or either directed CNOT), not merely on one member of a pair. It can change their mutual entanglement, while the remaining qubits receive identity relative to their free evolution at the endpoint. This is not yet a theorem of arbitrary two-qubit unitary synthesis.
 
 | Property | Control established by this theorem |
 | --- | --- |
