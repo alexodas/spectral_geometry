@@ -3727,5 +3727,210 @@ theorem naturalFiniteEcho_CNOTEndpoint (n : ℕ) (S : Finset Vertex)
     naturalFreeRegisterPropagator_exchange]
 
 
+/-! ## Complete chronological CNOT trajectory -/
+
+/-- The initial three-unit local Hadamard is followed by the
+certified eight-block physical suffix. Its time origin is shifted
+by three, without changing any of the physical pulse parameters. -/
+@[expose] def finiteRegisterEchoCNOTProgramPath (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) (t : ℝ) : NaturalFiniteRegisterHilbert n :=
+  let L := naturalSelectedRegisterProtocol n S (v b) P.A₀.p P.A₀.θ P.A₀.q g
+  if t ≤ 3 then L t
+  else finiteRegisterEchoControlProgramPath n S J Q v a b P.tail (L 3) (t - 3)
+
+theorem finiteRegisterEchoCNOTProgramPath_initial (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoCNOTProgramPath n S J Q v a b P g 0 = g := by
+  simp only [finiteRegisterEchoCNOTProgramPath, if_pos (by norm_num : (0 : ℝ) ≤ 3),
+    finiteRegisterEchoLocal_initial]
+
+theorem finiteRegisterEchoCNOTProgramPath_final (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoCNOTProgramPath n S J Q v a b P g (15 + 2 * Q) =
+      finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P g := by
+  have hτ := P.tail.tauNonneg
+  have hc := P.tail.complementNonneg
+  have ht : ¬ 15 + 2 * Q ≤ (3 : ℝ) := by linarith
+  simp only [finiteRegisterEchoCNOTProgramPath, if_neg ht,
+    show 15 + 2 * Q - 3 = 12 + 2 * Q by ring,
+    finiteRegisterEchoControlProgramPath_final, finiteRegisterEchoCNOTProgramEndpoint,
+    ContinuousLinearMap.comp_apply, finiteRegisterEchoLocalEndpoint_apply]
+
+theorem finiteRegisterEchoCNOTProgramPath_exchange (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1)) (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) (t : ℝ) :
+    finiteRegisterEchoCNOTProgramPath n S J Q v a b P
+      (registerFiniteExchange fermionic n g) t =
+    registerFiniteExchange fermionic n
+      (finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t) := by
+  unfold finiteRegisterEchoCNOTProgramPath
+  dsimp only
+  split_ifs <;> simp only [naturalSelectedRegisterProtocol_exchange,
+    finiteRegisterEchoControlProgramPath_exchange]
+
+theorem finiteRegisterEchoCNOTProgramPath_mem_norm (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k))) (t : ℝ) :
+    finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t ∈
+      registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+    ‖finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t‖ = ‖g‖ := by
+  unfold finiteRegisterEchoCNOTProgramPath
+  dsimp only
+  split_ifs
+  · exact P.A₀.orderedMemNorm g hg t
+  · obtain ⟨hm,hn⟩ := P.A₀.orderedMemNorm g hg 3
+    obtain ⟨hm',hn'⟩ :=
+      finiteRegisterEchoControlProgramPath_mem_norm n S J Q v a b P.tail hr hv _ hm (t - 3)
+    exact ⟨hm',hn'.trans hn⟩
+
+theorem finiteRegisterEchoCNOTProgramPath_exchange_mem_norm (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v) (t : ℝ) :
+    finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t ∈
+      naturalFiniteExchangePlane fermionic n v ∧
+    ‖finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t‖ = ‖g‖ := by
+  unfold finiteRegisterEchoCNOTProgramPath
+  dsimp only
+  split_ifs
+  · exact P.A₀.exchangeMemNorm fermionic g hg t
+  · obtain ⟨hm,hn⟩ := P.A₀.exchangeMemNorm fermionic g hg 3
+    obtain ⟨hm',hn'⟩ :=
+      finiteRegisterEchoControlProgramPath_exchange_mem_norm fermionic n S J Q v a b
+        P.tail hr hv _ hm (t - 3)
+    exact ⟨hm',hn'.trans hn⟩
+
+theorem finiteRegisterEchoCNOTProgramPath_occupation (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)))
+    (t : ℝ) (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFinitePlane_occupation n S hd v hS hinj _
+    (finiteRegisterEchoCNOTProgramPath_mem_norm n S J Q v a b P hr hv g hg t).1 x hx
+
+theorem finiteRegisterEchoCNOTProgramPath_exchange_occupation (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (g : NaturalFiniteRegisterHilbert n)
+    (hg : g ∈ naturalFiniteExchangePlane fermionic n v)
+    (t : ℝ) (x : RegisterNonemptyCoordinates Vertex n)
+    (hx : finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t x ≠ 0) :
+    ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k) :=
+  naturalFiniteExchange_occupation fermionic n S hd v hS hinj _
+    (finiteRegisterEchoCNOTProgramPath_exchange_mem_norm fermionic n S J Q v a b P hr hv g hg t).1 x hx
+
+/-- Continuity of the entire nine-block physical sequence, including
+the new junction at time three and all internal pulse switches. -/
+theorem finiteRegisterEchoCNOTProgramPath_continuous (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) :
+    Continuous (finiteRegisterEchoCNOTProgramPath n S J Q v a b P g) := by
+  unfold finiteRegisterEchoCNOTProgramPath
+  dsimp only
+  apply Continuous.if
+  · intro t ht
+    change t ∈ frontier (Set.Iic (3 : ℝ)) at ht
+    rw [frontier_Iic, Set.mem_singleton_iff] at ht
+    subst t
+    rw [sub_self, finiteRegisterEchoControlProgramPath_initial]
+  · exact finiteRegisterEchoLocal_continuous n S (v b) _ _ _ _
+  · exact (finiteRegisterEchoControlProgramPath_continuous n S J Q v a b P.tail _).comp
+      (continuous_id.sub continuous_const)
+
+/-- Actual piecewise Hamiltonian, with the initial local pulse and
+the physically unchanged suffix evaluated at its shifted time. -/
+@[expose] def finiteRegisterEchoCNOTProgramHamiltonian (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) (t : ℝ) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  if t ≤ 3 then finiteRegisterEchoLocalHamiltonian n S (v b) P.A₀.p P.A₀.θ P.A₀.q t
+  else finiteRegisterEchoControlProgramHamiltonian n S J Q v a b P.tail (t - 3)
+
+/-- All 18 potential switch times (some may coincide). -/
+@[expose] def finiteRegisterEchoCNOTProgramSwitches (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) : List ℝ :=
+  [1,2,3] ++ (finiteRegisterEchoControlProgramSwitches n S J Q v a b P.tail).map
+    (fun u => u + 3)
+
+/-- The complete nine-block chronological path solves the physical
+Schrödinger equation at every nonswitch time. -/
+theorem finiteRegisterEchoCNOTProgramPath_deriv (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (g : NaturalFiniteRegisterHilbert n) (t : ℝ)
+    (hne : t ∉ finiteRegisterEchoCNOTProgramSwitches n S J Q v a b P) :
+    HasDerivAt (finiteRegisterEchoCNOTProgramPath n S J Q v a b P g)
+      ((-Complex.I) • finiteRegisterEchoCNOTProgramHamiltonian n S J Q v a b P t
+        (finiteRegisterEchoCNOTProgramPath n S J Q v a b P g t)) t := by
+  have ne1 : t ≠ 1 := fun h => hne (by simp [finiteRegisterEchoCNOTProgramSwitches,h])
+  have ne2 : t ≠ 2 := fun h => hne (by simp [finiteRegisterEchoCNOTProgramSwitches,h])
+  have ne3 : t ≠ 3 := fun h => hne (by simp [finiteRegisterEchoCNOTProgramSwitches,h])
+  by_cases ht : t < 3
+  · have he : finiteRegisterEchoCNOTProgramPath n S J Q v a b P g =ᶠ[𝓝 t]
+        naturalSelectedRegisterProtocol n S (v b) P.A₀.p P.A₀.θ P.A₀.q g := by
+      filter_upwards [gt_mem_nhds ht] with u hu
+      simp only [finiteRegisterEchoCNOTProgramPath, if_pos hu.le]
+    rw [show finiteRegisterEchoCNOTProgramHamiltonian n S J Q v a b P t =
+        finiteRegisterEchoLocalHamiltonian n S (v b) P.A₀.p P.A₀.θ P.A₀.q t by
+      simp only [finiteRegisterEchoCNOTProgramHamiltonian, if_pos ht.le]]
+    apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
+    exact finiteRegisterEchoLocal_deriv n S (v b) _ _ _ t g ne1 ne2
+  · have ht' : 3 < t := lt_of_le_of_ne (le_of_not_gt ht) (Ne.symm ne3)
+    have htail : t - 3 ∉ finiteRegisterEchoControlProgramSwitches n S J Q v a b P.tail := by
+      intro hm
+      apply hne
+      unfold finiteRegisterEchoCNOTProgramSwitches
+      apply List.mem_append.mpr
+      right
+      apply List.mem_map.mpr
+      exact ⟨t - 3, hm, by ring⟩
+    have he : finiteRegisterEchoCNOTProgramPath n S J Q v a b P g =ᶠ[𝓝 t]
+        (fun u : ℝ => finiteRegisterEchoControlProgramPath n S J Q v a b P.tail
+          (naturalSelectedRegisterProtocol n S (v b) P.A₀.p P.A₀.θ P.A₀.q g 3) (u - 3)) := by
+      filter_upwards [lt_mem_nhds ht'] with u hu
+      simp only [finiteRegisterEchoCNOTProgramPath, if_neg (not_le_of_gt hu)]
+    rw [show finiteRegisterEchoCNOTProgramHamiltonian n S J Q v a b P t =
+        finiteRegisterEchoControlProgramHamiltonian n S J Q v a b P.tail (t - 3) by
+      simp only [finiteRegisterEchoCNOTProgramHamiltonian, if_neg (not_le_of_gt ht')]]
+    apply finiteRegisterEchoDeriv_transfer n _ _ _ t he
+    apply finiteRegisterEchoShift_deriv n
+      (finiteRegisterEchoControlProgramPath n S J Q v a b P.tail
+        (naturalSelectedRegisterProtocol n S (v b) P.A₀.p P.A₀.θ P.A₀.q g 3)) _ 3 t
+    exact finiteRegisterEchoControlProgramPath_deriv n S J Q v a b P.tail _ (t - 3) htail
+
+
 end
 end SpectralGeometry.AmmannBeenker
