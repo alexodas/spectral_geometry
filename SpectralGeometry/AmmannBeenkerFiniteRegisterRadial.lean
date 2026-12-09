@@ -3932,5 +3932,253 @@ theorem finiteRegisterEchoCNOTProgramPath_deriv (n : ℕ) (S : Finset Vertex)
     exact finiteRegisterEchoControlProgramPath_deriv n S J Q v a b P.tail _ (t - 3) htail
 
 
+/-! ## Spectator density for the physical CZ and directed CNOT -/
+
+@[expose] def finiteRegisterEchoCZCoefficients (n : ℕ) (a b : Fin (n + 1))
+    (z : ℂ) (c : (Fin (n + 1) → Bool) → ℂ) : (Fin (n + 1) → Bool) → ℂ :=
+  fun w => z * (c w * finiteRegisterEchoCZSign (w a) (w b))
+
+theorem finiteRegisterEchoCZSign_norm (a b : Bool) :
+    ‖finiteRegisterEchoCZSign a b‖ = 1 := by
+  cases a <;> cases b <;> simp [finiteRegisterEchoCZSign]
+
+theorem finiteRegisterEchoCZ_spectatorDensity (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) (z : ℂ) (hz : ‖z‖ = 1)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoCZCoefficients n a b z c) =
+    finiteRegisterEchoSpectatorDensity n a b c := by
+  apply Matrix.ext
+  intro u v
+  unfold finiteRegisterEchoSpectatorDensity
+  apply Finset.sum_congr rfl
+  intro p _
+  simp only [finiteRegisterEchoCZCoefficients, finiteRegisterEchoJoinWord_left,
+    finiteRegisterEchoJoinWord_right n a b hab]
+  let q := finiteRegisterEchoCZSign p.1 p.2
+  let x := c (finiteRegisterEchoJoinWord n a b p u)
+  let y := c (finiteRegisterEchoJoinWord n a b p v)
+  change z * (x * q) * star (z * (y * q)) = x * star y
+  rw [star_mul,star_mul]
+  have hq : q * star q = 1 :=
+    finiteRegisterEcho_unitPhase_mul_star q (finiteRegisterEchoCZSign_norm _ _)
+  calc
+    _ = (z * star z) * (q * star q) * (x * star y) := by ring
+    _ = x * star y := by simp only [finiteRegisterEcho_unitPhase_mul_star z hz,hq,one_mul]
+
+/-- The selected-pair CNOT permutation is its own inverse. -/
+@[expose] def finiteRegisterEchoCNOTPair (p : Bool × Bool) : Bool × Bool :=
+  (p.1, if p.1 then !p.2 else p.2)
+
+theorem finiteRegisterEchoCNOTPair_involutive :
+    Function.Involutive finiteRegisterEchoCNOTPair := by
+  rintro ⟨x,y⟩
+  cases x <;> cases y <;> rfl
+
+@[expose] def finiteRegisterEchoCNOTPairEquiv : (Bool × Bool) ≃ (Bool × Bool) :=
+  ⟨finiteRegisterEchoCNOTPair,finiteRegisterEchoCNOTPair,
+    finiteRegisterEchoCNOTPair_involutive,finiteRegisterEchoCNOTPair_involutive⟩
+
+theorem finiteRegisterEchoCNOTWord_involutive (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) : Function.Involutive (finiteRegisterEchoCNOTWord n a b) := by
+  intro w
+  have ha : finiteRegisterEchoCNOTWord n a b w a = w a := by
+    simp [finiteRegisterEchoCNOTWord,finiteRegisterEchoSetBit,hab]
+  have hb : finiteRegisterEchoCNOTWord n a b w b = (if w a then !(w b) else w b) := by
+    simp [finiteRegisterEchoCNOTWord,finiteRegisterEchoSetBit]
+  unfold finiteRegisterEchoCNOTWord at *
+  rw [ha,hb,finiteRegisterEchoSetBit_overwrite]
+  have h : (if w a then !(if w a then !(w b) else w b) else
+      (if w a then !(w b) else w b)) = w b := by
+    cases w a <;> simp
+  rw [h,finiteRegisterEchoSetBit_self]
+
+@[expose] def finiteRegisterEchoCNOTWordEquiv (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) : (Fin (n + 1) → Bool) ≃ (Fin (n + 1) → Bool) :=
+  ⟨finiteRegisterEchoCNOTWord n a b,finiteRegisterEchoCNOTWord n a b,
+    finiteRegisterEchoCNOTWord_involutive n a b hab,
+    finiteRegisterEchoCNOTWord_involutive n a b hab⟩
+
+theorem finiteRegisterEchoCNOTWord_join (n : ℕ) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b) :
+    finiteRegisterEchoCNOTWord n a b (finiteRegisterEchoJoinWord n a b p u) =
+      finiteRegisterEchoJoinWord n a b (finiteRegisterEchoCNOTPair p) u := by
+  funext k
+  by_cases hk : k = a
+  · subst k
+    simp [finiteRegisterEchoCNOTWord,finiteRegisterEchoSetBit,hab,
+      finiteRegisterEchoCNOTPair,finiteRegisterEchoJoinWord]
+  · by_cases hk' : k = b
+    · subst k
+      simp [finiteRegisterEchoCNOTWord,finiteRegisterEchoSetBit,
+        finiteRegisterEchoCNOTPair,finiteRegisterEchoJoinWord,Ne.symm hab]
+    · simp [finiteRegisterEchoCNOTWord,finiteRegisterEchoSetBit,
+        finiteRegisterEchoCNOTPair,finiteRegisterEchoJoinWord,hk,hk']
+
+/-- Since CNOT is involutive, the output coefficient at w is the
+input coefficient at CNOT(w), multiplied by the single global phase. -/
+@[expose] def finiteRegisterEchoCNOTCoefficients (n : ℕ) (a b : Fin (n + 1))
+    (z : ℂ) (c : (Fin (n + 1) → Bool) → ℂ) : (Fin (n + 1) → Bool) → ℂ :=
+  fun w => z * c (finiteRegisterEchoCNOTWord n a b w)
+
+theorem finiteRegisterEchoCNOT_spectatorDensity (n : ℕ) (a b : Fin (n + 1))
+    (hab : a ≠ b) (z : ℂ) (hz : ‖z‖ = 1)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoCNOTCoefficients n a b z c) =
+    finiteRegisterEchoSpectatorDensity n a b c := by
+  apply Matrix.ext
+  intro u v
+  unfold finiteRegisterEchoSpectatorDensity
+  apply Finset.sum_equiv finiteRegisterEchoCNOTPairEquiv
+  · intro p
+    simp
+  · intro p _
+    change (z * c (finiteRegisterEchoCNOTWord n a b
+        (finiteRegisterEchoJoinWord n a b p u))) *
+      star (z * c (finiteRegisterEchoCNOTWord n a b
+        (finiteRegisterEchoJoinWord n a b p v))) =
+      c (finiteRegisterEchoJoinWord n a b (finiteRegisterEchoCNOTPair p) u) *
+        star (c (finiteRegisterEchoJoinWord n a b (finiteRegisterEchoCNOTPair p) v))
+    rw [finiteRegisterEchoCNOTWord_join n a b hab,
+      finiteRegisterEchoCNOTWord_join n a b hab,star_mul]
+    let x := c (finiteRegisterEchoJoinWord n a b (finiteRegisterEchoCNOTPair p) u)
+    let y := c (finiteRegisterEchoJoinWord n a b (finiteRegisterEchoCNOTPair p) v)
+    calc
+      _ = (z * star z) * (x * star y) := by ring
+      _ = _ := by rw [finiteRegisterEcho_unitPhase_mul_star z hz,one_mul]
+
+theorem finiteRegisterEchoCZ_spectatorDensity_mixture {ι : Type*} [Fintype ι]
+    (n : ℕ) (a b : Fin (n + 1)) (hab : a ≠ b) (z : ℂ) (hz : ‖z‖ = 1)
+    (r : ι → ℂ) (c : ι → (Fin (n + 1) → Bool) → ℂ) :
+    (∑ j, r j • finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoCZCoefficients n a b z (c j))) =
+    ∑ j, r j • finiteRegisterEchoSpectatorDensity n a b (c j) := by
+  simp only [finiteRegisterEchoCZ_spectatorDensity n a b hab z hz]
+
+theorem finiteRegisterEchoCNOT_spectatorDensity_mixture {ι : Type*} [Fintype ι]
+    (n : ℕ) (a b : Fin (n + 1)) (hab : a ≠ b) (z : ℂ) (hz : ‖z‖ = 1)
+    (r : ι → ℂ) (c : ι → (Fin (n + 1) → Bool) → ℂ) :
+    (∑ j, r j • finiteRegisterEchoSpectatorDensity n a b
+      (finiteRegisterEchoCNOTCoefficients n a b z (c j))) =
+    ∑ j, r j • finiteRegisterEchoSpectatorDensity n a b (c j) := by
+  simp only [finiteRegisterEchoCNOT_spectatorDensity n a b hab z hz]
+
+theorem finiteRegisterEchoCZCoefficients_vector (n : ℕ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1)) (z : ℂ) (c : (Fin (n + 1) → Bool) → ℂ) :
+    (∑ w, finiteRegisterEchoCZCoefficients n a b z c w •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+    z • finiteRegisterEchoCZVector n v a b c := by
+  simp only [finiteRegisterEchoCZCoefficients,finiteRegisterEchoCZVector,
+    Finset.smul_sum,smul_smul]
+
+theorem finiteRegisterEchoCNOTCoefficients_vector (n : ℕ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1)) (hab : a ≠ b) (z : ℂ)
+    (c : (Fin (n + 1) → Bool) → ℂ) :
+    (∑ w, finiteRegisterEchoCNOTCoefficients n a b z c w •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+    z • finiteRegisterEchoCNOTVector n v a b c := by
+  simp only [finiteRegisterEchoCNOTCoefficients,finiteRegisterEchoCNOTVector,
+    Finset.smul_sum,smul_smul]
+  apply Finset.sum_equiv (finiteRegisterEchoCNOTWordEquiv n a b hab)
+  · intro w
+    simp
+  · intro w _
+    change (z * c (finiteRegisterEchoCNOTWord n a b w)) •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w =
+      (z * c (finiteRegisterEchoCNOTWord n a b w)) •
+      registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+        (finiteRegisterEchoCNOTWord n a b (finiteRegisterEchoCNOTWord n a b w))
+    rw [finiteRegisterEchoCNOTWord_involutive n a b hab w]
+
+
+/-- The actual CZ endpoint preserves the full reduced spectator density
+in the common interaction frame, in every statistics encoding. -/
+theorem naturalFiniteEcho_CZSpectatorEndpoint (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (J : ℝ) (hJ : 0 < J) :
+    ∃ (P : FiniteRegisterEchoControlProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+      P.τ < Real.pi / (4 * J) ∧
+      P.τ + (Real.pi / (2 * J) - P.τ) + P.τ + (Real.pi / (2 * J) - P.τ) =
+        Real.pi / J ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoControlProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (∑ w, finiteRegisterEchoCZCoefficients n a b z c w •
+            registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoControlProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (registerFiniteExchange fermionic n
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+        naturalFreeRegisterPropagator n S (12 + Real.pi / J)
+          (registerFiniteExchange fermionic n
+            (∑ w, finiteRegisterEchoCZCoefficients n a b z c w •
+              registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w))) ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoSpectatorDensity n a b
+          (finiteRegisterEchoCZCoefficients n a b z c) =
+        finiteRegisterEchoSpectatorDensity n a b c) := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he⟩ :=
+    naturalFiniteEcho_CZEndpoint n S hp hd v hv hinj a b hab J hJ
+  refine ⟨P,z,hτ,ht,hz,?_,?_,finiteRegisterEchoCZ_spectatorDensity n a b hab z hz⟩
+  · intro c
+    rw [finiteRegisterEchoCZCoefficients_vector, map_smul]
+    exact ho c
+  · intro fermionic c
+    rw [finiteRegisterEchoCZCoefficients_vector, map_smul, map_smul]
+    exact he fermionic c
+
+
+/-- The actual CNOT endpoint preserves the full reduced spectator density
+in the common interaction frame, in every statistics encoding. -/
+theorem naturalFiniteEcho_CNOTSpectatorEndpoint (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (J : ℝ) (hJ : 0 < J) :
+    ∃ (P : FiniteRegisterEchoCNOTProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+      P.tail.τ < Real.pi / (4 * J) ∧
+      P.tail.τ + (Real.pi / (2 * J) - P.tail.τ) + P.tail.τ + (Real.pi / (2 * J) - P.tail.τ) =
+        Real.pi / J ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        naturalFreeRegisterPropagator n S (15 + Real.pi / J)
+          (∑ w, finiteRegisterEchoCNOTCoefficients n a b z c w •
+            registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (registerFiniteExchange fermionic n
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+        naturalFreeRegisterPropagator n S (15 + Real.pi / J)
+          (registerFiniteExchange fermionic n
+            (∑ w, finiteRegisterEchoCNOTCoefficients n a b z c w •
+              registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w))) ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoSpectatorDensity n a b
+          (finiteRegisterEchoCNOTCoefficients n a b z c) =
+        finiteRegisterEchoSpectatorDensity n a b c) := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he⟩ :=
+    naturalFiniteEcho_CNOTEndpoint n S hp hd v hv hinj a b hab J hJ
+  refine ⟨P,z,hτ,ht,hz,?_,?_,finiteRegisterEchoCNOT_spectatorDensity n a b hab z hz⟩
+  · intro c
+    rw [finiteRegisterEchoCNOTCoefficients_vector n v a b hab, map_smul]
+    exact ho c
+  · intro fermionic c
+    rw [finiteRegisterEchoCNOTCoefficients_vector n v a b hab, map_smul, map_smul]
+    exact he fermionic c
+
+
 end
 end SpectralGeometry.AmmannBeenker
