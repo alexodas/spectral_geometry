@@ -2,6 +2,7 @@ module
 
 public import SpectralGeometry.AmmannBeenkerParallelPairGeometry
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterExistence
 
 public section
 
@@ -4178,6 +4179,306 @@ theorem naturalFiniteEcho_CNOTSpectatorEndpoint (n : ℕ) (S : Finset Vertex)
   · intro fermionic c
     rw [finiteRegisterEchoCNOTCoefficients_vector n v a b hab, map_smul, map_smul]
     exact he fermionic c
+
+
+/-! ## Unified B13 certificate: physical paths, logical endpoints and geometry -/
+
+/-- The chronological path is certified on the full physical Hilbert
+space; the encoded invariance, norm and occupation claims apply to
+every input in the appropriate sector, not just a prepared word. -/
+structure FiniteRegisterEchoPathCertificate (n : ℕ)
+    (v : Fin (n + 1) → Vertex) (T : ℝ)
+    (F : NaturalFiniteRegisterHilbert n → ℝ → NaturalFiniteRegisterHilbert n)
+    (H : ℝ → NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n)
+    (switches : List ℝ) (E : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n) : Prop where
+  initial : ∀ g, F g 0 = g
+  final : ∀ g, F g T = E g
+  continuous : ∀ g, Continuous (F g)
+  schrodinger : ∀ g t, t ∉ switches →
+    HasDerivAt (F g) ((-Complex.I) • H t (F g t)) t
+  exchange : ∀ fermionic g t,
+    F (registerFiniteExchange fermionic n g) t =
+      registerFiniteExchange fermionic n (F g t)
+  orderedMemNorm : ∀ g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)),
+    ∀ t, F g t ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)) ∧
+      ‖F g t‖ = ‖g‖
+  exchangeMemNorm : ∀ fermionic, ∀ g ∈ naturalFiniteExchangePlane fermionic n v,
+    ∀ t, F g t ∈ naturalFiniteExchangePlane fermionic n v ∧ ‖F g t‖ = ‖g‖
+  orderedOccupation : ∀ g ∈ registerFinitePlane n (fun k => naturalRegisterRing (v k)),
+    ∀ t (x : RegisterNonemptyCoordinates Vertex n), F g t x ≠ 0 →
+      ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k)
+  exchangeOccupation : ∀ fermionic, ∀ g ∈ naturalFiniteExchangePlane fermionic n v,
+    ∀ t (x : RegisterNonemptyCoordinates Vertex n), F g t x ≠ 0 →
+      ∀ j, ∃! k, naturalRegisterCell (v j) (registerCoordinates n x k)
+
+/-- In the common free interaction frame the endpoint acts on all
+coherent coefficients by the requested gate and a single global
+phase. The full spectator partial trace is preserved. -/
+structure FiniteRegisterEchoGateCertificate (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (T : ℝ)
+    (E : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n)
+    (d : ((Fin (n + 1) → Bool) → ℂ) → (Fin (n + 1) → Bool) → ℂ) : Prop where
+  orderedEndpoint : ∀ c,
+    E (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+      naturalFreeRegisterPropagator n S T
+        (∑ w, d c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)
+  exchangeEndpoint : ∀ fermionic c,
+    E (registerFiniteExchange fermionic n
+      (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+      naturalFreeRegisterPropagator n S T (registerFiniteExchange fermionic n
+        (∑ w, d c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w))
+  spectatorDensity : ∀ c,
+    finiteRegisterEchoSpectatorDensity n a b (d c) =
+      finiteRegisterEchoSpectatorDensity n a b c
+
+theorem finiteRegisterEchoProgramPath_certificate (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m) :
+    FiniteRegisterEchoPathCertificate n v (12 + 2 * Q)
+      (finiteRegisterEchoProgramPath n S J Q v a b P)
+      (finiteRegisterEchoProgramHamiltonian n S J Q v a b P)
+      (finiteRegisterEchoProgramSwitches n S J Q v a b P)
+      (finiteRegisterEchoProgramEndpoint n S J Q v a b P) := by
+  exact ⟨finiteRegisterEchoProgramPath_initial n S J Q v a b P,
+    finiteRegisterEchoProgramPath_final n S J Q v a b P,
+    finiteRegisterEchoProgramPath_continuous n S J Q v a b P,
+    finiteRegisterEchoProgramPath_deriv n S J Q v a b P,
+    fun fermionic => finiteRegisterEchoProgramPath_exchange fermionic n S J Q v a b P,
+    finiteRegisterEchoProgramPath_mem_norm n S J Q v a b P hr hv,
+    fun fermionic => finiteRegisterEchoProgramPath_exchange_mem_norm fermionic n S J Q v a b P hr hv,
+    finiteRegisterEchoProgramPath_occupation n S J Q v a b P hd hS hinj hr hv,
+    fun fermionic => finiteRegisterEchoProgramPath_exchange_occupation fermionic n S J Q v a b P hd hS hinj hr hv⟩
+
+/-- The gate certificate uses the concrete eight-block program,
+with its bounded local controls and four nonnegative radial durations. -/
+@[expose] def FiniteRegisterEchoZZCertified (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (J φ : ℝ) : Prop :=
+  ∃ (P : FiniteRegisterEchoProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+    P.τ < Real.pi / (4 * J) ∧
+    P.τ + ((Real.pi / (2 * J)) - P.τ) + P.τ +
+      ((Real.pi / (2 * J)) - P.τ) = Real.pi / J ∧ ‖z‖ = 1 ∧
+    FiniteRegisterEchoPathCertificate n v (12 + Real.pi / J)
+      (finiteRegisterEchoProgramPath n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoProgramHamiltonian n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoProgramSwitches n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P) ∧
+    FiniteRegisterEchoGateCertificate n S v a b (12 + Real.pi / J)
+      (finiteRegisterEchoProgramEndpoint n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoZZCoefficients n a b φ z)
+
+theorem naturalFiniteEcho_ZZCertified (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v)
+    (a b : Fin (n + 1)) (hab : a ≠ b) (J φ : ℝ) (hJ : 0 < J) :
+    FiniteRegisterEchoZZCertified n S v a b J φ := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he,hs⟩ :=
+    naturalFiniteEcho_programmableSpectatorEndpoint n S hp hd v hv hinj a b hab J φ hJ
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have htime : 12 + 2 * (Real.pi / (2 * J)) = 12 + Real.pi / J := by
+    field_simp
+    <;> ring
+  have hpath := finiteRegisterEchoProgramPath_certificate n S J (Real.pi / (2 * J)) v a b P hd hv hinj hr hrec
+  rw [htime] at hpath
+  exact ⟨P,z,hτ,ht,hz,hpath,⟨ho,he,hs⟩⟩
+
+theorem finiteRegisterEchoControlProgramPath_certificate (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoControlProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m) :
+    FiniteRegisterEchoPathCertificate n v (12 + 2 * Q)
+      (finiteRegisterEchoControlProgramPath n S J Q v a b P)
+      (finiteRegisterEchoControlProgramHamiltonian n S J Q v a b P)
+      (finiteRegisterEchoControlProgramSwitches n S J Q v a b P)
+      (finiteRegisterEchoControlProgramEndpoint n S J Q v a b P) := by
+  exact ⟨finiteRegisterEchoControlProgramPath_initial n S J Q v a b P,
+    finiteRegisterEchoControlProgramPath_final n S J Q v a b P,
+    finiteRegisterEchoControlProgramPath_continuous n S J Q v a b P,
+    finiteRegisterEchoControlProgramPath_deriv n S J Q v a b P,
+    fun fermionic => finiteRegisterEchoControlProgramPath_exchange fermionic n S J Q v a b P,
+    finiteRegisterEchoControlProgramPath_mem_norm n S J Q v a b P hr hv,
+    fun fermionic => finiteRegisterEchoControlProgramPath_exchange_mem_norm fermionic n S J Q v a b P hr hv,
+    finiteRegisterEchoControlProgramPath_occupation n S J Q v a b P hd hS hinj hr hv,
+    fun fermionic => finiteRegisterEchoControlProgramPath_exchange_occupation fermionic n S J Q v a b P hd hS hinj hr hv⟩
+
+/-- The gate certificate uses the concrete eight-block program,
+with its bounded local controls and four nonnegative radial durations. -/
+@[expose] def FiniteRegisterEchoCZCertified (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (J : ℝ) : Prop :=
+  ∃ (P : FiniteRegisterEchoControlProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+    P.τ < Real.pi / (4 * J) ∧
+    P.τ + ((Real.pi / (2 * J)) - P.τ) + P.τ +
+      ((Real.pi / (2 * J)) - P.τ) = Real.pi / J ∧ ‖z‖ = 1 ∧
+    FiniteRegisterEchoPathCertificate n v (12 + Real.pi / J)
+      (finiteRegisterEchoControlProgramPath n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoControlProgramHamiltonian n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoControlProgramSwitches n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoControlProgramEndpoint n S J (Real.pi / (2 * J)) v a b P) ∧
+    FiniteRegisterEchoGateCertificate n S v a b (12 + Real.pi / J)
+      (finiteRegisterEchoControlProgramEndpoint n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoCZCoefficients n a b z)
+
+theorem naturalFiniteEcho_CZCertified (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v)
+    (a b : Fin (n + 1)) (hab : a ≠ b) (J : ℝ) (hJ : 0 < J) :
+    FiniteRegisterEchoCZCertified n S v a b J := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he,hs⟩ :=
+    naturalFiniteEcho_CZSpectatorEndpoint n S hp hd v hv hinj a b hab J hJ
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have htime : 12 + 2 * (Real.pi / (2 * J)) = 12 + Real.pi / J := by
+    field_simp
+    <;> ring
+  have hpath := finiteRegisterEchoControlProgramPath_certificate n S J (Real.pi / (2 * J)) v a b P hd hv hinj hr hrec
+  rw [htime] at hpath
+  exact ⟨P,z,hτ,ht,hz,hpath,⟨ho,he,hs⟩⟩
+
+theorem finiteRegisterEchoCNOTProgramPath_certificate (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (hS : ∀ j, v j ∈ S) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m) :
+    FiniteRegisterEchoPathCertificate n v (15 + 2 * Q)
+      (finiteRegisterEchoCNOTProgramPath n S J Q v a b P)
+      (finiteRegisterEchoCNOTProgramHamiltonian n S J Q v a b P)
+      (finiteRegisterEchoCNOTProgramSwitches n S J Q v a b P)
+      (finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P) := by
+  exact ⟨finiteRegisterEchoCNOTProgramPath_initial n S J Q v a b P,
+    finiteRegisterEchoCNOTProgramPath_final n S J Q v a b P,
+    finiteRegisterEchoCNOTProgramPath_continuous n S J Q v a b P,
+    finiteRegisterEchoCNOTProgramPath_deriv n S J Q v a b P,
+    fun fermionic => finiteRegisterEchoCNOTProgramPath_exchange fermionic n S J Q v a b P,
+    finiteRegisterEchoCNOTProgramPath_mem_norm n S J Q v a b P hr hv,
+    fun fermionic => finiteRegisterEchoCNOTProgramPath_exchange_mem_norm fermionic n S J Q v a b P hr hv,
+    finiteRegisterEchoCNOTProgramPath_occupation n S J Q v a b P hd hS hinj hr hv,
+    fun fermionic => finiteRegisterEchoCNOTProgramPath_exchange_occupation fermionic n S J Q v a b P hd hS hinj hr hv⟩
+
+/-- The gate certificate uses the concrete nine-block program,
+with its bounded local controls and four nonnegative radial durations. -/
+@[expose] def FiniteRegisterEchoCNOTCertified (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (J : ℝ) : Prop :=
+  ∃ (P : FiniteRegisterEchoCNOTProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+    P.tail.τ < Real.pi / (4 * J) ∧
+    P.tail.τ + ((Real.pi / (2 * J)) - P.tail.τ) + P.tail.τ +
+      ((Real.pi / (2 * J)) - P.tail.τ) = Real.pi / J ∧ ‖z‖ = 1 ∧
+    FiniteRegisterEchoPathCertificate n v (15 + Real.pi / J)
+      (finiteRegisterEchoCNOTProgramPath n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoCNOTProgramHamiltonian n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoCNOTProgramSwitches n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P) ∧
+    FiniteRegisterEchoGateCertificate n S v a b (15 + Real.pi / J)
+      (finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P)
+      (finiteRegisterEchoCNOTCoefficients n a b z)
+
+theorem naturalFiniteEcho_CNOTCertified (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v)
+    (a b : Fin (n + 1)) (hab : a ≠ b) (J : ℝ) (hJ : 0 < J) :
+    FiniteRegisterEchoCNOTCertified n S v a b J := by
+  obtain ⟨P,z,hτ,ht,hz,ho,he,hs⟩ :=
+    naturalFiniteEcho_CNOTSpectatorEndpoint n S hp hd v hv hinj a b hab J hJ
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have htime : 15 + 2 * (Real.pi / (2 * J)) = 15 + Real.pi / J := by
+    field_simp
+    <;> ring
+  have hpath := finiteRegisterEchoCNOTProgramPath_certificate n S J (Real.pi / (2 * J)) v a b P hd hv hinj hr hrec
+  rw [htime] at hpath
+  exact ⟨P,z,hτ,ht,hz,hpath,⟨ho,he,hs⟩⟩
+
+/-- All four gates on the same certified register and the same radial
+strength. The range is the fixed function of the occupied geometry,
+not of the gate, selected pair, angle, input or statistics. -/
+@[expose] def FiniteRegisterEchoAllToAll (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) : Prop :=
+  ∀ a b : Fin (n + 1), a ≠ b → ∀ J : ℝ, 0 < J →
+    (∀ φ : ℝ, FiniteRegisterEchoZZCertified n S v a b J φ) ∧
+    FiniteRegisterEchoCZCertified n S v a b J ∧
+    FiniteRegisterEchoCNOTCertified n S v a b J ∧
+    FiniteRegisterEchoCNOTCertified n S v b a J
+
+/-- B13 on every certified finite occupied family. The gate selection
+is after the geometric family, and all input quantifiers are after
+the concrete schedule and global scalar. -/
+theorem naturalFiniteEcho_allToAll (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) :
+    FiniteRegisterEchoAllToAll n S v := by
+  intro a b hab J hJ
+  exact ⟨fun φ => naturalFiniteEcho_ZZCertified n S hp hd v hv hinj a b hab J φ hJ,
+    naturalFiniteEcho_CZCertified n S hp hd v hv hinj a b hab J hJ,
+    naturalFiniteEcho_CNOTCertified n S hp hd v hv hinj a b hab J hJ,
+    naturalFiniteEcho_CNOTCertified n S hp hd v hv hinj b a (Ne.symm hab) J hJ⟩
+
+/-- Arbitrarily large registers on the actual infinite Ammann–Beenker
+graph, with arbitrary remoteness and separation. Taking n ≥ 1 gives
+all sizes at least two; the n = 0 pair assertion is vacuous. -/
+theorem naturalFiniteEcho_arbitrarilyLarge_allToAll (n : ℕ) (R D : ℝ) (hD : 0 ≤ D) :
+    ∃ (S : Finset Vertex) (v : Fin (n + 1) → Vertex),
+      S.card = n + 1 ∧ Function.Injective v ∧ (∀ j, v j ∈ S) ∧
+      (∀ w ∈ S, R < ‖position w‖ ∧ 4 < ‖position w‖ ∧
+        ∀ m ∈ centralRecurrenceLifts, Admitted (m + w.val) ↔ Admitted m) ∧
+      (∀ w ∈ S, ∀ u ∈ S, w ≠ u →
+        D < dist (position w) (position u) ∧
+        ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts, m + w.val ≠ k + u.val) ∧
+      Module.finrank ℂ (registerFinitePlane n (fun j => naturalRegisterRing (v j))) = 2 ^ (n + 1) ∧
+      (∀ fermionic : Bool,
+        Module.finrank ℂ (naturalFiniteExchangePlane fermionic n v) = 2 ^ (n + 1)) ∧
+      FiniteRegisterEchoAllToAll n S v := by
+  obtain ⟨S,v,hc,hinj,hv,hp,hd⟩ := naturalFiniteRegister_certified_exists n R D hD
+  have hp' : ∀ w ∈ S, 4 < ‖position w‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + w.val) ↔ Admitted m :=
+    fun w hw => (hp w hw).2
+  have hd' : ∀ w ∈ S, ∀ u ∈ S, w ≠ u →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts, m + w.val ≠ k + u.val :=
+    fun w hw u hu hne => (hd w hw u hu hne).2
+  exact ⟨S,v,hc,hinj,hv,hp,hd,
+    naturalFiniteRegisterPlane_dimension n v (fun j => (hp' _ (hv j)).2),
+    fun fermionic => naturalFiniteExchangePlane_dimension fermionic n S
+      (fun w hw => (hp' w hw).2) hd' v hv hinj,
+    naturalFiniteEcho_allToAll n S hp' hd' v hv hinj⟩
 
 
 end
