@@ -159,7 +159,7 @@
   "review": {
     "status": "Full Lean/Mathlib proof checking and proof-hole audit passed. The full 96-statement Comparator passed at https://github.com/alexodas/spectral_geometry/actions/runs/48209122411. Compact Challenge re-verification pending.",
     "reviewers": [],
-    "notes": "Not consolidated or submitted. The exact full research comparison is preserved at https://github.com/alexodas/spectral_geometry/tree/ff3855f089c2ff54a6708db91d61740fd93dfb92/palomar/natural-selective-entangling-control. The compact Challenge has 1000 lines and 63293 UTF-8 bytes; final scientific-scope and registry compliance audit remains open."
+    "notes": "Not consolidated or submitted. The exact full research comparison is preserved at https://github.com/alexodas/spectral_geometry/tree/ff3855f089c2ff54a6708db91d61740fd93dfb92/palomar/natural-selective-entangling-control. The compact Challenge has 959 lines and 64053 UTF-8 bytes; final scientific-scope and registry compliance audit remains open."
   },
   "alignment": {
     "namespace": "SpectralGeometry.AmmannBeenker",

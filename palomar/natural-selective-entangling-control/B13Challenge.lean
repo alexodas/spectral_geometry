@@ -119,10 +119,8 @@ run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _
 section
 abbrev Lattice := Fin 4 → ℤ
 @[expose] def alpha : ℝ := Real.sqrt 2 / 2
-@[expose] def physical (n : Lattice) : ℂ :=
-  ⟨n 0 + alpha * (n 1 - n 3), n 2 + alpha * (n 1 + n 3)⟩
-@[expose] def internal (n : Lattice) : ℂ :=
-  ⟨n 0 - alpha * (n 1 - n 3), -(n 2 : ℝ) + alpha * (n 1 + n 3)⟩
+@[expose] def physical (n : Lattice) : ℂ := ⟨n 0 + alpha * (n 1 - n 3), n 2 + alpha * (n 1 + n 3)⟩
+@[expose] def internal (n : Lattice) : ℂ := ⟨n 0 - alpha * (n 1 - n 3), -(n 2 : ℝ) + alpha * (n 1 + n 3)⟩
 @[expose] def Window (z : ℂ) : Prop :=
   |z.re| < 1 / 2 + alpha ∧ |z.im| < 1 / 2 + alpha ∧
     |z.re + z.im| < 1 + alpha ∧ |z.re - z.im| < 1 + alpha
@@ -137,21 +135,16 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 abbrev Color := Fin 4 × Fin 2
-@[expose] def latticeMate (c : Color) (n : Lattice) : Lattice :=
-  n + if n c.1 % 2 = (c.2 : ℕ) then basis c.1 else -basis c.1
+@[expose] def latticeMate (c : Color) (n : Lattice) : Lattice := n + if n c.1 % 2 = (c.2 : ℕ) then basis c.1 else -basis c.1
 @[expose] def mate (c : Color) (v : Vertex) : Vertex :=
   by
     classical
     exact if h : Admitted (latticeMate c v.val) then ⟨latticeMate c v.val, h⟩ else v
 theorem mate_involutive (c : Color) : Function.Involutive (mate c) := by sorry
-@[expose] def matching (c : Color) : Vertex ≃ Vertex :=
-  ⟨mate c, mate c, mate_involutive c, mate_involutive c⟩
-@[expose] def neighbors (v : Vertex) : Finset Vertex :=
-  (Finset.univ.image (fun c : Color => mate c v)).erase v
-@[expose] def matching8 (i : Fin 8) : Vertex ≃ Vertex :=
-  matching (finProdFinEquiv.symm i)
-@[expose] def interaction : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  infiniteLocalMatchingLaplacian 8 matching8 (fun _ => 1 / 16)
+@[expose] def matching (c : Color) : Vertex ≃ Vertex := ⟨mate c, mate c, mate_involutive c, mate_involutive c⟩
+@[expose] def neighbors (v : Vertex) : Finset Vertex := (Finset.univ.image (fun c : Color => mate c v)).erase v
+@[expose] def matching8 (i : Fin 8) : Vertex ≃ Vertex := matching (finProdFinEquiv.symm i)
+@[expose] def interaction : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := infiniteLocalMatchingLaplacian 8 matching8 (fun _ => 1 / 16)
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -183,8 +176,7 @@ open scoped Classical
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
-@[expose] def ringInteraction (t : ℝ) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  interaction + t • finiteSectorProjection (neighbors origin)
+@[expose] def ringInteraction (t : ℝ) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := interaction + t • finiteSectorProjection (neighbors origin)
 @[expose] def crossingParameter : ℝ := 17 / 16 + 2 * alpha
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
@@ -197,8 +189,7 @@ theorem plateauPotential_normalized_norm_le (C : ℝ) (hC : 1 ≤ C) (v : Vertex
   C • infiniteOnsiteDiagonalContraction
     (fun v => plateauPotential C v / C)
     (plateauPotential_normalized_norm_le C hC)
-@[expose] def plateauHamiltonian (C : ℝ) (hC : 1 ≤ C) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  plateauOnsite C hC + ringInteraction crossingParameter
+@[expose] def plateauHamiltonian (C : ℝ) (hC : 1 ≤ C) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := plateauOnsite C hC + ringInteraction crossingParameter
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -233,17 +224,14 @@ section
     ![1, 0, 0, -1]] i
 theorem centralLift_admitted (i : Fin 17) : Admitted (centralLift i) := by sorry
 @[expose] def centralLifts : Finset Lattice := Finset.univ.image centralLift
-@[expose] def centralVertex (i : Fin 17) : Vertex :=
-  latticeVertex (centralLift i) (centralLift_admitted i)
+@[expose] def centralVertex (i : Fin 17) : Vertex := latticeVertex (centralLift i) (centralLift_admitted i)
 @[expose] def centralPatch : Finset Vertex := Finset.univ.image centralVertex
 theorem firstRingIndex_lt (i : Fin 8) : i.val + 1 < 17 :=
   Nat.lt_trans (Nat.add_lt_add_right i.isLt 1) (by decide)
 theorem secondRingIndex_lt (i : Fin 8) : i.val + 9 < 17 :=
   Nat.add_lt_add_right i.isLt 9
-@[expose] def firstRingVertex (i : Fin 8) : Vertex :=
-  centralVertex ⟨i.val + 1, firstRingIndex_lt i⟩
-@[expose] def secondRingVertex (i : Fin 8) : Vertex :=
-  centralVertex ⟨i.val + 9, secondRingIndex_lt i⟩
+@[expose] def firstRingVertex (i : Fin 8) : Vertex := centralVertex ⟨i.val + 1, firstRingIndex_lt i⟩
+@[expose] def secondRingVertex (i : Fin 8) : Vertex := centralVertex ⟨i.val + 9, secondRingIndex_lt i⟩
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -252,36 +240,28 @@ section
   exact F ∪ F.biUnion (fun n =>
     (Finset.univ.image (fun i : Fin 4 => n + basis i)) ∪
     (Finset.univ.image (fun i : Fin 4 => n - basis i)))
-@[expose] def centralRecurrenceLifts : Finset Lattice :=
-  patchNeighborhoodLifts (patchNeighborhoodLifts centralLifts)
+@[expose] def centralRecurrenceLifts : Finset Lattice := patchNeighborhoodLifts (patchNeighborhoodLifts centralLifts)
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
 @[expose] def patchTranslateVertex (t : Lattice) (v : Vertex) : Vertex :=
   if h : Admitted (v.val + t) then ⟨v.val + t, h⟩ else v
-@[expose] def translateFiniteState (F : Finset Vertex) (t : Lattice) (x : TileHilbert Vertex) : TileHilbert Vertex :=
-  ∑ v ∈ F, x v • latticeSingle (v.val + t)
-@[expose] def translatedCompactA (t : Lattice) : TileHilbert Vertex :=
-  translateFiniteState centralPatch t compactA
-@[expose] def translatedCompactB (t : Lattice) : TileHilbert Vertex :=
-  translateFiniteState centralPatch t compactB
+@[expose] def translateFiniteState (F : Finset Vertex) (t : Lattice) (x : TileHilbert Vertex) : TileHilbert Vertex := ∑ v ∈ F, x v • latticeSingle (v.val + t)
+@[expose] def translatedCompactA (t : Lattice) : TileHilbert Vertex := translateFiniteState centralPatch t compactA
+@[expose] def translatedCompactB (t : Lattice) : TileHilbert Vertex := translateFiniteState centralPatch t compactB
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def naturalRemoteFirstRing (t : Lattice) (i : Fin 8) : Vertex :=
-  patchTranslateVertex t (firstRingVertex i)
-@[expose] def naturalRemoteSecondRing (t : Lattice) (i : Fin 8) : Vertex :=
-  patchTranslateVertex t (secondRingVertex i)
-@[expose] def naturalRemoteOnsiteControl (t : Lattice) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  finiteSectorProjection (Finset.univ.image (naturalRemoteFirstRing t))
+@[expose] def naturalRemoteFirstRing (t : Lattice) (i : Fin 8) : Vertex := patchTranslateVertex t (firstRingVertex i)
+@[expose] def naturalRemoteSecondRing (t : Lattice) (i : Fin 8) : Vertex := patchTranslateVertex t (secondRingVertex i)
+@[expose] def naturalRemoteOnsiteControl (t : Lattice) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := finiteSectorProjection (Finset.univ.image (naturalRemoteFirstRing t))
 @[expose] def naturalRemoteEdge (t : Lattice) (i : Fin 8) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
   InnerProductSpace.rankOne ℝ
     (infiniteEdgeVector (naturalRemoteFirstRing t i) (naturalRemoteSecondRing t i))
     (infiniteEdgeVector (naturalRemoteFirstRing t i) (naturalRemoteSecondRing t i))
-@[expose] def naturalRemoteMatchingControl (t : Lattice) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex :=
-  ∑ i : Fin 8, naturalRemoteEdge t i
+@[expose] def naturalRemoteMatchingControl (t : Lattice) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := ∑ i : Fin 8, naturalRemoteEdge t i
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -303,12 +283,10 @@ theorem registerL2_mem_of_sq {ι : Type*} (f : ι → ℂ) (hf : Summable fun x 
 theorem registerSlice_add {α β : Type*} (f g : RegisterL2 (α × β)) (x : α) : registerSlice (f + g) x = registerSlice f x + registerSlice g x := by sorry
 theorem registerSlice_smul {α β : Type*} (c : ℂ) (f : RegisterL2 (α × β)) (x : α) : registerSlice (c • f) x = c • registerSlice f x := by sorry
 theorem registerAssemble_mem {α β : Type*} (f : α → RegisterL2 β) (hf : Summable fun x => ‖f x‖ ^ 2) : Memℓp (fun p : α × β => f p.1 p.2) 2 := by sorry
-@[expose] def registerAssemble {α β : Type*} (f : α → RegisterL2 β) (hf : Summable fun x => ‖f x‖ ^ 2) : RegisterL2 (α × β) :=
-  ⟨fun p => f p.1 p.2, registerAssemble_mem f hf⟩
+@[expose] def registerAssemble {α β : Type*} (f : α → RegisterL2 β) (hf : Summable fun x => ‖f x‖ ^ 2) : RegisterL2 (α × β) := ⟨fun p => f p.1 p.2, registerAssemble_mem f hf⟩
 theorem registerAssemble_apply {α β : Type*} (f : α → RegisterL2 β) (hf : Summable fun x => ‖f x‖ ^ 2) (p : α × β) : registerAssemble f hf p = f p.1 p.2 := rfl
 theorem registerProduct_summable {α β : Type*} (a : RegisterL2 α) (b : RegisterL2 β) : Summable fun x => ‖a x • b‖ ^ 2 := by sorry
-@[expose] def registerProduct {α β : Type*} (a : RegisterL2 α) (b : RegisterL2 β) : RegisterL2 (α × β) :=
-  registerAssemble (fun x => a x • b) (registerProduct_summable a b)
+@[expose] def registerProduct {α β : Type*} (a : RegisterL2 α) (b : RegisterL2 β) : RegisterL2 (α × β) := registerAssemble (fun x => a x • b) (registerProduct_summable a b)
 theorem registerRight_summable {α β : Type*} (h : RegisterL2 β →L[ℂ] RegisterL2 β) (f : RegisterL2 (α × β)) : Summable fun x => ‖h (registerSlice f x)‖ ^ 2 := by sorry
 @[expose] def registerRightLinear {α β : Type*} (h : RegisterL2 β →L[ℂ] RegisterL2 β) : RegisterL2 (α × β) →ₗ[ℂ] RegisterL2 (α × β) where
   toFun f := registerAssemble (fun x => h (registerSlice f x)) (registerRight_summable h f)
@@ -328,8 +306,7 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 theorem registerSwap_mem {α β : Type*} (f : RegisterL2 (α × β)) : Memℓp (fun p : β × α => f (p.2,p.1)) 2 := by sorry
-@[expose] def registerSwap {α β : Type*} (f : RegisterL2 (α × β)) : RegisterL2 (β × α) :=
-  ⟨fun p => f (p.2,p.1), registerSwap_mem f⟩
+@[expose] def registerSwap {α β : Type*} (f : RegisterL2 (α × β)) : RegisterL2 (β × α) := ⟨fun p => f (p.2,p.1), registerSwap_mem f⟩
 theorem registerSwap_apply {α β : Type*} (f : RegisterL2 (α × β)) (p : β × α) : registerSwap f p = f (p.2,p.1) := rfl
 theorem registerSwap_norm {α β : Type*} (f : RegisterL2 (α × β)) : ‖registerSwap f‖ = ‖f‖ := by sorry
 @[expose] def registerSwapLinear {α β : Type*} : RegisterL2 (α × β) →ₗ[ℂ] RegisterL2 (β × α) where
@@ -352,14 +329,11 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 theorem registerRe_mem {α : Type*} (f : RegisterL2 α) : Memℓp (fun x => (f x).re) 2 := by sorry
-@[expose] def registerRe {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).re, registerRe_mem f⟩
+@[expose] def registerRe {α : Type*} (f : RegisterL2 α) : TileHilbert α := ⟨fun x => (f x).re, registerRe_mem f⟩
 theorem registerIm_mem {α : Type*} (f : RegisterL2 α) : Memℓp (fun x => (f x).im) 2 := by sorry
-@[expose] def registerIm {α : Type*} (f : RegisterL2 α) : TileHilbert α :=
-  ⟨fun x => (f x).im, registerIm_mem f⟩
+@[expose] def registerIm {α : Type*} (f : RegisterL2 α) : TileHilbert α := ⟨fun x => (f x).im, registerIm_mem f⟩
 theorem registerJoin_mem {α : Type*} (r i : TileHilbert α) : Memℓp (fun x => (⟨r x, i x⟩ : ℂ)) 2 := by sorry
-@[expose] def registerJoin {α : Type*} (r i : TileHilbert α) : RegisterL2 α :=
-  ⟨fun x => ⟨r x, i x⟩, registerJoin_mem r i⟩
+@[expose] def registerJoin {α : Type*} (r i : TileHilbert α) : RegisterL2 α := ⟨fun x => ⟨r x, i x⟩, registerJoin_mem r i⟩
 theorem registerJoin_apply {α : Type*} (r i : TileHilbert α) (x : α) : registerJoin r i x = ⟨r x, i x⟩ := rfl
 theorem registerRe_add {α : Type*} (f g : RegisterL2 α) : registerRe (f + g) = registerRe f + registerRe g := by sorry
 theorem registerIm_add {α : Type*} (f g : RegisterL2 α) : registerIm (f + g) = registerIm f + registerIm g := by sorry
@@ -389,39 +363,33 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex :=
-  (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
+@[expose] def naturalLeakageExchange (a b : TileHilbert Vertex) (ε : ℝ) : TileHilbert Vertex →L[ℝ] TileHilbert Vertex := ε • (InnerProductSpace.rankOne ℝ b a + InnerProductSpace.rankOne ℝ a b)
+@[expose] def naturalExchangeUnitA (v : Vertex) : TileHilbert Vertex := (1 / Real.sqrt 8 : ℝ) • translatedCompactA v.val
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def naturalRemoteUnitB (v : Vertex) : TileHilbert Vertex :=
-  (1 / Real.sqrt 8 : ℝ) • translatedCompactB v.val
+@[expose] def naturalRemoteUnitB (v : Vertex) : TileHilbert Vertex := (1 / Real.sqrt 8 : ℝ) • translatedCompactB v.val
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def registerRealEmbed {α : Type*} (r : TileHilbert α) : RegisterL2 α :=
-  registerJoin r 0
+@[expose] def registerRealEmbed {α : Type*} (r : TileHilbert α) : RegisterL2 α := registerJoin r 0
 @[expose] def naturalRegisterRingReal (v : Vertex) : Bool → TileHilbert Vertex
   | false => naturalExchangeUnitA v
   | true => naturalRemoteUnitB v
-@[expose] def naturalRegisterRing (v : Vertex) (b : Bool) : RegisterL2 Vertex :=
-  registerRealEmbed (naturalRegisterRingReal v b)
+@[expose] def naturalRegisterRing (v : Vertex) (b : Bool) : RegisterL2 Vertex := registerRealEmbed (naturalRegisterRingReal v b)
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def naturalRegisterCell (v x : Vertex) : Prop :=
-  ∃ q ∈ centralPatch, x.val = q.val + v.val
+@[expose] def naturalRegisterCell (v x : Vertex) : Prop := ∃ q ∈ centralPatch, x.val = q.val + v.val
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical
-@[expose] def registerGenerator {α : Type*} (h : RegisterL2 α →L[ℂ] RegisterL2 α) : RegisterL2 α →L[ℂ] RegisterL2 α :=
-  (-Complex.I) • h
-@[expose] def registerPropagator {α : Type*} (h : RegisterL2 α →L[ℂ] RegisterL2 α) (t : ℝ) : RegisterL2 α →L[ℂ] RegisterL2 α :=
-  NormedSpace.exp (t • registerGenerator h)
+@[expose] def registerGenerator {α : Type*} (h : RegisterL2 α →L[ℂ] RegisterL2 α) : RegisterL2 α →L[ℂ] RegisterL2 α := (-Complex.I) • h
+@[expose] def registerPropagator {α : Type*} (h : RegisterL2 α →L[ℂ] RegisterL2 α) (t : ℝ) : RegisterL2 α →L[ℂ] RegisterL2 α := NormedSpace.exp (t • registerGenerator h)
 @[expose] def registerThreePulse {α : Type*} (h₁ h₂ h₃ : RegisterL2 α →L[ℂ] RegisterL2 α) (f : RegisterL2 α) (t : ℝ) : RegisterL2 α :=
   if t ≤ 1 then registerPropagator h₁ t f
   else if t ≤ 2 then registerPropagator h₂ (t - 1) (registerPropagator h₁ 1 f)
@@ -489,8 +457,7 @@ universe u
     rw [registerCoordinates_rightInverse]
     simp only [Equiv.symm_apply_apply, registerCoordinates_leftInverse]
 theorem registerRelabel_mem {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) : Memℓp (fun x => f (e x)) 2 := by sorry
-@[expose] def registerRelabel {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) : RegisterL2 α :=
-  ⟨fun x => f (e x),registerRelabel_mem e f⟩
+@[expose] def registerRelabel {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) : RegisterL2 α := ⟨fun x => f (e x),registerRelabel_mem e f⟩
 theorem registerRelabel_add {α β : Type*} (e : α ≃ β) (f g : RegisterL2 β) : registerRelabel e (f + g) = registerRelabel e f + registerRelabel e g := by sorry
 theorem registerRelabel_smul {α β : Type*} (e : α ≃ β) (c : ℂ) (f : RegisterL2 β) : registerRelabel e (c • f) = c • registerRelabel e f := by sorry
 @[expose] def registerRelabelLinear {α β : Type*} (e : α ≃ β) : RegisterL2 β →ₗ[ℂ] RegisterL2 α where
@@ -498,8 +465,7 @@ theorem registerRelabel_smul {α β : Type*} (e : α ≃ β) (c : ℂ) (f : Regi
   map_add' := registerRelabel_add e
   map_smul' := registerRelabel_smul e
 theorem registerRelabelLinear_bound {α β : Type*} (e : α ≃ β) (f : RegisterL2 β) : ‖registerRelabelLinear e f‖ ≤ 1 * ‖f‖ := by sorry
-@[expose] def registerRelabelCLM {α β : Type*} (e : α ≃ β) : RegisterL2 β →L[ℂ] RegisterL2 α :=
-  (registerRelabelLinear e).mkContinuous 1 (registerRelabelLinear_bound e)
+@[expose] def registerRelabelCLM {α β : Type*} (e : α ≃ β) : RegisterL2 β →L[ℂ] RegisterL2 α := (registerRelabelLinear e).mkContinuous 1 (registerRelabelLinear_bound e)
 @[expose] def registerPermutation {α : Type u} (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) : RegisterL2 (RegisterNonemptyCoordinates α n) →L[ℂ]
       RegisterL2 (RegisterNonemptyCoordinates α n) :=
   registerRelabelCLM (registerPermutationEquiv α n σ)
@@ -509,8 +475,7 @@ section
 open scoped Classical BigOperators InnerProductSpace
 @[expose] def registerFiniteCharacter (fermionic : Bool) (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) : ℂ :=
   if fermionic then ((Equiv.Perm.sign σ : ℤˣ) : ℤ) else 1
-@[expose] def registerFiniteExchangeScale (n : ℕ) : ℝ :=
-  1 / Real.sqrt (Fintype.card (Equiv.Perm (Fin (n + 1))) : ℝ)
+@[expose] def registerFiniteExchangeScale (n : ℕ) : ℝ := 1 / Real.sqrt (Fintype.card (Equiv.Perm (Fin (n + 1))) : ℝ)
 @[expose] def registerFiniteExchange (fermionic : Bool) (n : ℕ) : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
   (registerFiniteExchangeScale n : ℂ) •
     ∑ σ : Equiv.Perm (Fin (n + 1)),
@@ -523,8 +488,7 @@ end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
-@[expose] def Adjacent (v w : Vertex) : Prop :=
-  ∃ i : Fin 4, w.val = v.val + basis i ∨ w.val = v.val - basis i
+@[expose] def Adjacent (v w : Vertex) : Prop := ∃ i : Fin 4, w.val = v.val + basis i ∨ w.val = v.val - basis i
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
@@ -566,6 +530,8 @@ run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _
 section
 open scoped Classical BigOperators InnerProductSpace Topology
 open Filter
+@[expose] def radialLiftSum (n : Lattice) : ℤ := n 0 + n 1 + n 2 + n 3
+@[expose] def radialParity (n : Lattice) : ℝ := if radialLiftSum n % 2 = 0 then 1 else -1
 @[expose] def radialSaturation (x : ℝ) : ℝ := max (-1) (min 1 x)
 @[expose] def radialDecoder (t : ℝ) : ℝ :=
   radialSaturation (3 * Real.cos
@@ -593,33 +559,28 @@ theorem registerDiagonalLinear_bound {ι : Type*} (a : ι → ℝ) (M : ℝ) (hM
   (registerDiagonalLinear a M hM ha).mkContinuous M
     (registerDiagonalLinear_bound a M hM ha)
 @[expose] def radialCutoff (R t : ℝ) : ℝ := max 0 (min 1 (R ^ 2 + 1 - t))
-@[expose] def radialInteractionProfile (J R t : ℝ) : ℝ :=
-  J * radialCutoff R t * radialDecoder t
-@[expose] def radialPairWeight (J R : ℝ) (p : Vertex × Vertex) : ℝ :=
-  radialInteractionProfile J R (‖position p.1 - position p.2‖ ^ 2)
+@[expose] def radialInteractionProfile (J R t : ℝ) : ℝ := J * radialCutoff R t * radialDecoder t
+@[expose] def radialPairWeight (J R : ℝ) (p : Vertex × Vertex) : ℝ := radialInteractionProfile J R (‖position p.1 - position p.2‖ ^ 2)
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
 @[expose] def radialRingSign (b : Bool) : ℝ := if b then 1 else -1
-@[expose] def radialCellRange (v w : Vertex) : ℝ :=
-  ‖position v - position w‖ + 4
+@[expose] def radialCellRange (v w : Vertex) : ℝ := ‖position v - position w‖ + 4
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
-@[expose] def radialEnergyPhase (E t : ℝ) : ℂ :=
-  NormedSpace.exp ((t : ℂ) * (-Complex.I) * (E : ℂ))
+@[expose] def radialLogicalWeight (J : ℝ) (v w : Vertex) (p : Bool × Bool) : ℝ := J * radialParity v.val * radialParity w.val * radialRingSign p.1 * radialRingSign p.2
+@[expose] def radialEnergyPhase (E t : ℝ) : ℂ := NormedSpace.exp ((t : ℂ) * (-Complex.I) * (E : ℂ))
 end
 run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
 section
 open scoped Classical BigOperators InnerProductSpace
 @[expose] def parallelRadialTerm {ι : Type*} [DecidableEq ι] (J R : ℝ) (x : ι → Vertex) (i j : ι) : ℝ :=
   if i = j then 0 else radialPairWeight J R (x i,x j)
-@[expose] def parallelRadialWeight {ι : Type*} [Fintype ι] [DecidableEq ι] (J R : ℝ) (x : ι → Vertex) : ℝ :=
-  (∑ i, ∑ j, parallelRadialTerm J R x i j) / 2
-@[expose] def parallelRegisterWeight (n : ℕ) (J R : ℝ) (x : RegisterNonemptyCoordinates Vertex n) : ℝ :=
-  parallelRadialWeight J R (registerCoordinates n x)
+@[expose] def parallelRadialWeight {ι : Type*} [Fintype ι] [DecidableEq ι] (J R : ℝ) (x : ι → Vertex) : ℝ := (∑ i, ∑ j, parallelRadialTerm J R x i j) / 2
+@[expose] def parallelRegisterWeight (n : ℕ) (J R : ℝ) (x : RegisterNonemptyCoordinates Vertex n) : ℝ := parallelRadialWeight J R (registerCoordinates n x)
 theorem parallelRegisterWeight_bound (n : ℕ) (J R : ℝ) (x : RegisterNonemptyCoordinates Vertex n) :
     |parallelRegisterWeight n J R x| ≤ ((n : ℝ) + 1) ^ 2 * |J| / 2 := by sorry
 @[expose] def parallelRegisterInteraction (n : ℕ) (J R : ℝ) : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
@@ -637,8 +598,8 @@ open Filter
 @[expose] def finiteRegisterRadialRange (n : ℕ) (v : Fin (n + 1) → Vertex) : ℝ :=
   (Finset.univ : Finset (Fin (n + 1) × Fin (n + 1))).sup'
     Finset.univ_nonempty (fun p => radialCellRange (v p.1) (v p.2))
-@[expose] def finiteRegisterEchoFlip (n : ℕ) (a : Fin (n + 1)) (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool :=
-  fun i => if i = a then !(w i) else w i
+@[expose] def finiteRegisterLogicalRadialWeight (n : ℕ) (J : ℝ) (v : Fin (n + 1) → Vertex) (b : Fin (n + 1) → Bool) : ℝ := (∑ i, ∑ j, if i = j then 0 else radialLogicalWeight J (v i) (v j) (b i,b j)) / 2
+@[expose] def finiteRegisterEchoFlip (n : ℕ) (a : Fin (n + 1)) (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool := fun i => if i = a then !(w i) else w i
 @[expose] def finiteRegisterEchoLocalEndpoint (n : ℕ) (S : Finset Vertex) (target : Vertex) (p θ q : ℝ) : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
   (registerPropagator (registerNonemptyHamiltonian (naturalSelectedThird S target q) n) 1).comp
     ((registerPropagator (registerNonemptyHamiltonian (naturalSelectedSecond S target θ) n) 1).comp
@@ -753,8 +714,7 @@ structure FiniteRegisterEchoProgram (n : ℕ) (S : Finset Vertex) (v : Fin (n + 
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 2,
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 1,
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 2]
-@[expose] def finiteRegisterEchoSpectatorWord (n : ℕ) (a b : Fin (n + 1)) :=
-  {k : Fin (n + 1) // k ≠ a ∧ k ≠ b} → Bool
+@[expose] def finiteRegisterEchoSpectatorWord (n : ℕ) (a b : Fin (n + 1)) := {k : Fin (n + 1) // k ≠ a ∧ k ≠ b} → Bool
 @[expose] def finiteRegisterEchoJoinWord (n : ℕ) (a b : Fin (n + 1)) (p : Bool × Bool) (u : finiteRegisterEchoSpectatorWord n a b) : Fin (n + 1) → Bool :=
   fun k => if ha : k = a then p.1 else if hb : k = b then p.2
     else u ⟨k,ha,hb⟩
@@ -870,8 +830,8 @@ structure FiniteRegisterEchoControlProgram (n : ℕ) (S : Finset Vertex) (v : Fi
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 2,
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 1,
     P.τ + 3 + (Q - P.τ) + 3 + P.τ + 3 + (Q - P.τ) + 2]
-@[expose] def finiteRegisterEchoSetBit (n : ℕ) (a : Fin (n + 1)) (w : Fin (n + 1) → Bool) (b : Bool) : Fin (n + 1) → Bool :=
-  fun k => if k = a then b else w k
+@[expose] def finiteRegisterEchoHadamardAmplitude : ℂ := ((Real.sqrt 8 / 4 : ℝ) : ℂ)
+@[expose] def finiteRegisterEchoSetBit (n : ℕ) (a : Fin (n + 1)) (w : Fin (n + 1) → Bool) (b : Bool) : Fin (n + 1) → Bool := fun k => if k = a then b else w k
 structure FiniteRegisterEchoCNOTProgram (n : ℕ) (S : Finset Vertex) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (Q : ℝ) where
   A₀ : FiniteRegisterEchoControlBlock n S v b
   tail : FiniteRegisterEchoControlProgram n S v a b Q
@@ -879,8 +839,7 @@ structure FiniteRegisterEchoCNOTProgram (n : ℕ) (S : Finset Vertex) (v : Fin (
     (P : FiniteRegisterEchoCNOTProgram n S v a b Q) : NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
   (finiteRegisterEchoControlProgramEndpoint n S J Q v a b P.tail).comp
     (finiteRegisterEchoLocalEndpoint n S (v b) P.A₀.p P.A₀.θ P.A₀.q)
-@[expose] def finiteRegisterEchoCNOTWord (n : ℕ) (a b : Fin (n + 1)) (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool :=
-  finiteRegisterEchoSetBit n b w (if w a then !(w b) else w b)
+@[expose] def finiteRegisterEchoCNOTWord (n : ℕ) (a b : Fin (n + 1)) (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool := finiteRegisterEchoSetBit n b w (if w a then !(w b) else w b)
 @[expose] def finiteRegisterEchoCNOTProgramPath (n : ℕ) (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (P : FiniteRegisterEchoCNOTProgram n S v a b Q)
     (g : NaturalFiniteRegisterHilbert n) (t : ℝ) : NaturalFiniteRegisterHilbert n :=
   let L := naturalSelectedRegisterProtocol n S (v b) P.A₀.p P.A₀.θ P.A₀.q g
