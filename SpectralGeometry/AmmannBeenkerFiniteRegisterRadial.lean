@@ -3483,5 +3483,249 @@ theorem finiteRegisterEchoCNOTFinalBlock_exists (n : ℕ) (S : Finset Vertex)
   apply Prod.ext <;> simp [finiteRegisterEchoPairCombine, finiteRegisterEchoCNOTFinalCoefficient] <;> ring
 
 
+/-! ## Five-local-block directed CNOT on the physical register -/
+
+theorem finiteRegisterEchoSetBit_same (n : ℕ) (b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (x : Bool) :
+    finiteRegisterEchoSetBit n b w x b = x := by
+  simp [finiteRegisterEchoSetBit]
+
+theorem finiteRegisterEchoSetBit_other (n : ℕ) (b k : Fin (n + 1))
+    (h : k ≠ b) (w : Fin (n + 1) → Bool) (x : Bool) :
+    finiteRegisterEchoSetBit n b w x k = w k := by
+  simp [finiteRegisterEchoSetBit,h]
+
+theorem finiteRegisterEchoSetBit_overwrite (n : ℕ) (b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (x y : Bool) :
+    finiteRegisterEchoSetBit n b (finiteRegisterEchoSetBit n b w x) y =
+      finiteRegisterEchoSetBit n b w y := by
+  funext k
+  by_cases h : k = b <;> simp [finiteRegisterEchoSetBit,h]
+
+theorem finiteRegisterEchoSetBit_afterFlip (n : ℕ) (b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (x : Bool) :
+    finiteRegisterEchoSetBit n b (finiteRegisterEchoFlip n b w) x =
+      finiteRegisterEchoSetBit n b w x := by
+  funext k
+  by_cases h : k = b <;> simp [finiteRegisterEchoSetBit,finiteRegisterEchoFlip,h]
+
+set_option maxHeartbeats 1500000 in
+/-- The suffix after the initial Hadamard has the original four radial
+intervals. Its last local block already includes the final Hadamard.
+The clock offset s is retained in every local certificate. -/
+theorem finiteRegisterEchoCNOTTail_basis (n : ℕ) (S : Finset Vertex)
+    (J τ Q s : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (hab : a ≠ b)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (A₁ : FiniteRegisterEchoLocalBlock n S v a (s + τ))
+    (A₂ : FiniteRegisterEchoLocalBlock n S v b (s + τ + 3 + (Q - τ)))
+    (A₃ : FiniteRegisterEchoCZBlock n S v a (s + τ + 3 + (Q - τ) + 3 + τ))
+    (A₄ : FiniteRegisterEchoSuperpositionBlock n S v b
+      (s + τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ))
+      finiteRegisterEchoCNOTFinalCoefficient)
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoControlSequence n S J τ Q v a b
+      (finiteRegisterEchoControlOfFlip n S v a (s + τ) A₁)
+      (finiteRegisterEchoControlOfFlip n S v b (s + τ + 3 + (Q - τ)) A₂)
+      A₃.control A₄.control (finiteRegisterEchoWord n S v s w) =
+    (A₁.z * A₂.z * A₃.control.z * A₄.control.z *
+      finiteRegisterEchoCZBitPhase (w a) * finiteRegisterEchoCZBitPhase (w b) *
+      radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1) •
+      (finiteRegisterEchoHadamardCoefficient (w b) false •
+          finiteRegisterEchoWord n S v (s + (12 + 2 * Q)) (finiteRegisterEchoSetBit n b w false) +
+       finiteRegisterEchoHadamardCoefficient (w b) true •
+          finiteRegisterEchoWord n S v (s + (12 + 2 * Q)) (finiteRegisterEchoSetBit n b w true)) := by
+  have hw : finiteRegisterEchoFlip n a
+      (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w)) =
+      finiteRegisterEchoFlip n b w := by
+    rw [finiteRegisterEchoFlip_commute n a b, finiteRegisterEchoFlip_involutive n a w]
+  have ha : !(finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) a) = w a := by
+    simp [finiteRegisterEchoFlip,hab]
+  have hb : !(finiteRegisterEchoFlip n b w b) = w b := by
+    simp [finiteRegisterEchoFlip]
+  have ht : s + τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ) + 3 =
+      s + (12 + 2 * Q) := by ring
+  simp only [finiteRegisterEchoControlSequence, finiteRegisterEchoControlOfFlip,
+    ContinuousLinearMap.comp_apply, naturalFiniteEcho_radial_step n S J v hr hv,
+    map_smul, A₁.endpoint, A₂.endpoint, A₃.endpoint, A₄.endpoint, hw, ht,
+    finiteRegisterEchoCNOTFinalCoefficient, ha,hb,finiteRegisterEchoSetBit_afterFlip,
+    smul_add, smul_smul,finiteRegisterEchoAccumulatedEnergy_phase]
+  congr 1 <;> congr 1 <;> ring
+
+/-- Two target Hadamards with the CZ sign between them interfere
+exactly on arbitrary output vectors. -/
+theorem finiteRegisterEchoCNOT_interference {E : Type*} [AddCommGroup E] [Module ℂ E]
+    (control input : Bool) (z : ℂ) (x y : E) :
+    finiteRegisterEchoHadamardCoefficient input false •
+        ((z * finiteRegisterEchoCZSign control false) •
+          (finiteRegisterEchoHadamardCoefficient false false • x +
+           finiteRegisterEchoHadamardCoefficient false true • y)) +
+    finiteRegisterEchoHadamardCoefficient input true •
+        ((z * finiteRegisterEchoCZSign control true) •
+          (finiteRegisterEchoHadamardCoefficient true false • x +
+           finiteRegisterEchoHadamardCoefficient true true • y)) =
+    z • (if (if control then !input else input) then y else x) := by
+  let h := finiteRegisterEchoHadamardCoefficient
+  let d := finiteRegisterEchoCZSign control
+  change h input false • ((z * d false) • (h false false • x + h false true • y)) +
+      h input true • ((z * d true) • (h true false • x + h true true • y)) = _
+  calc
+    _ = z • ((h input false * d false * h false false +
+          h input true * d true * h true false) • x +
+        (h input false * d false * h false true +
+          h input true * d true * h true true) • y) := by
+      simp only [smul_add, smul_smul, add_mul, mul_add, add_smul]
+      simp only [mul_assoc, mul_left_comm, mul_comm]
+      abel
+    _ = _ := by
+      dsimp only [h,d]
+      rw [finiteRegisterEchoCNOT_coefficient,finiteRegisterEchoCNOT_coefficient]
+      cases (if control then !input else input) <;> simp
+
+/-- One additional initial local block, followed by the same
+four-radial/four-local physical suffix. -/
+structure FiniteRegisterEchoCNOTProgram (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1)) (Q : ℝ) where
+  A₀ : FiniteRegisterEchoControlBlock n S v b
+  tail : FiniteRegisterEchoControlProgram n S v a b Q
+
+@[expose] def finiteRegisterEchoCNOTProgramEndpoint (n : ℕ) (S : Finset Vertex)
+    (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) :
+    NaturalFiniteRegisterHilbert n →L[ℂ] NaturalFiniteRegisterHilbert n :=
+  (finiteRegisterEchoControlProgramEndpoint n S J Q v a b P.tail).comp
+    (finiteRegisterEchoLocalEndpoint n S (v b) P.A₀.p P.A₀.θ P.A₀.q)
+
+theorem finiteRegisterEchoCNOTProgramEndpoint_exchange (fermionic : Bool) (n : ℕ)
+    (S : Finset Vertex) (J Q : ℝ) (v : Fin (n + 1) → Vertex) (a b : Fin (n + 1))
+    (P : FiniteRegisterEchoCNOTProgram n S v a b Q) (g : NaturalFiniteRegisterHilbert n) :
+    finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P (registerFiniteExchange fermionic n g) =
+      registerFiniteExchange fermionic n (finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P g) := by
+  simp only [finiteRegisterEchoCNOTProgramEndpoint, ContinuousLinearMap.comp_apply,
+    finiteRegisterEchoLocalEndpoint_apply, naturalSelectedRegisterProtocol_exchange,
+    finiteRegisterEchoControlProgramEndpoint_exchange]
+
+/-- The directed controlled flip on full register words. -/
+@[expose] def finiteRegisterEchoCNOTWord (n : ℕ) (a b : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) : Fin (n + 1) → Bool :=
+  finiteRegisterEchoSetBit n b w (if w a then !(w b) else w b)
+
+@[expose] def finiteRegisterEchoCNOTVector (n : ℕ) (v : Fin (n + 1) → Vertex)
+    (a b : Fin (n + 1)) (c : (Fin (n + 1) → Bool) → ℂ) :
+    NaturalFiniteRegisterHilbert n :=
+  ∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k))
+    (finiteRegisterEchoCNOTWord n a b w)
+
+set_option maxHeartbeats 2000000 in
+/-- Actual directed CNOT with four radial intervals and five bounded
+local blocks, in total time 15 + π/J. The same program and global
+phase apply to every coherent input and every exchange sector.
+Since the pair is arbitrary and ordered, this includes both directions. -/
+theorem naturalFiniteEcho_CNOTEndpoint (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a b : Fin (n + 1)) (hab : a ≠ b)
+    (J : ℝ) (hJ : 0 < J) :
+    ∃ (P : FiniteRegisterEchoCNOTProgram n S v a b (Real.pi / (2 * J))) (z : ℂ),
+      P.tail.τ < Real.pi / (4 * J) ∧
+      P.tail.τ + (Real.pi / (2 * J) - P.tail.τ) + P.tail.τ +
+        (Real.pi / (2 * J) - P.tail.τ) = Real.pi / J ∧ ‖z‖ = 1 ∧
+      (∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+        z • naturalFreeRegisterPropagator n S (15 + Real.pi / J)
+          (finiteRegisterEchoCNOTVector n v a b c)) ∧
+      (∀ fermionic : Bool, ∀ c : (Fin (n + 1) → Bool) → ℂ,
+        finiteRegisterEchoCNOTProgramEndpoint n S J (Real.pi / (2 * J)) v a b P
+          (registerFiniteExchange fermionic n
+            (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w)) =
+        z • naturalFreeRegisterPropagator n S (15 + Real.pi / J)
+          (registerFiniteExchange fermionic n (finiteRegisterEchoCNOTVector n v a b c))) := by
+  classical
+  let Q : ℝ := Real.pi / (2 * J)
+  obtain ⟨τ,zR,hτ,hlt,hcomp,htime,hzR,hphase⟩ :=
+    finiteRegisterEcho_arbitraryAngle n J (Real.pi / 4) hJ v a b hab
+  obtain ⟨A₀⟩ := finiteRegisterEchoHadamardBlock_exists n S hp hd v hv hinj b 0
+  obtain ⟨A₁⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj a (3 + τ)
+  obtain ⟨A₂⟩ := finiteRegisterEchoLocalBlock_exists n S hp hd v hv hinj b (3 + τ + 3 + (Q - τ))
+  obtain ⟨A₃⟩ := finiteRegisterEchoCZBlock_exists n S hp hd v hv hinj a
+    (3 + τ + 3 + (Q - τ) + 3 + τ)
+  obtain ⟨A₄⟩ := finiteRegisterEchoCNOTFinalBlock_exists n S hp hd v hv hinj b
+    (3 + τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ))
+  let T : FiniteRegisterEchoControlProgram n S v a b Q :=
+    ⟨τ,hτ,hcomp,finiteRegisterEchoControlOfFlip n S v a (3 + τ) A₁,
+      finiteRegisterEchoControlOfFlip n S v b (3 + τ + 3 + (Q - τ)) A₂,
+      A₃.control,A₄.control⟩
+  let P : FiniteRegisterEchoCNOTProgram n S v a b Q := ⟨A₀.control,T⟩
+  let zT := A₁.z * A₂.z * A₃.control.z * A₄.control.z * zR *
+    radialEnergyPhase (Real.pi / 4) 1
+  let z := A₀.control.z * zT
+  have hz : ‖z‖ = 1 := by
+    simp [z,zT,norm_mul,A₀.control.phaseNorm,A₁.phaseNorm,A₂.phaseNorm,
+      A₃.control.phaseNorm,A₄.control.phaseNorm,hzR,radialEnergyPhase_norm]
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  have ht : 3 + (12 + 2 * Q) = 15 + Real.pi / J := by
+    dsimp [Q]
+    field_simp
+    <;> ring
+  have hTail (w : Fin (n + 1) → Bool) :
+      finiteRegisterEchoControlProgramEndpoint n S J Q v a b T
+        (finiteRegisterEchoWord n S v 3 w) =
+      (zT * finiteRegisterEchoCZSign (w a) (w b)) •
+        (finiteRegisterEchoHadamardCoefficient (w b) false •
+          finiteRegisterEchoWord n S v (15 + Real.pi / J) (finiteRegisterEchoSetBit n b w false) +
+         finiteRegisterEchoHadamardCoefficient (w b) true •
+          finiteRegisterEchoWord n S v (15 + Real.pi / J) (finiteRegisterEchoSetBit n b w true)) := by
+    simp only [finiteRegisterEchoControlProgramEndpoint,T,
+      finiteRegisterEchoCNOTTail_basis n S J τ Q 3 v a b hab hr hrec A₁ A₂ A₃ A₄,ht]
+    have h := hphase w
+    change radialEnergyPhase (finiteRegisterEchoAccumulatedEnergy n J τ Q v a b w) 1 =
+      zR * radialEnergyPhase (Real.pi / 4 * radialRingSign (w a) * radialRingSign (w b)) 1 at h
+    rw [h]
+    congr 1
+    dsimp [zT]
+    calc
+      _ = (A₁.z * A₂.z * A₃.control.z * A₄.control.z * zR) *
+        (finiteRegisterEchoCZBitPhase (w a) * finiteRegisterEchoCZBitPhase (w b) *
+          radialEnergyPhase (Real.pi / 4 * radialRingSign (w a) * radialRingSign (w b)) 1) := by ring
+      _ = _ := by rw [finiteRegisterEchoCZ_phase_identity]; ring
+  have hBasis (w : Fin (n + 1) → Bool) :
+      finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P
+        (registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+      z • finiteRegisterEchoWord n S v (15 + Real.pi / J) (finiteRegisterEchoCNOTWord n a b w) := by
+    rw [← finiteRegisterEchoWord_zero n S v w]
+    simp only [finiteRegisterEchoCNOTProgramEndpoint,P,ContinuousLinearMap.comp_apply,
+      A₀.endpoint,zero_add,map_smul,map_add,hTail,
+      finiteRegisterEchoSetBit_same,finiteRegisterEchoSetBit_other n b a hab,
+      finiteRegisterEchoSetBit_overwrite]
+    rw [finiteRegisterEchoCNOT_interference,smul_smul]
+    dsimp only [z,finiteRegisterEchoCNOTWord]
+    congr 1
+    cases (if w a then !(w b) else w b) <;> rfl
+  have ho (c : (Fin (n + 1) → Bool) → ℂ) :
+      finiteRegisterEchoCNOTProgramEndpoint n S J Q v a b P
+        (∑ w, c w • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w) =
+      z • naturalFreeRegisterPropagator n S (15 + Real.pi / J)
+        (finiteRegisterEchoCNOTVector n v a b c) := by
+    simp only [map_sum,map_smul,hBasis,finiteRegisterEchoCNOTVector,
+      finiteRegisterEchoWord,Finset.smul_sum,smul_smul]
+    apply Finset.sum_congr rfl
+    intro w _
+    congr 1
+    ring
+  refine ⟨P,z,hlt,htime,hz,ho,?_⟩
+  intro fermionic c
+  rw [finiteRegisterEchoCNOTProgramEndpoint_exchange,ho c,map_smul,
+    naturalFreeRegisterPropagator_exchange]
+
+
 end
 end SpectralGeometry.AmmannBeenker
