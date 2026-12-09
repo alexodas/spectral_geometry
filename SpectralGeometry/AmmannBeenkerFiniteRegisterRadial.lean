@@ -3128,11 +3128,15 @@ coordinate conventions. -/
 
 theorem finiteRegisterEchoHadamardMatrix_unitary :
     finiteRegisterEchoHadamardMatrix.conjTranspose * finiteRegisterEchoHadamardMatrix = 1 := by
+  have hc : (starRingEnd ℂ) finiteRegisterEchoHadamardAmplitude =
+      finiteRegisterEchoHadamardAmplitude :=
+    finiteRegisterEchoHadamardAmplitude_star
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [finiteRegisterEchoHadamardMatrix, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.conjTranspose_apply, finiteRegisterEchoHadamardAmplitude_star,
       finiteRegisterEchoHadamardAmplitude_sq] <;> ring
+  all_goals rw [hc, finiteRegisterEchoHadamardAmplitude_sq] <;> norm_num
 
 /-- The two ring components of the Hadamard output. -/
 theorem finiteRegisterEchoHadamardMatrix_ring (b : Bool) :
