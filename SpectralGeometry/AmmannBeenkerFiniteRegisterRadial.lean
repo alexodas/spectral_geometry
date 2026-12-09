@@ -3004,7 +3004,7 @@ theorem finiteRegisterEchoCZSequence_basis (n : ℕ) (S : Finset Vertex)
     A₁.endpoint, A₂.endpoint, A₃.endpoint, A₄.endpoint, hw, hw', ht, smul_smul]
   rw [finiteRegisterEchoAccumulatedEnergy_phase]
   simp only [finiteRegisterEchoFlip, if_neg hab, if_neg (Ne.symm hab), if_pos rfl,
-    Bool.not_not]
+    if_true, Bool.not_not]
   congr 1
   ring
 
