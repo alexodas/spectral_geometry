@@ -3248,5 +3248,240 @@ theorem finiteRegisterEchoProduct_split {α : Type*} (n : ℕ) (a : Fin (n + 1))
   ring
 
 
+/-! ## Physical common-clock local superposition blocks -/
+
+/-- Linear combination of two coefficient pairs. -/
+@[expose] def finiteRegisterEchoPairCombine (x y : ℂ) (u v : ℂ × ℂ) : ℂ × ℂ :=
+  (x * u.1 + y * v.1, x * u.2 + y * v.2)
+
+theorem finiteRegisterEchoPairCombine_apply (M : Matrix (Fin 2) (Fin 2) ℂ)
+    (x y : ℂ) (u v : ℂ × ℂ) :
+    coordinatedApplyPair M (finiteRegisterEchoPairCombine x y u v).1
+      (finiteRegisterEchoPairCombine x y u v).2 =
+    finiteRegisterEchoPairCombine x y (coordinatedApplyPair M u.1 u.2)
+      (coordinatedApplyPair M v.1 v.2) := by
+  apply Prod.ext <;> simp [finiteRegisterEchoPairCombine, coordinatedApplyPair] <;> ring
+
+theorem finiteRegisterEchoPairCombine_state (v : Vertex) (x y : ℂ)
+    (u w : ℂ × ℂ) :
+    naturalRegisterState v (finiteRegisterEchoPairCombine x y u w) =
+      x • naturalRegisterState v u + y • naturalRegisterState v w := by
+  rcases u with ⟨u₁,u₂⟩
+  rcases w with ⟨w₁,w₂⟩
+  simp only [finiteRegisterEchoPairCombine, naturalRegisterState_embed,
+    add_smul, smul_add, smul_smul]
+  abel
+
+/-- A matrix whose two logical output coefficients are explicitly
+known can be synchronized to the common free clock. -/
+theorem finiteRegisterEchoClockSuperposition_factor (v : Vertex) (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) (d : Bool → Bool → ℂ)
+    (hU : ∀ b : Bool, coordinatedApplyPair U
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+      finiteRegisterEchoPairCombine (d b false) (d b true)
+        (naturalRingCoefficients false) (naturalRingCoefficients true))
+    (b : Bool) :
+    radialEnergyPhase (radialRingEnergy b) s •
+      naturalSelectedGateFactor v v (finiteRegisterEchoClockMatrix s U)
+        (naturalRingCoefficients b) =
+    d b false • (radialEnergyPhase (radialRingEnergy false) s • naturalRegisterRing v false) +
+      d b true • (radialEnergyPhase (radialRingEnergy true) s • naturalRegisterRing v true) := by
+  have h : coordinatedApplyPair (finiteRegisterEchoClockMatrix s U)
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).1
+      (coordinatedApplyPair (naturalFreeMatrix s)
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2).2 =
+      finiteRegisterEchoPairCombine (d b false) (d b true)
+        (coordinatedApplyPair (naturalFreeMatrix s)
+          (naturalRingCoefficients false).1 (naturalRingCoefficients false).2)
+        (coordinatedApplyPair (naturalFreeMatrix s)
+          (naturalRingCoefficients true).1 (naturalRingCoefficients true).2) := by
+    rw [coordinatedApplyPair_mul, finiteRegisterEchoClockMatrix_intertwine,
+      ← coordinatedApplyPair_mul, hU b, finiteRegisterEchoPairCombine_apply]
+  rw [finiteRegisterEcho_freeMatrix_ring s b,
+    finiteRegisterEcho_freeMatrix_ring s false, finiteRegisterEcho_freeMatrix_ring s true] at h
+  simp only [coordinatedApplyPair_scale_input] at h
+  have he := congrArg (naturalRegisterState v) h
+  rw [finiteRegisterEchoPairCombine_state, naturalRegisterState_phase,
+    naturalRegisterState_phase, naturalRegisterState_phase,
+    naturalRingCoefficients_state v false, naturalRingCoefficients_state v true] at he
+  simpa [naturalSelectedGateFactor] using he
+
+theorem finiteRegisterEchoWord_product (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (s : ℝ) (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoWord n S v s w =
+      registerNonemptyProduct n (fun k =>
+        radialEnergyPhase (radialRingEnergy (w k)) s • naturalRegisterRing (v k) (w k)) := by
+  unfold finiteRegisterEchoWord
+  rw [naturalFiniteFreePropagator_basis_family n S s v hr hv,
+    parallelEnergyPhase_sum, registerNonemptyProduct_phase]
+  rfl
+
+theorem finiteRegisterEchoFreeWord_step (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (s t : ℝ) (w : Fin (n + 1) → Bool) :
+    naturalFreeRegisterPropagator n S t (finiteRegisterEchoWord n S v s w) =
+      finiteRegisterEchoWord n S v (s + t) w := by
+  unfold finiteRegisterEchoWord
+  rw [naturalFiniteFreePropagator_basis_family n S s v hr hv, map_smul,
+    naturalFiniteFreePropagator_basis_family n S t v hr hv,
+    naturalFiniteFreePropagator_basis_family n S (s + t) v hr hv,
+    finiteRegisterEcho_phase_add_time, smul_smul]
+
+/-- At the clock time s, the logical superposition expands into
+exactly two physical words with the correct free phases. -/
+theorem finiteRegisterEchoClockSuperposition_word (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (hinj : Function.Injective v)
+    (hr : ∀ i, 4 < ‖position (v i)‖)
+    (hv : ∀ i, ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v i).val) ↔ Admitted m)
+    (a : Fin (n + 1)) (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) (d : Bool → Bool → ℂ)
+    (hU : ∀ b : Bool, coordinatedApplyPair U
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+      finiteRegisterEchoPairCombine (d b false) (d b true)
+        (naturalRingCoefficients false) (naturalRingCoefficients true))
+    (w : Fin (n + 1) → Bool) :
+    radialEnergyPhase (∑ k, radialRingEnergy (w k)) s •
+      registerNonemptyProduct n (fun k =>
+        naturalSelectedGateFactor (v a) (v k) (finiteRegisterEchoClockMatrix s U)
+          (naturalRingCoefficients (w k))) =
+    d (w a) false • finiteRegisterEchoWord n S v s (finiteRegisterEchoSetBit n a w false) +
+      d (w a) true • finiteRegisterEchoWord n S v s (finiteRegisterEchoSetBit n a w true) := by
+  rw [parallelEnergyPhase_sum, ← registerNonemptyProduct_phase]
+  let f : Fin (n + 1) → RegisterL2 Vertex := fun k =>
+    radialEnergyPhase (radialRingEnergy (w k)) s • naturalRegisterRing (v k) (w k)
+  let g (b : Bool) : RegisterL2 Vertex :=
+    radialEnergyPhase (radialRingEnergy b) s • naturalRegisterRing (v a) b
+  have he : (fun k => radialEnergyPhase (radialRingEnergy (w k)) s •
+      naturalSelectedGateFactor (v a) (v k) (finiteRegisterEchoClockMatrix s U)
+        (naturalRingCoefficients (w k))) =
+      fun k => if k = a then d (w a) false • g false + d (w a) true • g true else f k := by
+    funext k
+    by_cases h : k = a
+    · subst k
+      simp only [if_pos rfl]
+      exact finiteRegisterEchoClockSuperposition_factor (v a) s U d hU (w a)
+    · have hne : v k ≠ v a := fun e => h (hinj e)
+      rw [naturalSelectedGateFactor_spectator _ _ _ _ hne, naturalRingCoefficients_state]
+      simp [f,h]
+  rw [he, finiteRegisterEchoProduct_split]
+  have hg (b : Bool) : registerNonemptyProduct n (fun k => if k = a then g b else f k) =
+      finiteRegisterEchoWord n S v s (finiteRegisterEchoSetBit n a w b) := by
+    rw [finiteRegisterEchoWord_product n S v hr hv]
+    apply congrArg (registerNonemptyProduct n)
+    funext k
+    by_cases h : k = a
+    · subst k
+      simp [g,finiteRegisterEchoSetBit]
+    · simp [f,finiteRegisterEchoSetBit,h]
+  rw [hg,hg]
+
+/-- The physical local control with a general two-component logical
+action, at any common clock time. The same control works for every
+word, and by linearity every coherent register input. -/
+structure FiniteRegisterEchoSuperpositionBlock (n : ℕ) (S : Finset Vertex)
+    (v : Fin (n + 1) → Vertex) (a : Fin (n + 1)) (s : ℝ)
+    (d : Bool → Bool → ℂ) where
+  control : FiniteRegisterEchoControlBlock n S v a
+  endpoint : ∀ w : Fin (n + 1) → Bool,
+    finiteRegisterEchoLocalEndpoint n S (v a) control.p control.θ control.q
+      (finiteRegisterEchoWord n S v s w) =
+    control.z •
+      (d (w a) false • finiteRegisterEchoWord n S v (s + 3) (finiteRegisterEchoSetBit n a w false) +
+       d (w a) true • finiteRegisterEchoWord n S v (s + 3) (finiteRegisterEchoSetBit n a w true))
+
+theorem finiteRegisterEchoSuperpositionBlock_exists (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) (hu : U.conjTranspose * U = 1)
+    (d : Bool → Bool → ℂ)
+    (hU : ∀ b : Bool, coordinatedApplyPair U
+        (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+      finiteRegisterEchoPairCombine (d b false) (d b true)
+        (naturalRingCoefficients false) (naturalRingCoefficients true)) :
+    Nonempty (FiniteRegisterEchoSuperpositionBlock n S v a s d) := by
+  classical
+  let V := finiteRegisterEchoClockMatrix s U
+  have hV : V.conjTranspose * V = 1 := finiteRegisterEchoClockMatrix_unitary s U hu
+  obtain ⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,he,hm,_,hxm⟩ :=
+    naturalSelectedRegister_allStatistics_gate_bounded n S hp hd v hv hinj a V hV
+  have hr (k : Fin (n + 1)) : 4 < ‖position (v k)‖ := (hp (v k) (hv k)).1
+  have hrec (k : Fin (n + 1)) : ∀ m ∈ centralRecurrenceLifts,
+      Admitted (m + (v k).val) ↔ Admitted m := (hp (v k) (hv k)).2
+  refine ⟨⟨⟨p,θ,q,z,hpB,hqB,hθ0,hθ1,hz,hm,hxm⟩,?_⟩⟩
+  intro w
+  let x := radialEnergyPhase (∑ k, radialRingEnergy (w k)) s
+  have hsum (g : (Fin (n + 1) → Bool) → NaturalFiniteRegisterHilbert n) :
+      (∑ u, (if u = w then x else 0) • g u) = x • g w := by
+    rw [Finset.sum_eq_single w]
+    · simp
+    · intro u _ hu
+      simp [hu]
+    · simp
+  have h := he (fun u => if u = w then x else 0)
+  rw [hsum] at h
+  unfold naturalSelectedGateVector at h
+  rw [hsum] at h
+  rw [finiteRegisterEchoLocalEndpoint_apply]
+  have hi : finiteRegisterEchoWord n S v s w =
+      x • registerFiniteBasis n (fun k => naturalRegisterRing (v k)) w := by
+    unfold finiteRegisterEchoWord
+    rw [naturalFiniteFreePropagator_basis_family n S s v hr hrec]
+  rw [hi,h]
+  dsimp only [V,x]
+  rw [finiteRegisterEchoClockSuperposition_word n S v hinj hr hrec a s U d hU,
+    map_add, map_smul, map_smul, finiteRegisterEchoFreeWord_step n S v hr hrec,
+    finiteRegisterEchoFreeWord_step n S v hr hrec]
+
+/-- Initial Hadamard, realized as exactly one bounded three-unit
+local block at any elapsed clock time. -/
+theorem finiteRegisterEchoHadamardBlock_exists (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ) :
+    Nonempty (FiniteRegisterEchoSuperpositionBlock n S v a s
+      finiteRegisterEchoHadamardCoefficient) :=
+  finiteRegisterEchoSuperpositionBlock_exists n S hp hd v hv hinj a s
+    finiteRegisterEchoHadamardMatrix finiteRegisterEchoHadamardMatrix_unitary
+    finiteRegisterEchoHadamardCoefficient finiteRegisterEchoHadamardMatrix_ring
+
+@[expose] def finiteRegisterEchoCNOTFinalCoefficient (b c : Bool) : ℂ :=
+  finiteRegisterEchoCZBitPhase (!b) * finiteRegisterEchoHadamardCoefficient (!b) c
+
+/-- Fused H S† X terminal block with no extra pulse interval. -/
+theorem finiteRegisterEchoCNOTFinalBlock_exists (n : ℕ) (S : Finset Vertex)
+    (hp : ∀ v ∈ S, 4 < ‖position v‖ ∧
+      ∀ m ∈ centralRecurrenceLifts, Admitted (m + v.val) ↔ Admitted m)
+    (hd : ∀ v ∈ S, ∀ w ∈ S, v ≠ w →
+      ∀ m ∈ centralRecurrenceLifts, ∀ k ∈ centralRecurrenceLifts,
+        m + v.val ≠ k + w.val)
+    (v : Fin (n + 1) → Vertex) (hv : ∀ j, v j ∈ S)
+    (hinj : Function.Injective v) (a : Fin (n + 1)) (s : ℝ) :
+    Nonempty (FiniteRegisterEchoSuperpositionBlock n S v a s
+      finiteRegisterEchoCNOTFinalCoefficient) := by
+  apply finiteRegisterEchoSuperpositionBlock_exists n S hp hd v hv hinj a s
+    finiteRegisterEchoCNOTFinalMatrix finiteRegisterEchoCNOTFinalMatrix_unitary
+  intro b
+  rw [finiteRegisterEchoCNOTFinalMatrix_ring]
+  apply Prod.ext <;> simp [finiteRegisterEchoPairCombine, finiteRegisterEchoCNOTFinalCoefficient] <;> ring
+
+
 end
 end SpectralGeometry.AmmannBeenker
