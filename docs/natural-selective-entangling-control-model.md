@@ -34,7 +34,7 @@ For CZ and CNOT the rightmost gate in the same equation is replaced by the corre
 
 The new `FiniteRegisterEchoPathCertificate` collects initial and final identities, continuity, full-space differential equation, exchange equivariance, all-time encoded-plane membership, norm and occupation for the concrete chronological path. The `FiniteRegisterEchoGateCertificate` collects the physical ordered and exchange endpoint identities and the spectator density equality on the same program. `FiniteRegisterEchoZZCertified`, `FiniteRegisterEchoCZCertified` and `FiniteRegisterEchoCNOTCertified` give the particular schedule witnesses, phase, duration and certificates.
 
-The two principal declarations for a future consolidated statement are:
+The two principal declarations of the consolidated theorem are:
 
 - `naturalFiniteEcho_allToAll`: for every certified family, for every distinct ordered pair and every J > 0, the arbitrary-angle ZZ, CZ and both directed CNOT certificates exist. The geometry is fixed before gate selection and the schedules and scalar phases are fixed before arbitrary inputs and statistics.
 - `naturalFiniteEcho_arbitrarilyLarge_allToAll`: for every N = n+1 and prescribed remoteness and nonnegative separation, the established recurrence yields a certified family of N cells on the same infinite graph. Its logical dimension is 2ᴺ in each encoding and it satisfies the all-to-all property. For N ≥ 2 the pair quantification is nonvacuous.
