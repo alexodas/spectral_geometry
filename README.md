@@ -771,6 +771,16 @@ The distinctive result is not the sine law alone: controlled-phase gates are est
 
 There are substantial limits. Increasing the separation requires increasing the cutoff range; the oscillation of the decoder as a function of physical distance becomes more rapid at large distances. The result does not guarantee feasible spatial resolution, microscopic synthesis, arbitrary entangled-state preparation, general local unitaries, immunity to geometric disorder or selective coupling among many simultaneously occupied cells. The signed nonmonotone radial interaction is a specified ideal Hamiltonian term. Establishing physically accessible interactions and comparing resource costs with periodic architectures are open scientific tasks.
 
+**Entanglement control at a glance**
+
+To compare the entanglement results, distinguish the probabilities of the four fixed ring-basis outcomes AA, AB, BA and BB from the two Schmidt probabilities of an independent pure pair. In suitable orthonormal local bases a pure pair can be written as α|00⟩ + β|11⟩, where the complex amplitudes α and β satisfy |α|² + |β|² = 1. Its concurrence is C = 2|αβ|. The Schmidt probabilities |α|² and |β|² are determined by C up to interchange. Their relative phase can be absorbed into the local basis; the phase-control entries below concern actual relative phases in specified logical bases, not a phase convention.
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any value.** The pulse duration selects any concurrence from zero to one for the balanced product input. |
+| Amplitudes and probabilities (α, β) | **Fixed in the ring basis:** all four outcome probabilities remain 1/4. The two Schmidt probabilities are tunable through the concurrence, but they are not independent of it and do not imply arbitrary preparation of α and β in a fixed logical basis. |
+| Relative phases | **Partially free.** One pulse duration controls the nonlocal phase; the other phases follow the known free evolution. The nonlocal phase and concurrence are linked, not independently programmable. |
+
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
 
 ### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
@@ -887,6 +897,16 @@ The same radial law and free Hamiltonian commute with particle permutations. The
 The theorem supplies an exact redundancy mechanism: rather than preparing one known entangled pair and then repeating the operation serially, one can prepare any finite number of identical, mutually independent resources at once. The repeated geometry makes the same radial law act in the same way on every intended pair, without individual pair controls during the entangling interval. This may provide a mathematical starting point for distributed entangled-resource preparation and for studying the use of spare copies. Standard parallel controlled-phase gates are known, including [Levine et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.170503) and [Evered et al. (2023)](https://doi.org/10.1038/s41586-023-06481-y). The specific contribution here is an exact realization on the connected infinite cut-and-project graph, using complete motif recurrence, one finite-range radial decoder and full-space invariant dynamics.
 
 The strength J, the cutoff L and T(c) are independent of N for a fixed seed and target c. This does not imply a fixed apparatus or constant total energy cost. At least 2N particles must be supplied, the region occupied by the cells grows, and the global control must cover it. The theorem establishes only arbitrary finite N, not an infinite-particle evolution. It assumes the specified compact initial states and the ideal radial interaction. No collective spectral gap, noise immunity, fault tolerance, cloning of unknown states, arbitrary two-qubit state synthesis or superiority to periodic lattices follows. Quantitative placement, microscopic interaction design and independent scientific assessment remain open.
+
+**Entanglement control at a glance**
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any common value.** A single pulse selects any concurrence from zero to one, simultaneously for every pair. Different target concurrences for different pairs are not established. |
+| Amplitudes and probabilities (α, β) | **Fixed in the ring basis:** the four probabilities are 1/4 in every pair. The two Schmidt probabilities can vary with the common concurrence but are identical across all pairs; they cannot be independently assigned to different pairs by this protocol. |
+| Relative phases | **Partially free and common.** The pulse controls the same nonlocal phase in every pair; each pair follows the same full complex trajectory. No independent phase programming across pairs is established. |
+
+The pairs are mutually independent throughout the pulse, even though their individual states are identical.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-parallel-entangled-pairs.md) · [Independent verification package](palomar/natural-parallel-entangled-pairs/)
 
@@ -1012,6 +1032,16 @@ This marks the transition from preparing quantum information to manipulating it.
 **Formal verification and registration status.** The full 208-module Lean/Mathlib library has passed proof checking without proof holes in the substantive source. All 49 selected statements have passed independent Comparator verification using Lean default, NanoDa and con-ron. The Mathlib-only Challenge includes the concrete graph, controls, full propagators and logical encodings. The main gate declaration is `naturalSelectedRegister_allStatistics_gate_bounded`; separate verified declarations establish occupation, single-cell reduction and resource bounds. The result is consolidated here on the author's authorization. Independent human scientific assessment has not yet been completed.
 
 **Palomar registration.** The eighteenth result was registered on 8 December 2026 as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1). Registration does not establish independent human peer review, scientific novelty or experimental feasibility. The submitted executive summary and metadata are preserved verbatim.
+
+**Entanglement control at a glance**
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Fixed by the input.** An arbitrary unitary on one selected qubit preserves entanglement across every partition of the cells. In particular it cannot change the concurrence of a pure pair or create entanglement from a product input. |
+| Amplitudes and probabilities (α, β) | **Partially free in the fixed logical basis.** Local rotations can redistribute joint measurement probabilities, subject to the input and the unchanged reduced state of the undriven qubit in the free interaction frame. For a pure pair, the two Schmidt probabilities remain fixed (up to interchange); their product cannot be changed by this gate. |
+| Relative phases | **Freely programmable locally, not globally.** The selected qubit admits any one-qubit unitary, including any relative phase rotation in a chosen local basis. For a known pure pair this can set the relative phase between its Schmidt terms. Arbitrary independent phases of all four joint logical coefficients do not follow. |
+
+The same local control applies to any selected qubit of an arbitrary finite register, including one containing many entangled pairs. An isolated pure pair remains independent of the other pairs; these controls do not make initially identical Schmidt probabilities different.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-single-qubit-unitary-control.md) · [Independent verification package](palomar/natural-single-qubit-unitary-control/)
 
@@ -1159,6 +1189,16 @@ Selective recoupling, Hadamard identities and abstract universality are establis
 ![All-time logical invariance and endpoint spectator preservation](docs/figures/theorem-19-preservation.svg)
 
 *Figure 6 — The physical path stays in the encoded subspace at every time and preserves unique occupation. At the endpoint the entire spectator reduced density matrix is unchanged in the free interaction frame; intermediate spectator evolution need not be stationary.*
+
+**Entanglement control at a glance**
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any value for a suitable input, with pair selection.** On a balanced product of two A/B superpositions, the programmable ZZ angle φ gives concurrence C = abs(sin(2φ)), where abs denotes absolute value. Thus any value from zero to one is attainable on the selected pair. This is a consequence of the proved gate, not a guarantee of arbitrary concurrence from every fixed input. |
+| Amplitudes and probabilities (α, β) | **Input-dependent, not fully programmable by a single gate.** ZZ and CZ preserve the four ring-basis probabilities; CNOT permutes them. Unlike local unitaries, these gates can change Schmidt probabilities. For example, CNOT maps (α\|0⟩ + β\|1⟩) ⊗ \|0⟩ to α\|00⟩ + β\|11⟩, up to free evolution and global phase, so arbitrary normalized α and β are possible if supplied in the input. Arbitrary output amplitudes from a fixed input are not established by this theorem alone. |
+| Relative phases | **Partially free, selectively programmable.** ZZ supplies an arbitrary nonlocal phase angle on the chosen pair; CZ and CNOT are fixed logical gates. Arbitrary independent joint phases require additional control; combining these gates with the local unitaries of theorem 18 is a separate synthesis objective. |
+
+These statements describe an independent pure two-qubit pair when using concurrence or Schmidt probabilities. The gate itself also applies to inputs correlated with spectators, for which the selected pair need not be pure. Spectator information is preserved at the endpoint in the free interaction frame; simultaneous independent programming of many different entangled pair states is not established by this theorem alone.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete proof record](docs/natural-selective-entangling-control.md)
 
