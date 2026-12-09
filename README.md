@@ -61,6 +61,14 @@ Select a chapter or section to open its heading.
     - [1.18.3. An exact gate on every input](#1183-an-exact-gate-on-every-input)
     - [1.18.4. No leakage, including entangled states](#1184-no-leakage-including-entangled-states)
     - [1.18.5. Resources, significance and limits](#1185-resources-significance-and-limits)
+  - [1.19. Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph](#119-exact-programmable-all-to-all-two-qubit-entangling-control-in-arbitrarily-large-finite-quantum-registers-without-leakage-on-an-infinite-ammannbeenker-graph)
+    - [1.19.1. From preparation to programmable control](#1191-from-preparation-to-programmable-control)
+    - [1.19.2. Exact statement and physical model](#1192-exact-statement-and-physical-model)
+    - [1.19.3. How the unwanted interactions cancel](#1193-how-the-unwanted-interactions-cancel)
+    - [1.19.4. Finite-duration gates on the actual graph](#1194-finite-duration-gates-on-the-actual-graph)
+    - [1.19.5. Quantum information and quantitative resources](#1195-quantum-information-and-quantitative-resources)
+    - [1.19.6. Why this result matters](#1196-why-this-result-matters)
+    - [1.19.7. Visual summary of the nineteenth theorem](#1197-visual-summary-of-the-nineteenth-theorem)
 - [2. Work in progress](docs/work-in-progress.md#2-work-in-progress)
   - [2.1. Current target theorem](docs/work-in-progress.md#21-current-target-theorem)
   - [2.2. Intermediate steps](docs/work-in-progress.md#22-intermediate-steps)
@@ -94,6 +102,7 @@ Select a chapter or section to open its heading.
     - [4.3.16. Exact radial phase-controlled entanglement](docs/building-and-verification.md#4316-exact-radial-phase-controlled-entanglement)
     - [4.3.17. Exact simultaneous preparation of identical entangled pairs](docs/building-and-verification.md#4317-exact-simultaneous-preparation-of-identical-entangled-pairs)
     - [4.3.18. Exact independent single-qubit unitary control](docs/building-and-verification.md#4318-exact-independent-single-qubit-unitary-control)
+    - [4.3.19. Exact programmable all-to-all two-qubit entangling control](docs/building-and-verification.md#4319-exact-programmable-all-to-all-two-qubit-entangling-control)
   - [4.4. Human direction and AI-generated mathematics](docs/building-and-verification.md#44-human-direction-and-ai-generated-mathematics)
   - [4.5. Running independent verification](docs/building-and-verification.md#45-running-independent-verification)
 - [5. Research roadmap and open questions](docs/research-roadmap.md#5-research-roadmap-and-open-questions)
@@ -156,7 +165,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the eighteen main results of this ongoing research project, fifteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions.
+The following sections present the nineteen main results of this ongoing research project, fifteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions. Historical theorem summaries describe their own scope at consolidation; subsequent theorems resolve some of their former open objectives. Theorem 19 is consolidated but not registered.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -762,6 +771,18 @@ The distinctive result is not the sine law alone: controlled-phase gates are est
 
 There are substantial limits. Increasing the separation requires increasing the cutoff range; the oscillation of the decoder as a function of physical distance becomes more rapid at large distances. The result does not guarantee feasible spatial resolution, microscopic synthesis, arbitrary entangled-state preparation, general local unitaries, immunity to geometric disorder or selective coupling among many simultaneously occupied cells. The signed nonmonotone radial interaction is a specified ideal Hamiltonian term. Establishing physically accessible interactions and comparing resource costs with periodic architectures are open scientific tasks.
 
+**Entanglement control at a glance**
+
+**Operation and target: preparation of one pair.** Starts with two qubits in a specified separable (non-entangled) product state and generates entanglement by a joint interaction. It is not an arbitrary-input gate theorem.
+
+To compare the entanglement results, distinguish the probabilities of the four fixed ring-basis outcomes AA, AB, BA and BB from the two Schmidt probabilities of an independent pure pair. In suitable orthonormal local bases a pure pair can be written as α|00⟩ + β|11⟩, where the complex amplitudes α and β satisfy |α|² + |β|² = 1. Its concurrence is C = 2|αβ|. The Schmidt probabilities |α|² and |β|² are determined by C up to interchange. Their relative phase can be absorbed into the local basis; the phase-control entries below concern actual relative phases in specified logical bases, not a phase convention.
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any value.** The pulse duration selects any concurrence from zero to one for the balanced product input. |
+| Amplitudes and probabilities (α, β) | **Fixed in the ring basis:** all four outcome probabilities remain 1/4. The two Schmidt probabilities are tunable through the concurrence, but they are not independent of it and do not imply arbitrary preparation of α and β in a fixed logical basis. |
+| Relative phases | **Partially free.** One pulse duration controls the nonlocal phase; the other phases follow the known free evolution. The nonlocal phase and concurrence are linked, not independently programmable. |
+
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-radial-entanglement.md) · [Independent verification package](palomar/natural-radial-entanglement/)
 
 ### 1.17. Exact simultaneous preparation of arbitrarily many independent identical entangled pairs without leakage on an Infinite Ammann–Beenker Graph
@@ -878,6 +899,18 @@ The same radial law and free Hamiltonian commute with particle permutations. The
 The theorem supplies an exact redundancy mechanism: rather than preparing one known entangled pair and then repeating the operation serially, one can prepare any finite number of identical, mutually independent resources at once. The repeated geometry makes the same radial law act in the same way on every intended pair, without individual pair controls during the entangling interval. This may provide a mathematical starting point for distributed entangled-resource preparation and for studying the use of spare copies. Standard parallel controlled-phase gates are known, including [Levine et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.170503) and [Evered et al. (2023)](https://doi.org/10.1038/s41586-023-06481-y). The specific contribution here is an exact realization on the connected infinite cut-and-project graph, using complete motif recurrence, one finite-range radial decoder and full-space invariant dynamics.
 
 The strength J, the cutoff L and T(c) are independent of N for a fixed seed and target c. This does not imply a fixed apparatus or constant total energy cost. At least 2N particles must be supplied, the region occupied by the cells grows, and the global control must cover it. The theorem establishes only arbitrary finite N, not an infinite-particle evolution. It assumes the specified compact initial states and the ideal radial interaction. No collective spectral gap, noise immunity, fault tolerance, cloning of unknown states, arbitrary two-qubit state synthesis or superiority to periodic lattices follows. Quantitative placement, microscopic interaction design and independent scientific assessment remain open.
+
+**Entanglement control at a glance**
+
+**Operation and target: parallel preparation of many pairs.** Starts with a specified separable product of all qubits and generates identical entangled pairs simultaneously, independently of one another.
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any common value.** A single pulse selects any concurrence from zero to one, simultaneously for every pair. Different target concurrences for different pairs are not established. |
+| Amplitudes and probabilities (α, β) | **Fixed in the ring basis:** the four probabilities are 1/4 in every pair. The two Schmidt probabilities can vary with the common concurrence but are identical across all pairs; they cannot be independently assigned to different pairs by this protocol. |
+| Relative phases | **Partially free and common.** The pulse controls the same nonlocal phase in every pair; each pair follows the same full complex trajectory. No independent phase programming across pairs is established. |
+
+The pairs are mutually independent throughout the pulse, even though their individual states are identical.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-parallel-entangled-pairs.md) · [Independent verification package](palomar/natural-parallel-entangled-pairs/)
 
@@ -998,13 +1031,184 @@ The result separates local gate cost from register construction. A larger regist
 
 The mathematical significance is not that arbitrary one-qubit gates exist in abstract quantum mechanics. Euler synthesis and finite-dimensional controllability are standard; see [Barenco et al. (1995)](https://doi.org/10.1103/PhysRevA.52.3457) and [Altafini (2002)](https://arxiv.org/abs/quant-ph/0110147). [Oktel (2021)](https://doi.org/10.1103/PhysRevB.104.014204) studies compact localization in a different octagonal tight-binding model. [Röntgen et al. (2019)](https://doi.org/10.1103/PhysRevLett.123.080504) develop compact-state generation, storage and transfer in networks, and [An Exact Approach to Elimination of Leakage in a Qubit Embedded in a Three-level System (2019)](https://doi.org/10.1038/s41598-019-47479-9) studies exact leakage elimination in a different control setting. The contribution here is the concrete full-space realization of a selective all-input local gate on the unchanged connected infinite Ammann–Beenker graph, with exact all-time invariance, arbitrary finite register sizes, all three statistics and uniform local resources. The targeted literature comparison does not establish scientific priority or superiority over periodic or disconnected architectures.
 
-This marks the transition from preparing quantum information to manipulating it. Together with theorem 15 it supplies initialization and arbitrary single-qubit gates. The radial results provide entangling resources, but do not yet establish independently selectable entangling gates on a connected logical graph. That is the next major objective in the roadmap, followed by circuit composition and readout. Universal quantum computation, fault tolerance and experimental realization remain distinct open questions.
+This marks the transition from preparing quantum information to manipulating it. Together with theorem 15 it supplies initialization and arbitrary single-qubit gates. The radial results provide entangling resources. The subsequent [nineteenth theorem](#119-exact-programmable-all-to-all-two-qubit-entangling-control-in-arbitrarily-large-finite-quantum-registers-without-leakage-on-an-infinite-ammannbeenker-graph) establishes independently selectable entangling gates on any occupied pair in the ideal covering-range model. Arbitrary finite-circuit composition and readout remain separate open objectives, as do fault tolerance and experimental realization.
 
 **Formal verification and registration status.** The full 208-module Lean/Mathlib library has passed proof checking without proof holes in the substantive source. All 49 selected statements have passed independent Comparator verification using Lean default, NanoDa and con-ron. The Mathlib-only Challenge includes the concrete graph, controls, full propagators and logical encodings. The main gate declaration is `naturalSelectedRegister_allStatistics_gate_bounded`; separate verified declarations establish occupation, single-cell reduction and resource bounds. The result is consolidated here on the author's authorization. Independent human scientific assessment has not yet been completed.
 
 **Palomar registration.** The eighteenth result was registered on 8 December 2026 as [PALOMAR-2026-12-08-000027 (version 1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000027&version=1). Registration does not establish independent human peer review, scientific novelty or experimental feasibility. The submitted executive summary and metadata are preserved verbatim.
 
+**Entanglement control at a glance**
+
+**Operation and target: arbitrary local control of ONE selected qubit.** The selected qubit may belong to a pair or be correlated with a larger register. The input may be arbitrary, unknown, separable or already entangled. The gate acts on that qubit alone; every other qubit, including its partner in a pair, receives the identity operation relative to its free evolution at the endpoint.
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Fixed by the input.** An arbitrary unitary on one selected qubit preserves entanglement across every partition of the cells. In particular it cannot change the concurrence of a pure pair or create entanglement from a product input. |
+| Amplitudes and probabilities (α, β) | **Partially free in the fixed logical basis.** Local rotations can redistribute joint measurement probabilities, subject to the input and the unchanged reduced state of the undriven qubit in the free interaction frame. For a pure pair, the two Schmidt probabilities remain fixed (up to interchange); their product cannot be changed by this gate. |
+| Relative phases | **Freely programmable locally, not globally.** The selected qubit admits any one-qubit unitary, including any relative phase rotation in a chosen local basis. For a known pure pair this can set the relative phase between its Schmidt terms. Arbitrary independent phases of all four joint logical coefficients do not follow. |
+
+The same local control applies to any selected qubit of an arbitrary finite register, including one containing many entangled pairs. An isolated pure pair remains independent of the other pairs; these controls do not make initially identical Schmidt probabilities different.
+
 [↑ Back to table of contents](#table-of-contents) · [Complete mathematical proof record and selected Lean declarations](docs/natural-single-qubit-unitary-control.md) · [Independent verification package](palomar/natural-single-qubit-unitary-control/)
+
+### 1.19. Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph
+
+**Can any two qubits in a large, already occupied quantum register be coupled selectively, without losing encoded information or disturbing the remaining qubits at the end of the gate?** This theorem gives an exact affirmative answer in an ideal Hamiltonian model on a fixed infinite Ammann–Beenker graph. The graph is obtained by projecting selected points of a four-dimensional integer lattice into the plane. Its bounded one-particle Hamiltonian has a constant onsite potential away from a fixed central region. A qubit is encoded by two orthogonal compact wave modes, A and B, supported on two disjoint eight-vertex rings of a recurrent cell. No new permanent confinement wells are introduced.
+
+**Exact programmable gates.** For every integer N ≥ 2 and every certified family of N distinct remote cells with disjoint complete candidate neighborhoods, place one particle in each cell. Certification means that the admitted centers have physical distance greater than four from the origin, in units of graph edge length, and that translations preserve admission and exclusion throughout the complete candidate neighborhoods. Such families exist for every finite N ≥ 2 with any prescribed nonnegative minimum separation and any prescribed lower bound on remoteness. The logical space has complex dimension 2ᴺ, with basis labels 0 = A and 1 = B. Fix a positive interaction strength J in normalized energy units and the specifically constructed continuous, bounded, globally switchable, finite-range radial two-body profile that covers the register, before choosing a gate. The profile uses a cutoff parameter equal to the register diameter plus four, where the diameter is the maximum distance between occupied cell centers in units of graph edge length. The result does not hold for an arbitrary radial interaction merely satisfying these regularity and range conditions. For any two distinct cells a and b, the theorem constructs a finite physical control schedule implementing an arbitrary-angle ZZ gate exp(−iφ ZₐZᵦ), controlled-Z (CZ), or controlled-NOT (CNOT) in either direction. Here φ is any real angle, i is the imaginary unit, exp denotes the matrix exponential, and Z is the diagonal matrix with entries +1 and −1 acting on the indicated logical factor. CZ changes the sign of the joint basis state 11 only; CNOT flips its target bit when its control bit is 1.
+
+**How selectivity is achieved.** The radial interaction depends only on physical particle separation and decodes the product of integer-lift parity signs on the occupied supports. It therefore generates exact diagonal couplings between every occupied pair. Four nonnegative radial intervals are interleaved with finite-duration local operations on only the two selected cells. Sign conjugation and exact phase cancellation remove the net unwanted interactions up to one global phase. The radial interaction is switched off during local operations, which use signed changes of onsite energies and weights of existing matched edges. The total normalized gate duration, with the reduced Planck constant ℏ set to one, is 12 + π/J for ZZ or CZ and 15 + π/J for either directed CNOT. At fixed J these times are independent of N, but the radial range can grow with the register diameter and the full-space interaction operator norm is at most JN(N−1)/2.
+
+**Preservation of quantum information.** The same schedule implements the chosen gate on every encoded input, including unknown and already entangled states, in the frame that removes the known free evolution, up to a single input-independent complex phase of modulus one. It works for distinguishable particles, identical bosons and identical fermions, with logical qubits labelled by cells. The actual full-space evolution is continuous, satisfies the Schrödinger equation between switching instants, preserves the norm and encoded space at every time, and maintains exactly one particle in each cell. Thus leakage, the probability of leaving the encoded space, is identically zero throughout. The entire reduced density matrix of the remaining qubits is unchanged at the endpoint in the free interaction frame, including their mutual correlations; finite mixtures are also covered. This is not a claim that spectators remain stationary during the gate.
+
+**Scientific scope and verification.** The contribution is the exact realization of selective recoupling by the specified geometry-dependent radial interaction and finite-duration controls on the actual infinite graph, without assuming a collective spectral gap or replacing the physical Hamiltonian by an effective logical matrix. General recoupling and elementary gate identities are established mathematics. The interaction is a designed, nonmonotone ideal law, not a derived material force. Hardware feasibility, robustness, optimality, arbitrary finite-circuit synthesis and independent scientific novelty assessment remain open. The 209-module Lean/Mathlib library passed proof checking; independent comparison of both the 96-statement research selection and the 41-statement compact Challenge passed with Lean default, NanoDa and con-ron. The mathematical development was generated by AI under the maintainer's research direction; independent human peer review is not claimed.
+
+#### 1.19.1. From preparation to programmable control
+
+[↑ Back to table of contents](#table-of-contents)
+
+The earlier results explain how to build a quantum register without replacing the graph or adding a separate permanent well for each qubit. The [fifteenth theorem](#115-exact-product-state-preparation-of-arbitrarily-large-finite-quantum-registers-on-an-infinite-ammannbeenker-graph) prepares finite product states. The [sixteenth](#116-exact-phase-controlled-entanglement-through-radial-interactions-on-an-infinite-ammannbeenker-graph) and [seventeenth](#117-exact-simultaneous-preparation-of-arbitrarily-many-independent-identical-entangled-pairs-without-leakage-on-an-infinite-ammannbeenker-graph) generate entangled pairs. The [eighteenth](#118-exact-independent-single-qubit-unitary-control-in-arbitrarily-large-quantum-registers-including-entangled-states-without-leakage-on-an-infinite-ammannbeenker-graph) acts on any one qubit even when the input is entangled. None of those results alone can choose any two already occupied cells and apply a joint gate to them while leaving every other logical factor unchanged.
+
+A global interaction usually couples many pairs at once. The difficulty is to keep the desired two-qubit action and cancel the unwanted actions without moving the particles, measuring the state or controlling each spectator separately. The nineteenth theorem answers this question for the ideal bounded Hamiltonian model on the fixed graph.
+
+#### 1.19.2. Exact statement and physical model
+
+[↑ Back to table of contents](#table-of-contents)
+
+Choose any integer N ≥ 2 and a certified family of N distinct remote cells. Each cell has the same two normalized compact ring modes A and B, which are the logical states 0 and 1. The finite family satisfies the exact recurrence test on the complete candidate neighborhoods and pairwise disjointness, as stated above. Such families exist with any prescribed remoteness and nonnegative minimum separation. Let K be the tensor product of N copies of ℂ², where ℂ denotes the complex numbers. Its dimension is 2ᴺ. Let E denote any of the three isometric encodings of K in the physical N-particle Hilbert space: ordered (distinguishable particles), normalized symmetric (bosons) or normalized antisymmetric (fermions). An isometric encoding preserves inner products and norms.
+
+Let a and b denote two different cell indices, J > 0 the strength of the fixed covering radial interaction, and φ any real target angle. Write Z = diag(1,−1) in the A/B basis, meaning that Z multiplies A by +1 and B by −1. The operators Zₐ and Zᵦ act on the respective cells and as identity elsewhere. The requested logical gate is
+
+Vₐᵦ(φ) = exp(−iφ ZₐZᵦ),
+
+where i denotes the imaginary unit and exp is the matrix exponential. Let Fₙ(t) be the tensor product of N copies of the known one-cell free propagator at elapsed time t (the subscript refers to the register size), and G(t) the actual chronological physical propagator. The theorem gives a finite control schedule and a complex scalar z such that, at total duration T,
+
+G(T) E = z E Fₙ(T) Vₐᵦ(φ),    |z| = 1.
+
+The same schedule and scalar work for every input and all three encodings. The absolute value of a complex scalar is its modulus. The equality is between maps on all of K, not just one prepared state. It holds also for the controlled-Z gate (CZ) and either direction of controlled-NOT (CNOT), with the corresponding gate replacing Vₐᵦ(φ). At all times G(t) preserves E(K), norm and exactly one particle in each cell. The path is continuous at the switches and obeys the actual Schrödinger equation away from them.
+
+[Mathematical model, exact hypotheses, quantifiers and existence proof](docs/natural-selective-entangling-control-model.md)
+
+#### 1.19.3. How the unwanted interactions cancel
+
+[↑ Back to table of contents](#table-of-contents)
+
+Let D be the largest physical distance between the occupied centers in unit-edge coordinates. The radial cutoff parameter R = D + 4 covers every occupied ring site pair because each support lies within distance two of its center. The radial profile is fixed before a pair or angle is chosen. It vanishes at physical distances at least √(R² + 1), is bounded in magnitude by J and has the exact parity values established in theorem 16.
+
+Write σⱼ for the parity of the integer lift of center j: +1 for an even sum of its four coordinates and −1 for an odd sum. On the logical space the global interaction is the diagonal operator
+
+H = J Σⱼ<ₖ σⱼσₖ ZⱼZₖ,
+
+where the sum is over unordered distinct cell pairs j,k. Thus there are N(N−1)/2 terms. The physical multiplier on the full coordinate space is half the sum over ordered unequal particle coordinates. Its restriction is exactly H, not an approximate effective interaction.
+
+Let X exchange A and B, with Xₐ and Xᵦ acting on the selected cells. Conjugation by X reverses the sign of Z. Define the three diagonal operators Hₐ = XₐHXₐ, Hᵦ = XᵦHXᵦ and Hₐᵦ = XₐXᵦHXᵦXₐ. All four commute, and
+
+H − Hₐ + Hₐᵦ − Hᵦ = 4J σₐσᵦ ZₐZᵦ.
+
+Each undesired pair cancels in this signed combination. However, the physical intervals must be nonnegative and use the same positive J. Set Q = π/(2J), and choose τ in the interval [0, π/(4J)) so that 4Jσₐσᵦτ equals φ modulo π. Such a choice exists for every real φ, because a shift by an integer multiple of π changes the logical exponential only by a global scalar.
+
+| Radial interval | Duration | Subsequent local operation |
+| --- | --- | --- |
+| 1 | τ | Xₐ |
+| 2 | Q − τ | Xᵦ |
+| 3 | τ | Xₐ |
+| 4 | Q − τ | Xᵦ |
+
+After the four inversions the logical labels return to their starting values. The accumulated exponent contains the desired signed combination multiplied by τ, plus Q(Hₐ + Hᵦ). In that extra term, the mixed selected/spectator couplings cancel. The selected pair and every spectator-only pair have coefficients of magnitude π, and their exponentials are the scalar −1 on every basis word. The extra term therefore gives only one input-independent phase. The radial duration is 2Q = π/J, and the result is exact for every superposition.
+
+[Complete distance decoder and cancellation proof](docs/natural-selective-entangling-control-recoupling.md)
+
+#### 1.19.4. Finite-duration gates on the actual graph
+
+[↑ Back to table of contents](#table-of-contents)
+
+The inversions in the table are not instantaneous pulses. Each local block uses the three unit-duration controls of theorem 18 with the radial interaction switched off. Suppose a block begins at time s and is intended to perform a one-cell unitary U relative to the free evolution from time zero. If F(s) denotes the free one-cell matrix and † its conjugate transpose, request the unitary F(s) U F(s)†. Its product with F(s) equals F(s)U. The local block advances the free clock by three time units; the diagonal radial intervals advance it by their durations. This gives the common free reference in the exact endpoint equation. The actual Hamiltonian acts on the entire physical space during each block.
+
+For CZ, let S† = diag(1,−i) be the local phase correction. At φ = π/4, the identity
+
+S†ₐ S†ᵦ Vₐᵦ(π/4) = exp(−iπ/4) CZₐᵦ
+
+holds, where CZ multiplies the logical word 11 by −1 and leaves 00, 01 and 10 unchanged. Incorporate S† into the last inversion on each selected cell. For CNOT, let W = [[1,1],[1,−1]]/√2 be the Hadamard matrix, with bracketed pairs denoting rows. Apply W to the target cell before CZ and again after it. This maps |x,y⟩ to |x,x⊕y⟩, where x,y are logical bits and ⊕ means addition modulo two. Fuse the final Hadamard and phase correction with the last inversion into a single local block. Reversing the selected cell roles implements the other direction of CNOT.
+
+| Gate | Radial intervals | Local blocks | Total normalized time |
+| --- | ---: | ---: | --- |
+| ZZ, any angle | 4 | 4 | 12 + π/J |
+| CZ | 4 | 4 | 12 + π/J |
+| CNOT, either direction | 4 | 5 | 15 + π/J |
+
+The same concrete schedules produce the verified physical trajectories, not merely logical matrix identities. Only the two chosen cells are individually addressed.
+
+[Physical controls and full chronological paths](docs/natural-selective-entangling-control-physical-controls.md) · [Exact CZ and directed CNOT proofs](docs/natural-selective-entangling-control-logical-gates.md)
+
+#### 1.19.5. Quantum information and quantitative resources
+
+[↑ Back to table of contents](#table-of-contents)
+
+Leakage means amplitude outside E(K). Every radial and local segment preserves this subspace and norm. Consequently the leakage probability of a normalized input is zero throughout the gate, including at the switches. Every nonzero particle configuration has exactly one particle in each cell. For identical particles, the qubits are labelled by cells rather than by individual particle identities; permutation symmetry supplies the same isometric logical evolution.
+
+The spectator subsystem consists of all cells except a and b. In the free interaction picture, the endpoint acts as identity on that subsystem. For a logical pure input with amplitudes c(p,u), where p denotes the two selected bits and u a spectator word, its reduced density matrix has entries
+
+ρ(u,v) = Σₚ c(p,u) conjugate(c(p,v)),
+
+where v is another spectator word and the sum is over the four selected bit pairs. For ZZ and CZ, the pair-dependent unit phases cancel in every entry; for CNOT the sum is simply reindexed. This also covers finite mixtures. All spectator correlations are preserved at the endpoint, not necessarily throughout the intermediate interactions. For pure inputs, the entanglement across the selected pair versus the remaining cells is preserved; correlations involving individual selected cells may change.
+
+Each three-unit local block addresses at most eight onsite sites and eight existing matched edges in one cell. The sufficient added one-particle perturbation norm is 1/16 + 2π. The full-space radial interaction norm is bounded by |J|N(N−1)/2, including configurations outside the encoded subspace. A fixed J gives constant pulse count and gate duration, not constant total physical resources: the covering range may grow with register diameter and the radial profile is ideal and nonmonotone.
+
+[Leakage, statistics and spectator information](docs/natural-selective-entangling-control-information-preservation.md) · [Quantitative resources and limitations](docs/natural-selective-entangling-control-resources.md)
+
+#### 1.19.6. Why this result matters
+
+[↑ Back to table of contents](#table-of-contents)
+
+The result completes a major step from preparing quantum states to manipulating stored quantum information. A pair gate on an unknown, possibly entangled register must act on the entire logical space, not merely on one known input. The theorem supplies that capability for every distinct pair, on the same connected infinite graph, with finite physical control durations and exact all-time logical invariance. Together with theorem 18 it supplies arbitrary one-qubit gates and the two-qubit primitives used in standard universal gate sets. Direct all-to-all selection avoids logical routing in this ideal covering-range model. A separate common-clock composition theorem for arbitrary finite circuits, and a readout model, remain open.
+
+Selective recoupling, Hadamard identities and abstract universality are established methods; see [Leung et al. (2000)](https://arxiv.org/abs/quant-ph/9904100), [Vandersypen and Chuang (2005)](https://doi.org/10.1103/RevModPhys.76.1037) and [Barenco et al. (1995)](https://doi.org/10.1103/PhysRevA.52.3457). The contribution is their specific exact realization using the recurrent compact cells and parity-dependent physical interaction, with the same schedule for every input and statistics. It is not a demonstration of a natural material interaction, error tolerance, optimality, scientific priority or hardware feasibility.
+
+**Formal verification and registration status.** The 209-module library passed Lean/Mathlib checking without substantive proof holes; both the 96-statement research selection and the 41-statement compact Comparator passed with Lean default, NanoDa and con-ron. The compact Challenge satisfies the required line and byte limits. The theorem is consolidated on the author's authorization, but is not submitted to or registered in Palomar. Independent scientific assessment is still needed.
+
+[Scientific context, scope and formal verification](docs/natural-selective-entangling-control-verification.md) · [Complete proof record and selected Lean declarations](docs/natural-selective-entangling-control.md) · [Independent verification package](palomar/natural-selective-entangling-control/)
+
+#### 1.19.7. Visual summary of the nineteenth theorem
+
+[↑ Back to table of contents](#table-of-contents)
+
+![Certified remote cells and two-ring encoding](docs/figures/theorem-19-register.svg)
+
+*Figure 1 — Schematic finite register on a fixed connected infinite graph. Each cell encodes one qubit using two disjoint compact ring modes. The positions are illustrative, not certified coordinates.*
+
+![Global interactions and net selected pair](docs/figures/theorem-19-pair-selection.svg)
+
+*Figure 2 — The global radial interval couples every occupied pair; the completed control sequence retains only the selected logical interaction, up to a global phase. Dashed logical links are not new physical graph edges.*
+
+![Exact cancellation of selected, mixed and spectator terms](docs/figures/theorem-19-cancellation.svg)
+
+*Figure 3 — The four toggled signs and nonnegative durations yield 4τ−2Q for the chosen pair, zero for mixed pairs and 2Q for spectator pairs. With Q = π/(2J), the complementary terms contribute only global phases.*
+
+![Chronological radial and finite-duration local control blocks](docs/figures/theorem-19-schedule.svg)
+
+*Figure 4 — Block order is chronological. Widths are schematic, not to scale; τ may be zero. Every local block consists of three unit-duration physical pulses; the radial interaction is off during each of them.*
+
+![ZZ, CZ and directed CNOT gate constructions](docs/figures/theorem-19-gates.svg)
+
+*Figure 5 — Phase corrections are fused with the final inversions. CNOT adds an initial Hadamard and fuses its final Hadamard with the last local block; no extra instantaneous operations are assumed.*
+
+![All-time logical invariance and endpoint spectator preservation](docs/figures/theorem-19-preservation.svg)
+
+*Figure 6 — The physical path stays in the encoded subspace at every time and preserves unique occupation. At the endpoint the entire spectator reduced density matrix is unchanged in the free interaction frame; intermediate spectator evolution need not be stationary.*
+
+**Entanglement control at a glance**
+
+**Operation and target: joint control of TWO selected qubits.** Select any two distinct qubits in the occupied register, whether initially separable or already entangled. The gate acts on both logical factors jointly (programmable ZZ, CZ or either directed CNOT), not merely on one member of a pair. It can change their mutual entanglement, while the remaining qubits receive identity relative to their free evolution at the endpoint. This is not yet a theorem of arbitrary two-qubit unitary synthesis.
+
+| Property | Control established by this theorem |
+| --- | --- |
+| Degree of entanglement | **Any value for a suitable input, with pair selection.** On a balanced product of two A/B superpositions, the programmable ZZ angle φ gives concurrence C = abs(sin(2φ)), where abs denotes absolute value. Thus any value from zero to one is attainable on the selected pair. This is a consequence of the proved gate, not a guarantee of arbitrary concurrence from every fixed input. |
+| Amplitudes and probabilities (α, β) | **Input-dependent, not fully programmable by a single gate.** ZZ and CZ preserve the four ring-basis probabilities; CNOT permutes them. Unlike local unitaries, these gates can change Schmidt probabilities. For example, CNOT maps (α\|0⟩ + β\|1⟩) ⊗ \|0⟩ to α\|00⟩ + β\|11⟩, up to free evolution and global phase, so arbitrary normalized α and β are possible if supplied in the input. Arbitrary output amplitudes from a fixed input are not established by this theorem alone. |
+| Relative phases | **Partially free, selectively programmable.** ZZ supplies an arbitrary nonlocal phase angle on the chosen pair; CZ and CNOT are fixed logical gates. Arbitrary independent joint phases require additional control; combining these gates with the local unitaries of theorem 18 is a separate synthesis objective. |
+
+These statements describe an independent pure two-qubit pair when using concurrence or Schmidt probabilities. The gate itself also applies to inputs correlated with spectators, for which the selected pair need not be pure. Spectator information is preserved at the endpoint in the free interaction frame; simultaneous independent programming of many different entangled pair states is not established by this theorem alone.
+
+[↑ Back to table of contents](#table-of-contents) · [Complete proof record](docs/natural-selective-entangling-control.md)
 
 ## 7. References
 
@@ -1029,6 +1233,9 @@ These references provide scientific and formalization context.
 - C. Altafini. [Controllability of quantum mechanical systems by root space decomposition of su(N)](https://arxiv.org/abs/quant-ph/0110147).
 - M. Röntgen et al. [Quantum Network Transfer and Storage with Compact Localized States Induced by Local Symmetries](https://doi.org/10.1103/PhysRevLett.123.080504).
 - [An Exact Approach to Elimination of Leakage in a Qubit Embedded in a Three-level System](https://doi.org/10.1038/s41598-019-47479-9).
+- D. Leung, I. L. Chuang, F. Yamaguchi, Y. Yamamoto. [Efficient implementation of selective recoupling in heteronuclear spin systems using Hadamard matrices](https://arxiv.org/abs/quant-ph/9904100).
+- D. Leung. [Simulation and reversal of n-qubit Hamiltonians using Hadamard matrices](https://arxiv.org/abs/quant-ph/0107041).
+- L. M. K. Vandersypen, I. L. Chuang. [NMR techniques for quantum control and computation](https://doi.org/10.1103/RevModPhys.76.1037).
 - [Mathlib4 — Lean mathematical library](https://github.com/leanprover-community/mathlib4).
 
 [↑ Back to table of contents](#table-of-contents)

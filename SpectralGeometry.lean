@@ -228,6 +228,8 @@ public import SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate
 
 public import SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources
 
+public import SpectralGeometry.AmmannBeenkerFiniteRegisterRadial
+
 public section
 
 /-!

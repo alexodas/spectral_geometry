@@ -1,0 +1,553 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph",
+    "description": "**Can any two qubits in a large, already occupied quantum register be coupled selectively, without losing encoded information or disturbing the remaining qubits at the end of the gate?** This theorem gives an exact affirmative answer in an ideal Hamiltonian model on a fixed infinite Ammann–Beenker graph. The graph is obtained by projecting selected points of a four-dimensional integer lattice into the plane. Its bounded one-particle Hamiltonian has a constant onsite potential away from a fixed central region. A qubit is encoded by two orthogonal compact wave modes, A and B, supported on two disjoint eight-vertex rings of a recurrent cell. No new permanent confinement wells are introduced.\n\n**Exact programmable gates.** For every integer N ≥ 2 and every certified family of N distinct remote cells with disjoint complete candidate neighborhoods, place one particle in each cell. Certification means that the admitted centers have physical distance greater than four from the origin, in units of graph edge length, and that translations preserve admission and exclusion throughout the complete candidate neighborhoods. Such families exist for every finite N ≥ 2 with any prescribed nonnegative minimum separation and any prescribed lower bound on remoteness. The logical space has complex dimension 2ᴺ, with basis labels 0 = A and 1 = B. Fix a positive interaction strength J in normalized energy units and the specifically constructed continuous, bounded, globally switchable, finite-range radial two-body profile that covers the register, before choosing a gate. The profile uses a cutoff parameter equal to the register diameter plus four, where the diameter is the maximum distance between occupied cell centers in units of graph edge length. The result does not hold for an arbitrary radial interaction merely satisfying these regularity and range conditions. For any two distinct cells a and b, the theorem constructs a finite physical control schedule implementing an arbitrary-angle ZZ gate exp(−iφ ZₐZᵦ), controlled-Z (CZ), or controlled-NOT (CNOT) in either direction. Here φ is any real angle, i is the imaginary unit, exp denotes the matrix exponential, and Z is the diagonal matrix with entries +1 and −1 acting on the indicated logical factor. CZ changes the sign of the joint basis state 11 only; CNOT flips its target bit when its control bit is 1.\n\n**How selectivity is achieved.** The radial interaction depends only on physical particle separation and decodes the product of integer-lift parity signs on the occupied supports. It therefore generates exact diagonal couplings between every occupied pair. Four nonnegative radial intervals are interleaved with finite-duration local operations on only the two selected cells. Sign conjugation and exact phase cancellation remove the net unwanted interactions up to one global phase. The radial interaction is switched off during local operations, which use signed changes of onsite energies and weights of existing matched edges. The total normalized gate duration, with the reduced Planck constant ℏ set to one, is 12 + π/J for ZZ or CZ and 15 + π/J for either directed CNOT. At fixed J these times are independent of N, but the radial range can grow with the register diameter and the full-space interaction operator norm is at most JN(N−1)/2.\n\n**Preservation of quantum information.** The same schedule implements the chosen gate on every encoded input, including unknown and already entangled states, in the frame that removes the known free evolution, up to a single input-independent complex phase of modulus one. It works for distinguishable particles, identical bosons and identical fermions, with logical qubits labelled by cells. The actual full-space evolution is continuous, satisfies the Schrödinger equation between switching instants, preserves the norm and encoded space at every time, and maintains exactly one particle in each cell. Thus leakage, the probability of leaving the encoded space, is identically zero throughout. The entire reduced density matrix of the remaining qubits is unchanged at the endpoint in the free interaction frame, including their mutual correlations; finite mixtures are also covered. This is not a claim that spectators remain stationary during the gate.\n\n**Scientific scope and verification.** The contribution is the exact realization of selective recoupling by the specified geometry-dependent radial interaction and finite-duration controls on the actual infinite graph, without assuming a collective spectral gap or replacing the physical Hamiltonian by an effective logical matrix. General recoupling and elementary gate identities are established mathematics. The interaction is a designed, nonmonotone ideal law, not a derived material force. Hardware feasibility, robustness, optimality, arbitrary finite-circuit synthesis and independent scientific novelty assessment remain open. The 209-module Lean/Mathlib library passed proof checking; independent comparison of both the 96-statement research selection and the 41-statement compact Challenge passed with Lean default, NanoDa and con-ron. The mathematical development was generated by AI under the maintainer's research direction; independent human peer review is not claimed.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.SP"
+    ],
+    "msc2020": [
+      "81P68",
+      "81Q10",
+      "47B36",
+      "05C50",
+      "52C23"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated proof development under the maintainer's direction. Model-specific construction of selective two-qubit gates with full-space physical trajectories; no priority claim for general recoupling or universality.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    },
+    {
+      "title": "Entanglement of indistinguishable particles shared between two parties",
+      "authors": [
+        "H. M. Wiseman",
+        "J. A. Vaccaro"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
+      "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
+    },
+    {
+      "title": "Elementary gates for quantum computation",
+      "authors": [
+        "A. Barenco",
+        "C. H. Bennett",
+        "R. Cleve",
+        "D. P. DiVincenzo",
+        "N. Margolus",
+        "P. Shor",
+        "T. Sleator",
+        "J. A. Smolin",
+        "H. Weinfurter"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevA.52.3457",
+      "note": "Standard single-qubit gates and universal gate synthesis; not the graph-specific realization."
+    },
+    {
+      "title": "Quantum Network Transfer and Storage with Compact Localized States Induced by Local Symmetries",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.123.080504",
+      "note": "Compact-state generation, storage and transfer by local symmetry and modulation; not the all-input selective two-qubit gate and chronological trajectory certificate on this infinite graph."
+    },
+    {
+      "title": "Efficient implementation of selective recoupling in heteronuclear spin systems using Hadamard matrices",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/quant-ph/9904100",
+      "note": "Established selective recoupling background; not a claim of novelty for cancellation algebra.",
+      "authors": [
+        "Debbie Leung",
+        "Isaac L. Chuang",
+        "Fumiko Yamaguchi",
+        "Yoshihisa Yamamoto"
+      ]
+    },
+    {
+      "title": "NMR techniques for quantum control and computation",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.76.1037",
+      "note": "Background on finite-duration control and refocusing.",
+      "authors": [
+        "Lieven M. K. Vandersypen",
+        "Isaac L. Chuang"
+      ]
+    },
+    {
+      "title": "Simulation and reversal of n-qubit Hamiltonians using Hadamard matrices",
+      "authors": [
+        "Debbie Leung"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/quant-ph/0107041",
+      "note": "Established selective coupling and Hamiltonian simulation; the result makes no priority claim for sign-conjugation recoupling or universality."
+    }
+  ],
+  "status": {
+    "scope": "All certified finite occupied registers, arbitrary selected distinct pair and ZZ angle, CZ and both directed CNOTs, arbitrary coherent coefficients and all three statistics, full chronological physical paths, spectator endpoint density, explicit times and full-space radial norm bound.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "Ideal signed controls and globally switchable radial coupling, fixed geometry-dependent covering range, interaction-frame endpoint. No robustness, arbitrary circuit synthesis, laboratory-frame wait, hardware feasibility or independent priority claim. The actual graph is the centered admitted-vertex model. The ideal radial profile is nonmonotone and its covering range is geometry-dependent. No infinite-particle limit is claimed. The spectator identity is at the endpoint in the logical free interaction frame, not during the whole path; Schmidt-spectrum preservation for pure states follows mathematically but is not a separate formal declaration."
+  },
+  "review": {
+    "status": "Full Lean/Mathlib proof checking and proof-hole audit passed. The full 96-statement Comparator passed at https://github.com/alexodas/spectral_geometry/actions/runs/48209122411. The compact 41-statement Comparator passed at https://github.com/alexodas/spectral_geometry/actions/runs/48211242264.",
+    "reviewers": [],
+    "notes": "Consolidated as theorem 19 on the author's authorization; not submitted or registered. The exact full research comparison is preserved at https://github.com/alexodas/spectral_geometry/tree/ff3855f089c2ff54a6708db91d61740fd93dfb92/palomar/natural-selective-entangling-control. The compact Challenge has 959 lines and 64053 UTF-8 bytes; internal scientific and documentation audit for theorem 19 completed; independent expert review and registry review have not occurred. Current official submission size and import requirements checked. The consolidated proof record and linked documentation are maintained in Chapter 1; independent expert and registry review remain separate. The independently verified compact Challenge is preserved at commit f4e8f9c87c34d50694e454f5f11b6579087c6a57."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "note": "The zero integer lift lies in the acceptance window.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "note": "Each colored graph neighbor matching is an involution.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "The fixed canonical plateau height is at least five.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "The normalized bounded plateau onsite multiplier has pointwise norm at most one under the stated height hypothesis.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "note": "Every member of the seventeen-lift central patch is admitted.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "The squared magnitudes of a register Hilbert-space vector form a summable family.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "A complex coordinate function with summable squared magnitudes belongs to the register ℓ² space.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Coordinate slicing is additive.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Coordinate slicing respects complex scalar multiplication.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Assembling square-summable slices produces an ℓ² vector.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Tensor-product coordinate functions have summable squared magnitudes.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "Applying a bounded right-factor operator to slices preserves the required summability.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "The lifted right-factor linear operator obeys its operator-norm bound.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "Swapping coordinate factors preserves ℓ² membership.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "Swapping tensor coordinates preserves norm.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The real component of a complex register vector is square summable.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The imaginary component of a complex register vector is square summable.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Joining real and imaginary square-summable components yields a complex ℓ² vector.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Taking real parts respects addition.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Taking imaginary parts respects addition.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The real component of complex scaling obeys the standard real/imaginary formula.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "The imaginary component of complex scaling obeys the standard real/imaginary formula.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "Complexification of the bounded real linear operator satisfies its norm estimate.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "The coordinate tuple map followed by its inverse returns the original nested coordinate.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "The inverse coordinate map followed by the tuple map returns the original finite tuple.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Relabeling coordinates along an equivalence preserves square summability.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Coordinate relabeling is additive.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "Coordinate relabeling respects complex scaling.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "The coordinate relabeling linear map has the stated norm bound.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "A single selected cell in the family leaves precisely one local perturbation of the canonical plateau Hamiltonian.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "At most eight onsite sites are used, and the eight indexed matching edges are actual graph adjacencies.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "The three unit-time pulses obey uniform signed amplitude and one-particle perturbation norm bounds.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "A uniformly bounded real multiplier sends a register ℓ² vector to an ℓ² vector.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "The diagonal multiplication operator is bounded by the supplied nonnegative uniform multiplier bound.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "The original radial multiplier is bounded by |J|N²/2, sufficient to construct the full-space operator.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoZZ_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "The spectator density matrix is unchanged by the arbitrary-angle ZZ endpoint for finite linear combinations of pure-state density matrices.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "The corresponding finite-mixture identity holds for CZ.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "The corresponding finite-mixture identity holds for directed CNOT.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_allToAll",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "Every certified finite register admits arbitrary-angle ZZ, CZ and both directed CNOT schedules for every distinct pair and positive J, with the concrete all-time path and all-input gate certificates.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_arbitrarilyLarge_allToAll",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "For every N = n+1 and prescribed remoteness and nonnegative separation, a certified family of exactly N cells exists with dimension 2ᴺ in all three encodings and the all-to-all gate property.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      },
+      {
+        "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialInteraction_pairCount_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "The actual full-space radial operator norm is at most |J|N(N−1)/2, including configurations outside the encoded subspace.",
+        "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
+      }
+    ]
+  },
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing establishes two localized modes underlying the compact-cell geometry."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "other",
+      "note": "Version 1: single-edge bright-level splitting is an earlier geometric-control result."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "builds-on",
+      "note": "Version 1: exact coordinated localized-state preparation supplies precursor pulse-control mathematics."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "other",
+      "note": "Version 1: confined spectral protection under weak coordinated controls; no collective gap is assumed here."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "other",
+      "note": "Version 1: arbitrarily weak protected preparation in the confined model; this remote-cell gate makes no such weak-control claim."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: the canonical bounded plateau and central correction are the unchanged physical Hamiltonian."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact recurrence of compact cells gives the geometric basis of arbitrary finite certified registers."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity supply the localized spectral foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: independent direct-sum localized control is a precursor to local tensor-register gates."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells is related geometric context, not a perturbation guarantee for this gate."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "builds-on",
+      "note": "Version 1: exact local leakage coupling and cancellation provide the normalized ring-mode definitions and selectivity context."
+    },
+    {
+      "id": "PALOMAR-2026-12-04-000089",
+      "relationship": "builds-on",
+      "note": "Version 1: two-qubit product preparation supplies tensor and exchange-encoding foundations, extended in theorem 15."
+    },
+    {
+      "id": "PALOMAR-2026-12-06-000024",
+      "relationship": "builds-on",
+      "note": "Version 1: the parity-dependent radial interaction and exact support certificate supply the selective many-particle diagonal law."
+    },
+    {
+      "id": "PALOMAR-2026-12-07-000025",
+      "relationship": "builds-on",
+      "note": "Version 1: the bounded many-particle radial operator is reused without the independent-pair separation restriction."
+    },
+    {
+      "id": "PALOMAR-2026-12-08-000027",
+      "relationship": "builds-on",
+      "note": "Version 1: exact finite-duration bounded local unitary controls and free-reference operator identities supply the local blocks."
+    }
+  ]
+}

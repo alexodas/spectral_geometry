@@ -146,7 +146,7 @@ module FormalizationTemplate
   def self.run_cli(arguments, output: $stdout, errors: $stderr)
     expect_template = false
     parser = OptionParser.new do |options|
-      options.banner = "Usage: #{File.basename($PROGRAM_NAME)} [--expect-template] [formalization.yaml]"
+      options.banner = "Usage: #{File.basename($PROGRAM_NAME)} [--expect-template] palomar/<candidate>/formalization.yaml"
       options.on(
         "--expect-template",
         "require the canonical template's exact TEMPLATE sentinel surface"
@@ -155,7 +155,8 @@ module FormalizationTemplate
     remaining = parser.parse(arguments)
     raise OptionParser::InvalidArgument, "expected at most one metadata path" if remaining.length > 1
 
-    path = remaining.fetch(0, "formalization.yaml")
+    raise OptionParser::InvalidArgument, "explicit metadata path required" if remaining.empty?
+    path = remaining.fetch(0)
     placeholders = validate(path, expect_template: expect_template)
     if expect_template
       output.puts "#{path} contains the expected #{placeholders.length} TEMPLATE values"

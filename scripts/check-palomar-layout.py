@@ -14,7 +14,6 @@ for f in sorted(root.rglob("*.lean")):
     if len(content.splitlines())>10000:
         errors.append(str(f.relative_to(root))+": exceeds 10,000 lines")
 for name in (
-    "formalization.yaml",
     "palomar/compact-crossing-multiplicity/comparator.json",
     "palomar/compact-crossing-multiplicity/formalization.yaml",
     "palomar/dark-bright/comparator.json",
@@ -52,10 +51,14 @@ for name in (
     "palomar/natural-parallel-entangled-pairs/formalization.yaml",
     "palomar/natural-single-qubit-unitary-control/comparator.json",
     "palomar/natural-single-qubit-unitary-control/formalization.yaml",
+    "palomar/natural-selective-entangling-control/comparator.json",
+    "palomar/natural-selective-entangling-control/formalization.yaml",
     "lake-manifest.json",
 ):
     try: json.loads((root/name).read_text(encoding="utf-8"))
     except (ValueError,OSError) as e: errors.append(name+": "+str(e))
+if (root/"formalization.yaml").exists():
+    errors.append("Root formalization.yaml is redundant; use per-theorem Palomar metadata")
 if (root/"comparator.json").exists():
     errors.append("The root comparator.json must be removed; use per-theorem Palomar configs")
 for error in errors: print("ERROR:",error,file=sys.stderr)
