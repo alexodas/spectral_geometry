@@ -4481,5 +4481,71 @@ theorem naturalFiniteEcho_arbitrarilyLarge_allToAll (n : ℕ) (R D : ℝ) (hD : 
     naturalFiniteEcho_allToAll n S hp' hd' v hv hinj⟩
 
 
+/-! ## Full-space radial resource bound -/
+
+/-- The diagonal terms vanish exactly. Each of the remaining n
+terms in a row has absolute value at most |J|. -/
+theorem finiteRegisterRadialRow_abs_bound (n : ℕ) (J R : ℝ)
+    (x : Fin (n + 1) → Vertex) (i : Fin (n + 1)) :
+    (∑ j, |parallelRadialTerm J R x i j|) ≤ (n : ℝ) * |J| := by
+  classical
+  have hz : |parallelRadialTerm J R x i i| = 0 := by
+    simp [parallelRadialTerm]
+  have he := Finset.sum_erase_add (s := Finset.univ)
+    (f := fun j : Fin (n + 1) => |parallelRadialTerm J R x i j|)
+    (Finset.mem_univ i)
+  rw [hz,add_zero] at he
+  rw [← he]
+  calc
+    _ ≤ ∑ j ∈ (Finset.univ : Finset (Fin (n + 1))).erase i, |J| :=
+      Finset.sum_le_sum (fun j _ => parallelRadialTerm_bound J R x i j)
+    _ = (n : ℝ) * |J| := by
+      simp [Finset.card_erase_of_mem (Finset.mem_univ i), nsmul_eq_mul]
+
+/-- Every physical configuration, including those outside the
+encoding, has interaction weight bounded by |J| N(N-1)/2.
+Here N = n+1; no geometry or sign hypothesis is needed. -/
+theorem finiteRegisterRadialWeight_pairCount_bound (n : ℕ) (J R : ℝ)
+    (x : Fin (n + 1) → Vertex) :
+    |parallelRadialWeight J R x| ≤ ((n : ℝ) + 1) * (n : ℝ) * |J| / 2 := by
+  classical
+  have h : |∑ i, ∑ j, parallelRadialTerm J R x i j| ≤
+      ((n : ℝ) + 1) * (n : ℝ) * |J| := by
+    calc
+      _ ≤ ∑ i, |∑ j, parallelRadialTerm J R x i j| :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ i : Fin (n + 1), (n : ℝ) * |J| := by
+        apply Finset.sum_le_sum
+        intro i _
+        exact (Finset.abs_sum_le_sum_abs _ _).trans
+          (finiteRegisterRadialRow_abs_bound n J R x i)
+      _ = _ := by
+        simp [nsmul_eq_mul]
+        <;> ring
+  unfold parallelRadialWeight
+  rw [abs_div, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  linarith
+
+/-- The sharper pair-count estimate holds for the actual bounded
+operator on the entire many-particle Hilbert space, not only its
+logical restriction. Changing the auxiliary diagonal bound does
+not change the operator. -/
+theorem finiteRegisterRadialInteraction_pairCount_bound (n : ℕ) (J R : ℝ) :
+    ‖parallelRegisterInteraction n J R‖ ≤ ((n : ℝ) + 1) * (n : ℝ) * |J| / 2 := by
+  let M : ℝ := ((n : ℝ) + 1) * (n : ℝ) * |J| / 2
+  have hM : 0 ≤ M := by dsimp [M]; positivity
+  have ha (x : RegisterNonemptyCoordinates Vertex n) : |parallelRegisterWeight n J R x| ≤ M :=
+    finiteRegisterRadialWeight_pairCount_bound n J R (registerCoordinates n x)
+  have he : parallelRegisterInteraction n J R =
+      registerDiagonal (parallelRegisterWeight n J R) M hM ha := by
+    apply ContinuousLinearMap.ext
+    intro f
+    apply lp.ext
+    funext x
+    rw [parallelRegisterInteraction_apply,registerDiagonal_apply]
+  rw [he]
+  exact registerDiagonal_bound _ _ _ _
+
+
 end
 end SpectralGeometry.AmmannBeenker
