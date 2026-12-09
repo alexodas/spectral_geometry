@@ -87,3 +87,13 @@ roots = ["Palomar18Challenge"]
 name = "Palomar18Solution"
 srcDir = "palomar/natural-single-qubit-unitary-control"
 roots = ["Palomar18Solution"]
+
+[[lean_lib]]
+name = "B13Challenge"
+srcDir = "verification/b13"
+roots = ["B13Challenge"]
+
+[[lean_lib]]
+name = "B13Solution"
+srcDir = "verification/b13"
+roots = ["B13Solution"]
