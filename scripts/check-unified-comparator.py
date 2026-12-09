@@ -1176,10 +1176,13 @@ try:
     b13_summary = (b13 / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
     if b13_summary != b13_meta["project"]["description"]:
         errors.append("B13 package summary and metadata differ")
-    # Research Comparator may run before registry size compliance.
-    # Do not claim a registry-ready Challenge until these limits pass.
+    # The compact B13 Challenge has passed independent comparison; enforce its hard size limits.
     if len(b13_challenge.splitlines()) > 1000 or len(b13_challenge.encode("utf-8")) > 100 * 1024:
-        print("B13 research candidate: Challenge exceeds registry limits; NOT submission-ready")
+        errors.append("B13 Challenge exceeds Palomar's 1000-line/100-KiB limits")
+    for item in b13_meta["alignment"]["statements"]:
+        proof_file = root / (item["module"].replace(".", "/") + ".lean")
+        if not re.search(r"^(?:theorem|lemma)\s+" + re.escape(item["lean"].split(".")[-1]) + r"\b", proof_file.read_text(encoding="utf-8"), re.MULTILINE):
+            errors.append("B13 incorrect source module mapping: " + item["lean"])
 except (OSError, ValueError, KeyError, IndexError) as error:
     errors.append(f"Cannot inspect B13 research package: {error}")
 

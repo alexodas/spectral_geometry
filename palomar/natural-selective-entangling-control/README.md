@@ -4,55 +4,55 @@
 
 ## Executive summary
 
-**Choose any two qubits in an already occupied finite register and apply an exact programmable entangling gate without losing encoded information.** B13 establishes, on the same infinite Ammann–Beenker graph and unchanged canonical plateau, arbitrary-angle ZZ, controlled-Z and both directed controlled-NOT gates on every certified finite family of distinct remote cells with disjoint complete neighborhoods. There is one particle per cell, with two compact ring modes encoding a qubit. The result holds for arbitrary coherent inputs, including pre-existing entanglement, for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.
+**Choose any two qubits in an already occupied finite register and apply an exact programmable entangling gate without losing encoded information.** B13 establishes, on the same infinite Ammann–Beenker graph and unchanged canonical plateau, arbitrary-angle ZZ, controlled-Z and both directed controlled-NOT gates on every certified finite family of distinct remote cells with disjoint complete neighborhoods. Certification requires admitted remote centers of physical norm greater than four in unit-edge coordinates, preservation of admission and exclusion on the complete translated candidate neighborhoods, and pairwise disjointness of those neighborhoods as sets of lattice lifts. For every integer N ≥ 2, certified families of exactly N cells exist with arbitrary prescribed remoteness and nonnegative minimum separation. There is one particle per cell, with two compact ring modes encoding a qubit and logical dimension 2ᴺ in each encoding. The result holds for arbitrary coherent inputs, including pre-existing entanglement, for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.
 
-Fix J > 0 and a radial interaction profile covering the occupied family. For a chosen pair and angle, four nonnegative radial intervals with total duration π/J are interleaved with four local three-unit blocks for ZZ or CZ, or five for CNOT including an initial Hadamard. Only the two chosen cells are individually addressed. In the common free interaction frame the endpoint is exactly the requested logical gate, up to a single input-independent unit scalar. Every entry of the spectator reduced density matrix is unchanged at the endpoint, including correlations among spectators; finite mixtures are covered. The chronological path is continuous at the switches and solves the actual full-space Schrödinger equation away from them. Throughout the path the encoded plane, norm and unique occupation are preserved in all three statistics. At fixed J the total durations are 12 + π/J and 15 + π/J, respectively. The full-space interaction operator norm is at most |J|N(N−1)/2 for N occupied cells; the covering range can grow with the register diameter.
+Fix radial strength J > 0 and a radial interaction profile with cutoff parameter equal to the register diameter plus four (unit-edge coordinates), before choosing a gate. The profile is globally switchable; the radial interaction is off during local controls and the local perturbations are off during radial intervals. For a chosen pair and angle, four nonnegative radial intervals with total duration π/J are interleaved with four local three-unit blocks for ZZ or CZ, or five for CNOT including an initial Hadamard. Only the two chosen cells are individually addressed. In the common free interaction frame the endpoint is exactly the requested logical gate, up to a single input-independent unit scalar. Every entry of the spectator reduced density matrix is unchanged at the endpoint, including correlations among spectators; finite mixtures are covered. The chronological path is continuous at the switches and solves the actual full-space Schrödinger equation away from them. Throughout the path the encoded plane, norm and unique occupation are preserved in all three statistics. At fixed J the total durations are 12 + π/J and 15 + π/J, respectively. The full-space interaction operator norm is at most |J|N(N−1)/2 for N occupied cells; the covering range can grow with the register diameter.
 
 **Scope.** The proof uses established compact modes, parity-dependent bounded radial interactions and signed finite-duration local controls on the unchanged graph. It establishes an all-input gate rather than preparation of a known state. Standard selective recoupling, Hadamard/CZ identities and universality are not novelty claims. There is no claim of optimality, constant total control cost, hardware feasibility, fault tolerance, robustness, a laboratory-frame ray-return wait or an arbitrary finite-circuit synthesis theorem. The main formal statements passed Lean/Mathlib checking and the full 96-statement independent Comparator with Lean, NanoDa and con-ron. The compact 41-statement Challenge also passed independent comparison with all three kernels; scientific assessment remains separate. B13 is an author-designated research candidate, not yet consolidated or registered.
 
 ## Selected statements
 
-- `SpectralGeometry.AmmannBeenker.admitted_zero`
-- `SpectralGeometry.AmmannBeenker.mate_involutive`
-- `SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five`
-- `SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le`
-- `SpectralGeometry.AmmannBeenker.centralLift_admitted`
-- `SpectralGeometry.AmmannBeenker.registerL2_summable_sq`
-- `SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq`
-- `SpectralGeometry.AmmannBeenker.registerSlice_add`
-- `SpectralGeometry.AmmannBeenker.registerSlice_smul`
-- `SpectralGeometry.AmmannBeenker.registerAssemble_mem`
-- `SpectralGeometry.AmmannBeenker.registerProduct_summable`
-- `SpectralGeometry.AmmannBeenker.registerRight_summable`
-- `SpectralGeometry.AmmannBeenker.registerRightLinear_bound`
-- `SpectralGeometry.AmmannBeenker.registerSwap_mem`
-- `SpectralGeometry.AmmannBeenker.registerSwap_norm`
-- `SpectralGeometry.AmmannBeenker.registerRe_mem`
-- `SpectralGeometry.AmmannBeenker.registerIm_mem`
-- `SpectralGeometry.AmmannBeenker.registerJoin_mem`
-- `SpectralGeometry.AmmannBeenker.registerRe_add`
-- `SpectralGeometry.AmmannBeenker.registerIm_add`
-- `SpectralGeometry.AmmannBeenker.registerRe_smul`
-- `SpectralGeometry.AmmannBeenker.registerIm_smul`
-- `SpectralGeometry.AmmannBeenker.registerComplexLinear_bound`
-- `SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse`
-- `SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse`
-- `SpectralGeometry.AmmannBeenker.registerRelabel_mem`
-- `SpectralGeometry.AmmannBeenker.registerRelabel_add`
-- `SpectralGeometry.AmmannBeenker.registerRelabel_smul`
-- `SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound`
-- `SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single`
-- `SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound`
-- `SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds`
-- `SpectralGeometry.AmmannBeenker.registerDiagonal_mem`
-- `SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound`
-- `SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound`
-- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoZZ_spectatorDensity_mixture`
-- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_spectatorDensity_mixture`
-- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_spectatorDensity_mixture`
-- `SpectralGeometry.AmmannBeenker.naturalFiniteEcho_allToAll`
-- `SpectralGeometry.AmmannBeenker.naturalFiniteEcho_arbitrarilyLarge_allToAll`
-- `SpectralGeometry.AmmannBeenker.finiteRegisterRadialInteraction_pairCount_bound`
+- `SpectralGeometry.AmmannBeenker.admitted_zero` — The zero integer lift lies in the acceptance window.
+- `SpectralGeometry.AmmannBeenker.mate_involutive` — Each colored graph neighbor matching is an involution.
+- `SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five` — The fixed canonical plateau height is at least five.
+- `SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le` — The normalized bounded plateau onsite multiplier has pointwise norm at most one under the stated height hypothesis.
+- `SpectralGeometry.AmmannBeenker.centralLift_admitted` — Every member of the seventeen-lift central patch is admitted.
+- `SpectralGeometry.AmmannBeenker.registerL2_summable_sq` — The squared magnitudes of a register Hilbert-space vector form a summable family.
+- `SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq` — A complex coordinate function with summable squared magnitudes belongs to the register ℓ² space.
+- `SpectralGeometry.AmmannBeenker.registerSlice_add` — Coordinate slicing is additive.
+- `SpectralGeometry.AmmannBeenker.registerSlice_smul` — Coordinate slicing respects complex scalar multiplication.
+- `SpectralGeometry.AmmannBeenker.registerAssemble_mem` — Assembling square-summable slices produces an ℓ² vector.
+- `SpectralGeometry.AmmannBeenker.registerProduct_summable` — Tensor-product coordinate functions have summable squared magnitudes.
+- `SpectralGeometry.AmmannBeenker.registerRight_summable` — Applying a bounded right-factor operator to slices preserves the required summability.
+- `SpectralGeometry.AmmannBeenker.registerRightLinear_bound` — The lifted right-factor linear operator obeys its operator-norm bound.
+- `SpectralGeometry.AmmannBeenker.registerSwap_mem` — Swapping coordinate factors preserves ℓ² membership.
+- `SpectralGeometry.AmmannBeenker.registerSwap_norm` — Swapping tensor coordinates preserves norm.
+- `SpectralGeometry.AmmannBeenker.registerRe_mem` — The real component of a complex register vector is square summable.
+- `SpectralGeometry.AmmannBeenker.registerIm_mem` — The imaginary component of a complex register vector is square summable.
+- `SpectralGeometry.AmmannBeenker.registerJoin_mem` — Joining real and imaginary square-summable components yields a complex ℓ² vector.
+- `SpectralGeometry.AmmannBeenker.registerRe_add` — Taking real parts respects addition.
+- `SpectralGeometry.AmmannBeenker.registerIm_add` — Taking imaginary parts respects addition.
+- `SpectralGeometry.AmmannBeenker.registerRe_smul` — The real component of complex scaling obeys the standard real/imaginary formula.
+- `SpectralGeometry.AmmannBeenker.registerIm_smul` — The imaginary component of complex scaling obeys the standard real/imaginary formula.
+- `SpectralGeometry.AmmannBeenker.registerComplexLinear_bound` — Complexification of the bounded real linear operator satisfies its norm estimate.
+- `SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse` — The coordinate tuple map followed by its inverse returns the original nested coordinate.
+- `SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse` — The inverse coordinate map followed by the tuple map returns the original finite tuple.
+- `SpectralGeometry.AmmannBeenker.registerRelabel_mem` — Relabeling coordinates along an equivalence preserves square summability.
+- `SpectralGeometry.AmmannBeenker.registerRelabel_add` — Coordinate relabeling is additive.
+- `SpectralGeometry.AmmannBeenker.registerRelabel_smul` — Coordinate relabeling respects complex scaling.
+- `SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound` — The coordinate relabeling linear map has the stated norm bound.
+- `SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single` — A single selected cell in the family leaves precisely one local perturbation of the canonical plateau Hamiltonian.
+- `SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound` — At most eight onsite sites are used, and the eight indexed matching edges are actual graph adjacencies.
+- `SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds` — The three unit-time pulses obey uniform signed amplitude and one-particle perturbation norm bounds.
+- `SpectralGeometry.AmmannBeenker.registerDiagonal_mem` — A uniformly bounded real multiplier sends a register ℓ² vector to an ℓ² vector.
+- `SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound` — The diagonal multiplication operator is bounded by the supplied nonnegative uniform multiplier bound.
+- `SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound` — The original radial multiplier is bounded by |J|N²/2, sufficient to construct the full-space operator.
+- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoZZ_spectatorDensity_mixture` — The spectator density matrix is unchanged by the arbitrary-angle ZZ endpoint for finite linear combinations of pure-state density matrices.
+- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_spectatorDensity_mixture` — The corresponding finite-mixture identity holds for CZ.
+- `SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_spectatorDensity_mixture` — The corresponding finite-mixture identity holds for directed CNOT.
+- `SpectralGeometry.AmmannBeenker.naturalFiniteEcho_allToAll` — Every certified finite register admits arbitrary-angle ZZ, CZ and both directed CNOT schedules for every distinct pair and positive J, with the concrete all-time path and all-input gate certificates.
+- `SpectralGeometry.AmmannBeenker.naturalFiniteEcho_arbitrarilyLarge_allToAll` — For every N = n+1 and prescribed remoteness and nonnegative separation, a certified family of exactly N cells exists with dimension 2ᴺ in all three encodings and the all-to-all gate property.
+- `SpectralGeometry.AmmannBeenker.finiteRegisterRadialInteraction_pairCount_bound` — The actual full-space radial operator norm is at most |J|N(N−1)/2, including configurations outside the encoded subspace.
 
 ## Verification
 
@@ -67,3 +67,11 @@ ruby scripts/validate-formalization.rb palomar/natural-selective-entangling-cont
 Full Lean verification passed. The full 96-statement research Comparator passed with Lean, NanoDa and con-ron at [`ff3855f`](https://github.com/alexodas/spectral_geometry/actions/runs/48209122411). Its exact Challenge, Solution and configuration are preserved in the [immutable verified snapshot](https://github.com/alexodas/spectral_geometry/tree/ff3855f089c2ff54a6708db91d61740fd93dfb92/palomar/natural-selective-entangling-control). A compact Challenge selecting 41 statements has been prepared; it preserves the unified all-to-all and arbitrary-size statements, physical paths, all three statistics, spectator density and mixtures, and local/global resource bounds. Its independent comparison passed with Lean default, NanoDa and con-ron at [`f4e8f9c`](https://github.com/alexodas/spectral_geometry/actions/runs/48211242264).
 
 The compact Challenge has 959 lines and 64053 UTF-8 bytes, within both stated registry size limits. No submission readiness or scientific novelty is claimed until the final audit passes. Historical packages and metadata remain unchanged.
+
+## Internal scientific and documentation audit
+
+The full Lean proof and both independent Comparator selections have passed. The compact Challenge contains concrete cut-and-project graph definitions, the canonical plateau and localized ring states, the diagonal multiplier and physical propagators, the three timed program types, the chronological path and gate certificates, and the arbitrary-size existence statement. The 41 selected declaration-to-source-module mappings were checked against actual declarations. The compact selection has nine principal gate/resource/mixture results and 32 inherited supporting statements. The complete 96-statement research snapshot is preserved above.
+
+The cancellation identity is an exact diagonal sign-conjugation identity, not an instantaneous-pulse or average-Hamiltonian approximation. Established selective recoupling and generic gate synthesis are background; the specific contribution is the exact full-space realization with finite-duration local controls and occupation invariance in the graph model. The positive radial strength and globally switchable designed profile are assumptions of the ideal control model, not a derived material interaction. Constant duration at fixed strength does not imply constant physical cost: range and resolution depend on geometry, and the full-space interaction norm can grow quadratically. Spectator preservation is at the endpoint relative to free evolution, not every intermediate instant. Circuit composition, optional final free wait, physical robustness and independent priority or significance assessment remain open.
+
+The current [Palomar submission guidelines](https://palomar-registry.org/how-to-submit) allow explicit package metadata and Comparator paths with a root Lake project. The Challenge satisfies the hard 1,000-line and 100-KiB limits, although it exceeds the preferred review surface of 300 lines and 32 KiB. It imports only Mathlib; the Solution imports the substantive proof module; the permitted axioms are propext, Quot.sound and Classical.choice. The local packaging checks are not an actual registry intake or review. No submission, registration or consolidation is authorized by this audit.
