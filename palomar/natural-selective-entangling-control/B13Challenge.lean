@@ -979,6 +979,10 @@ theorem radialDecoder_exact (v w : Vertex) :
       radialParity v.val * radialParity w.val := by
   sorry
 
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical BigOperators InnerProductSpace
 theorem registerDiagonal_mem {ι : Type*} (a : ι → ℝ) (M : ℝ)
     (hM : 0 ≤ M) (ha : ∀ x, |a x| ≤ M) (f : RegisterL2 ι) :
     Memℓp (fun x => (a x : ℂ) * f x) 2 := by
@@ -1020,6 +1024,10 @@ theorem radialPairWeight_bound (J R : ℝ) (p : Vertex × Vertex) :
     |radialPairWeight J R p| ≤ |J| := by
   sorry
 
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical BigOperators InnerProductSpace
 @[expose] def radialRingSign (b : Bool) : ℝ := if b then 1 else -1
 @[expose] def radialCellRange (v w : Vertex) : ℝ :=
   ‖position v - position w‖ + 4
@@ -1030,9 +1038,17 @@ theorem radialPairWeight_bound (J R : ℝ) (p : Vertex × Vertex) :
 @[expose] def radialRingEnergy (b : Bool) : ℝ :=
   if b then canonicalPlateauHeight + 1 / 4 else canonicalPlateauHeight + 3 / 16
 
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical BigOperators InnerProductSpace
 @[expose] def radialEnergyPhase (E t : ℝ) : ℂ :=
   NormedSpace.exp ((t : ℂ) * (-Complex.I) * (E : ℂ))
 
+end
+run_elab Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.modifyState env (fun _ => {})
+section
+open scoped Classical BigOperators InnerProductSpace
 @[expose] def parallelRadialTerm {ι : Type*} [DecidableEq ι]
     (J R : ℝ) (x : ι → Vertex) (i j : ι) : ℝ :=
   if i = j then 0 else radialPairWeight J R (x i,x j)

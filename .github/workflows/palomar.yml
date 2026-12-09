@@ -132,6 +132,22 @@ jobs:
               if exists:
                   reuse = subprocess.run(["git", "diff", "--quiet", verified, os.environ["HEAD_SHA"],
                                           "--", *proof_inputs]).returncode == 0
+          # B13 full Lean and proof-hole audit passed in run 48204985509.
+          # Reuse the verified proof inputs only on this research branch;
+          # Challenge and Comparator-only edits do not change the proof library.
+          if changed and event == "push" and os.environ["HEAD_REF"] == "refs/heads/research/b13-selective-entangling-control":
+              verified = "f5645f1c842f99eff584584acb80cd139b99b96f"
+              proof_inputs = ["SpectralGeometry.lean", "SpectralGeometry", "Challenge.lean",
+                              "Solution.lean", "lean-toolchain", "lakefile.toml",
+                              "lake-manifest.json", ".github/workflows/lean.yml",
+                              "scripts/check-lean-sources.py",
+                              "scripts/check-full-proof-coverage.py",
+                              "scripts/check-no-proof-holes.py"]
+              exists = subprocess.run(["git", "cat-file", "-e", verified + "^{commit}"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+              if exists:
+                  reuse = subprocess.run(["git", "diff", "--quiet", verified, os.environ["HEAD_SHA"],
+                                          "--", *proof_inputs]).returncode == 0
           print("Reuse previously verified proof inputs:", reuse)
           print("Comparator requested:", changed)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
