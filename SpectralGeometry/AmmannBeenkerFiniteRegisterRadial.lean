@@ -2151,11 +2151,15 @@ unitary request, not two consecutive local control blocks. -/
 
 theorem finiteRegisterEchoCZFlipMatrix_unitary :
     finiteRegisterEchoCZFlipMatrix.conjTranspose * finiteRegisterEchoCZFlipMatrix = 1 := by
+  have htwo : (starRingEnd ℂ) (2 : ℂ) = 2 := by
+    rw [show (2 : ℂ) = 1 + 1 by norm_num]
+    simp only [map_add, map_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [finiteRegisterEchoCZFlipMatrix, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.conjTranspose_apply, Complex.star_def] <;>
     ring_nf <;> simp [Complex.I_sq] <;> ring
+  all_goals rw [htwo] <;> norm_num
 
 theorem finiteRegisterEchoCZFlipMatrix_ring (b : Bool) :
     coordinatedApplyPair finiteRegisterEchoCZFlipMatrix
@@ -2309,7 +2313,8 @@ theorem finiteRegisterEcho_phase_half_pi :
   simp only [radialEnergyPhase, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_one,
     Complex.ofReal_div, Complex.ofReal_ofNat]
   rw [show (1 : ℂ) * (-Complex.I) * ((Real.pi : ℂ) / 2) =
-    -((Real.pi : ℂ) / 2) * Complex.I by ring, Complex.exp_neg_pi_div_two_mul_I]
+    -((Real.pi : ℂ) / 2) * Complex.I by ring]
+  simpa only [neg_div] using Complex.exp_neg_pi_div_two_mul_I
 
 /-- The diagonal sign of CZ on the logical pair. -/
 @[expose] def finiteRegisterEchoCZSign (a b : Bool) : ℂ :=
