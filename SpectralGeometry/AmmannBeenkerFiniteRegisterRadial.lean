@@ -3541,9 +3541,9 @@ theorem finiteRegisterEchoCNOTTail_basis (n : ℕ) (S : Finset Vertex)
       (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w)) =
       finiteRegisterEchoFlip n b w := by
     rw [finiteRegisterEchoFlip_commute n a b, finiteRegisterEchoFlip_involutive n a w]
-  have ha : !(finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) a) = w a := by
+  have ha : Bool.not (finiteRegisterEchoFlip n b (finiteRegisterEchoFlip n a w) a) = w a := by
     simp [finiteRegisterEchoFlip,hab]
-  have hb : !(finiteRegisterEchoFlip n b w b) = w b := by
+  have hb : Bool.not (finiteRegisterEchoFlip n b w b) = w b := by
     simp [finiteRegisterEchoFlip]
   have ht : s + τ + 3 + (Q - τ) + 3 + τ + 3 + (Q - τ) + 3 =
       s + (12 + 2 * Q) := by ring
