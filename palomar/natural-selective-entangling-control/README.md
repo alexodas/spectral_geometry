@@ -25,7 +25,7 @@
 - `SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq` — A complex coordinate function with summable squared magnitudes belongs to the register ℓ² space.
 - `SpectralGeometry.AmmannBeenker.registerSlice_add` — Coordinate slicing is additive.
 - `SpectralGeometry.AmmannBeenker.registerSlice_smul` — Coordinate slicing respects complex scalar multiplication.
-- `SpectralGeometry.AmmannBeenker.registerAssemble_mem` — Assembling square-summable slices produces an ℓ² vector.
+- `SpectralGeometry.AmmannBeenker.registerAssemble_mem` — For a family of square-summable slices, if the sum of their squared ℓ² norms over the entire slice index set is finite, then the assembled coordinate function belongs to ℓ² on the product index set.
 - `SpectralGeometry.AmmannBeenker.registerProduct_summable` — Tensor-product coordinate functions have summable squared magnitudes.
 - `SpectralGeometry.AmmannBeenker.registerRight_summable` — Applying a bounded right-factor operator to slices preserves the required summability.
 - `SpectralGeometry.AmmannBeenker.registerRightLinear_bound` — The lifted right-factor linear operator obeys its operator-norm bound.

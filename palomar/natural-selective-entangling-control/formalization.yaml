@@ -251,7 +251,7 @@
         "source": "README.md §1.19; docs/natural-selective-entangling-control.md; palomar/natural-selective-entangling-control/README.md",
         "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
         "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
-        "note": "Assembling square-summable slices produces an ℓ² vector.",
+        "note": "For a family of square-summable slices, if the sum of their squared ℓ² norms over the entire slice index set is finite, then the assembled coordinate function belongs to ℓ² on the product index set.",
         "status": "Lean/Mathlib, full 96-statement research Comparator and compact 41-statement Comparator verified with Lean default, NanoDa and con-ron."
       },
       {
