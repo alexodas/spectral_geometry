@@ -1150,7 +1150,7 @@ if local_gate.exists():
     if len(gate_related_ids) != len(set(gate_related_ids)) or set(gate_related_ids) != gate_prior_ids or gate_registry_id in gate_related_ids:
         errors.append("B11.1 metadata must reference every prior registry ID exactly once")
 
-# B13 is a research candidate; metadata lives only in its package.
+# Theorem 19 (B13): metadata lives only in its package.
 if (root / "formalization.yaml").exists():
     errors.append("Root formalization.yaml must not exist; use per-theorem metadata")
 b13 = root / "palomar/natural-selective-entangling-control"
@@ -1174,8 +1174,10 @@ try:
         if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", b13_challenge, re.MULTILINE):
             errors.append("B13 missing Challenge declaration: " + qualified)
     b13_summary = (b13 / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
-    if b13_summary != b13_meta["project"]["description"]:
-        errors.append("B13 package summary and metadata differ")
+    b13_readme = readme.split("### 1.19. Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph\n\n", 1)[1].split("\n\n#### 1.19.1.", 1)[0]
+    b13_proof = (root / "docs/natural-selective-entangling-control.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Complete mathematical proof record", 1)[0]
+    if b13_summary != b13_meta["project"]["description"] or b13_readme != b13_summary or b13_proof != b13_summary:
+        errors.append("Theorem 19 executive summary, proof record, package and metadata differ")
     # The compact B13 Challenge has passed independent comparison; enforce its hard size limits.
     if len(b13_challenge.splitlines()) > 1000 or len(b13_challenge.encode("utf-8")) > 100 * 1024:
         errors.append("B13 Challenge exceeds Palomar's 1000-line/100-KiB limits")
