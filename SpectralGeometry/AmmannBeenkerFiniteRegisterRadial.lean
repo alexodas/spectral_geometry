@@ -3096,5 +3096,153 @@ theorem naturalFiniteEcho_CZEndpoint (n : ℕ) (S : Finset Vertex)
     naturalFreeRegisterPropagator_exchange]
 
 
+/-! ## Hadamard and fused terminal control for directed CNOT -/
+
+/-- The Hadamard amplitude, expressed using the same real ring
+normalization already used by the local gate construction. -/
+@[expose] def finiteRegisterEchoHadamardAmplitude : ℂ :=
+  ((Real.sqrt 8 / 4 : ℝ) : ℂ)
+
+theorem finiteRegisterEchoHadamardAmplitude_sq :
+    finiteRegisterEchoHadamardAmplitude * finiteRegisterEchoHadamardAmplitude = (1 : ℂ) / 2 := by
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8)
+  have h : (Real.sqrt 8 / 4) * (Real.sqrt 8 / 4) = (1 : ℝ) / 2 := by
+    nlinarith
+  have hc := congrArg (fun x : ℝ => (x : ℂ)) h
+  simpa only [finiteRegisterEchoHadamardAmplitude, Complex.ofReal_mul,
+    Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat] using hc
+
+theorem finiteRegisterEchoHadamardAmplitude_star :
+    star finiteRegisterEchoHadamardAmplitude = finiteRegisterEchoHadamardAmplitude := by
+  simp [finiteRegisterEchoHadamardAmplitude, Complex.star_def]
+
+@[expose] def finiteRegisterEchoHadamardCoefficient (input output : Bool) : ℂ :=
+  if input && output then -finiteRegisterEchoHadamardAmplitude
+  else finiteRegisterEchoHadamardAmplitude
+
+/-- Hadamard has the same matrix in the ring and dark/bright
+coordinate conventions. -/
+@[expose] def finiteRegisterEchoHadamardMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![finiteRegisterEchoHadamardAmplitude, finiteRegisterEchoHadamardAmplitude;
+     finiteRegisterEchoHadamardAmplitude, -finiteRegisterEchoHadamardAmplitude]
+
+theorem finiteRegisterEchoHadamardMatrix_unitary :
+    finiteRegisterEchoHadamardMatrix.conjTranspose * finiteRegisterEchoHadamardMatrix = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [finiteRegisterEchoHadamardMatrix, Matrix.mul_apply, Fin.sum_univ_two,
+      Matrix.conjTranspose_apply, finiteRegisterEchoHadamardAmplitude_star,
+      finiteRegisterEchoHadamardAmplitude_sq] <;> ring
+
+/-- The two ring components of the Hadamard output. -/
+theorem finiteRegisterEchoHadamardMatrix_ring (b : Bool) :
+    coordinatedApplyPair finiteRegisterEchoHadamardMatrix
+      (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+    (finiteRegisterEchoHadamardCoefficient b false * (naturalRingCoefficients false).1 +
+      finiteRegisterEchoHadamardCoefficient b true * (naturalRingCoefficients true).1,
+     finiteRegisterEchoHadamardCoefficient b false * (naturalRingCoefficients false).2 +
+      finiteRegisterEchoHadamardCoefficient b true * (naturalRingCoefficients true).2) := by
+  cases b <;> apply Prod.ext <;>
+    simp [finiteRegisterEchoHadamardMatrix, coordinatedApplyPair, naturalRingCoefficients,
+      finiteRegisterEchoHadamardCoefficient, finiteRegisterEchoHadamardAmplitude] <;> ring
+
+/-- The terminal Hadamard is fused into the last three-unit CZ block:
+the requested unitary is H S† X, not a further physical block. -/
+@[expose] def finiteRegisterEchoCNOTFinalMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
+  finiteRegisterEchoHadamardMatrix * finiteRegisterEchoCZFlipMatrix
+
+theorem finiteRegisterEchoCNOTFinalMatrix_unitary :
+    finiteRegisterEchoCNOTFinalMatrix.conjTranspose * finiteRegisterEchoCNOTFinalMatrix = 1 := by
+  unfold finiteRegisterEchoCNOTFinalMatrix
+  rw [Matrix.conjTranspose_mul, mul_assoc, ← mul_assoc
+    finiteRegisterEchoHadamardMatrix.conjTranspose finiteRegisterEchoHadamardMatrix,
+    finiteRegisterEchoHadamardMatrix_unitary, one_mul, finiteRegisterEchoCZFlipMatrix_unitary]
+
+theorem finiteRegisterEchoCNOTFinalMatrix_ring (b : Bool) :
+    coordinatedApplyPair finiteRegisterEchoCNOTFinalMatrix
+      (naturalRingCoefficients b).1 (naturalRingCoefficients b).2 =
+    (finiteRegisterEchoCZBitPhase (!b) *
+      (finiteRegisterEchoHadamardCoefficient (!b) false * (naturalRingCoefficients false).1 +
+       finiteRegisterEchoHadamardCoefficient (!b) true * (naturalRingCoefficients true).1),
+     finiteRegisterEchoCZBitPhase (!b) *
+      (finiteRegisterEchoHadamardCoefficient (!b) false * (naturalRingCoefficients false).2 +
+       finiteRegisterEchoHadamardCoefficient (!b) true * (naturalRingCoefficients true).2)) := by
+  unfold finiteRegisterEchoCNOTFinalMatrix
+  rw [← coordinatedApplyPair_mul, finiteRegisterEchoCZFlipMatrix_ring,
+    coordinatedApplyPair_scale_input, finiteRegisterEchoHadamardMatrix_ring]
+
+/-- Word with one selected bit replaced; all other coordinates are
+unchanged. This also covers a target in the first or last cell. -/
+@[expose] def finiteRegisterEchoSetBit (n : ℕ) (a : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) (b : Bool) : Fin (n + 1) → Bool :=
+  fun k => if k = a then b else w k
+
+theorem finiteRegisterEchoSetBit_self (n : ℕ) (a : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoSetBit n a w (w a) = w := by
+  funext k
+  by_cases h : k = a
+  · subst k
+    simp [finiteRegisterEchoSetBit]
+  · simp [finiteRegisterEchoSetBit,h]
+
+theorem finiteRegisterEchoSetBit_flip (n : ℕ) (a : Fin (n + 1))
+    (w : Fin (n + 1) → Bool) :
+    finiteRegisterEchoSetBit n a w (!(w a)) = finiteRegisterEchoFlip n a w := by
+  funext k
+  by_cases h : k = a
+  · subst k
+    simp [finiteRegisterEchoSetBit, finiteRegisterEchoFlip]
+  · simp [finiteRegisterEchoSetBit, finiteRegisterEchoFlip,h]
+
+/-- H CZ H on the target: the two intermediate target components
+interfere to give exactly the directed controlled bit flip. -/
+theorem finiteRegisterEchoCNOT_coefficient (control input output : Bool) :
+    finiteRegisterEchoHadamardCoefficient input false *
+      finiteRegisterEchoCZSign control false *
+      finiteRegisterEchoHadamardCoefficient false output +
+    finiteRegisterEchoHadamardCoefficient input true *
+      finiteRegisterEchoCZSign control true *
+      finiteRegisterEchoHadamardCoefficient true output =
+    if output = (if control then !input else input) then 1 else 0 := by
+  cases control <;> cases input <;> cases output <;>
+    simp [finiteRegisterEchoHadamardCoefficient, finiteRegisterEchoCZSign,
+      finiteRegisterEchoHadamardAmplitude_sq] <;> ring
+
+/-- Multilinearity at exactly one tensor factor. This is proved on
+the actual infinite-space wavefunctions, not a replacement finite
+Hilbert space. -/
+theorem finiteRegisterEchoProduct_split {α : Type*} (n : ℕ) (a : Fin (n + 1))
+    (f : Fin (n + 1) → RegisterL2 α) (g₀ g₁ : RegisterL2 α) (x₀ x₁ : ℂ) :
+    registerNonemptyProduct n
+      (fun k => if k = a then x₀ • g₀ + x₁ • g₁ else f k) =
+    x₀ • registerNonemptyProduct n (fun k => if k = a then g₀ else f k) +
+    x₁ • registerNonemptyProduct n (fun k => if k = a then g₁ else f k) := by
+  classical
+  apply lp.ext
+  funext x
+  change (registerNonemptyProduct n
+      (fun k => if k = a then x₀ • g₀ + x₁ • g₁ else f k)) x =
+    x₀ * (registerNonemptyProduct n (fun k => if k = a then g₀ else f k)) x +
+    x₁ * (registerNonemptyProduct n (fun k => if k = a then g₁ else f k)) x
+  simp only [registerNonemptyProduct_apply]
+  let e (k : Fin (n + 1)) := registerCoordinates n x k
+  let T (g : RegisterL2 α) : ℂ :=
+    ∏ k, (if k = a then g else f k) (e k)
+  have hT (g : RegisterL2 α) :
+      T g = g (e a) * ∏ k ∈ Finset.univ.erase a, f k (e k) := by
+    unfold T
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ a)]
+    simp only [if_pos rfl]
+    congr 1
+    apply Finset.prod_congr rfl
+    intro k hk
+    simp [Finset.ne_of_mem_erase hk]
+  change T (x₀ • g₀ + x₁ • g₁) = x₀ * T g₀ + x₁ * T g₁
+  rw [hT,hT,hT]
+  change (x₀ * g₀ (e a) + x₁ * g₁ (e a)) * _ = _
+  ring
+
+
 end
 end SpectralGeometry.AmmannBeenker
