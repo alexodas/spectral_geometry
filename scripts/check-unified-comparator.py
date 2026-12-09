@@ -44,6 +44,7 @@ if per_theorem_configs != [
     "palomar/natural-plateau-local-completeness/comparator.json",
     "palomar/natural-quantitative-protected-cells/comparator.json",
     "palomar/natural-radial-entanglement/comparator.json",
+    "palomar/natural-selective-entangling-control/comparator.json",
     "palomar/natural-single-qubit-unitary-control/comparator.json",
     "palomar/natural-two-qubit-preparation/comparator.json",
     "palomar/plateau-isolated-double-eigenvalue/comparator.json",
@@ -1138,8 +1139,6 @@ if local_gate.exists():
     gate_summary = (local_gate / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
     gate_readme = readme.split("### 1.18. Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker graph\n\n", 1)[1].split("\n\n#### 1.18.1.", 1)[0]
     gate_proof = (root / "docs/natural-single-qubit-unitary-control.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Mathematical scope", 1)[0]
-    if (root / "formalization.yaml").read_bytes() != (local_gate / "formalization.yaml").read_bytes():
-        errors.append("Active root metadata must match theorem 18 candidate")
     if gate_summary != gate_meta["project"]["description"] or gate_readme != gate_summary or gate_proof != gate_summary:
         errors.append("B11.1 executive summary, proof record, package and metadata differ")
     gate_predecessor_readme, gate_section = readme.split("### 1.18. ", 1)
@@ -1150,6 +1149,39 @@ if local_gate.exists():
     gate_related_ids = [item.get("id") for item in gate_meta.get("related_formalizations", [])]
     if len(gate_related_ids) != len(set(gate_related_ids)) or set(gate_related_ids) != gate_prior_ids or gate_registry_id in gate_related_ids:
         errors.append("B11.1 metadata must reference every prior registry ID exactly once")
+
+# B13 is a research candidate; metadata lives only in its package.
+if (root / "formalization.yaml").exists():
+    errors.append("Root formalization.yaml must not exist; use per-theorem metadata")
+b13 = root / "palomar/natural-selective-entangling-control"
+try:
+    b13_cfg = json.loads((b13 / "comparator.json").read_text(encoding="utf-8"))
+    b13_meta = json.loads((b13 / "formalization.yaml").read_text(encoding="utf-8"))
+    b13_challenge = (b13 / "B13Challenge.lean").read_text(encoding="utf-8")
+    b13_solution = (b13 / "B13Solution.lean").read_text(encoding="utf-8")
+    b13_names = b13_cfg.get("theorem_names", [])
+    if (b13_cfg.get("challenge_module"), b13_cfg.get("solution_module")) != ("B13Challenge", "B13Solution"):
+        errors.append("B13 module names differ")
+    if len(b13_names) != len(set(b13_names)) or b13_names != [s.get("lean") for s in b13_meta.get("alignment", {}).get("statements", [])]:
+        errors.append("B13 declaration selection or metadata alignment differs")
+    if b13_cfg.get("definition_names") != [] or b13_cfg.get("permitted_axioms") != ["propext", "Quot.sound", "Classical.choice"] or b13_meta.get("status", {}).get("axioms") != b13_cfg.get("permitted_axioms"):
+        errors.append("B13 permitted axioms or definition selection differs")
+    if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", b13_challenge, re.MULTILINE) != ["Mathlib"]:
+        errors.append("B13 Challenge must import exactly Mathlib")
+    if re.findall(r"^\s*(?:public\s+)?import\s+([^\n]+)", b13_solution, re.MULTILINE) != ["SpectralGeometry.AmmannBeenkerFiniteRegisterRadial"]:
+        errors.append("B13 Solution import differs")
+    for qualified in b13_names:
+        if not re.search(r"^theorem " + re.escape(qualified.split(".")[-1]) + r"\b", b13_challenge, re.MULTILINE):
+            errors.append("B13 missing Challenge declaration: " + qualified)
+    b13_summary = (b13 / "README.md").read_text(encoding="utf-8").split("## Executive summary\n\n", 1)[1].split("\n\n## Selected statements", 1)[0]
+    if b13_summary != b13_meta["project"]["description"]:
+        errors.append("B13 package summary and metadata differ")
+    # Research Comparator may run before registry size compliance.
+    # Do not claim a registry-ready Challenge until these limits pass.
+    if len(b13_challenge.splitlines()) > 1000 or len(b13_challenge.encode("utf-8")) > 100 * 1024:
+        print("B13 research candidate: Challenge exceeds registry limits; NOT submission-ready")
+except (OSError, ValueError, KeyError, IndexError) as error:
+    errors.append(f"Cannot inspect B13 research package: {error}")
 
 for error in errors:
     print("Comparator coverage error:", error, file=sys.stderr)

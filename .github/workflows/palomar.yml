@@ -97,7 +97,6 @@ jobs:
               changed = any(
                   p in package_names or p in verification_scripts
                   or (p.startswith("palomar/") and (p.rsplit("/", 1)[-1] in package_names or p.endswith(".lean")))
-                  or (p.startswith("verification/b13/") and (p.endswith(".lean") or p.endswith("comparator.json")))
                   or p in {"lakefile.toml", ".github/workflows/palomar.yml"}
                   for p in paths
               )
@@ -176,13 +175,16 @@ jobs:
           python3 scripts/check-palomar-layout.py
           python3 scripts/check-unified-comparator.py
           python3 scripts/check-lean-sources.py
-          ruby scripts/validate-formalization.rb
+          ruby scripts/validate-formalization.rb palomar/natural-single-qubit-unitary-control/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-two-qubit-preparation/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-finite-register-preparation/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-radial-entanglement/formalization.yaml
           ruby scripts/validate-formalization.rb palomar/natural-parallel-entangled-pairs/formalization.yaml
           if test -f palomar/natural-single-qubit-unitary-control/formalization.yaml; then
             ruby scripts/validate-formalization.rb palomar/natural-single-qubit-unitary-control/formalization.yaml
+          fi
+          if test -f palomar/natural-selective-entangling-control/formalization.yaml; then
+            ruby scripts/validate-formalization.rb palomar/natural-selective-entangling-control/formalization.yaml
           fi
           python3 scripts/check-full-proof-coverage.py
           python3 scripts/check-no-proof-holes.py
@@ -211,7 +213,7 @@ jobs:
           fi
       - name: Build Comparator modules (reuse unchanged verified dependencies)
         run: |
-          if test -f verification/b13/comparator.json; then
+          if test -f palomar/natural-selective-entangling-control/comparator.json; then
             lake build B13Challenge B13Solution
           elif test -f palomar/natural-single-qubit-unitary-control/comparator.json; then
             lake build Palomar18Challenge Palomar18Solution
@@ -229,12 +231,12 @@ jobs:
         run: |
           config=palomar/natural-parallel-entangled-pairs/comparator.json
           if test -f palomar/natural-single-qubit-unitary-control/comparator.json; then config=palomar/natural-single-qubit-unitary-control/comparator.json; fi
-          if test -f verification/b13/comparator.json; then config=verification/b13/comparator.json; fi
+          if test -f palomar/natural-selective-entangling-control/comparator.json; then config=palomar/natural-selective-entangling-control/comparator.json; fi
           timeout --signal=TERM --kill-after=30s 1800 bash scripts/verify-comparator.sh "$config"
       - name: Diagnose declaration differences after comparison failure
         if: failure() && steps.comparator_candidate.outcome == 'failure'
         run: |
           config=palomar/natural-parallel-entangled-pairs/comparator.json
           if test -f palomar/natural-single-qubit-unitary-control/comparator.json; then config=palomar/natural-single-qubit-unitary-control/comparator.json; fi
-          if test -f verification/b13/comparator.json; then config=verification/b13/comparator.json; fi
+          if test -f palomar/natural-selective-entangling-control/comparator.json; then config=palomar/natural-selective-entangling-control/comparator.json; fi
           python3 scripts/diagnose-comparator.py "$config"

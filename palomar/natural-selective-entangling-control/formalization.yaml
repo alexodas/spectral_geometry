@@ -1,0 +1,918 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph",
+    "description": "**Choose any two qubits in an already occupied finite register and apply an exact programmable entangling gate without losing encoded information.** B13 establishes, on the same infinite Ammann–Beenker graph and unchanged canonical plateau, arbitrary-angle ZZ, controlled-Z and both directed controlled-NOT gates on every certified finite family of distinct remote cells with disjoint complete neighborhoods. There is one particle per cell, with two compact ring modes encoding a qubit. The result holds for arbitrary coherent inputs, including pre-existing entanglement, for distinguishable particles, identical bosons and identical fermions in the cell-labelled encoding.\n\nFix J > 0 and a radial interaction profile covering the occupied family. For a chosen pair and angle, four nonnegative radial intervals with total duration π/J are interleaved with four local three-unit blocks for ZZ or CZ, or five for CNOT including an initial Hadamard. Only the two chosen cells are individually addressed. In the common free interaction frame the endpoint is exactly the requested logical gate, up to a single input-independent unit scalar. Every entry of the spectator reduced density matrix is unchanged at the endpoint, including correlations among spectators; finite mixtures are covered. The chronological path is continuous at the switches and solves the actual full-space Schrödinger equation away from them. Throughout the path the encoded plane, norm and unique occupation are preserved in all three statistics. At fixed J the total durations are 12 + π/J and 15 + π/J, respectively. The full-space interaction operator norm is at most |J|N(N−1)/2 for N occupied cells; the covering range can grow with the register diameter.\n\n**Scope.** The proof uses established compact modes, parity-dependent bounded radial interactions and signed finite-duration local controls on the unchanged graph. It establishes an all-input gate rather than preparation of a known state. Standard selective recoupling, Hadamard/CZ identities and universality are not novelty claims. There is no claim of optimality, constant total control cost, hardware feasibility, fault tolerance, robustness, a laboratory-frame ray-return wait or an arbitrary finite-circuit synthesis theorem. The main formal statements passed Lean/Mathlib checking; independent comparison and scientific assessment must be reported separately. B13 is an author-designated research candidate, not yet consolidated or registered.",
+    "authors": [
+      "Alessandro Odasso"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Alessandro Odasso"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.SP"
+    ],
+    "msc2020": [
+      "81P68",
+      "81Q10",
+      "47B36",
+      "05C50",
+      "52C23"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph",
+      "type": "original-proof",
+      "relationship": "other",
+      "id": "https://github.com/alexodas/spectral_geometry",
+      "note": "AI-generated proof development under the maintainer's direction. Model-specific construction of selective two-qubit gates with full-space physical trajectories; no priority claim for general recoupling or universality.",
+      "contributors": [
+        {
+          "name": "Alessandro Odasso",
+          "role": "Project originator, research director and responsible maintainer"
+        }
+      ]
+    },
+    {
+      "title": "Strictly localized states in the octagonal Ammann–Beenker quasicrystal",
+      "authors": [
+        "M. Ö. Oktel"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.104.014204",
+      "note": "Background for known localized ring patterns in a tight-binding setting, rather than the present weighted graph Laplacian."
+    },
+    {
+      "title": "Compact localized states and flat bands from local symmetry partitioning",
+      "authors": [
+        "M. Röntgen",
+        "C. V. Morfonios",
+        "P. Schmelcher"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.97.035161",
+      "note": "Background on compact states and local symmetry, not a priority claim for this certificate."
+    },
+    {
+      "title": "Algebraic theory of non-periodic tilings of the plane by two simple building blocks: a square and a rhombus",
+      "authors": [
+        "F. P. M. Beenker"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "id": "https://pure.tue.nl/ws/files/4269555/253166.pdf",
+      "note": "Geometric origin of square-rhombus octagonal tiling models. The present theorem concerns one centered admitted-vertex graph and does not claim polygonal coverage, aperiodicity of the hull, or validity for every Ammann–Beenker realization."
+    },
+    {
+      "title": "Mathlib4 — Lean mathematical library",
+      "type": "other",
+      "relationship": "background",
+      "id": "https://github.com/leanprover-community/mathlib4",
+      "note": "Provides the Hilbert-space, linear-algebra and verification infrastructure."
+    },
+    {
+      "title": "Entanglement of indistinguishable particles shared between two parties",
+      "authors": [
+        "H. M. Wiseman",
+        "J. A. Vaccaro"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.91.097902",
+      "note": "Background for distinguishing cell-mode logical factors from labels of identical particles."
+    },
+    {
+      "title": "Elementary gates for quantum computation",
+      "authors": [
+        "A. Barenco",
+        "C. H. Bennett",
+        "R. Cleve",
+        "D. P. DiVincenzo",
+        "N. Margolus",
+        "P. Shor",
+        "T. Sleator",
+        "J. A. Smolin",
+        "H. Weinfurter"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevA.52.3457",
+      "note": "Standard single-qubit gates and universal gate synthesis; not the graph-specific realization."
+    },
+    {
+      "title": "Quantum Network Transfer and Storage with Compact Localized States Induced by Local Symmetries",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.123.080504",
+      "note": "Compact-state generation, storage and transfer by local symmetry and modulation; not the all-input selective U(2) identity of this specific infinite-graph register."
+    },
+    {
+      "title": "Efficient implementation of selective recoupling in heteronuclear spin systems using Hadamard matrices",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/quant-ph/9904100",
+      "note": "Established selective recoupling background; not a claim of novelty for cancellation algebra."
+    },
+    {
+      "title": "NMR techniques for quantum control and computation",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.76.1037",
+      "note": "Background on finite-duration control and refocusing."
+    }
+  ],
+  "status": {
+    "scope": "All certified finite occupied registers, arbitrary selected distinct pair and ZZ angle, CZ and both directed CNOTs, arbitrary coherent coefficients and all three statistics, full chronological physical paths, spectator endpoint density, explicit times and full-space radial norm bound.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI ChatGPT GPT-6.2"
+        ],
+        "framework": "ChatGPT",
+        "tool_setup": "OpenAI ChatGPT generated mathematical theorem statements, Lean formalizations and proof code in an iterative research process directed by Alessandro Odasso. The resulting proof terms are subject to Lean kernel checking; human direction does not imply that the maintainer personally authored the formal mathematics.",
+        "prompting_notes": "Alessandro Odasso is not a mathematician. He originated the project and directs its questions and goals to investigate the ability of large language models to conduct scientific research. According to his account, theorem statements, formal proof development and Lean code were generated by AI. Individual contributions and the research's novelty have not been independently audited."
+      }
+    ],
+    "spend_usd": "not tracked",
+    "notes": "This is an investigation of AI-generated mathematical results and Lean formalization under human project direction. Alessandro Odasso is the responsible maintainer and presenter, not the claimed independent human author of the mathematical proofs. Independent human peer review and a literature-priority assessment have not been completed."
+  },
+  "fidelity": {
+    "divergences": "Ideal signed controls and globally switchable radial coupling, fixed geometry-dependent covering range, interaction-frame endpoint. No robustness, arbitrary circuit synthesis, laboratory-frame wait, hardware feasibility or independent priority claim."
+  },
+  "review": {
+    "status": "Full Lean/Mathlib proof checking and proof-hole audit passed. Independent Comparator submitted for checking; no pass claimed. The research Challenge exceeds registry source-size limits and requires reduction before any submission.",
+    "reviewers": [],
+    "notes": "Not consolidated or submitted. Final mathematical and scientific-scope audit and independent human assessment remain open."
+  },
+  "alignment": {
+    "namespace": "SpectralGeometry.AmmannBeenker",
+    "statements": [
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.admitted_zero",
+        "module": "SpectralGeometry.AmmannBeenkerCutProject",
+        "note": "admitted_zero",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.mate_involutive",
+        "module": "SpectralGeometry.AmmannBeenkerGraph",
+        "note": "mate_involutive",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "canonicalPlateauHeight_ge_five",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+        "module": "SpectralGeometry.AmmannBeenkerPlateauOperator",
+        "note": "plateauPotential_normalized_norm_le",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+        "module": "SpectralGeometry.AmmannBeenkerCentralPatch",
+        "note": "centralLift_admitted",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalPlateauPairs",
+        "note": "exact_recurrent_natural_plateau_pairs",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_summable_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerL2_summable_sq",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerL2_mem_of_sq",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerL2_mem_of_sq",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerSlice_add",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSlice_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerSlice_smul",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerAssemble_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerAssemble_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerProduct_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerProduct_summable",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRight_summable",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerRight_summable",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRightLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHilbert",
+        "note": "registerRightLinear_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "registerSwap_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerSwap_norm",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterHamiltonian",
+        "note": "registerSwap_norm",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerJoin_mem",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerJoin_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe_add",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_add",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm_add",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRe_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerRe_smul",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerIm_smul",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerIm_smul",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerComplexLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerTensorRegisterComplexification",
+        "note": "registerComplexLinear_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
+        "note": "registerNonemptyHamiltonian_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyHamiltonian_selfAdjoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInduction",
+        "note": "registerNonemptyHamiltonian_selfAdjoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_inner",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
+        "note": "registerNonemptyProduct_inner",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRegisterPlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterBasis",
+        "note": "naturalFiniteRegisterPlane_dimension",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_leftInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "registerCoordinates_leftInverse",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerCoordinates_rightInverse",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "registerCoordinates_rightInverse",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerNonemptyProduct_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterOccupation",
+        "note": "registerNonemptyProduct_apply",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_apply",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel_apply",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_norm",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel_norm",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_add",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel_add",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabel_smul",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabel_smul",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerRelabelLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterPermutations",
+        "note": "registerRelabelLinear_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerFiniteExchange_eigen",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "registerFiniteExchange_eigen",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchange_inner",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "naturalFiniteExchange_inner",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteExchangePlane_dimension",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchange",
+        "note": "naturalFiniteExchangePlane_dimension",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFreeMatrix_unitary",
+        "module": "SpectralGeometry.AmmannBeenkerNaturalUnitaryDrift",
+        "note": "naturalFreeMatrix_unitary",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateFactor_spectator",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
+        "note": "naturalSelectedGateFactor_spectator",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedGateVector_mem",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterInteractionFrame",
+        "note": "naturalSelectedGateVector_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegister_allStatistics_gate_bounded",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "naturalSelectedRegister_allStatistics_gate_bounded",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedExchangeProtocol_occupation",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
+        "note": "naturalSelectedExchangeProtocol_occupation",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedRegisterProtocol_occupation",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExchangeGate",
+        "note": "naturalSelectedRegisterProtocol_occupation",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedFamily_single",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "naturalSelectedFamily_single",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedSupport_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "naturalSelectedSupport_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalSelectedPulse_resource_bounds",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterGateResources",
+        "note": "naturalSelectedPulse_resource_bounds",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialDecoder_exact",
+        "module": "SpectralGeometry.AmmannBeenkerRadialParity",
+        "note": "radialDecoder_exact",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonal_mem",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonal_mem",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.registerDiagonalLinear_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "registerDiagonalLinear_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_continuous",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile_continuous",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialInteractionProfile_zero",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialInteractionProfile_zero",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.radialPairWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerRadialInteraction",
+        "note": "radialPairWeight_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRadialWeight_relabel",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelRadialWeight_relabel",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.parallelRegisterWeight_bound",
+        "module": "SpectralGeometry.AmmannBeenkerParallelPairGeometry",
+        "note": "parallelRegisterWeight_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRegister_certified_exists",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterExistence",
+        "note": "naturalFiniteRegister_certified_exists",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialRange_ge",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterRadialRange_ge",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialWeight_on_support",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterRadialWeight_on_support",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialInteraction_basis",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterRadialInteraction_basis",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRadialHamiltonian_basis",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteRadialHamiltonian_basis",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRadialHamiltonian_orthogonal_invariant",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteRadialHamiltonian_orthogonal_invariant",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteRadialPropagator_relative",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteRadialPropagator_relative",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEcho_energy",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEcho_energy",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEcho_selectivePhase",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEcho_selectivePhase",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEcho_arbitraryAngle",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEcho_arbitraryAngle",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoClockMatrix_unitary",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoClockMatrix_unitary",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoClockMatrix_intertwine",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoClockMatrix_intertwine",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEchoClockFlip_block",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEchoClockFlip_block",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_programmableEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_programmableEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_phase_identity",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCZ_phase_identity",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CZEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CZEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_coefficient",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCNOT_coefficient",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoHadamardBlock_exists",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoHadamardBlock_exists",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOTFinalBlock_exists",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCNOTFinalBlock_exists",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CNOTEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CNOTEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoZZ_spectatorDensity",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoZZ_spectatorDensity",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_spectatorDensity",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCZ_spectatorDensity",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_spectatorDensity",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCNOT_spectatorDensity",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoZZ_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoZZ_spectatorDensity_mixture",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCZ_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCZ_spectatorDensity_mixture",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOT_spectatorDensity_mixture",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCNOT_spectatorDensity_mixture",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_programmableSpectatorEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_programmableSpectatorEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CZSpectatorEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CZSpectatorEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CNOTSpectatorEndpoint",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CNOTSpectatorEndpoint",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoProgramPath_certificate",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoProgramPath_certificate",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoControlProgramPath_certificate",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoControlProgramPath_certificate",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterEchoCNOTProgramPath_certificate",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterEchoCNOTProgramPath_certificate",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_ZZCertified",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_ZZCertified",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CZCertified",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CZCertified",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_CNOTCertified",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_CNOTCertified",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_allToAll",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_allToAll",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.naturalFiniteEcho_arbitrarilyLarge_allToAll",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "naturalFiniteEcho_arbitrarilyLarge_allToAll",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialWeight_pairCount_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterRadialWeight_pairCount_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      },
+      {
+        "source": "docs/work-in-progress.md §2; palomar/natural-selective-entangling-control/README.md",
+        "lean": "SpectralGeometry.AmmannBeenker.finiteRegisterRadialInteraction_pairCount_bound",
+        "module": "SpectralGeometry.AmmannBeenkerFiniteRegisterRadial",
+        "note": "finiteRegisterRadialInteraction_pairCount_bound",
+        "status": "Lean/Mathlib verified; B13 independent Comparator pending."
+      }
+    ]
+  },
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-11-06-000012",
+      "relationship": "other",
+      "note": "Version 1: the confined central crossing establishes two localized modes underlying the compact-cell geometry."
+    },
+    {
+      "id": "PALOMAR-2026-11-23-000017",
+      "relationship": "other",
+      "note": "Version 1: single-edge bright-level splitting is an earlier geometric-control result."
+    },
+    {
+      "id": "PALOMAR-2026-11-25-000001",
+      "relationship": "builds-on",
+      "note": "Version 1: exact coordinated localized-state preparation supplies precursor pulse-control mathematics."
+    },
+    {
+      "id": "PALOMAR-2026-11-26-000015",
+      "relationship": "other",
+      "note": "Version 1: confined spectral protection under weak coordinated controls; no collective gap is assumed here."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000003",
+      "relationship": "other",
+      "note": "Version 1: arbitrarily weak protected preparation in the confined model; this remote-cell gate makes no such weak-control claim."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000042",
+      "relationship": "builds-on",
+      "note": "Version 1: the canonical bounded plateau and central correction are the unchanged physical Hamiltonian."
+    },
+    {
+      "id": "PALOMAR-2026-11-27-000067",
+      "relationship": "builds-on",
+      "note": "Version 1: exact recurrence of compact cells gives the geometric basis of arbitrary finite certified registers."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000052",
+      "relationship": "builds-on",
+      "note": "Version 1: compact natural plateau modes and infinite multiplicity supply the localized spectral foundation."
+    },
+    {
+      "id": "PALOMAR-2026-11-28-000078",
+      "relationship": "builds-on",
+      "note": "Version 1: independent direct-sum localized control is a precursor to local tensor-register gates."
+    },
+    {
+      "id": "PALOMAR-2026-11-30-000037",
+      "relationship": "other",
+      "note": "Version 1: quantitative availability of protected cells is related geometric context, not a perturbation guarantee for this gate."
+    },
+    {
+      "id": "PALOMAR-2026-12-03-000037",
+      "relationship": "builds-on",
+      "note": "Version 1: exact local leakage coupling and cancellation provide the normalized ring-mode definitions and selectivity context."
+    },
+    {
+      "id": "PALOMAR-2026-12-04-000089",
+      "relationship": "builds-on",
+      "note": "Version 1: two-qubit product preparation supplies tensor and exchange-encoding foundations, extended in theorem 15."
+    },
+    {
+      "id": "PALOMAR-2026-12-06-000024",
+      "relationship": "other",
+      "note": "Version 1: the exact radial two-cell entangling pulse is a complementary operation, switched off during the present gate."
+    },
+    {
+      "id": "PALOMAR-2026-12-07-000025",
+      "relationship": "other",
+      "note": "Version 1: simultaneous preparation of arbitrarily many independent identical entangled pairs motivates gates on already entangled inputs; its radial pulse is not used in the present local gate."
+    },
+    {
+      "id": "PALOMAR-2026-12-08-000027",
+      "relationship": "other",
+      "note": "Theorem 18 supplies exact bounded single-cell unitary controls on arbitrary occupied registers."
+    }
+  ]
+}
