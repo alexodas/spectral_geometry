@@ -2,6 +2,8 @@
 
 [↑ Back to theorem 19](../README.md#119-exact-programmable-all-to-all-two-qubit-entangling-control-in-arbitrarily-large-finite-quantum-registers-without-leakage-on-an-infinite-ammannbeenker-graph) · [Proof record](natural-selective-entangling-control.md) · [Table of contents](../README.md#table-of-contents)
 
+**Palomar registration.** The nineteenth result was registered on 10 December 2026 as [PALOMAR-2026-12-10-000050 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000050&version=1). The submitted executive summary and metadata are preserved verbatim. Registration does not establish independent human peer review, scientific novelty or experimental feasibility.
+
 ## Executive summary
 
 **Can any two qubits in a large, already occupied quantum register be coupled selectively, without losing encoded information or disturbing the remaining qubits at the end of the gate?** This theorem gives an exact affirmative answer in an ideal Hamiltonian model on a fixed infinite Ammann–Beenker graph. The graph is obtained by projecting selected points of a four-dimensional integer lattice into the plane. Its bounded one-particle Hamiltonian has a constant onsite potential away from a fixed central region. A qubit is encoded by two orthogonal compact wave modes, A and B, supported on two disjoint eight-vertex rings of a recurrent cell. No new permanent confinement wells are introduced.

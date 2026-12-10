@@ -165,7 +165,7 @@ Select a chapter or section to open its heading.
 
 [↑ Back to table of contents](#table-of-contents)
 
-The following sections present the nineteen main results of this ongoing research project, fifteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions. Historical theorem summaries describe their own scope at consolidation; subsequent theorems resolve some of their former open objectives. Theorem 19 is consolidated but not registered.
+The following sections present the nineteen main results of this ongoing research project, sixteen of which have been registered in the Palomar Registry. Registration notes distinguish current registration status from preserved historical pre-registration descriptions. Historical theorem summaries describe their own scope at consolidation; subsequent theorems resolve some of their former open objectives.
 
 [↑ Back to table of contents](#table-of-contents)
 
@@ -1164,7 +1164,7 @@ The result completes a major step from preparing quantum states to manipulating 
 
 Selective recoupling, Hadamard identities and abstract universality are established methods; see [Leung et al. (2000)](https://arxiv.org/abs/quant-ph/9904100), [Vandersypen and Chuang (2005)](https://doi.org/10.1103/RevModPhys.76.1037) and [Barenco et al. (1995)](https://doi.org/10.1103/PhysRevA.52.3457). The contribution is their specific exact realization using the recurrent compact cells and parity-dependent physical interaction, with the same schedule for every input and statistics. It is not a demonstration of a natural material interaction, error tolerance, optimality, scientific priority or hardware feasibility.
 
-**Formal verification and registration status.** The 209-module library passed Lean/Mathlib checking without substantive proof holes; both the 96-statement research selection and the 41-statement compact Comparator passed with Lean default, NanoDa and con-ron. The compact Challenge satisfies the required line and byte limits. The theorem is consolidated on the author's authorization, but is not submitted to or registered in Palomar. Independent scientific assessment is still needed.
+**Formal verification.** The 209-module library passed Lean/Mathlib checking without substantive proof holes; both the 96-statement research selection and the 41-statement compact Comparator passed with Lean default, NanoDa and con-ron. The compact Challenge satisfies the required line and byte limits. The theorem is consolidated on the author's authorization. Independent scientific assessment is still needed.
 
 [Scientific context, scope and formal verification](docs/natural-selective-entangling-control-verification.md) · [Complete proof record and selected Lean declarations](docs/natural-selective-entangling-control.md) · [Independent verification package](palomar/natural-selective-entangling-control/)
 
@@ -1207,6 +1207,8 @@ Selective recoupling, Hadamard identities and abstract universality are establis
 | Relative phases | **Partially free, selectively programmable.** ZZ supplies an arbitrary nonlocal phase angle on the chosen pair; CZ and CNOT are fixed logical gates. Arbitrary independent joint phases require additional control; combining these gates with the local unitaries of theorem 18 is a separate synthesis objective. |
 
 These statements describe an independent pure two-qubit pair when using concurrence or Schmidt probabilities. The gate itself also applies to inputs correlated with spectators, for which the selected pair need not be pure. Spectator information is preserved at the endpoint in the free interaction frame; simultaneous independent programming of many different entangled pair states is not established by this theorem alone.
+
+**Palomar registration.** The nineteenth result was registered on 10 December 2026 as [PALOMAR-2026-12-10-000050 (version 1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000050&version=1). The submitted executive summary and metadata are preserved verbatim. Registration does not establish independent human peer review, scientific novelty or experimental feasibility.
 
 [↑ Back to table of contents](#table-of-contents) · [Complete proof record](docs/natural-selective-entangling-control.md)
 
